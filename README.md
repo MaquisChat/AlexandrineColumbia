@@ -1,0 +1,90 @@
+# Alexandrine Columbia
+
+**A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
+
+Project status — proposed scope. No playable build or 3D assets yet. The working target is a desktop visitor experience set on a clear summer day in 1893. The exact date, hardware and production budget remain open.
+
+## The first walk
+
+Start outside the Administration Building. Walk east toward the MacMonnies Fountain, move around it onto the south promenade and look across the Grand Basin toward the Statue of the Republic and the Peristyle. Turn back to see the dome above the fountain. Save that view and open it as a camera in the film project.
+
+Build this stretch of the **Court of Honor** first. The long view exposes scale and skyline errors. The return view tests whether the same architecture holds up at pedestrian height. A camera moving past the fountain tests depth, reflections and foreground detail. Together these make a practical test before committing to the whole fair.
+
+| Visible element | Pilot treatment | Limit |
+| --- | --- | --- |
+| Western approach and first stretch of south promenade | Walkable paving, steps, basin edge, lamps and collision, about 150–250 m of travel pending survey | Clearly mark the playable limits |
+| Administration Building | Detailed east entrance, one repeatable architectural bay, full dome silhouette and simplified side returns | No interior |
+| Columbian Fountain | Basin and tier geometry, sculptural masses, simple water effect | Budget figure sculpture separately if a shot approaches it |
+| Grand Basin, Republic and Peristyle | Reflective water, recognizable statue and continuous eastern skyline | Designed for the long view |
+| Flanking exhibition halls | Correct footprints, roofs and repeating facade rhythms, including Agriculture and Manufactures and Liberal Arts | Upgrade only the nearest visible sections |
+
+Keep the visitor route continuous. Add mouse look, keyboard movement, adjustable speed, reset, named viewpoints and a free camera for location scouting. The pilot excludes crowds, working rides, interiors, VR, browser delivery and a full day/night cycle.
+
+## Establish the evidence before modeling
+
+Start with these records. They identify research leads and do not establish surveyed dimensions.
+
+| Record | First use | Caution |
+| --- | --- | --- |
+| [Rand McNally guide map, 1893, Newberry Library, NBY 1799](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) | Index buildings, water, routes and neighboring districts | Check distortion against a dimensioned site plan |
+| [Report of Division of Works, November 1, 1893](https://commons.wikimedia.org/wiki/Category:Report_of_Division_of_Works_of_Columbian_Exposition) | Check construction records for dimensions, finishes and changes. Cite the exact page for each claim | A November record can describe a different condition from summer |
+| [Across the Grand Basin, Columbian Gallery, 1893, Field Museum Library](https://commons.wikimedia.org/wiki/File:Across_the_Grand_Basin_(3573567196).jpg) | Reconstruct a period camera and check occlusion, elevation and facade rhythm | Confirm crop and viewpoint. Monochrome values cannot establish paint color |
+
+1. Select a reference month. Find an engineering plan and independent published dimensions for the basin and a major building. Record original units and editions. Flag discrepancies between design drawings and photographs of the completed fair.
+2. In QGIS, register the plan using distributed control points. Reserve independent points to measure error. Store the transform, residuals and uncertainty with the traced footprints. Use a local origin at the basin center, east and north in meters, and a documented water datum. Treat modern Jackson Park as supporting evidence because shorelines changed.
+3. Match at least three period views from different directions. Save overlays with horizon, crop, assumed lens and landmark offsets. Resolve systematic errors in the plan or camera before detailing facades. Keep a fourth view for independent review where available.
+4. Track each feature separately. A documented footprint can have an inferred roof and speculative color. Use **documented** for direct evidence, **inferred** for a reasoned reconstruction and **placeholder** for unresolved work. Record competing interpretations and who reviewed them.
+5. Keep a rights log for each scan, texture and third-party model. Check redistribution and film use separately. Store citations in Git and keep restricted source files outside the public repository.
+
+Suggested first research files are `research/sources.csv` (ID, institution, title, date, URL, page, rights, credit), `research/features.csv` (asset ID, feature, source IDs, confidence, decision, reviewer) and `survey/` (plan transforms, footprints and camera checks).
+
+## One environment for visitors and filmmakers
+
+Use **Blender** for editable architectural masters and **Unreal Engine 5** for navigation, lighting, Sequencer and Movie Render Queue. This proposal assumes a Windows desktop with a discrete GPU and an Unreal-based film workflow. Confirm engine and plugin versions with a small import test before production.
+
+- **Build in real units.** Store Blender masters in meters. Map east to Unreal +X, north to −Y and up to +Z in centimeters. Test a 1 m cube, an asymmetric doorway and a north marker through export to catch mirrored geometry, scale and normal errors.
+- **Keep assets editable.** Give buildings stable IDs and local pivots. Separate structure, ornament, materials, signs and temporary dressing. Instance repeated bays and lamps. Keep sculpted originals, procedural settings and high-resolution textures. Generate lighter meshes and simple collision for exploration.
+- **Keep placements authoritative.** Export static meshes through a tested FBX preset and place them from the survey manifest. Use Unreal Data Layers for optional set dressing and shot-specific upgrades. Test World Partition and distant proxy meshes when adding a second district. Trial USD exchange if another studio needs the set.
+- **Protect camera continuity.** Save scout transforms, horizontal field of view and aspect ratio. Convert a saved view to a Cine Camera Actor with a specified filmback and matching focal length. Keep focus, exposure, animation and lighting overrides in shot sequences. Never move a surveyed building to fix framing in the shared level.
+- **Preserve the work.** Keep scripts, manifests and configuration in Git. Before uploading binaries, check storage costs and set up Git LFS with locking for Blender and Unreal assets or use dedicated production storage. Exclude caches, packaged builds and renders. Test a clean checkout and reimport before scaling up.
+
+### Film test
+
+Make a 12-second, 24 fps shot. Begin behind a foreground lamp, track laterally until the fountain clears it, then settle on the long basin view. Use a 35 mm lens on a 36 mm wide filmback as a starting point. Render 288 frames at 3840 × 2160 to a linear EXR sequence with a documented color transform and a review movie. Check thin railings, water shimmer, shadow stability, missing reflections and visible detail changes. Log render time and storage per frame.
+
+Reimport a revised facade and repeat the shot. The camera, placement, material assignments and animation must survive. This test proves the set can evolve between scouting and production. Close-up sculpture, actors, crowd animation and final compositing need separate shot budgets.
+
+## Pilot schedule and acceptance
+
+These are planning allowances for an experienced team, pending the survey and first asset test. One person-week means five working days. Estimates include one review pass per stage.
+
+| Stage | Person-weeks | Evidence needed to proceed |
+| --- | ---: | --- |
+| 1 · Survey and references | 2–3 | Dimension checks, registered plan, uncertainty log and dated photo set |
+| 2 · Walkable blockout | 3–5 | Packaged route through simple volumes, three camera overlays and a saved scout view |
+| 3 · Architecture and landscape | 7–12 | Detailed entrance and promenade, fountain study, water, skyline and daylight materials |
+| 4 · Film and performance checks | 3–5 | Shot, reimport test, performance report, build instructions and known gaps |
+| **Total** | **15–25** | **One reviewed exterior route and one film test** |
+
+Staff with an environment artist and a technical artist or Unreal developer, plus part-time architectural history and cinematography review. At two full-time equivalents, allow roughly **8–14 calendar weeks** if references are accessible. A solo generalist should plan for at least 15–25 working weeks. For an illustrative loaded rate of $2,000 per person-week, labor is $30,000–$50,000 before contingency, rights, hardware and rendering. Replace that rate with actual costs.
+
+**First funding decision:** spend 5–8 person-weeks through the blockout. Review the walk and overlays before authorizing ornament. If evidence is weak, narrow the detailed area and preserve uncertainty in the rest.
+
+- **Historical review** — Compare at least five landmarks per matched view. Aim for median projected error below 2% of image width. Document outliers and lens uncertainty. This checks visual alignment only. Report ground errors separately in meters.
+- **Visitor review** — Run the route in both directions from a packaged build. Check steps, boundaries, reset and camera clipping. Benchmark a repeatable 90-second walk on a named reference PC. Proposed target is 1080p with 95% of frames under 33.3 ms after warm-up.
+- **Film review** — Reproduce the saved viewpoint, inspect the full shot at delivery resolution and repeat after the facade change. Record any assets that fail at near range.
+- **Handoff** — A second person can rebuild the level from versioned sources and identify the evidence behind each principal landmark.
+
+## Growing to the full fair
+
+| Expansion | Visitor outcome | Main new work |
+| --- | --- | --- |
+| Whole-site plan and coarse massing | Scout Jackson Park and the Midway from above | Inventory every known structure, route and waterway. Mark gaps and playable zones |
+| Complete Court of Honor | Walk both shores and reach the eastern end | Finish reverse angles, bridges, the Republic and Peristyle at pedestrian range |
+| Lagoons and Wooded Island | Follow connected paths toward the northern grounds | Planting, bridges, boats, Hō-ō-den and reflected views |
+| Northern grounds and lakefront | Reach the Palace of Fine Arts, state and international buildings and lakeside attractions | Distinct pavilion styles, shoreline evidence and distance streaming |
+| Midway Plaisance | Traverse the length of the Midway and approach the Ferris wheel | Research concessions individually. Review colonial portrayals with relevant communities before depicting people or performances |
+
+Keep operational rides, populated scenes, electric night lighting and selected interiors as independent additions driven by a film brief or visitor demand. Maintain an inventory separating overhead massing, walkable frontage and close-up detail.
+
+Estimate each expansion after the pilot. Count unique buildings, reusable facade bays, linear meters of public edge, bridges, landscape areas and hero sculptures. Multiply by observed production time per unit, add district integration and review, then price bespoke shots separately. Sample one unfamiliar pavilion before extrapolating the classical kit to the Midway. A credible full-fair budget depends on that inventory and the minimum camera distance required in each district.
