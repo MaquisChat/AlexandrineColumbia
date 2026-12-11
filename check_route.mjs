@@ -1,0 +1,20 @@
+// Run node check_route.mjs from the repository root.
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import vm from 'node:vm'
+const html=readFileSync('index.html','utf8')
+const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
+const {stops,walkable}=vm.runInNewContext(
+  section('const stops=','model.userData.stopsFeet')+
+  section('function walkable',"$('"+'#fly'+"').onclick")+';({stops,walkable})')
+for(const [id,,x,y] of stops.slice(1)) assert(walkable(x,y),id)
+for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,0],[800,0]])assert(!walkable(x,y))
+const path=[[-883,0],[-883,-262],[-523,-262],[-380,-262],[-380,-174],[-260,-174],[338,-179]]
+let distance=0
+for(let i=1;i<path.length;i++){
+ const [x,y]=path[i-1],dx=path[i][0]-x,dy=path[i][1]-y
+ const length=Math.hypot(dx,dy)
+ for(let j=0;j<length;j++)assert(walkable(x+j*dx/length,y+j*dy/length),String(i))
+ distance+=length*.3048
+}
+console.log('Four stops and',distance.toFixed(1),'meters of connected route pass')

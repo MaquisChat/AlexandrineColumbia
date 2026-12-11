@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court of Honor · Alexandrine Columbia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#172a31;color:#fff8e7;font:14px system-ui}
+canvas{display:block;touch-action:none;cursor:grab}
+header,footer{position:fixed;left:0;right:0;padding:24px 3vw;pointer-events:none}
+header{top:0;background:linear-gradient(#132532cf,transparent);padding-bottom:80px}
+footer{bottom:0;background:linear-gradient(transparent,#10242df2);padding-top:80px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{pointer-events:auto;border:1px solid #ffffff52;border-radius:4px;background:#152d38dc;color:inherit;font:inherit;padding:9px 13px;cursor:pointer}
+button:hover,button.active{background:#fff3d5;color:#19343c}
+h1{margin:4px 0;font:normal clamp(25px,4vw,46px) Georgia}
+small{font:bold 11px system-ui;letter-spacing:2px;color:#ffdf99}
+aside{position:absolute;top:24px;right:3vw;display:flex;gap:6px}
+p{margin:10px 0 0;text-shadow:0 1px 3px #162928}
+#note{max-width:640px}
+@media(max-width:720px){aside{position:static;margin-top:8px}button{font-size:12px;padding:6px}p{font-size:12px}}
+</style>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 01</small>
+<h1>Court of Honor</h1><aside><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="export">Export GLB</button></aside>
+<p id="note">Loading the model… Internet access and WebGL 2 required.</p></header>
+<footer><nav></nav><p id="readout"></p><p>Drag to look &nbsp; / &nbsp; WASD to move &nbsp; / &nbsp; Shift for speed &nbsp; / &nbsp; Q E down and up in flight &nbsp; / &nbsp; H hides controls</p></footer>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as T from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
+
+// Author in period feet, publish in meters. Three axes = east, up, south.
+const ft=.3048, scene=new T.Scene(), model=new T.Group(), $=s=>document.querySelector(s)
+scene.add(model)
+model.name='Court_of_Honor_1893'
+model.userData={revision:1,units:'meters',axes:'east up south',origin:'nominal basin center at promenade grade'}
+const palette={staff:0xfff4dc,trim:0xfffaed,stone:0xd6c7ac,shade:0x827f73,glass:0x455660,
+ roof:0x899da0,gold:0xdba64b,water:0x5396a1,paving:0xe4d3b6,lawn:0x88996c,bronze:0x425753}
+const mats={}
+for(const [name,color] of Object.entries(palette)){
+ mats[name]=new T.MeshStandardMaterial({name,color,roughness:name==='gold'?.34:.87,metalness:name==='gold'?.38:0})
+}
+let group, parts={}
+function start(name,refs){
+ finish()
+ group=new T.Group()
+ group.name=name
+ group.userData={refs,placement:'approximate M1',details:'interpretive blockout'}
+ model.add(group)
+}
+function finish(){
+ for(const [key,list] of Object.entries(parts)){
+  const mesh=new T.Mesh(mergeGeometries(list),mats[key])
+  mesh.name=group.name+'_'+key
+  mesh.castShadow=mesh.receiveShadow=true
+  group.add(mesh)
+  list.forEach(g=>g.dispose())
+ }
+ parts={}
+}
+function put(g,x,y,h,key,angle=0){
+ g.rotateY(angle).translate(x,h,-y).scale(ft,ft,ft)
+ ;(parts[key]??=[]).push(g)
+}
+function box(x,y,z,w,d,h,key='staff',angle=0){
+ put(new T.BoxGeometry(w,h,d),x,y,z+h/2,key,angle)
+}
+function drum(x,y,z,r,h,key='staff',top=r,n=32){
+ put(new T.CylinderGeometry(top,r,h,n),x,y,z+h/2,key)
+}
+function dome(x,y,z,r,h,key='gold'){
+ put(new T.SphereGeometry(1,40,16,0,Math.PI*2,0,Math.PI/2).scale(r,h,r),x,y,z,key)
+}
+function pillar(x,y,z,h,r){
+ drum(x,y,z,r*1.45,h*.1,'stone',r*1.45,12)
+ drum(x,y,z+h*.1,r,h*.8,'trim',r*.83,12)
+ box(x,y,z+h*.9,2.7*r,2.7*r,h*.1,'trim')
+}
+const sides=[-1,1]
+start('Ground',['M1','D1'])
+box(0,0,-12,9000,8500,10,'lawn')
+box(-180,0,-2,2090,690,2,'paving')
+box(2600,0,-6,3450,7200,5,'water')
+// Water stands slightly above the simplified flat paving to avoid z-fighting.
+box(-10,0,0,1080,300,.18,'water')
+for(const x of [-550,530]) drum(x,0,0,150,.18,'water',150,64)
+for(const s of sides){
+ box(-490,s*510,0,140,800,.14,'water')
+ box(-490,s*239,.14,180,104,.22,'stone')
+ box(75,s*218,0,830,58,.25,'lawn')
+ box(75,s*151,0,910,3,1,'trim')
+ for(let x=-355;x<530;x+=95){
+  drum(x,s*156,0,1.4,2,'bronze')
+  drum(x,s*156,2,.44,12,'bronze')
+  drum(x,s*156,14,1.3,2,'trim')
+  dome(x,s*156,16,1.3,1.2,'trim')
+ }
+}
+start('Administration',['D1','M1'])
+const ax=-1050
+for(const i of sides) for(const j of sides){
+ const x=ax+88*i,y=88*j
+ box(x,y,0,84,84,70)
+ box(x,y,65,87,87,5,'trim')
+ box(x,y,70,78,78,8,'stone')
+ for(let a=-30;a<=30;a+=15){
+  box(x+42*i,y+a,12,1,9,37,'shade')
+  pillar(x+44*i,y+a-6,6,50,1.8)
+ }
+}
+box(ax,0,0,192,192,86)
+for(const s of sides){
+ box(ax+s*97,0,0,2,50,50,'glass')
+ for(const j of sides) pillar(ax+s*104,34*j,0,58,4)
+ box(ax+s*101,0,58,16,92,9,'trim')
+}
+drum(ax,0,80,90,12,'stone',90,8)
+drum(ax,0,92,68,54,'shade',68,32)
+for(let i=0;i<32;i++)pillar(ax+69*Math.cos(i*Math.PI/16),69*Math.sin(i*Math.PI/16),92,54,3)
+drum(ax,0,146,76,7,'trim')
+drum(ax,0,153,66,7,'stone',60)
+dome(ax,0,160,60,60)
+
+function hall(name,x,y,w,d,h,face,refs){
+ start(name,refs)
+ const edge=y+face*d/2
+ box(x,y,-2,w,d,2,'stone')
+ box(x,y-face*7,0,w,d-14,h-6)
+ box(x,y,h-6,w,d,6,'trim')
+ box(x,edge-face*14,7,w-10,1,h-16,'shade')
+ const count=Math.round(w/19)
+ for(let i=0;i<=count;i++){
+  const a=x+(w-12)*(i/count-.5)
+  pillar(a,edge-face*5,0,h-6,2.6)
+ }
+ for(const i of [-1,0,1]){
+  const a=x+i*(w/2-38),height=name==='Manufactures'?(i?97:122):h+(i?12:28)
+  box(a,edge-face*33,0,76,66,height-4)
+  box(a,edge-face*33,height-4,78,68,4,'trim')
+  box(a,edge,0,36,1,height*.52,'glass')
+  put(new T.CylinderGeometry(18,18,2,32).rotateX(Math.PI/2),a,edge,height*.52,'glass')
+  for(const j of sides) pillar(a+j*26,edge+face*2,0,height*.78,3)
+ }
+}
+hall('Manufactures',65,1138.5,787,1687,66,-1,['D1','M1'])
+// Simplified barrel vault with a 382 ft span.
+box(65,1160,66,382,1490,78,'roof')
+put(new T.CylinderGeometry(1,1,1490,48).scale(191,1,93.6).rotateX(Math.PI/2),65,1160,144,'roof')
+hall('Agriculture',70,-545,800,500,65,1,['M1'])
+drum(70,-545,65,64,22)
+dome(70,-545,87,64,42,'roof')
+for(const x of [-292,432]) dome(x,-332,77,32,23,'roof')
+hall('Machinery',-1050,-565,850,500,62,1,['M1','D1'])
+for(const y of [-430,-565,-700])
+ put(new T.CylinderGeometry(1,1,795,32).scale(62.5,1,36).rotateZ(Math.PI/2),-1050,y,62,'roof')
+hall('Electricity',-832,645,345,700,62,-1,['M1','D1'])
+box(-832,645,62,115,635,52,'roof')
+box(-832,645,62,345,115,52,'roof')
+hall('Mines',-1300,645,350,700,65,-1,['M1'])
+for(const s of sides){
+ const len=s===1?246:260
+ hall(s===1?'Music_Hall':'Casino',820-len/2,s*370,len,140,65,-s,['D1','M1'])
+}
+start('Peristyle',['M1','D1'])
+for(const s of sides){
+ box(800,s*170,0,60,260,5,'stone')
+ box(800,s*170,51,60,260,9,'trim')
+ for(let i=0;i<12;i++)for(const j of sides) pillar(800+j*23,s*(48+22*i),5,46,3)
+ box(800,s*37,0,60,24,66)
+}
+box(800,0,65,60,103,14,'trim')
+box(800,0,79,45,64,7,'stone')
+start('Republic',['D1','M1'])
+drum(530,0,0,36,6,'stone')
+drum(530,0,6,23,24,'staff',17)
+drum(530,0,30,20,4,'trim')
+drum(530,0,34,12,42,'gold',6)
+drum(530,0,76,8,12,'gold',10)
+dome(530,0,88,6,11)
+for(const s of sides)drum(530,s*12,74,2.5,18,'gold')
+drum(530,14,92,4,6,'gold')
+start('Columbian_Fountain',['D1','M1'])
+drum(-680,0,0,84,3,'stone')
+drum(-680,0,3,79,.4,'water')
+drum(-680,0,3,52,8,'staff',44)
+drum(-680,0,11,45,1,'water')
+box(-680,0,12,52,17,7,'stone')
+for(let i=-2;i<=2;i++) for(const s of sides) drum(-680+9*i,s*10,13,3,12,'trim',2)
+drum(-684,0,19,8,22,'trim',3)
+dome(-684,0,41,3,4,'trim')
+for(const s of sides){
+ drum(-625,s*210,0,30,2,'stone')
+ drum(-625,s*210,2,27,.5,'water')
+}
+finish()
+
+const renderer=new T.WebGLRenderer({antialias:true})
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+renderer.shadowMap.autoUpdate=false
+renderer.shadowMap.needsUpdate=true
+document.body.append(renderer.domElement)
+const camera=new T.PerspectiveCamera(65,1,.09,3200)
+camera.rotation.order='YXZ'
+scene.background=new T.Color(0xb2d4e6)
+scene.fog=new T.FogExp2(0xd4e3e6,.00105)
+scene.add(new T.HemisphereLight(0xfffaff,0xdac7ad,1.62))
+const sun=new T.DirectionalLight(0xffedd2,2.15)
+sun.position.set(-245,370,260)
+sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-420,right:420,bottom:-350,top:350,near:1,far:1150})
+sun.shadow.mapSize.set(4096,4096)
+sun.shadow.bias=-.00015
+sun.shadow.normalBias=.12
+scene.add(sun)
+function resize(){
+ renderer.setSize(innerWidth,innerHeight)
+ camera.aspect=innerWidth/innerHeight
+ camera.updateProjectionMatrix()
+}
+onresize=resize
+resize()
+
+// Stop ID, label, east, north, eye height, target east/north/height (ft), evidence.
+const stops=[
+ ['S0','Overview',-1230,-1010,730,-225,0,0,'M1 · Approximate layout from Rand McNally. Select a stop to walk.'],
+ ['S1','Approach',-883,0,5.5,0,0,50,'D1 · The fountain marks the head of the basin. Sculpture is schematic.'],
+ ['S2','South bridge',-523,-262,5.5,100,-60,55,'M1 · South Canal crossing. Bridge width and grade are provisional.'],
+ ['S3','Republic',338,-179,5.5,548,0,52,'D1 · The Directory describes a 65 ft figure. Pedestal height is estimated.'],
+ ['S4','Return view',-260,-174,5.5,-1050,0,92,'D1 · Administration rises to 220 ft. Dome profile is inferred.']
+]
+model.userData.stopsFeet=stops
+let flying,index=0
+const point=(x,y,h)=>new T.Vector3(x*ft,h*ft,-y*ft)
+function mode(f){
+ flying=f
+ $('#fly').textContent=f?'Walk · F':'Fly · F'
+}
+function visit(i){
+ index=i
+ const [id,label,x,y,h,a,b,c,note]=stops[i]
+ camera.position.copy(point(x,y,h))
+ camera.lookAt(point(a,b,c))
+ mode(i===0)
+ $('#note').textContent=note
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',j===i))
+}
+stops.forEach((s,i)=>{
+ const button=document.createElement('button')
+ button.textContent=(i+1)+'  '+s[1]
+ button.onclick=()=>visit(i)
+ $('nav').append(button)
+})
+visit(0)
+function walkable(x,y){
+ const n=Math.abs(y)
+ if(x< -907||x>660||n>278)return false
+ if(Math.hypot(x+680,y)<87||Math.hypot(x+625,n-210)<33)return false
+ if(n<161&&x>=-550&&x<=530)return false
+ if(Math.hypot(x+550,y)<161||Math.hypot(x-530,y)<161)return false
+ if(Math.abs(x+490)<74&&n<193)return false
+ return !(x> -342&&x<492&&n>185&&n<251)
+}
+$('#fly').onclick=()=>{
+ if(!flying)mode(true)
+ else if(walkable(camera.position.x/ft,-camera.position.z/ft)){
+  mode(false)
+  camera.position.y=5.5*ft
+ }else visit(1)
+}
+const keys=new Set()
+onkeydown=e=>{
+ keys.add(e.code)
+ if(e.repeat)return
+ if(e.key>='1'&&e.key<='5')visit(+e.key-1)
+ if(e.code==='KeyF')$('#fly').click()
+ if(e.code==='KeyH')for(const el of document.querySelectorAll('header,footer'))el.hidden=!el.hidden
+}
+onkeyup=e=>keys.delete(e.code)
+onblur=()=>keys.clear()
+const canvas=renderer.domElement
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+canvas.onpointermove=e=>{
+ if(!canvas.hasPointerCapture(e.pointerId))return
+ camera.rotation.y-=e.movementX*.004
+ camera.rotation.x=T.MathUtils.clamp(camera.rotation.x-e.movementY*.004,-1.55,1.55)
+}
+const clock=new T.Clock()
+function draw(){
+ const dt=Math.min(clock.getDelta(),.08)
+ const axis=(a,b)=>Number(keys.has('Key'+a))-Number(keys.has('Key'+b))
+ const delta=new T.Vector3(axis('D','A'),flying?axis('E','Q'):0,axis('S','W'))
+ delta.normalize().applyAxisAngle(new T.Vector3(0,1,0),camera.rotation.y)
+ delta.multiplyScalar(dt*(flying?22:1.55)*(keys.has('ShiftLeft')||keys.has('ShiftRight')?5:1))
+ const p=camera.position
+ if(flying||walkable((p.x+delta.x)/ft,-p.z/ft))p.x+=delta.x
+ if(flying||walkable(p.x/ft,-(p.z+delta.z)/ft))p.z+=delta.z
+ if(flying)p.y=Math.max(1,p.y+delta.y)
+ else p.y=5.5*ft+(Math.abs(p.x/ft+490)<90&&Math.abs(p.z/ft)>187?.36*ft:0)
+ $('#readout').textContent=(flying?'Flight':'Walk')+'   ·   East '+p.x.toFixed(1)+' m   /   North '+(-p.z).toFixed(1)+' m   /   Height '+p.y.toFixed(2)+' m'
+ renderer.render(scene,camera)
+ requestAnimationFrame(draw)
+}
+draw()
+function download(name,data){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}))
+ a.download=name
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('#save').onclick=()=>{
+ const p=camera.position
+ download('scout.json',JSON.stringify({revision:1,lastStop:stops[index][0],eastNorthUpMeters:[p.x,-p.z,p.y],
+  cameraWorldMatrixThreeColumnMajor:camera.matrixWorld.toArray(),verticalFovDegrees:camera.fov,aspect:camera.aspect},null,2))
+}
+$('#export').onclick=async()=>{
+ try{
+  const shot=camera.clone()
+  shot.name='Scout'
+  shot.userData={aspect:camera.aspect,vfov:camera.fov}
+  model.add(shot)
+  const data=await new GLTFExporter().parseAsync(model,{binary:true})
+  download('Court-of-Honor.glb',data)
+ }catch(e){$('#note').textContent=e.message}
+ finally{model.children.filter(o=>o.isCamera).forEach(o=>model.remove(o))}
+}
+</script></html>

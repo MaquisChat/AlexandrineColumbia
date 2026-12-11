@@ -1,0 +1,53 @@
+# Court of Honor · evidence and tour ledger
+
+Revision 1. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+
+## Primary records used
+
+**D1** · [The Official Directory of the World's Columbian Exposition, 1893](https://archive.org/details/officialdirector00worl) · Internet Archive identifier officialdirector00worl. [OCR text](https://archive.org/download/officialdirector00worl/officialdirector00worl_djvu.txt). Line numbers below use this exact download, counting from 1. The OCR has errors. Check the page images before quoting it. Search by the printed headings as editions and scans vary.
+
+**M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
+
+Run `python fetch_sources.py` for checksum-verified local copies of D1 and M1. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+
+```sh
+convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
+```
+
+In the rotated crop (1442 × 1358 approx), Administration is near (559,687), the fountain (681,686), Republic (1067,677) and Peristyle (1159,676). Agriculture spans about 253 pixels for 800 ft, or 3.16 ft/px. Approximate local feet by subtracting 898 from pixel x and multiplying by 3.16. North is roughly (681 − pixel y) × 3.16. Straighten the centerline, round placements and prioritize named dimensions over drawn widths. These are court-local axes, **not geographic bearings**. The guide map is distorted and the model does not reproduce its shoreline. Recover true azimuth before simulating sunlight.
+
+## Landmark readings
+
+All dimensions in feet. E and N denote local center positions relative to nominal basin center. Dimensions refer to design masses. Projecting trim and columns may extend beyond them. Each unlisted dimension, finish, ornament, tree or lamp position is interpretive.
+
+| GLB group | Evidence and adopted dimensions | Reconstruction limits |
+|---|---|---|
+| Ground | D1 lines 21177–21182, 49024–49031 and M1 basin, canal and promenade labels | Straight 300-wide water strip with rounded ends, canal mouths and flat bridge proxies. Grade, paving, lawns and lamps are estimates. Lake and ground sheets are scenery. |
+| Administration | D1 20603–20612, 260 square, four 84 ft pavilions, 120 diameter dome, 220 overall, 50 ft entry. M1 E −1050 | Drum, dome curvature, recess and side elevations simplified |
+| Columbian_Fountain | D1 21134–21166, M1 E −680. D1 spells it McMonnies. Search also MacMonnies and Columbian Fountain | Ship and figures are markers. Electric fountains described as 50 across at 21136 and apparatus basins as 60 at 21164. Use 60 outer diameter provisionally. |
+| Republic | D1 21755–21760 gives 65 for figure alone. M1 E +530 | Add provisional 34 pedestal, total 99. Verify against sculptor records before using as scale control. |
+| Peristyle | D1 21576–21586, pp. 201–202, 600 × 60 × 60 with 48 columns. M1 E +800 | Portal and rooftop group reach an assumed 86. Column arrangement needs photographs. |
+| Casino and Music_Hall | D1 21008–21010 says both 140 × 260. Specific Music Hall entry 21342–21344 gives 140 × 246 and about 65 high | Adopt 246 north, 260 south. Use 65 for both pending plans. |
+| Manufactures | M1 width 787 clarifies corrupted D1 OCR. D1 23045–23050, p. 224, length 1687, wall 66, pavilions 97 and 122, central roof 237.6, span 382 | Vault profile, setbacks and bays approximate |
+| Machinery | D1 60510–60556, split OCR columns, 850 × 500 and three spans about 125 each | M1 label differs. Verify scan and annex boundary. Roof heights provisional. |
+| Electricity | D1 99934–99945, 345 × 700, flat roof 62, nave 115 wide and 114 high | Adopt D1 over M1. Pitched roof represented by rectangular mass. |
+| Mines and Agriculture | M1 footprint labels 350 × 700 and 800 × 500 respectively | Heights, domes and portals are placeholders |
+
+## Tour research queue
+
+| ID | View and evidence | Check before scripting |
+|---|---|---|
+| S0 | Overview · M1, D1 Grand Central Court | Distinguish the modern aerial camera from a historical visitor's view |
+| S1 | Administration to fountain · D1 Fountains, M1 | Verify fountain profile and locations of flanking bandstands |
+| S2 | South Canal crossing · M1, D1 Liberal Arts opening | Check the approach direction, railings, boat traffic and steps |
+| S3 | Republic and Peristyle · D1 pp. 201–202 and statue entry | Identify pedestal dimensions and which attributes were visible from the south |
+| S4 | Return toward Administration · D1 Administration, P1 | Find a matching reverse angle and document lens uncertainty |
+
+## Additional records retained for review
+
+- **P1** · [Across the Grand Basin](https://commons.wikimedia.org/wiki/File:Across_the_Grand_Basin_(3573567196).jpg), *Columbian Gallery*, Werner Company, 1893. [Field Museum Library record](https://www.flickr.com/photos/35310696@N04/3573567196). No camera match yet.
+- **R1** · [Report of Division of Works, November 1, 1893](https://commons.wikimedia.org/wiki/Category:Report_of_Division_of_Works_of_Columbian_Exposition). Compare final conditions to a dated summer photograph.
+- **P2** · [Official Views of the World's Columbian Exposition](https://www.gutenberg.org/ebooks/22847), C. D. Arnold and H. D. Higinbotham, Gutenberg 22847. Review plates and captions together.
+- **C1** · [Commons exposition collection](https://commons.wikimedia.org/wiki/Category:World%27s_Columbian_Exposition) and [overview bibliography](https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition). Discovery aids only.
+
+No archival images are embedded in the model. Confirm item-specific rights and credits before using scans, quotations or photographs in tours or films. The Directory records the organizers' account. Corroborate visitor experiences with contemporary independent accounts, including perspectives excluded by the organizers.

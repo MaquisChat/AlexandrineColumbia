@@ -2,7 +2,25 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-Project status — proposed scope. No playable build or 3D assets yet. The working target is a desktop visitor experience set on a clear summer day in 1893. The exact date, hardware and production budget remain open.
+**Study 01 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+
+## Explore the blockout
+
+Start in flight. Press **2** for the western approach. Drag to look, use **WASD** to move and hold **Shift** to speed up. Turn south before the fountain, go around the outer side of the electric fountain, cross the canal bridge eastward and return to the water's edge beyond the bridge. Keys **1–5** jump to the five study views. **F** toggles flight, **Q/E** descend and ascend, and **H** hides controls. Landing outside the walking zone returns you to the approach.
+
+**Save camera** downloads a JSON record. **Export GLB** writes a meter-scale scene with the current camera, named landmark groups, source IDs and stop coordinates. Import it in Blender or run the following from the repository with Blender 4.3 on your PATH, adjusting the file location as needed.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P import_scene.py -- Court-of-Honor.glb
+```
+
+This creates a sibling .blend with an active camera and checks four landmark heights. Use material preview for inspection. Browser lighting and fog are separate from the geometry. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
+
+[Read the evidence and tour ledger](SOURCES.md) before treating a measurement as historical. The scene combines period dimensions with estimated placements, proxy sculpture, flat water and simplified walking boundaries. The viewer is a browser prototype. Unreal integration, photo alignment, final materials, detailed architecture and film rendering remain future work.
+
+## Original production plan
+
+The working target is a desktop visitor experience set on a clear summer day in 1893. The exact date, hardware and production budget remain open.
 
 ## The first walk
 
