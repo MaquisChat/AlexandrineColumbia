@@ -88,6 +88,9 @@ scouts = bpy.data.collections.new('Fairground views')
 scene.collection.children.link(scouts)
 root = bpy.data.objects['Court_of_Honor_1893']
 manufactures = json.loads(root['manufactures'])
+public_halls = json.loads(root['publicHalls'])
+hall_stops = {r['stop']: r for r in public_halls['rooms']}
+assert len(hall_stops) == 13 and set(hall_stops) == set(public_halls['stops'])
 for record in json.loads(root['siteCameras']):
     data = bpy.data.cameras.new('Scout '+record['label'])
     cam = bpy.data.objects.new(data.name, data)
@@ -100,6 +103,10 @@ for record in json.loads(root['siteCameras']):
     cam['stop'] = record['id']
     if record['id'] in manufactures['stops']:
         cam['building'] = 'Manufactures and Liberal Arts'
+    if record['id'] in hall_stops:
+        room = hall_stops[record['id']]
+        cam['building'] = room['name']
+        cam['interior'] = room['interior']
     cam['note'] = record.get('note',record.get('description',''))
     cam['records'] = ', '.join(record.get('records',[]))
     cam['status'] = 'Interpretive scout view'
@@ -118,8 +125,21 @@ scene['effects_note'] = 'Browser spray and planar ripple shaders are not baked i
 scene.render.fps = world['effects']['fps']
 scene.frame_start = 0
 review = json.loads(root['wildWest'])['review']
-scene.frame_end = scene['reference_frame'] + review['takeSeconds'] * scene.render.fps
-scene.timeline_markers.new('Grand Review', frame=scene['reference_frame'])
+duration = review['takeSeconds'] * scene.render.fps
+marker = 'Grand Review'
+# C9 ends at the current cue boundary, sometimes just one frame away.
+# Zero is a valid cue index. Other views retain the complete Review take.
+if 'programmeCue' in scene.camera:
+    cue = scene.camera['programmeCue']
+    assert cue >= 0 and cue == int(cue)
+    frames = scene.camera['takeFrames']
+    assert 1 <= frames <= duration and frames == int(frames), frames
+    assert scene.camera['leadName'] in bpy.data.objects
+    duration = int(frames)
+    marker = f'Programme cue {int(cue)}'
+    scene.frame_start = int(scene['reference_frame'])
+scene.frame_end = scene['reference_frame'] + duration
+scene.timeline_markers.new(marker, frame=scene['reference_frame'])
 scene.frame_set(scene['reference_frame'])
 
 # Rebuild the browser's procedural clock from the GLB capture. Local
@@ -177,6 +197,14 @@ for i, (e,n,h,color,weight) in enumerate(manufactures['lights']):
     fill = light('Columbia Avenue '+str(i+1),'POINT',(e,n,h),(e,n,0),color,
                  weight * (1.4 + 1.15*settings['electric']))
     fill.shadow_soft_size = 4
+# The browser moves six lights among these positions. Bake the full set of
+# editable fills so a shot can cross hall boundaries without light changes.
+for i, (e,n,h,color,weight) in enumerate(public_halls['lights']):
+    fill = light('Exhibition hall '+str(i+1),'POINT',(e,n,h),(e,n,0),color,
+                 weight * (1.4 + 1.15*settings['electric']))
+    fill.shadow_soft_size = 3
+    fill.use_custom_distance = True
+    fill.cutoff_distance = 38
 key = light('Sky key', 'SUN', settings['sunENU'], (0,0,0), settings['sunColor'], settings['sunStrength'])
 key.angle = radians(2)
 power = settings['electric']

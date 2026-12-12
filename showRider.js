@@ -6,10 +6,14 @@ const showLegs=[
  {upper:[1.58,3.39],lower:[1.77,1.73],foot:[1.60,.40]},
  {upper:[-1.58,3.61],lower:[-2.18,1.74],foot:[-1.91,.40]}
 ]
-function makeShowRider(T,mats,style=0){
+function makeShowRider(T,mats,style=0,wardrobe='review'){
  const id=Math.abs(Math.floor(Number(style)||0)),variant=id%4
+ const draft=wardrobe==='draft'||wardrobe==='coach',red=wardrobe==='red'
+ const habit=red||wardrobe==='women',courier=wardrobe==='courier'
+ const buckskin=wardrobe==='race'&&id===0
  const root=new T.Group(),bones=[],lookup={},pos=[],col=[],indices=[],skin=[],mix=[]
  root.name='ParadePair'
+ root.userData.wardrobe=wardrobe
  function bone(key,parent,x,y,z){
   const joint=new T.Bone()
   joint.name='Parade_'+key
@@ -25,12 +29,14 @@ function makeShowRider(T,mats,style=0){
  bone('tail','body',-2.32,4.27,0)
  bone('rider','body',-.19,4.86,0)
  const sides=[-1,1]
- const hide=[0x98512e,0x51352b,0xb6aaa0,0x743827,0x3c3330,0xb67a43][id%6]
- const mane=[0x42261d,0x251c1b,0x685e59,0x2b1f1b,0x211d20,0xe1c899][id%6]
- const coat=[0x314461,0x54463b,0x7b3034,0x33544e][variant]
- const trousers=[0xb79870,0x464143,0xc7b99d,0x434752][variant]
+ const hide=red?[0xd9a247,0xe9bb63,0xdbaa5a,0xe0af46][variant]:
+  [0x98512e,0x51352b,0xb6aaa0,0x743827,0x3c3330,0xb67a43][id%6]
+ const mane=red?(id%3?0xf1d89e:0xd2aa74):[0x42261d,0x251c1b,0x685e59,0x2b1f1b,0x211d20,0xe1c899][id%6]
+ const coat=red?0xc3212c:buckskin?0xc09153:habit?[0x3d3057,0x18495d,0x70273f,0x2c5344][variant]:
+  [0x314461,0x54463b,0x7b3034,0x33544e][variant]
+ const trousers=habit?coat:buckskin?0xab7643:[0xb79870,0x464143,0xc7b99d,0x434752][variant]
  const complexion=[0xc68861,0xa26040,0xcf9671,0xb7764d,0x976144][id%5]
- const hat=[0xc49d69,0x302723,0x423e41,0xae885c][variant]
+ const hat=red?0x9b1821:habit?0x2e252d:[0xc49d69,0x302723,0x423e41,0xae885c][variant]
  const leather=0x422819,boot=0x271f1c,hoof=0x353231,brass=0xe7ba66
  const cream=0xe9dabc,shadow=0x271f1e,cloth=[0x953e32,0x27506e,0x365761,0x833f30][variant]
  const colors=new Map()
@@ -51,11 +57,12 @@ function makeShowRider(T,mats,style=0){
  }
  // Swept, elliptical sections (xyz, lateral and depth radii, optional
  // attachment or two-joint blend). Parallel transport keeps limbs untwisted.
- function shape(key,n,p,axis=[0,0,1]){
+ function shape(key,n,p,axis=[0,0,1],horizontal=false){
   const m=pos.length/3,centers=p.map(([x,y,z])=>new T.Vector3(x,y,z))
   let u=new T.Vector3(...axis)
   p.forEach((row,j)=>{
-   const t=centers[Math.min(j+1,p.length-1)].clone().sub(centers[Math.max(0,j-1)]).normalize()
+   const t=horizontal?new T.Vector3(0,1,0):
+    centers[Math.min(j+1,p.length-1)].clone().sub(centers[Math.max(0,j-1)]).normalize()
    u.addScaledVector(t,-u.dot(t))
    if(u.lengthSq()<.001)u.set(1,0,0).cross(t)
    if(u.lengthSq()<.001)u.set(0,1,0).cross(t)
@@ -116,7 +123,10 @@ function makeShowRider(T,mats,style=0){
   oval(brass,3.95,5.13,d*.355,.091,.096,.062,7)
   strap(brass,.017,Array.from({length:11},(_,j)=>[3.98+.128*Math.cos(.2*Math.PI*j),5.11+.128*Math.sin(.2*Math.PI*j),d*.398]))
   oval(brass,3.13,6.24,d*.5,.067,.067,.05)
-  strap(leather,.026,[[3.95,5.14,d*.39],[3.28,5.07,d*.49],[2.44,5.12,d*.74,['neck','rider',.29]],
+  if(draft){
+   shape(leather,7,[[3.12,5.89,d*.48,.04,.1],[3.2,6.12,d*.55,.071,.213],[3.17,6.28,d*.54,.036,.154]])
+   oval(brass,3.19,6.11,d*.626,.053,.054,.032)
+  }else strap(leather,.026,[[3.95,5.14,d*.39],[3.28,5.07,d*.49],[2.44,5.12,d*.74,['neck','rider',.29]],
    [1.77,5.31,d*.76,['neck','rider',.54]],[1.22,5.63,d*.42,['neck','rider',.78]],[.97,5.86,d*.24,'rider']])
  }
  bind='tail'
@@ -152,8 +162,30 @@ function makeShowRider(T,mats,style=0){
   bind=h
   shape(hoof,8,[[x+.1,.23,z,.158,.173],[x+.163,.079,z,.215,.264],[x+.163,0,z,.213,.258]])
  }
- // Blanket, leather seat, raised cantle and pommel.
  bind='body'
+ if(draft){
+  // Padded collar, metal hames, shaft loops and breeching. The vehicle
+  // owns the shafts and driver lines so there are no disembodied reins.
+  for(const d of sides){
+   const collar=[[1.57,5.33,0],[1.79,5.11,.57*d],[2.07,4.66,.82*d],[2.30,4.08,.75*d],
+    [2.27,3.64,.45*d],[2.24,3.5,0]]
+   strap(boot,.169,collar,8)
+   strap(0x965938,.063,collar.map(([x,y,z])=>[x+.111,y+.082,z+d*.05]),5)
+   strap(brass,.046,[[1.57,5.59,.29*d],[1.8,5.18,.7*d],[2.07,4.67,.99*d],
+    [2.34,4.01,.88*d],[2.42,3.68,.55*d]],6)
+   oval(brass,1.57,5.6,.29*d,.084,.108,.084)
+   strap(leather,.111,[[.34,4.97,0],[.34,4.72,.74*d],[.34,4.25,1.01*d],
+    [.32,3.56,1.05*d],[.29,2.91,.72*d],[.29,2.59,0]],6)
+   strap(leather,.073,[[-2.76,3.68,0],[-2.55,3.62,.67*d],[-2.09,3.58,.99*d],
+    [-1.16,3.48,1.05*d],[.33,3.55,1.134*d],[2.25,4.01,.93*d]],6)
+   strap(leather,.065,[[-1.86,4.96,0],[-1.9,4.7,.68*d],[-1.96,4.23,.92*d],[-2.08,3.56,1.01*d]])
+   for(const [x,y] of [[.34,3.62],[2.22,4.07],[-2.06,3.57]]){
+    oval(brass,x,y,d*(x>2?.96:1.07),.105,.096,.1)
+   }
+   strap(leather,.049,Array.from({length:11},(_,j)=>[.34,3.43+.26*Math.cos(.2*Math.PI*j),d*(1.26+.22*Math.sin(.2*Math.PI*j))]))
+  }
+ }else{
+ // Blanket, leather seat, raised cantle and pommel.
  shape(cloth,10,[[-1.37,4.41,0,.81,.24],[-1.19,4.46,0,1,.37],
   [.63,4.44,0,1.05,.49],[.88,4.47,0,.9,.31]])
  shape(leather,9,[[-1.14,4.92,0,.57,.22],[-.93,4.84,0,.76,.25],[-.16,4.82,0,.67,.15],
@@ -166,10 +198,23 @@ function makeShowRider(T,mats,style=0){
    [-.43,3.94,.991*z,.098,.94],[-.39,3.75,1.001*z,.078,.89]])
   strap(brass,.032,[[-1.335,4.29,1.018*z],[-1.29,3.96,1.05*z],[-1.2,3.84,1.056*z],
    [-.66,3.82,1.093*z],[.22,3.816,1.076*z]])
-  shape(leather,7,[[-.915,4.59,.979*z,.12,.311],[-.896,4.38,1.047*z,.172,.367],
-   [-.87,4.04,1.073*z,.126,.309],[-.875,3.982,1.054*z,.074,.261]])
-  strap(boot,.044,[[-.89,4.53,1.135*z],[-.89,4.31,1.219*z],[-.89,4.1,1.179*z]])
-  oval(brass,-.89,4.263,1.249*z,.073,.065,.04)
+  if(!habit&&!courier){
+   shape(leather,7,[[-.915,4.59,.979*z,.12,.311],[-.896,4.38,1.047*z,.172,.367],
+    [-.87,4.04,1.073*z,.126,.309],[-.875,3.982,1.054*z,.074,.261]])
+   strap(boot,.044,[[-.89,4.53,1.135*z],[-.89,4.31,1.219*z],[-.89,4.1,1.179*z]])
+   oval(brass,-.89,4.263,1.249*z,.073,.065,.04)
+  }
+  if(courier){
+   // Paired leather pockets hang from the mail carrier's saddle cover.
+   for(const [x,width,y] of [[-1.23,.54,4.19],[.96,.32,4.26]]){
+    shape(0x6c3923,8,[[x,y-.58,.956*z,.14,width*.79],[x,y-.49,1.04*z,.21,width],
+     [x,y+.36,1.024*z,.23,width],[x,y+.49,.967*z,.21,width*.89]])
+    shape(0x915030,7,[[x,y-.16,1.259*z,.048,width*.29],[x,y+.046,1.264*z,.063,width*.93],
+     [x,y+.36,1.213*z,.076,width*.96],[x,y+.48,1.045*z,.071,width*.96]])
+    strap(leather,.041,[[x,y-.42,1.264*z],[x,y+.11,1.339*z],[x,y+.41,1.27*z]])
+    oval(brass,x,y-.06,1.333*z,.092,.066,.027)
+   }
+  }
   strap(leather,.047,[[.58,4.57,.87*z],[.37,3.67,1.08*z],[.23,2.86,1.11*z]])
   // Boots, breeches and stirrup irons stay planted while the rider rises.
   shape(trousers,8,[[-.42,5.12,.2*z,.34,.34,'rider'],[-.11,4.81,.69*z,.33,.34,['rider','body',.36]],
@@ -178,6 +223,21 @@ function makeShowRider(T,mats,style=0){
    [.19,2.64,1.16*z,.14,.17]])
   shape(boot,7,[[.05,2.61,1.16*z,.14,.128],[.34,2.65,1.16*z,.167,.151],[.78,2.69,1.16*z,.129,.09]])
   strap(brass,.037,[[.23,3.02,1.03*z],[.41,2.8,.97*z],[.44,2.49,.99*z],[.44,2.49,1.37*z],[.34,2.87,1.37*z],[.23,3.02,1.03*z]])
+ }
+ if(habit){
+  // Split riding habit draped over the knees. Weights at the waist follow
+  // the rider's rise. The hem is anchored to the saddle above the boot.
+  for(const d of sides){
+   shape(coat,12,[[-.46,2.96,1.212*d,.302,1.274],[-.31,3.47,1.212*d,.316,1.224],
+    [-.171,4.1,1.093*d,.38,1.09],[-.32,4.82,.739*d,.387,.806,['body','rider',.49]],
+    [-.39,5.31,.34*d,.243,.48,'rider']],[0,0,1],true)
+   strap(red?0xf8cf93:0xaca087,.033,Array.from({length:7},(_,i)=>{
+    const t=Math.PI*i/6
+    return [-.434+1.264*Math.cos(t),3.053,(1.213+.32*Math.sin(t))*d]
+   }))
+   for(const i of [-1,0,1])strap(coat,.061,[[-.433+.624*i,3.08,(1.51-.045*i*i)*d],
+    [-.31+.55*i,3.47,(1.52-.042*i*i)*d],[-.171+.48*i,4.1,(1.46-.048*i*i)*d],[-.23+.26*i,4.57,1.19*d]])
+  }
  }
  bind='rider'
  shape(coat,10,[[-.41,4.94,0,.49,.4],[-.36,5.25,0,.48,.43],[-.27,5.72,0,.44,.35],
@@ -201,13 +261,23 @@ function makeShowRider(T,mats,style=0){
  shape(complexion,5,[[.175,7.55,0,.051,.048],[.253,7.37,0,.06,.049]])
  strap(0x803e32,.013,[[.137,7.274,-.073],[.162,7.263,0],[.137,7.274,.073]])
  shape(shadow,8,[[-.341,7.27,0,.167,.111],[-.268,7.53,0,.297,.202],[-.18,7.81,0,.308,.288]])
+ if(habit){
+  oval(shadow,-.477,7.361,0,.179,.206,.224,8)
+  strap(coat,.048,[[-.52,7.41,.094],[-.69,7.22,.085],[-.824,7.167,.05]])
+ }
+ if(buckskin){
+  for(const d of sides){
+   strap(0x8d6038,.041,[[-.48,6.78,d*.284],[-.16,6.96,d*.412],[.024,6.8,d*.34]])
+   for(let i=0;i<5;i++)strap(0xb17b43,.026,[[-.39+.052*i,6.65,.693*d],[-.473+.047*i,6.29,.751*d]])
+  }
+ }
  for(const d of sides){
   oval(complexion,-.137,7.396,.278*d,.058,.093,.045,5)
   oval(shadow,.163,7.516,.13*d,.016,.024,.054,5)
   strap(shadow,.015,[[.198,7.565,.054*d],[.145,7.59,.161*d],[.098,7.572,.197*d]])
  }
  // Curled felt brims, blocked crowns and contrasting hatbands.
- const w=variant===1?.44:.674
+ const w=habit?.52:variant===1?.44:.674
  const brimStart=pos.length
  shape(hat,16,[[-.145,7.64,0,w,w+.1],[-.145,7.704,0,w,w+.1]])
  if(variant!==1)for(let j=brimStart;j<pos.length;j+=3)
@@ -215,6 +285,7 @@ function makeShowRider(T,mats,style=0){
  shape(hat,11,[[-.149,7.68,0,.361,.417],[-.162,7.94,0,.326,.393],
   [-.184,variant===1?8.17:8.083,0,variant===1?.23:.297,variant===1?.26:.351]])
  shape(variant===1?brass:leather,11,[[-.149,7.708,0,.374,.424],[-.157,7.797,0,.36,.419]])
+ }
  const geometry=new T.BufferGeometry()
  geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3))
  geometry.setAttribute('color',new T.Float32BufferAttribute(col,3))
@@ -230,6 +301,7 @@ function makeShowRider(T,mats,style=0){
  mesh.add(bones[0])
  mesh.updateMatrixWorld(true)
  mesh.bind(new T.Skeleton(bones))
+ if(red)mesh.scale.setScalar(.94)
  mesh.computeBoundingSphere()
  mesh.boundingSphere.radius+=1.65
  poseShowRider(root,0)
@@ -250,12 +322,12 @@ function cloneShowRider(group){
 
 // 5.12 ft forward per cycle. Linear stance sweep, then a cubic recovery whose
 // endpoint velocities match ground speed. Phase is absolute, in radians.
-function poseShowRider(group,phase){
+function poseShowRider(group,phase,step=1){
  const bones=group.children[0].skeleton.bones
  const joints={}
  for(const b of bones)joints[b.userData.joint]=b
  const pi=Math.PI,cos=Math.cos,sin=Math.sin
- const lift=-.087-.094*cos(2*phase)
+ const lift=step*(-.087-.094*cos(2*phase))
  joints.body.position.y=lift
  joints.neck.rotation.z=.041*cos(2*phase-.56)
  joints.tail.rotation.set(.08*sin(phase),.118*sin(phase-.42),-.054+.072*cos(2*phase))
@@ -264,11 +336,11 @@ function poseShowRider(group,phase){
  for(const d of [-1,1])for(let i=0;i<2;i++){
   const key=(i?'hind':'fore')+(d>0?'R':'L')
   const p=((phase/pi+((d>0?1:0)+i))%2+2)%2,t=p-1
-  const rise=p>1?sin(pi*t)**2:0
-  const reach=1.28*(p<=1?1-2*p:-1-2*t+12*t*t-8*t*t*t)+(i?.31:-.27)*rise
+  const rise=p>1?step*sin(pi*t)**2:0
+  const reach=step*1.28/group.children[0].scale.x*(p<=1?1-2*p:-1-2*t+12*t*t-8*t*t*t)+(i?.31:-.27)*rise
   const {upper:a,lower:b,foot:c}=showLegs[i]
   const [hip,knee,hoof]=[joints[key],joints[key+'Lower'],joints[key+'Hoof']]
-  hip.position.x=a[0]+reach*.34
+  hip.position.set(a[0]+reach*.34,a[1],.54*d)
   const x=c[0]+reach-hip.position.x,y=c[1]+(i?.65:.89)*rise-a[1]-lift
   const u=Math.hypot(a[0]-b[0],a[1]-b[1]),v=Math.hypot(b[0]-c[0],b[1]-c[1]),w=Math.hypot(x,y)
   const alpha=Math.acos(Math.max(-1,Math.min(1,(u*u+w*w-v*v)/(2*u*w))))
@@ -279,6 +351,51 @@ function poseShowRider(group,phase){
   hip.rotation.z=upper
   knee.rotation.z=lower-upper
   hoof.rotation.z=-lower-(i?.61:.88)*rise*(1-.57*t)
+ }
+ return group
+}
+
+// A four-beat running gait with a gathered suspension. The leading hind
+// and fore legs land after the trailing legs on their respective beats.
+// Cover 13.5 ft per 2π of phase. At 27 ft/s this is two strides per second.
+function poseCanter(group,phase){
+ const mesh=group.children[0],joints={}
+ for(const bone of mesh.skeleton.bones)joints[bone.userData.joint]=bone
+ const cycle=phase/(2*Math.PI),stride=13.5/mesh.scale.x,stance=.224
+ const {sin,cos}=Math
+ const suspension=Math.max(0,cos(phase+.95))**2
+ const lift=-.172+.378*suspension-.07*sin(phase-.61)
+ joints.body.position.y=lift
+ joints.neck.rotation.z=-.123+.092*cos(phase-1.09)
+ joints.tail.rotation.set(.087*sin(phase),.125*sin(phase+.22),-.58+.109*cos(phase-.39))
+ joints.rider.position.y=4.86+.12*(1+sin(phase-1.28))
+ joints.rider.rotation.set(.041*sin(phase),.037*cos(phase),-.339+.087*sin(phase+.31))
+ for(const d of [-1,1])for(let i=0;i<2;i++){
+  const key=(i?'hind':'fore')+(d>0?'R':'L'),a=joints[key],b=joints[key+'Lower'],c=joints[key+'Hoof']
+  const delay=(i?0:.354)+(d>0?.13:0),p=cycle-delay-Math.floor(cycle-delay)
+  const t=Math.max(0,(p-stance)/(1-stance)),flex=sin(Math.PI*t)**1.36
+  const half=stride*stance*.5
+  // Cubic recovery matches speed at both ground contacts.
+  const x=p<=stance?half-stride*p:
+   half*(2*t*t*(3-2*t)-1)-stride*(1-stance)*t*(1-t)*(1-2*t)+(i?.58:-.54)*flex
+  const {upper:A,lower:B,foot:C}=showLegs[i]
+  const u=Math.hypot(B[0]-A[0],B[1]-A[1]),v=Math.hypot(C[0]-B[0],C[1]-B[1])
+  const height=C[1]-lift+flex*(i?1.21:1.54)
+  // Small scapular glide and spreading hindquarters let the legs pass
+  // one another in suspension without stretching the lower limb.
+  a.position.x=A[0]+x*(i?.275:.313)
+  a.position.z=d*(.54+(i?.294:0)*suspension)
+  const dx=C[0]+x-a.position.x
+  a.position.y=Math.min(A[1],height+Math.sqrt((u+v-.013)**2-dx*dx))
+  const dy=height-a.position.y,w=Math.hypot(dx,dy)
+  const alpha=Math.acos(Math.min(1,Math.max(-1,(u*u+w*w-v*v)/(2*u*w))))
+  const theta=Math.atan2(dy,dx)+(i?-alpha:alpha)
+  const phi=Math.atan2(dy-u*sin(theta),dx-u*cos(theta))
+  const upper=theta-Math.atan2(B[1]-A[1],B[0]-A[0])
+  const lower=phi-Math.atan2(C[1]-B[1],C[0]-B[0])
+  a.rotation.z=upper
+  b.rotation.z=lower-upper
+  c.rotation.z=-lower-(i?.84:1.18)*flex*(1.26-t)
  }
  return group
 }

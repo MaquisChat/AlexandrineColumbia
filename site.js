@@ -33,11 +33,12 @@ function buildFairSite(kit,plan){
   for(let i=0;i<edge.length;i++)slab(edge[i],edge[(i+1)%edge.length],4,-8.4,8.15,'shade')
  }
  start('Avenues',['M1','D1','P2-063','P2-097'])
- for(const {width,points} of routes){
+ for(const {width,points,interior} of routes){
+  const surface=interior?'hallDeck':'walk'
   for(let j=0;j<points.length;j++){
    const p=points[j]
-   if(j)slab(points[j-1],p,width,-2,1.96,'walk')
-   drum(...p,-2,width/2,1.96,'walk',width/2,20)
+   if(j)slab(points[j-1],p,width,-2,1.96,surface)
+   drum(...p,-2,width/2,1.96,surface,width/2,20)
   }
  }
  const landing=routes.find(r=>r.name==='Fine Arts landing').points[1]
@@ -65,24 +66,13 @@ function buildFairSite(kit,plan){
   }
  }
  // The visual lot index also feeds the atlas and the game handoff.
- const landmarks={
-  transport:['Transportation','P2-039','P2-041'],terminal:['Terminal','P2-036'],woman:['Womans_Building','P2-045'],
-  fineArts:['Fine_Arts','P2-059'],illinois:['Illinois','P2-047'],government:['Government','P2-054'],
-  horticulture:['Horticulture','P2-043'],fisheries:['Fisheries','P2-053']
- }
- const zones={State_Pavilions:['P2-063'],Foreign_Pavilions:[],Wooded_Island:['P2-043','P2-054','P2-055'],
-  South_Grounds:['P2-084'],Stock_Grounds:[],Lakefront:['P2-083'],West_Grounds:['P2-036','P2-039'],North_Grounds:['P2-059']}
+ const zones={State_Pavilions:['P2-063','P2-064','P2-065'],Foreign_Pavilions:['P2-046','P2-071','P2-072','P2-074','P2-075','P2-076','P2-078','P2-079'],Wooded_Island:['P2-043','P2-054','P2-055'],
+  South_Grounds:['P2-084'],Stock_Grounds:[],Lakefront:['P2-083'],West_Grounds:['P2-036','P2-039'],North_Grounds:['P2-059','P2-067']}
  const stacks={}
  for(const [i,item] of lots.entries()){
   const [name,x,y,w,d,turn,key,h]=item
   if(key==='court')continue
-  if(landmarks[key]){
-   const [label,...sources]=landmarks[key]
-   start(label,['M1','D1',...sources])
-   const build=['terminal','transport','woman'].includes(key)?buildWestHall:buildFairHall
-   build(kit,key,x,y,turn,w,d,h)
-   continue
-  }
+  if(FAIR.navigation.publicHalls.rooms.some(room=>room.kind===key))continue
   const label=key==='state'?'State_Pavilions':key==='foreign'?'Foreign_Pavilions':
    ['japan','garden'].includes(key)?'Wooded_Island':['barn','arena'].includes(key)?'Stock_Grounds':
    ['jetty','berth','kiosk'].includes(key)?'Lakefront':y< -530&&x>-850?'South_Grounds':x< -900?'West_Grounds':'North_Grounds'

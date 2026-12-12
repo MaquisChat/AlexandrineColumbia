@@ -1,10 +1,15 @@
 // Western exhibition fronts in local feet. u runs north along the facade,
-// v faces east toward the court or lagoon. The dark recesses are scenery.
-function buildWestHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind,x,y,a,w,d,h){
- const c=Math.cos(a),s=Math.sin(a),pi=Math.PI,pair=[-1,1],end=d/2,front=w/2
- const xy=(u,v)=>[x+c*v-s*u,y+s*v+c*u]
+// v faces east toward the court or lagoon. The room frame takes these in reverse.
+function buildWestHall({T,mats,box,put,drum,oval},kind,x,y,a,w,d,h,room){
+ const pi=Math.PI,pair=[-1,1],end=d/2,front=w/2
+ const xy=(u,v)=>room.at(v,u)
  const block=(u,v,z,len,depth,height,key='staff')=>box(...xy(u,v),z,depth,len,height,key,a)
- const line=(u,v,z,U,V,Z,r,key)=>rod(...xy(u,v),z,...xy(U,V),Z,r,r,key)
+ function line(u,v,z,U,V,Z,r,key){
+  const axis=new T.Vector3(V-v,Z-z,u-U)
+  const beam=new T.BoxGeometry(2*r,axis.length(),2*r)
+  beam.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),axis.normalize()))
+  put(beam,...xy((u+U)/2,(v+V)/2),(z+Z)/2,key,a)
+ }
  // A shallow face for the fanlights, voussoirs and pediments. The same
  // geometry can face either long side or an end wall.
  function face(vertices,indices,u,v,z,key,b=pi/2){
@@ -46,15 +51,115 @@ function buildWestHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
    face([-depth/2,0,0,depth/2,0,0,0,rise,0],[0,1,2],u+k*len/2,v,z,'stone',k===1?pi:0)
   }
  }
+ // Model freestanding walls around the through route. The eastern
+ // curtain leaves a full-height opening for each triumphal entrance.
+ const post=(u,v,z,r,h,m,t=r,n=8)=>drum(...xy(u,v),z,r,h,m,t,n)
+ const place=(g,u,v,z,m,b=pi/2)=>put(g,...xy(u,v),z,m,a+b)
+ const disc=(u,v,z,r,m,b=pi/2)=>place(new T.CircleGeometry(r,16),u,v,z,m,b)
+ const lamp=(u,v,z,H)=>{
+  block(u,v,z,.23,.23,H-z,'bronze')
+  post(u,v,z-.4,1.5,.55,'gilt',.82)
+  place(new T.SphereGeometry(1.35,8,5),u,v,z-1.4,'bulb')
+ }
+ function enclosure(open,H,m='staff',edge=front){
+  block(0,1-edge,-.2,d,2,H+.2,m)
+  for(const k of pair){
+   block(k*(end-1),0,-.2,2,2*edge,H+.2,m)
+   block(k*(end+open)/2,edge-1,-.2,end-open,2,H+.2,m)
+  }
+ }
+ function column(u,v,z,H,r,key='trim'){
+  block(u,v,z,r*2.7,r*2.7,1.25,'stone')
+  post(u,v,z+1.25,r,H-3.25,key,.81*r)
+  post(u,v,z+H-2,.85*r,1.25,'gilt',1.29*r)
+  block(u,v,z+H-.75,r*2.66,r*2.66,.75,'ivory')
+ }
+ // Curved opening cut into a rectangular face. The intrados extends
+ // back into the building, so the depth reads from a moving camera.
+ function vault(u,v,z,r,H,depth,m,b=pi/2,n=16){
+  const p=[],idx=[]
+  for(let j=0;j<=n;j++){
+   const t=pi*j/n,x=r*Math.cos(t),y=r*Math.sin(t)
+   p.push(x,y,0,x,H,0,x,y,-depth)
+   const k=3*j
+   if(j)idx.push(k-3,k-2,k,k-2,k+1,k,k-3,k,k-1,k-1,k,k+2)
+  }
+  face(p,idx,u,v,z,m,b)
+ }
+ // One small atlas per hall. Top half is reserved for the clock face,
+ // embroidered textile or the ornamental lunette above the Golden Door.
+ const atlas='hallPrint_'+kind
+ const titles={
+  terminal:['TICKETS','LUNCH ROOM','CHECK ROOM','WAITING ROOM'],
+  transport:['TRANSPORTATION','LOCOMOTIVES','CARRIAGES','GERMANY'],
+  woman:['CERAMICS','EMBROIDERIES','APPLIED ARTS','TAPESTRIES']
+ }[kind]
+ if(typeof document!=='undefined'&&mats){
+  const sheet=document.createElement('canvas')
+  sheet.width=1024;sheet.height=1024
+  const g=sheet.getContext('2d'),gold='#efd08c',ink='#2c2322'
+  g.fillStyle=kind==='terminal'?ink:kind==='woman'?'#512433':'#314747'
+  g.fillRect(0,0,1024,1024)
+  g.textAlign='center';g.textBaseline='middle'
+  g.strokeStyle=gold;g.fillStyle=gold;g.lineWidth=4
+  titles.forEach((t,i)=>{
+   const y=512+i*128
+   g.strokeRect(10,y+9,1004,110)
+   g.strokeRect(16,y+15,992,98)
+   g.font='bold 78px Georgia,serif'
+   g.fillText(t,512,y+69,956)
+  })
+  if(kind==='terminal'){
+   g.translate(512,256);g.scale(2,1);g.fillStyle='#fff3ca'
+   g.beginPath();g.arc(0,0,235,0,2*pi);g.fill()
+   g.fillStyle=ink;g.font='bold 56px Georgia,serif'
+   for(const label of ['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI']){
+    g.fillText(label,0,-177)
+    for(let i=0;i<5;i++){g.fillRect(-2,-224,4,i?9:20);g.rotate(pi/30)}
+   }
+  }else{
+   g.fillStyle=kind==='woman'?'#214245':'#763b2e'
+   g.fillRect(0,0,1024,512)
+   if(kind==='transport')g.scale(.33334,.33334)
+   const rows=kind==='woman'?3:9
+   for(let j=0;j<rows;j++)for(let i=0;i<rows*2;i++){
+    g.save();g.translate(85+171*i,85+171*j)
+    g.strokeStyle=gold;g.strokeRect(-79,-79,158,158)
+    for(let k=0;k<12;k++){
+     g.fillStyle=k%2?'#ba7545':gold
+     g.beginPath();g.ellipse(0,40,11,32,0,0,2*pi);g.fill()
+     g.rotate(pi/6)
+    }
+    g.fillStyle='#e9ddc4';g.beginPath();g.arc(0,0,18,0,2*pi);g.fill()
+    g.restore()
+   }
+  }
+  const map=new T.CanvasTexture(sheet)
+  map.colorSpace=T.SRGBColorSpace
+  mats[atlas]=new T.MeshStandardMaterial({map,side:T.DoubleSide,roughness:.77})
+ }
+ function print(u,v,z,w,h,i=-1,b=pi/2,g=new T.PlaneGeometry(w,h)){
+  const uv=g.attributes.uv
+  for(let j=0;j<uv.count;j++)uv.setY(j,i<0? .502+.496*uv.getY(j):.377-.125*i+.121*uv.getY(j))
+  place(g,u,v,z,mats?.[atlas]?atlas:'ivory',b)
+ }
+ function bench(u,v,z,len){
+  block(u,v,z+1.6,len,2.8,.38,'oak')
+  block(u,v-1.2,z+2,len,.24,2.24,'umber')
+  for(const k of pair)block(u+k*(len/2-1.1),v,z,.42,2.6,2,'oak')
+ }
  if(kind==='transport'){
   // D1 120979–121007, P2-039 and 041. Three roof divisions,
   // arcaded clerestory, central Golden Door and a 165 ft cupola.
-  block(0,0,0,d,w,54,'clay')
-  block(0,0,0,d,w+.5,7,'wine')
-  block(0,0,51,d+2,w+2,3.5,'gilt')
-  block(0,0,54.5,d+2,w+2,2,'roof')
-  block(0,0,56.5,d-10,126,28,'wine')
-  block(0,0,82,d-7,130,3,'gilt')
+  enclosure(70,54,'clay')
+  for(const k of pair){
+   block(k*(end+70)/2,front,0,end-70,1,7,'wine')
+   block(0,k*93.5,53,d,63,2.5,'roof')
+   block(0,k*front,51,d+2,2,3.5,'gilt')
+   block(0,k*63,54,d-10,2,30,'wine')
+   block(0,k*63,82,d-7,4,3,'gilt')
+   block(k*(end-6),0,54,2,126,31,'wine')
+  }
   roof(0,0,85,d-6,130,10,'roof')
   for(const k of pair){
    const pitch=(end-70)/14
@@ -79,23 +184,43 @@ function buildWestHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
     block(k*(end+.63),v,29,.65,22,3,'gilt')
    }
   }
-  // Six layered archivolts over the short straight jambs.
-  block(0,front+2.5,0,140,6,87,'wine')
-  block(0,front+5.65,0,127,.5,79,'gilt')
-  block(0,front+6,0,110,.5,18,'glass')
-  arch(0,front+6.4,18,55,55,'glass',pi/2,32)
-  for(let i=0;i<6;i++){
-   const r=54-4.8*i
-   arch(0,front+7,18,r,3.6,i%2?'gilt':'gold',pi/2,30)
-   for(const k of pair)block(k*(r-1.8),front+7,0,3.6,1,18,'gold')
+  // Broad entrance with stepped gilded rings, the painted lunette,
+  // stylised rosettes, tablet jambs and a recessed 40-foot opening.
+  for(const k of pair){
+   block(k*45,front+2,-.2,50,7,19,'wine')
+   block(k*45,front+5.6,1,47,1,16,'gilt')
+   block(k*44,front+6.3,3,37,1,12,'gold')
+   print(k*44,front+6.9,9,33,10)
+   column(k*20.7,front+1,-.15,18.3,1.6,'gold')
   }
-  for(let i=-3;i<=3;i++)block(i*8,front+6.6,0,1.35,1.2,17,'gilt')
-  block(0,front+6.9,17,49,1.2,2,'gold')
+  block(0,front+1,18,140,7,69,'wine')
+  block(0,front+4.6,18,133,.5,61,'gilt')
+  print(0,front+5,48.4,129,60)
+  arch(0,front+5.25,18,55,55,'oak',pi/2,40)
+  for(let i=0;i<6;i++){
+   const r=54-6.5*i,depth=8.1-i*.49
+   arch(0,front+depth-.3,18,r,5,i%2?'gilt':'gold',pi/2,40)
+   arch(0,front+depth,18,r,1,'gold',pi/2,40)
+   for(let j=0;j<27-i*3;j++){
+    const t=pi*(j+.5)/(27-i*3)
+    const u=(r-2.9)*Math.cos(t),z=18+(r-2.9)*Math.sin(t)
+    place(new T.CircleGeometry(1.68,6).rotateZ(t),u,front+depth,z,'wine')
+    place(new T.CircleGeometry(1.23,4).rotateZ(t),u,front+depth+.1,z,'gold')
+   }
+  }
+  print(0,front+5.6,18,0,0,-1,pi/2,new T.CircleGeometry(16,30,0,pi))
+  block(0,front+4,16.7,42,6,2.1,'gold')
   block(0,front+3,79,145,12,3,'gold')
   block(0,front+3,87,138,10,2.5,'patina')
+  for(let j=-11;j<=11;j++)block(6*j,front+8,82,2.7,1.6,4.9,'gold')
   for(const k of pair){
    block(k*63,front+5,0,17,9,21,'wine')
-   drum(...xy(k*63,front+5),21,4.5,4,'gold',2,10)
+   post(k*63,front+5,21,4.5,4,'gold',2,10)
+   for(let i=0;i<13;i++){
+    const u=k*(70+(i+1)*(end-70)/14)
+    disc(u,front+1.7,43,2.9,'ivory')
+    for(const t of pair)place(new T.BoxGeometry(8.7,1.3,.55).rotateZ(t*.48),u+3.7*t,front+1.65,45,'ivory')
+   }
   }
   for(const [z,r,height,m,t] of [[85,46,25,'wine',46],[110,48,4,'gold',48],
     [114,39,18,'patina',39],[132,45,4,'gilt',45],[136,27,13,'wine',27],[149,30,16,'gold',3]])
@@ -105,57 +230,286 @@ function buildWestHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
    for(const [r,z,h] of [[39,114,18],[27,136,13]])
     drum(...xy(r*Math.sin(t),r*Math.cos(t)),z,1.5,h,'ivory',1.5,6)
   }
+  room.enter()
+  // D1 pp. 783–785. Two column rows, side galleries and clerestory.
+  for(const k of pair){
+   block(0,k*93,29,955,61,2,'planks')
+   block(0,k*62,29,955,2,3,'gilt')
+   block(0,k*62,34.6,955,.7,.68,'bronze')
+   block(0,k*62,50,955,3,4,'gilt')
+   for(let j=-10;j<10;j++){
+    const u=(j+.5)*47
+    column(u,k*62,-.15,29.3,2.1,'wine')
+    column(u,k*62,31,19,1.45,'patina')
+    block(u,k*62,31,.45,.45,4,'bronze')
+    block(u,k*93,53,2,61,1.5,'soffit')
+    block(u,k*61,56,1.4,1.1,28,'iron')
+    block(u,k*61,67,1.5,.8,10,'skylight')
+    line(u,0,93,u,k*63,83,.52,'bronze')
+    line(u,0,80,u,k*63,80,.43,'bronze')
+    line(u,0,80,u,k*32,87,.33,'bronze')
+    line(u,k*32,87,u,k*62,80,.34,'bronze')
+    if(k>0)lamp(u,0,64,92)
+   }
+   for(let j=-27;j<=27;j++){
+    const u=j*16.8
+    block(u,k*61.5,59,11.9,.4,10,'skylight')
+    arch(u,k*61.2,69,5.95,5.95,'skylight',-k*pi/2,8)
+    block(u,k*61,59,.5,.6,15.9,'gilt')
+   }
+   for(let j=-8;j<=8;j++){
+    if(j===0&&k>0)continue
+    const u=54*j
+    block(u,122*k,4,42,.9,43,'wine')
+    block(u,121*k,7,37,.9,38,'clay')
+    block(u,120*k,11,32,.9,29,'dayGlass')
+    for(const q of [-9,0,9])block(u+q,119*k,11,1,1,29,'bronze')
+   }
+  }
+  // Facing display engines in the central nave. Wheels are flanged
+  // discs with a connecting rod. No specific engine number is assumed.
+  function engine(u,k,i){
+   const enamel=['patina','wine','midnight'][i%3]
+   const car=(v,z,len,depth,height,m)=>block(u,k*v,z,len,depth,height,m)
+   const boiler=(v,z,r,len,m)=>place(new T.CylinderGeometry(r,r,len,12).rotateZ(pi/2),u,k*v,z,m,0)
+   car(39,.05,12,38,.44,'oak')
+   for(const t of pair)block(u+t*2.4,k*39,.5,.38,38,.58,'iron')
+   car(39,4.1,8.2,34,1.25,enamel)
+   boiler(35,8.35,3.28,23,'iron')
+   for(const v of [23.5,29,39,46])boiler(v,8.35,3.44,.57,'gilt')
+   post(u,k*27,11,1.15,4.7,'iron',1.7)
+   post(u,k*27,15.7,1.88,.63,'gilt')
+   post(u,k*38,11,1.7,3.15,enamel,1.39)
+   post(u,k*38,14,1.54,.86,'gilt',.79)
+   car(50,5.2,10,9,8,enamel)
+   car(50,13.2,11,10,.64,'oak')
+   car(21.5,4,11,2,.75,'gilt')
+   car(22.7,10,1.95,1.9,1.95,'bulb')
+   for(const q of [-4,-2,0,2,4])line(u+q,k*21.5,4.4,u+q*.67,k*18,1.2,.18,'iron')
+   for(const s of pair){
+    block(u+s*5,k*50,8,.37,6.7,4,'dayGlass')
+    block(u+s*2.7,k*45.44,9,3,.33,3.6,'dayGlass')
+    for(const v of [26,34,41,49]){
+     const r=v===34||v===41?3.26:2
+     place(new T.CylinderGeometry(r,r,.57,10).rotateX(pi/2),u+4*s,k*v,r+.61,'iron',0)
+     disc(u+4.31*s,k*v,r+.61,r*.75,enamel,s>0?pi:0)
+     disc(u+4.33*s,k*v,r+.61,.64,'gilt',s>0?pi:0)
+    }
+    block(u+4.5*s,k*37,3.6,.37,18,.42,'ivory')
+   }
+  }
+  for(const k of pair){
+   for(const [i,u] of [-388,-240,-98,-39,54,140,224].entries())engine(u,k,i)
+   for(const u of [306,361,418]){
+    for(const v of [17,53]){
+     block(u,v*k,3.2,39,.37,.4,'gilt')
+     for(const t of [-18,0,18])post(u+t,v*k,0,.27,3.5,'gilt')
+    }
+    block(u,35*k,3.2,13,6.6,3,'wine')
+    block(u,35*k,9.1,12,7.4,.6,'oak')
+    for(const j of pair)for(const l of pair){
+     block(u+j*4.8,35*k+3*l,6,.26,.35,3.15,'gilt')
+     const V=35*k+3.8*l,U=u+4.5*j
+     place(new T.TorusGeometry(2.4,.26,3,10),U,V,2.7,'iron')
+     for(let p=0;p<5;p++)place(new T.BoxGeometry(4.6,.21,.24).rotateZ(pi*p/5),U,V,2.7,'oak')
+    }
+   }
+   for(const t of pair){
+    block(266,k*32+t*11,0,.36,.36,15,'bronze')
+    block(-17,k*36+t*12,0,.36,.36,19,'bronze')
+    print(266+t*.16,32*k,14,26,3.25,2,t>0?pi:0)
+    print(-17+t*.16,36*k,18,28,3.5,1,t>0?pi:0)
+   }
+  }
+  // P2-040. Openwork iron gateway shown as a separate exhibit.
+  for(const k of pair){
+   column(k*16,-91,0,23,1.7,'iron')
+   for(let j=0;j<10;j++)block(k*(19+1.5*j),-91,0,.33,.42,17,'iron')
+   for(const z of [2,15,17])block(k*25.5,-91,z,18,.68,.5,'iron')
+   for(let j=0;j<4;j++){
+    const u=k*(20+3.54*j)
+    place(new T.TorusGeometry(1.75,.17,4,10),u,-91,19,'iron')
+   }
+   line(16*k,-91,21,0,-91,28,.43,'iron')
+   line(16*k,-91,23,0,-91,31,.33,'bronze')
+  }
+  block(0,-91,20,34,.78,1,'bronze')
+  disc(0,-90.5,28,3.6,'gilt')
+  print(0,-90.4,22.5,22,3.2,3)
+  print(0,-119,38,62,7.75,0)
  }else if(kind==='woman'){
   // D1 19414–31 gives the triple arch, upper loggia and 60 ft corner
   // pavilions before their open colonnades. P2-045 shows the high skylight.
-  block(0,0,0,d,w-12,52)
-  block(0,0,0,d,w-10,9,'stone')
-  block(0,0,30,d,w-8,2.2,'ivory')
-  block(0,0,51,d,w-7,2,'trim')
-  block(0,0,53,d-130,82,11)
-  roof(0,0,64,d-128,85,8,'glaze')
+  for(const k of pair){
+   block(k*(end-1),0,-.2,2,w,54)
+   block(0,k*94,30,d,2,22)
+   block(0,k*94,30,d,5,2.2,'ivory')
+   block(0,k*68.5,51,d,55,2,'trim')
+   block(k*(end-33),0,51,66,86,2,'trim')
+   block(0,k*40,53,d-130,2,11)
+   block(k*134,0,53,2,80,11)
+   block(k*78,77,0,116,2,30)
+  }
+  block(0,-93,0,d,2,30)
+  roof(0,0,64,d-128,85,8,'skylight')
   for(let j=-5;j<=5;j++)for(const k of pair)line(22*j,0,72.6,22*j,k*42,64.6,.7,'trim')
   for(const k of pair){
    const center=k*(end-32)
    for(const side of pair){
     const v=side*(front-32)
-    block(center,v,0,64,64,60)
-    block(center,v,0,65,65,10,'stone')
+    block(center,side*98,0,64,4,60)
+    block(k*136,v,0,2,64,60)
+    block(center,v,57,64,64,3,'stone')
     for(const z of [30,56,59])block(center,v,z,67,67,1.6,'ivory')
     block(center,v,71,66,66,2,'trim')
     for(let i=-3;i<=3;i++){
-     drum(...xy(center+i*9.8,v+side*29),60,1.25,11,'trim',1,8)
-     if(Math.abs(i)<3)drum(...xy(center+29*k,v+i*9.8),60,1.25,11,'trim',1,8)
+     column(center+i*9.8,v+side*29,60,11,1.18)
+     if(Math.abs(i)<3)column(center+29*k,v+i*9.8,60,11,1.19)
     }
     for(let j=-1;j<=1;j++){
      block(center+12*j,side*front,36,5,.6,14,'glass')
      block(k*end,v+12*j,36,.6,5,14,'glass')
-     block(center+12*j,side*front,10,8,.6,13,'glass')
+     block(center+12*j,side*front,8,8,.6,15,'glass')
      arch(center+12*j,side*(front+.45),23,4,4,'glass',side*pi/2)
+     arch(center+12*j,side*(front+.65),23,5,1,'ivory',side*pi/2)
+     block(k*end,v+12*j,8,.65,8,16,'glass')
     }
    }
    for(let i=0;i<8;i++){
-    const u=k*(40+(i+.5)*(end-104)/8)
-    bay(u,front-6,10,5,24)
-    block(u,front-6,36,5,.5,14,'glass')
-    block(u,6-front,36,5,.5,14,'glass')
-    block(u,6-front,10,9,.5,16,'glass')
+    const u=k*(46+i*12)
+    vault(u,94,22,6,8,8,'staff')
+    arch(u,94.2,22,6,.76,'stone')
+    column(u+k*6,93,-.15,22.2,1.09)
+    block(u,78.3,3,8,.7,18,'glass')
+    for(const t of pair){
+     block(u,95*t,36,5,.6,14,'glass')
+     block(u,95*t,50,7,.9,.74,'ivory')
+     block(u,95*t,35.5,7,.9,.74,'ivory')
+    }
+    block(u,-94,10,9,.5,16,'glass')
     bay(u*.88,41,55,3.3,59,'stone')
+    block(u,93,4,12,1,.6,'trim')
+    for(let j=-2;j<=2;j++)post(u+j*2,93,0,.32,4,'ivory',.21,6)
    }
   }
-  block(0,front-2,0,80,12,55)
-  for(const i of [-1,0,1])bay(21*i,front+4,10,8.7,23,'ivory')
-  block(0,front+3,31,82,11,2,'ivory')
-  block(0,front+4,33,62,.5,20,'glass')
-  for(const i of [-30,-18,-6,6,18,30])drum(...xy(i,front+6.5),33,1.55,20,'trim',1.28,8)
-  block(0,front+4,53,83,10,3,'trim')
-  pediment(0,front+7,56,42,10)
-  for(let i=0;i<10;i++)block(0,front+9.5-i*.56,0,75,.56,i+1,'stone')
+  // The D1 ten-foot approach has been levelled at the shared walk grade.
+  for(const k of pair){
+   block(40*k,92,0,3,24,32)
+   block(37.5*k,97,0,5,13,32)
+   block(12*k,97,0,2,13,20)
+   column(k*12.3,102,-.15,20.2,1.42)
+   column(k*34.3,102,-.15,20.2,1.42)
+  }
+  for(const i of [-1,0,1]){
+   vault(23.5*i,104,20,11.75,12.5,12,'staff')
+   arch(23.5*i,104.2,20,11.75,.96,'ivory')
+  }
+  block(0,93,31,82,29,2,'ivory')
+  block(0,87,33,74,1,20,'stone')
+  for(const i of [-30,-18,-6,6,18,30])column(i,106,33,20,1.56)
+  block(0,99,53,83,20,3,'trim')
+  pediment(0,107,56,42,10)
+  for(let j=-3;j<=3;j++)disc(8*j,107.25,59,2.6-.48*Math.abs(j),'stone')
+  block(0,104,36,79,1,1,'trim')
+  for(let j=-14;j<=14;j++)post(2.6*j,104,33,.42,3,'stone',.24,6)
+  room.enter()
+  // D1 p.179. Central 70 x 65 court with two arcaded storeys.
+  for(const k of pair){
+   block(0,k*63.25,28,396,61.5,2,'planks')
+   block(116*k,0,28,162,65,2,'planks')
+   block(0,k*33,27.4,71,2,1,'gilt')
+   block(35*k,0,27.4,2,66,1,'gilt')
+   block(0,k*33,33,71,.7,.74,'patina')
+   block(35*k,0,33,.74,65,.74,'patina')
+   for(let i=-9;i<=9;i++){
+    post(i*3.5,k*33,30,.21,3,'bronze',.17,6)
+    post(k*35,i*3.3,30,.21,3,'bronze',.17,6)
+   }
+   for(const z of [0,30]){
+    const H=z?21:28,spr=z?9:16
+    for(const t of pair){
+     column(t*35,k*32.5,z,H,1.55)
+     column(t*12.5,k*32.5,z,spr,1.39)
+     column(k*35,t*12.5,z,spr,1.39)
+    }
+    for(const i of [-1,0,1]){
+     const r=i?10.5:11.5
+     vault(i*23.8,k*31,z+spr,r,H-spr,3,'staff',-k*pi/2)
+     vault(k*33.5,i*22.5,z+spr,i?9.8:r,H-spr,3,'staff',k>0?0:pi)
+     arch(i*23.8,k*30.75,z+spr,r,.81,'gilt',-k*pi/2)
+     arch(k*33.25,i*22.5,z+spr,i?9.8:r,.81,'gilt',k>0?0:pi)
+    }
+   }
+   for(const u of [-32,-16,0,16,32]){
+    line(u,0,70,u,k*41,63,.6,'gilt')
+    line(u,0,60,u,k*41,60,.32,'patina')
+    line(u,k*32,60,u,k*13,67,.32,'patina')
+   }
+   for(const t of pair){
+    lamp(k*22,23*t,39,60)
+    for(const u of [61,111,158]){
+     column(u*k,t*32,0,28,1.5)
+     column(u*k,t*32,30,21,1.4)
+     if(t>0)lamp(k*u,0,19,28)
+     block(k*u,62*t,7,36,1,15,'patina')
+     print(k*u,61*t,14,34,13,-1,-t*pi/2)
+     bench(k*u,47*t,0,15)
+    }
+   }
+  }
+  // Cases of painted ceramics, embroidered hangings and applied arts.
+  function cabinet(u,v,i){
+   const k=Math.sign(v),yaw=-k*pi/2
+   block(u,v,0,20,6,2.3,'oak')
+   block(u,v+2.7*k,2.3,20,.44,10,'midnight')
+   print(u,v+3*k,6.7,18,7.6,-1,-yaw)
+   block(u,v,12,21,6,1,'umber')
+   for(const s of pair)column(u+9.5*s,v-2*k,2.3,9.7,.47,'oak')
+   print(u,v-3.1*k,11,18,2.25,i,yaw)
+   if(i%2){
+    print(u,v,6.1,17,7.45,-1,yaw)
+    for(let q=-6;q<=6;q++)block(u+q*1.22,v,2,.1,.3,.61,'gilt')
+   }else{
+    block(u,v,5.95,19,5,.25,'gilt')
+    for(const z of [2.3,6.2])for(let j=-2;j<=2;j++){
+     const body=j===0?'wine':j%2?'glaze':'trim'
+     const shape=[[.56,0],[.47,.43],[1.08,1.21],[.86,1.83],[.47,2.22],[.59,2.53]]
+     place(new T.LatheGeometry(shape.map(p=>new T.Vector2(...p)),9),u+3.3*j,v,z,body)
+     post(u+3.3*j,v,z+1.16,1.11,.13,'gold',1.11,9)
+    }
+   }
+  }
+  for(const k of pair){
+   for(let j=0;j<4;j++)for(const t of pair)cabinet(k*(54+j*39),t*20,(j+(t+k+2)/2)%4)
+   for(const t of pair){
+    cabinet(k*24,t*55,t>0?0:1)
+    column(20*k,77*t,0,28,1.58)
+    if(k>0)lamp(0,56*t,19,28)
+   }
+   block(k*197,0,4,1,38,21,'patina')
+   print(k*196.3,0,14,36,18,-1,k>0?0:pi)
+  }
+  block(0,-89,3,36,1,21,'patina')
+  print(0,-88,13,34,18)
  }else if(kind==='terminal'){
   // D1 21824–50. P2-036 shows three deep arched portals, repeated
   // transverse gables, balustrades and tall pilasters in front of the wings.
-  block(0,0,0,d,w,58)
-  for(const z of [4,43,54])block(0,0,z,d+3,w+3,2.6,'ivory')
+  enclosure(95,58)
+  for(const k of pair){
+   for(const z of [4,43,54]){
+    block(k*(end+97)/2,front,z,end-97,3,2.6,'ivory')
+    block(k*end,0,z,3,w+1,2.6,'ivory')
+    block(k*(end+97)/2,-front,z,end-97,3,2.6,'ivory')
+   }
+   block(k*(end+100)/2,0,56,end-100,w,2,'stone')
+   block(k*100,0,57,3,w,19,'staff')
+   for(let j=0;j<18;j++){
+    const u=k*(8.5+16*j)
+    block(u,front,58,3.6,4,5,'ivory')
+    block(u,front,63,16.8,3,1,'trim')
+    for(let q=-2;q<=2;q++)post(u+7.8+2.3*q,front,58,.65,5,'trim',.37,6)
+   }
+  }
   for(const k of pair){
    const step=(end-100)/9
    for(let i=0;i<9;i++){
@@ -183,23 +537,139 @@ function buildWestHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
     line(u,front+side*6,83,u+2,front+side*6,82,.23,'iron')
    }
   }
-  block(0,0,57,200,w,10)
-  block(0,front+1,59,207,10,5,'ivory')
-  block(0,front+2,64,209,10,2,'trim')
+  block(0,front+1,58,207,9,2,'ivory')
+  block(0,front+2,64,209,9,2,'trim')
+  block(0,-front+1,56,200,2,20,'stone')
   for(let i=-1;i<=1;i++){
    const u=i*63
-   bay(u,front,1,26,28,'ivory')
-   for(const r of [20,23,26,29])arch(u,front+1,28,r,1.25,'stone',pi/2,20)
-   for(let j=-2;j<=2;j++)block(u+j*9,front+1,0,1.6,1.6,28,'trim')
-   for(const k of pair)block(u+k*30,front+1,0,3,5,59,'trim')
-   for(const k of pair){
-    line(u,front+1,87,u+k*33,front+1,76,1.7,'trim')
-    put(new T.BoxGeometry(w+1,1.5,35).rotateX(-k*.32),...xy(u+k*16.5,0),81.5,'roof',a)
+   vault(u,front,28,28,31,18,'staff',pi/2,24)
+   arch(u,front+1,28,30,1.9,'ivory',pi/2,24)
+   for(const offset of [1,6,11,16])arch(u,front-offset,28,28,1.3,'stone',pi/2,24)
+   for(let j=0;j<18;j++){
+    const t=pi*(j+.5)/18
+    place(new T.BoxGeometry(14,.64,.74).rotateX(t),u+27.6*Math.cos(t),front-8,28+27.6*Math.sin(t),'ivory',0)
    }
-   block(u,0,67,64,w,9)
+   for(const k of pair){
+    column(u+k*27,front-1,-.15,28,1.52)
+    block(u+k*29.9,front-7,0,4.8,14,57,'trim')
+    column(u+k*30,front+1,-.15,55,1.36)
+    line(u,front+1,87,u+k*32,front+1,76,1.68,'trim')
+    put(new T.BoxGeometry(w+1,1.5,35).rotateX(-k*.32),...xy(u+k*16.5,0),81.5,'roof',a)
+    block(u+k*31,front+1,63,1,1,23,'bronze')
+   }
+   block(u,front-1,59,64,2,17)
    pediment(u,front+1,76,33,11)
+   face([-33,0,0,33,0,0,0,11,0],[0,1,2],u,1-front,76,'staff')
    block(u,front+1,67,20,.5,7,'glass')
    arch(u,front+1.4,74,10,10,'glass',pi/2,12)
+   for(const j of [-1,0,1])block(u+j*6,front+1.8,67,.73,.7,16-Math.abs(j)*2,'ivory')
+  }
+  room.enter()
+  // D1 pp.204–205. Wrap a 25-foot gallery around the 200-foot
+  // vestibule, leaving its two central stairs and the crossing clear.
+  for(const k of pair){
+   block(0,k*47.5,20,200,25,2,'stone')
+   block(k*87.5,0,20,25,70,2,'stone')
+   block(k*100,0,19.75,3,w,56,'ivory')
+   block(k*100,0,17,3,24,3,'ivory')
+   for(const q of pair){
+    block(k*100,36*q,0,3,48,20,'staff')
+    column(k*100,14*q,-.15,20.2,1.9)
+    column(k*75,35*q,-.15,20.2,1.78)
+    column(k*75,35*q,22,33,1.48)
+    for(const j of [15,45]){
+     column(k*j,35*q,-.15,20.2,1.64)
+     column(k*j,35*q,22,33,1.48)
+    }
+    bench(k*48,q*46,22,31)
+    if(q>0)bench(k*49,q*20,0,24)
+   }
+   for(const z of [20,22,25.7]){
+    block(0,k*35,z,151,1.8,.87,z===20?'gilt':'trim')
+    for(const q of pair){
+     const len=q===-1?10:40
+     block(k*75,q===-1?-34:15,z,1.8,len,.87,'trim')
+    }
+   }
+   for(let j=-24;j<=24;j++)post(j*3.04,k*35,22,.44,4,'ivory',.34,6)
+   for(let j=-2;j<=11;j++)post(k*75,j*3,22,.44,4,'ivory',.34,6)
+   for(let j=0;j<34;j++){
+    const u=k*(24.75+j*1.5),top=(j+1)*22/34
+    block(u,-20,-.15,1.51,15,top+.15,'stone')
+    block(u,-20,top-.13,1.58,15.2,.13,'trim')
+    if(j%3===0)for(const t of pair)post(u,-20+t*7.35,top,.24,3.5,'bronze')
+   }
+   for(const t of pair)line(24*k,-20+t*7.35,3.9,75*k,-20+t*7.35,25.84,.32,'gilt')
+  }
+  // Clock positions and readings illustrate the frieze, with the
+  // documented count and five-foot diameter. No specific cities inferred.
+  function clock(u,v,b,i){
+   const offset=d=>[u-d*Math.cos(b),v+d*Math.sin(b)]
+   disc(u,v,49.5,3,'gilt',b)
+   print(...offset(.15),49.5,0,0,-1,b,new T.CircleGeometry(2.5,32))
+   for(const [angle,r] of [[0,2.05],[i*pi/6,1.39]]){
+    const d=r*.5*Math.sin(angle)
+    place(new T.BoxGeometry(.18,r,.14).rotateZ(-angle),u+d*Math.sin(b)-.29*Math.cos(b),v+d*Math.cos(b)+.29*Math.sin(b),49.5+r*.5*Math.cos(angle),'iron',b)
+   }
+  }
+  for(const k of pair){
+   block(0,k*33,45.5,194,1.8,8,'patina')
+   block(k*97,0,45.5,2,68,8,'patina')
+   for(const z of [45,53.6]){
+    block(0,k*33,z,196,2.7,.58,'gilt')
+    block(k*97,0,z,2.7,68,.58,'gilt')
+   }
+   for(let j=0;j<8;j++)clock(k*(j-3.5)*23.5,k*31.96,-k*pi/2,j+6+6*k)
+   for(let j=0;j<4;j++)clock(95.8*k,k*(1.5-j)*16,k===1?0:pi,j+14+6*k)
+   for(let j=-2;j<=2;j++){
+    const u=j*34
+    line(u,0,74,u,k*57,74,1,'ivory')
+    line(u,0,69,u,k*33,54,.68,'gilt')
+    line(u,0,70,u,k*53,70,.68,'trim')
+    line(u,k*33,53,u,k*33,74,1,'trim')
+    if(k===1)lamp(u,0,49,74)
+   }
+   if(k<0)for(const j of [-1,0,1]){
+    const u=j*63
+    block(u,-57,24,52,.6,14,'skylight')
+    arch(u,-56,38,23,23,'skylight',pi/2,20)
+    for(let t=-2;t<=2;t++)block(u+t*9,-55.7,24,.93,.82,36-4*Math.abs(t),'bronze')
+    block(u,-57,0,47,.76,18,'oak')
+    for(let t=-2;t<=2;t++){
+     block(u+t*9,-56,2,8,.6,14,'umber')
+     block(u+t*9,-55.5,7,7,.42,8,'dayGlass')
+    }
+   }
+   // Waiting and refreshment wings with counters and parcel checks.
+   for(const z of [19.8,39.8])block(k*200,0,z,199,w-3,2,'planks')
+   for(let i=0;i<6;i++){
+    const u=k*(118+i*31)
+    for(const q of pair){
+     column(u,41*q,-.15,20,1.35)
+     block(u,56*q,5,20,.7,12,'dayGlass')
+     block(u,55.5*q,5,.55,.71,12,'bronze')
+     bench(u,24*q,0,19)
+     bench(u,33*q,0,19)
+    }
+    lamp(u,0,18.4,20)
+   }
+   print(k*97.5,0,27,31,3.87,3,k>0?0:pi)
+   for(const j of pair){
+    const u=j*56
+    const label=k<0?0:j<0?1:2
+    block(u,k*47,0,35,7,4,'oak')
+    block(u,k*47,4,36,8,.45,'planks')
+    block(u,k*47,13,36,7,1.4,'umber')
+    for(let i=-2;i<=2;i++)post(u+i*8.45,k*44,4,.38,9,'gilt')
+    block(u,k*47,10,31,7,4,'oak')
+    for(const t of pair)print(u,k*47+3.62*t,12,31,3.88,label,t*pi/2)
+    for(let t=0;t<8;t++){
+     if(label===1){
+      post(u+4*t-14,k*40,0,.32,2.45,'bronze')
+      post(u+4*t-14,k*40,2.45,1.1,.56,'wine')
+     }else block(u+4*t-14,k*47,4.45,3.1,2.9,t%2?1.27:2.12,t%2?'clay':'umber')
+    }
+   }
   }
  }
 }

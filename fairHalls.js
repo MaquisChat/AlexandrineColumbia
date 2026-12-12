@@ -1,6 +1,6 @@
 // Local coordinates in feet. Plate silhouettes guide these exterior studies.
 // Only the dimensions identified in the evidence ledger are historical controls.
-function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind,x,y,a,w,d,h){
+function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant,mats},kind,x,y,a,w,d,h,room){
  const pi=Math.PI, signs=[-1,1], c=Math.cos(a),s=Math.sin(a)
  const at=(u,v)=>[x+u*c-v*s,y+u*s+v*c]
  const wall=(u,v,r)=>facade(...at(u,v),a+r)
@@ -60,10 +60,18 @@ function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
  }
  if(kind==='fineArts'){
   // D1 lines 135943 ff., P2-059. Central nave and transept, Ionic fronts.
-  slab(0,0,-1,w,d-42,8,'stone')
-  slab(0,0,7,w-6,d-62,41)
-  slab(0,0,47,w,d-54,4,'trim')
-  hip(0,0,51,w-1,d-55,17)
+  // The central cross continues through the lower side roofs to clerestory level.
+  for(const k of signs){
+   slab(k*(w/2-4),0,-.16,3,d-59,48,'stone')
+   for(const m of signs){
+    slab(k*130,m*(d/2-32),-.16,230,4,48)
+    slab(k*130,m*(d/2-30),-.16,230,10,7,'stone')
+    slab(k*150,m*91,47,200,83,4,'trim')
+    hip(k*150,m*91,51,200,83,8)
+   }
+   slab(k*49,0,46,3,d-15,20)
+   slab(0,k*49,46,w-4,3,20)
+  }
   for(const side of signs){
    const r=side>0?0:pi
    const f=face(0,side*(d/2-31),r)
@@ -77,19 +85,37 @@ function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
     for(let i=0;i<11;i++)f.block(j*(63+i*15),2,45,5,1.7,4,'shade')
    }
   }
-  slab(0,0,47,w,100,19)
-  slab(0,0,46,100,d-12,21)
   for(const [b,l] of [[w,102],[102,d-12]])slab(0,0,66,b,l,4,'trim')
   hip(0,0,70,w,103,10,'roof',0,0)
   hip(0,0,70,d-12,104,10,'roof',pi/2,0)
   for(let j=0;j<4;j++){
    const angle=j*pi/2,u=-Math.sin(angle)*w/2,v=Math.cos(angle)*d/2
    const f=face(u,v,angle)
-   f.block(0,-19,0,104,27,65)
-   steps(f,110)
-   f.block(0,-5,6,70,2,45,'shade')
-   for(let i=-1;i<=1;i++)f.block(19*i,-3.9,6,11,2,27,'glass')
-   for(let i=-2.5;i<=2.5;i++)pillar(...f.place(16*i,1.7),5,47,3.4)
+   // P2-060. Retain stepped cheeks and a level central opening.
+   if(j===2){
+    f.block(0,-19,39,104,27,26)
+    for(const t of signs){
+     f.block(33.5*t,-19,-.16,37,27,39.16)
+     for(let i=0;i<5;i++)f.block(35*t,5-i,i,35,12-2*i,1,'stone')
+    }
+   }else{
+    f.block(0,-19,0,104,27,65)
+    steps(f,110)
+    f.block(0,-5,6,70,2,45,'shade')
+    for(let i=-1;i<=1;i++)f.block(19*i,-3.9,6,11,2,27,'glass')
+   }
+   for(const t of signs)for(const u of [17,32,47]){
+    pillar(...f.place(t*u,1.7),j===2?-.16:5,j===2?52.16:47,3.1)
+    f.block(t*u,1.7,49,9,9,2.7,'stone')
+    for(const q of signs){
+     put(new T.TorusGeometry(1.36,.51,4,9),...f.place(t*u+2.84*q,6.24),50,'trim',a+angle)
+    }
+   }
+   for(let i=-3;i<=3;i++){
+    f.block(i*14,8.61,53.4,12,1,6.7,'ivory')
+    put(new T.TorusGeometry(2.27,.56,4,12),...f.place(i*14,9.24),56.7,'trim',a+angle)
+    put(new T.SphereGeometry(1.65,7,5),...f.place(i*14,9.19),56.7,'stone')
+   }
    f.block(0,-2,52,105,21,9,'stone')
    f.block(0,-2,61,109,23,3,'trim')
    hip(u,v,64,19,109,17,'staff',angle+pi/2,0)
@@ -109,11 +135,19 @@ function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
   tower(0,0,127,2.7,10,'gold',1.7,10)
   oval(x,y,138,1.4,1.4,1.5,'gold')
   for(const j of signs)rod(...at(j,0),132,...at(j*7,1),143,2.3,.2,'gold')
+  room.enter()
+  buildCivicInterior({T,box,put,drum,rod,mats},room)
  }else if(kind==='illinois'){
   // D1 10853–10870 and P2-047. The wings are compressed inside the site.
-  slab(0,0,0,w,d-48,46)
-  slab(0,0,44,w+2,d-46,3,'trim')
-  slab(0,0,47,w-40,68,10,'glaze')
+  for(const k of signs){
+   slab(k*119,-d/2+25,-.16,212,2.5,46)
+   slab(k*(w/2-1),0,-.16,2,d-48,46)
+   slab(0,46*k,44,w+2,23,3,'trim')
+   slab(0,33*k,47,w-40,2,10,'glaze')
+   for(let i=-18;i<=18;i++)slab(i*11,34.2*k,47,2,1.32,10,'trim')
+  }
+  slab(0,d/2-25,-.16,w,2.5,46)
+  slab(0,0,44,w,68,2,'trim')
   hip(0,0,57,w-34,78,12,'patina')
   for(let j=-8;j<=8;j++)slab(j*23,0,67,12,12,2,'dayGlass')
   for(const b of signs){
@@ -138,13 +172,18 @@ function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
   const memorial=face(0,d/2)
   for(const i of [-1,0,1])arch(memorial,i*20,5,15,31)
   const f=face(0,-d/2,pi)
-  f.block(0,-15,0,123,30,68)
-  f.block(0,-15,68,127,34,4,'trim')
-  steps(f,106)
-  for(let i=-1;i<=1;i++){
-   arch(f,i*27,38,21,23)
-   arch(f,i*27,5,21,28)
+  f.block(0,-15,31,123,30,37)
+  for(const j of signs){
+   f.block(j*37,-15,-.16,49,30,31.16)
+   arch(f,j*27,5,21,28)
+   for(let i=0;i<5;i++)f.block(j*34,5-i,i,36,11-2*i,1,'stone')
+   for(const z of [0,25,29])f.block(j*13.56,1.75,z,3.73,4.8,1.95,'stone')
+   f.block(j*13.56,.78,1.95,2.45,3.06,23.05,'trim')
   }
+  f.block(0,-15,68,127,34,4,'trim')
+  f.block(0,1,61,89,3,2.46,'ivory')
+  for(let i=-1;i<=1;i++)arch(f,i*27,38,21,23)
+  for(let i=-7;i<=7;i++)f.block(5.1*i,1,64.2,2.7,2.65,2.7,'stone')
   for(const j of signs){
    const u=j*54,v=12-d/2
    tower(u,v,0,15,68,'staff',15,8,pi/8)
@@ -175,9 +214,15 @@ function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
   }
   lantern(0,0,205,7,15,'patina')
   tower(0,0,228.5,1.7,6.5,'gilt',.22,8)
+  room.enter()
+  buildCivicInterior({T,box,put,drum,rod,mats},room)
  }else if(kind==='government'){
   // D1 16092–16100 and P2-054. Octagonal crown and western arch.
-  slab(0,0,0,w-34,d-36,46)
+  for(const j of signs){
+   slab(j*(w/2-18),0,-.16,3,d-36,46.16)
+   slab(j*86.5,19-d/2,-.16,143,3,46.16)
+  }
+  slab(0,d/2-19,-.16,w-34,3,46.16)
   slab(0,0,46,w-30,d-32,3,'trim')
   hip(0,0,49,d-30,w-30,18,'roof',pi/2)
   for(const b of signs)for(const axis of signs){
@@ -190,15 +235,34 @@ function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
     f.block(u,-16,6,pitch*.67,2,13,'glass')
     f.block(u+j*pitch*.5,-15,4,2.8,6,40,'trim')
    }
-   f.block(0,-12,0,106,24,59)
+   const south=!vertical&&b===-1
+   if(south){
+    f.block(0,-12,36,106,24,23)
+    for(const k of signs)f.block(k*34,-12,-.16,38,24,36.16)
+    put(new T.CircleGeometry(15,24,0,pi),...f.place(0,.7),36,'glaze',a)
+    put(new T.TorusGeometry(15,1.1,4,20,pi),...f.place(0,1.29),36,'stone',a)
+    for(let i=1;i<8;i++){
+     const q=i*pi/8
+     rod(...f.place(0,1.25),36,...f.place(Math.cos(q)*15,1.25),36+15*Math.sin(q),.24,.24,'bronze')
+    }
+   }else{
+    f.block(0,-12,0,106,24,59)
+    arch(f,0,3,32,47,.7)
+    steps(f,67)
+   }
    f.block(0,-12,58,110,26,4,'trim')
-   f.block(0,0,49,110,5,2,'stone')
-   arch(f,0,3,32,47,.7)
+   f.block(0,0,51,110,5,2,'stone')
+   // Winged ornaments crown the projecting bays in P2-054.
+   for(const t of signs){
+    f.block(36*t,-4,62,13,11,2.45,'stone')
+    put(new T.SphereGeometry(1,8,5).scale(2.39,3.35,2),...f.place(36*t,-4),67,'bronze',a+angle)
+    for(const k of signs)for(let i=0;i<4;i++)
+     rod(...f.place(36*t,-4),66,...f.place(36*t+(8-i)*k,-4),69+1.7*i,1.65,.16,'bronze')
+   }
    for(const j of signs){
     for(const z of [8,30])arch(f,j*35,z,13,18)
     for(const u of [22,46])pillar(...f.place(j*u,2),3,48,2)
    }
-   steps(f,67)
    if(vertical&&b===-1){
     for(let i=-2;i<=2;i++)pennant(...f.place(i*21,-5),62)
    }
@@ -236,98 +300,9 @@ function buildFairHall({T,box,put,drum,rod,oval,facade,dome,pillar,pennant},kind
   }
   lantern(0,0,149,9,14,'patina')
   pennant(x,y,173.5)
- }else if(kind==='fisheries'){
-  // P2-053 and D1 169583–169598. Tile roofs, polygonal aquaria and links.
-  slab(0,0,0,380,d-45,38,'ivory')
-  slab(0,0,38,384,d-43,3,'trim')
-  hip(0,0,41,390,164,33,'clay')
-  for(const j of signs){
-   const f=face(0,j*(d/2-22.5),j>0?0:pi)
-   for(const b of signs)for(let i=0;i<8;i++){
-    const u=b*(48+18*i)
-    arch(f,u,9,12,22)
-    f.block(u+8*b,.6,6,2.2,3.2,28,'trim')
-   }
-   f.block(0,-1,0,70,38,48,'ivory')
-   arch(f,0,2,22,34,18)
-   hip(0,j*78,48,45,70,26,'clay',pi/2,0)
-   for(const u of [-32,32]){
-    tower(u,j*80,0,12,51,'ivory',12,8)
-    tower(u,j*80,51,13,15,'glass',13,8)
-    tower(u,j*80,66,15,15,'clay',.2,8)
-   }
-   const u=j*(w/2-99)
-   tower(u,0,0,99,31,'ivory',99,12,pi/12)
-   tower(u,0,31,100,3,'trim',100,12,pi/12)
-   tower(u,0,34,100,16,'clay',64,12,pi/12)
-   tower(u,0,50,65,20,'glass',65,12,pi/12)
-   tower(u,0,70,69,29,'clay',5,12,pi/12)
-   for(let i=0;i<12;i++){
-    const q=pi*i/6
-    for(const k of [-12,12]){
-     const A=Math.cos(q),B=Math.sin(q)
-     const bay=face(u-95.62*B+k*A,95.62*A+k*B,q)
-     arch(bay,0,6,13,21,.25)
-     box(...at(u-63*B+k*A,63*A+k*B),49,3,3,21,'trim',a+q)
-    }
-   }
-   // A roofed arcade on two rows of piers spans the gap.
-   const span=Math.abs(u)-190-91
-   slab(j*(190+span/2),0,24,span,47,4,'ivory')
-   hip(j*(190+span/2),0,28,span,52,12,'clay')
-   for(const b of signs)for(let i=0;i<8;i++){
-    const e=j*(190+i*span/7)
-    tower(e,b*19,0,2.1,24,'stone',1.8,8)
-   }
-  }
-  tower(0,0,55,69,24,'ivory',69,8,pi/8)
-  tower(0,0,79,68,31,'glass',68,8,pi/8)
-  tower(0,0,110,74,36,'clay',15,8,pi/8)
-  for(let i=0;i<8;i++){
-   const q=i*pi/4
-   for(const k of [-24,-12,0,12,24])
-    box(...at(63*Math.cos(q)-k*Math.sin(q),63*Math.sin(q)+k*Math.cos(q)),78,3,3,33,'trim',a+q)
-  }
-  tower(0,0,146,5,6,'bronze',1,8)
- }else if(kind==='horticulture'){
-  // D1 126479–126549, P2-043. Four long curtains flank two open courts.
-  slab(0,0,0,w,226,31,'ivory')
-  slab(0,0,31,w+3,228,3,'trim')
-  for(const j of signs){
-   const v=j*(d/2-58.5)
-   slab(0,v,0,250,117,41,'ivory')
-   slab(0,v,41,253,119,3,'trim')
-   hip(0,v,44,258,122,20,'roof')
-   const end=face(0,j*d/2,j>0?0:pi)
-   for(let i=-6;i<=6;i++)arch(end,i*18,7,13,27)
-   for(const b of signs){
-    const u=b*85
-    slab(u,j*248,0,80,270,20,'ivory')
-    slab(u,j*248,20,82,270,2,'trim')
-    hip(u,j*248,22,273,84,15,'glaze',pi/2)
-    const f=face(b*125,j*248,-b*pi/2)
-    for(let i=-7;i<=7;i++)arch(f,i*17.7,4,14,15)
-    const wing=face(b*125,v,-b*pi/2)
-    for(let i=-2;i<=2;i++)arch(wing,i*20,7,16,27)
-   }
-   const f=face(j*w/2,0,-j*pi/2)
-   f.block(0,0,0,52,14,46)
-   arch(f,0,4,24,36,7)
-   f.block(0,0,44,58,17,4,'trim')
-   for(const k of signs){
-    for(let i=0;i<5;i++)arch(f,k*(34+i*17),5,13,20)
-    cap(j*110,64*k,34,27,19,'patina',12)
-   }
-   steps(f,66)
-  }
-  cap(0,0,34,93.5,82,'glaze')
-  ribs(34,93.5,82,20,'iron',.009)
-  for(let i=1;i<7;i++){
-   const z=82*i/7,r=93.5*Math.sqrt(1-(z/82)**2)
-   tower(0,0,z+34,r+.25,.58,'iron',r+.25,32)
-  }
-  tower(0,0,114,20,5,'glass',20)
-  tower(0,0,119,22,5,'patina',2)
-  pennant(x,y,124)
+  room.enter()
+  buildCivicInterior({T,box,put,drum,rod,mats},room)
+ }else if(kind==='fisheries'||kind==='horticulture'){
+  buildGardenHall({T,box,put,mats,pennant},room)
  }else throw new Error('Unknown exhibition hall '+kind)
 }

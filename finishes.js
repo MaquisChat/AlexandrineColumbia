@@ -63,24 +63,28 @@ function makeFinishes(T, mats) {
  const oak=pattern('joinery',14,16),cloth=pattern('plush',28,24),metal=pattern('agedMetal',22,26)
  Object.assign(finishes,{oak:[oak,1.86],umber:[oak,2.14],wine:[cloth,1.08],velvet:[cloth,.86],
   bronze:[metal,2.1],gilt:[metal,1.52],gold:[metal,2.52]})
+ const industrial=makeExteriorFinishes(T,mats,finishes)
  for(const [key,[texture,scale,bump]] of Object.entries(finishes)){
   const mat=mats[key]
   mat.map=texture
   if(bump){mat.bumpMap=texture;mat.bumpScale=bump}
-  mat.userData={repeatMeters:scale,interpretation:bump?'Study 05':'Study 10',surface:texture.name}
+  mat.userData={repeatMeters:scale,interpretation:'Study 12',surface:texture.name}
  }
  for(const [name,r,m] of [['oak',.47,.04],['gilt',.33,.32],['gold',.26,.54],['water',.17,.05],['bronze',.4,.48],['glass',.22,.2],['patina',.58,.22],['lawn',1,0]]){
   Object.assign(mats[name],{roughness:r,metalness:m})
  }
- return function project(key,geometry){
-  if(!finishes[key])return
-  const scale=finishes[key][1]
+ return function project(key,geometry,angle=0){
+  const surface=finishes[key]||industrial(key,geometry)
+  if(!surface)return
+  const scale=surface[1],c=Math.cos(angle),s=Math.sin(angle)
   const {position:p,normal:n,uv}=geometry.attributes
   // The scene is assembled in meters. Choose a projection for each planar face.
   for(let i=0;i<p.count;i++){
-   const x=Math.abs(n.getX(i)),y=Math.abs(n.getY(i)),z=Math.abs(n.getZ(i))
-   const u=x>z&&x>y?p.getZ(i):p.getX(i)
-   const v=y>x&&y>z?p.getZ(i):p.getY(i)
+   const nx=n.getX(i),nz=n.getZ(i)
+   const x=Math.abs(c*nx-s*nz),y=Math.abs(n.getY(i)),z=Math.abs(s*nx+c*nz)
+   const e=c*p.getX(i)-s*p.getZ(i),d=s*p.getX(i)+c*p.getZ(i)
+   const u=x>z&&x>y?d:e
+   const v=y>x&&y>z?d:p.getY(i)
    uv.setXY(i,u/scale,v/scale)
   }
  }

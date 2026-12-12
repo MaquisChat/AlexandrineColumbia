@@ -1,6 +1,6 @@
 """Run in Blender after import to verify the walking route against the actual mesh."""
 import bpy
-from math import ceil, hypot
+from math import ceil, hypot, isfinite
 from pathlib import Path
 import json
 
@@ -115,20 +115,58 @@ print('Verified gallery and nave clearance on both bridge crossings')
 
 # Test the full-fair paths at the center and both playable edges. The new
 # paths are .04 ft lower than the original paving at the overlapping joins.
-routes = json.loads(bpy.data.objects['Court_of_Honor_1893']['routeNetwork'])
+root = bpy.data.objects['Court_of_Honor_1893']
+routes = json.loads(root['routeNetwork'])
+public_halls = json.loads(root['publicHalls'])
+rooms = public_halls['rooms']
+assert len(rooms) == len(set(public_halls['stops'])) == 13
+assert len(public_halls['lights']) == len(rooms) * 5
+for i, (e,n,h,_,_) in enumerate(public_halls['lights']):
+    lamp = bpy.data.objects['Exhibition hall '+str(i+1)]
+    assert lamp.type == 'LIGHT' and lamp.data.energy > 0
+    assert all(abs(a - b*scale) < .001 for a,b in zip(lamp.location,(e,n,h)))
+
+# Each walk-in room needs a distinct exhibit group and two connected aisles.
+# Check both the foot of the Scout and the structure actually above it.
+views = {o['stop']: o for o in bpy.data.objects if o.type == 'CAMERA' and 'stop' in o}
+hall_routes = set()
+surfaces = {'Avenues_walk','Avenues_hallDeck','Ground_paving','Ground_stone'}
+for room in rooms:
+    stop = room['stop']
+    for key in ('node','interior'):
+        group = bpy.data.objects[room[key]]
+        assert group['entranceStop'] == stop and group['building'] == room['name']
+        assert any(o.type == 'MESH' for o in group.children_recursive), group
+    aisles = [r for r in routes if r.get('interior') == room['interior']]
+    entrance = next(r for r in routes if r['name'] == room['name'] + ' · entrance')
+    assert len(aisles) == 2 and entrance['points'][-1] in aisles[0]['points'], room['name']
+    for r in aisles:
+        assert [room['x'],room['y']] in r['points'], r
+    hall_routes.update(r['name'] for r in [entrance,*aisles])
+    cam = views[stop]
+    assert cam['interior'] == room['interior'] and cam['building'] == room['name']
+    e,n,h = cam.matrix_world.translation
+    assert abs(h/scale - 5.5) < .01
+    assert any(hypot(e-x*scale,n-y*scale) < .001 for r in aisles for x,y in r['points']), cam
+    hit, point, normal, _, obj, _ = scene.ray_cast(graph,(e,n,2),(0,0,-1))
+    assert hit and obj.name in surfaces and abs(point.z) < .015 and normal.z > .99, (cam,obj)
+    hit, point, _, _, obj, _ = scene.ray_cast(graph,(e,n,h),(0,0,1))
+    assert hit and point.z > 2 and obj.name.startswith(room['node']+'_'), (cam,obj,point)
+print('Verified',len(rooms),'walk-in exhibition views, overhead coverage and',len(public_halls['lights']),'fills')
+
 total = 0
 for route in routes:
     for (x,y),(u,v) in zip(route['points'],route['points'][1:]):
         dx,dy = u-x,v-y
         length = hypot(dx,dy)
-        count = ceil(length/2)
+        count = ceil(length) if route['name'] in hall_routes else ceil(length/2)
         for i in range(count):
             t = (i+.5)/count
             for side in (0,route['width']/2-5,5-route['width']/2):
                 e = x+dx*t-side*dy/length
                 n = y+dy*t+side*dx/length
                 hit,point,normal,_,obj,_ = scene.ray_cast(graph,(e*scale,n*scale,2),(0,0,-1))
-                assert hit and obj.name in ('Avenues_walk','Ground_paving','Ground_stone'), (
+                assert hit and obj.name in surfaces, (
                     route['name'], e,n,side,obj)
                 assert abs(point.z)<.015 and normal.z>.99, (route['name'],e,n,point,normal)
                 total += 1
@@ -183,24 +221,49 @@ print('Verified 86 projecting gallery strips and high central roof')
 # Verify the exported mounted take in the evaluated Blender scene, including
 # the actual skin deformation, ground contact and optional camera motion.
 first = scene['reference_frame']
-lead = bpy.data.objects['Review_01']
-rig = bpy.data.objects['Review_01_mount']
+programme = 'programmeCue' in scene.camera
+lead = bpy.data.objects[scene.camera['leadName'] if programme else 'Review_01']
+rig = bpy.data.objects[lead.name + '_mount']
 assert rig.type == 'ARMATURE' and len(rig.data.bones) == 16
 body = next(obj for obj in rig.children_recursive if obj.type=='MESH')
 try:
     samples = []
-    for frame in (first, first+5, first+scene.render.fps, scene.frame_end):
+    if programme:
+        duration = int(scene.camera['takeFrames'])
+        cue = int(scene.camera['programmeCue'])
+        assert scene.frame_start == first
+        assert scene.frame_end == first + duration and 1 <= duration <= 12*scene.render.fps
+        assert scene.timeline_markers[f'Programme cue {cue}'].frame == first
+        if scene.camera.get('tracking'):
+            start,end = scene.camera.animation_data.action.frame_range
+            assert abs(start-first) < .01 and abs(end-scene.frame_end) < .01, (start,end,first,duration)
+        frames = sorted({first,first+duration//2,scene.frame_end})
+    else:
+        frames = (first,first+5,first+scene.render.fps,scene.frame_end)
+    for frame in frames:
         scene.frame_set(frame)
         graph = bpy.context.evaluated_depsgraph_get()
         mesh = body.evaluated_get(graph)
         floor = min((mesh.matrix_world @ v.co).z for v in mesh.data.vertices)
-        assert abs(floor) < .025, (frame,floor)
+        # A canter includes suspension. The local stage anchor stays at grade.
+        if programme:
+            assert abs(lead.matrix_world.translation.z) < .001 and -.025 < floor < .45, (frame,floor)
+        else:
+            assert abs(floor) < .025, (frame,floor)
         samples.append((lead.matrix_world.translation.copy(),scene.camera.matrix_world.translation.copy()))
-    distance = (samples[2][0] - samples[0][0]).length
-    assert 2.96 < distance < 3.27, distance
-    if scene.camera.get('tracking'):
-        for horse, camera in samples[1:]:
-            assert abs((horse-camera).length - (samples[0][0]-samples[0][1]).length) < .01
-    print('Verified mounted Grand Review, hooves at grade and Scout camera')
+    if programme:
+        # The programme includes variable pursuit distances and a final halt.
+        for horse,camera in samples:
+            assert all(isfinite(x) for x in (*horse,*camera))
+            if scene.camera.get('tracking'):
+                assert camera.z > 0 and 0 < (horse-camera).length < 200, (cue,horse,camera)
+        print('Verified programme cue',cue,'lead',lead.name,'from frame',first,'to',scene.frame_end)
+    else:
+        distance = (samples[2][0] - samples[0][0]).length
+        assert 2.96 < distance < 3.27, distance
+        if scene.camera.get('tracking'):
+            for horse, camera in samples[1:]:
+                assert abs((horse-camera).length - (samples[0][0]-samples[0][1]).length) < .01
+        print('Verified mounted Grand Review, hooves at grade and Scout camera')
 finally:
     scene.frame_set(first)

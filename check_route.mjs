@@ -4,9 +4,16 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
-const {stops,walkable,walkGrade,FAIR}=vm.runInNewContext(
-  ['world','midway','grounds','manufacturesPlan','showPlan'].map(file=>readFileSync(file+'.js','utf8')).join('\n')+';const stops=FAIR.stops;'+
-  section('function inside',"$('"+'#fly'+"').onclick")+';({stops,walkable,walkGrade,FAIR})')
+const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan']
+let previous=-1
+for(const script of scripts){
+ const position=html.indexOf('src="'+script+'.js"')
+ assert(position>previous,script+'.js missing or out of order')
+ previous=position
+}
+const {stops,walkable,walkGrade,FAIR,hallFrame}=vm.runInNewContext(
+  scripts.map(file=>readFileSync(file+'.js','utf8')).join('\n')+';const stops=FAIR.stops;'+
+  section('function inside',"$('"+'#fly'+"').onclick")+';({stops,walkable,walkGrade,FAIR,hallFrame})')
 for(const [id,,x,y,z] of stops.slice(1)) assert(walkable(x,y,z-5.5),id)
 for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,60],[-957,12],[800,0]])assert(!walkable(x,y))
 for(let x=-1077;x<=-883;x++)for(const y of [-6,0,6])assert(walkable(x,y))
@@ -81,6 +88,50 @@ assert(!walkable(...net.midway.wheel))
 assert(!walkable(-4100,0))
 console.log(net.routes.length,'fair routes,',total.toFixed(1),'m of paths,',seen.size,'connected waypoints')
 
+// Public stops must be reachable through a real outdoor junction, not
+// simply from another aisle in the same room. Check both directions at
+// floor level and test lateral clearance as well as the centerline.
+const halls=FAIR.navigation.publicHalls
+assert.deepEqual([...halls.stops],Array.from({length:13},(_,i)=>'S'+(51+i)))
+assert.deepEqual(Array.from(halls.rooms,r=>r.stop),[...halls.stops])
+const entrances=new Set(halls.rooms.map(r=>r.name+' · entrance'))
+const outdoor=new Set(net.routes.filter(r=>!r.interior&&!entrances.has(r.name)).flatMap(r=>r.points.map(p=>p.join())))
+assert.equal(net.routes.filter(r=>r.interior).length,2*halls.rooms.length)
+for(const room of halls.rooms){
+ const {name,stop,interior,x,y,w,d}=room,at=hallFrame(room)
+ const approach=net.routes.find(r=>r.name===name+' · entrance')
+ const aisles=net.routes.filter(r=>r.interior===interior)
+ const main=aisles.find(r=>r.name===name+' · main aisle')
+ assert(approach&&!approach.interior&&outdoor.has(approach.points[0].join()),name+' exterior junction')
+ assert.equal(aisles.length,2,name)
+ assert(aisles.some(r=>r.name===name+' · cross aisle'),name)
+ assert.equal(approach.points.at(-1).join(),main.points[0].join(),name+' threshold')
+ for(const r of aisles)assert(r.points.some(([e,n])=>e===x&&n===y),r.name+' misses center')
+ const anchor=stops.find(s=>s[0]===stop),links=FAIR.interactions.filter(a=>a.stop===stop)
+ assert.equal(links.length,1,stop)
+ assert.equal(links[0].target,'coh.'+interior,stop)
+ assert.equal(anchor[4],5.5,stop)
+ assert(aisles.some(r=>r.points.some(([e,n])=>e===anchor[2]&&n===anchor[3])),stop+' outside aisles')
+ for(const route of [approach,...aisles]){
+  const points=route.points.map(([e,n])=>[e,n,0])
+  follow(points.reverse()) // Forward direction covered by the network check above.
+  const radius=route.width/2-net.clearance
+  assert(radius>0,route.name+' has no clearance')
+  for(let i=1;i<points.length;i++){
+   const [a,b]=points[i-1],[e,n]=points[i],dx=e-a,dy=n-b,len=Math.hypot(dx,dy)
+   assert(len>0,route.name+' coincident waypoints')
+   for(const t of [.2,.5,.8])for(const side of [-1,1]){
+    const offset=side*radius*.9/len
+    assert.equal(walkGrade(a+t*dx-dy*offset,b+t*dy+dx*offset,0),0,route.name+' side clearance')
+   }
+  }
+ }
+ // Exhibit bays off the two principal aisles are outside the walk mask.
+ for(const u of [-w*.24,w*.24])for(const v of [-d*.28,d*.28])
+  assert(!walkable(...at(u,v)),name+' unrestricted exhibit bay')
+}
+console.log(halls.rooms.length,'public halls with connected approaches, cross aisles and visitor stops')
+
 // Walk into Manufactures from all four fair paths. Verify both ways on
 // every flight, above and below the deck and through selected exhibits.
 const m=FAIR.navigation.manufactures
@@ -140,3 +191,18 @@ for(const p of [[234,322],[-234,322],[0,-394],[340,0],[-368,412]])assert(walkabl
 for(const p of [[0,0],[207,0],[224,0],[-221,0],[0,-381],[340,25]])assert(!walkable(...local(...p)))
 assert(net.routes.find(r=>r.name==='Stony Island Avenue').points[0].every((v,i)=>v===stops[28][2+i]))
 console.log('Wild West gate, rail, camp and Midway connection verified')
+const {duration,cues}=show.programme
+assert.deepEqual(Array.from(cues,c=>c.number),[0,1,3,4,5,6,7,10,12,13,19])
+assert(FAIR.detailViews.some(v=>v.id==='C9'),'Missing programme camera')
+const records=new Set(FAIR.photos.map(p=>p.id))
+let time=0
+for(const cue of cues){
+ assert.equal(cue.start,time,'Programme cue '+cue.number)
+ assert(Number.isFinite(cue.duration)&&cue.duration>0&&cue.title.trim()&&cue.note.trim(),cue.number)
+ assert(cue.records.length&&cue.records.every(id=>records.has(id)),cue.number)
+ time+=cue.duration
+}
+assert.equal(time,duration)
+const order=[...cues.map(c=>c.number),...show.programme.archiveOnly.map(row=>row[0])].sort((a,b)=>a-b)
+assert.deepEqual(order,Array.from({length:20},(_,i)=>i))
+console.log(cues.length,'programme cues with archive links over',duration,'seconds')

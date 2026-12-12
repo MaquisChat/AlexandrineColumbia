@@ -61,7 +61,7 @@ function buildShowReview({T,ft,mats,current},show){
   camera.position.copy(point(eye))
   camera.lookAt(point(target))
  }
- function update(seconds,camera){
+ function procession(seconds,camera){
   for(const {horse,length,r,offset,velocity,phase} of pairs){
    const distance=seconds*velocity,d=(distance+offset)%length
    const half=length/2,side=d<half?1:-1,u=d%half
@@ -74,21 +74,39 @@ function buildShowReview({T,ft,mats,current},show){
   }
   if(camera)track(camera)
  }
+ const performance=createPerformance(T,mats,stage,show,pairs,shadow,ft,procession)
+ let programme=false
+ function setProgramme(enabled){
+  programme=enabled
+  if(!enabled)performance.reset()
+ }
+ function update(seconds,camera,locked){
+  if(programme)performance.update(seconds,camera,locked)
+  else procession(seconds,camera)
+ }
  update(0)
  // Capture a bounded take starting at the Scout frame, leaving the full
  // procedural circuit in the browser. Key only varying local TRS channels.
- function clip(frame,fps,camera){
+ function clip(frame,fps,shot,follow){
+  const camera=follow?shot:null
+  const take=programme?performance.take(frame,fps):null
+  // Freeze the chosen act. Its last sample may coincide with a cut.
+  update(frame/fps,camera,take)
+  if(take)Object.assign(shot.userData,{programmeCue:take.cue.number,takeFrames:take.frames,leadName:performance.lead})
   const times=[],channels=[]
-  const nodes=pairs.flatMap(({horse})=>[horse,...horse.children[0].skeleton.bones])
+  const nodes=[]
+  stage.traverseVisible(node=>{
+   if(node.parent===stage||node.isBone||/_(Front|Rear)$/.test(node.name))nodes.push(node)
+  })
   if(camera)nodes.push(camera)
   const prior=new T.Quaternion()
   for(const node of nodes){
    for(const key of ['position','quaternion'])channels.push({node,key,values:[]})
   }
   try{
-   for(let i=0;i<=review.takeSeconds*fps;i++){
+   for(let i=0;i<=(take?.frames??review.takeSeconds*fps);i++){
     times.push((frame+i)/fps)
-    update(times[i],camera)
+    update(times[i],camera,take)
     for(const {node,key,values} of channels){
      const j=values.length
      node[key].toArray(values,j)
@@ -105,7 +123,7 @@ function buildShowReview({T,ft,mats,current},show){
    const Track=size===3?T.VectorKeyframeTrack:T.QuaternionKeyframeTrack
    tracks.push(new Track(node.uuid+'.'+key,times,values))
   }
-  return new T.AnimationClip('Grand Review',-1,tracks)
+  return new T.AnimationClip(take?'Programme '+take.cue.number:'Grand Review',-1,tracks)
  }
- return {update,clip}
+ return {update,clip,setProgramme,cueAt:performance.cueAt}
 }

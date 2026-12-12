@@ -203,7 +203,7 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   '<path d="'+ways+'" fill="none" stroke="#fff9df" stroke-width="47" stroke-linejoin="round"/>'+
   '<path d="'+ways+'" fill="none" stroke="#b48139" stroke-width="17" stroke-linejoin="round"/>'
  const places=[]
- const groups=['Midway Plaisance','Court of Honor','North grounds','Lagoon & island','Lakefront & pier','South grounds','Wild West · outside the fair']
+ const groups=['Midway Plaisance','Court of Honor','North grounds','Lagoon & island','Lakefront & pier','South grounds','Wild West · outside the fair','Exhibition interiors']
  for(const [i,[id,title,e,n]] of fair.stops.entries()){
   const hall=fair.navigation.manufactures.stops
   if(hall.includes(id)&&id!==hall[0])continue
@@ -211,7 +211,8 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   const [x,y]=project([e,n])
   const [mx,my]=project(midway.origin)
   let zone=5
-  if(show.stops.includes(id))zone=6
+  if(fair.navigation.publicHalls.stops.includes(id))zone=7
+  else if(show.stops.includes(id))zone=6
   else if(x<mx+midway.length+5&&Math.abs(y-my)<330)zone=0
   else if(i<11||id===hall[0]||['Terminal Station','Golden Door'].includes(title))zone=1
   else if(['Lakefront','Great Pier','La Rabida'].includes(title))zone=4

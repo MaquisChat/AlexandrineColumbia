@@ -162,6 +162,6 @@ function buildWildWest(kit,plan){
  buildShowStand(kit,show)
  entity('Camp',['WW-MAP','WW-PROGRAM'],'Illustrative tents, picket lines, supplies and emigrant wagons')
  buildShowCamp(kit,show)
- entity('Review',['WW-PROGRAM','WW-OPEN'],'Anonymous mounted performers, interpretive opening Grand Review')
+ entity('Review',['WW-PROGRAM','WW-OPEN','WW-LOC','WW-BLAKELEY','WW-MAY','WW-COACH','WW-TEAM'],'Selections from the 1893 programme, staged with anonymous performers')
  return buildShowReview(kit,show)
 }

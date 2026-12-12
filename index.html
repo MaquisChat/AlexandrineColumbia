@@ -48,7 +48,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="graphics.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 11</small>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 12</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -58,6 +58,24 @@ input{vertical-align:middle;max-width:120px}
 <button id="back" title="Previous frame">−</button><output id="frame" aria-live="off">00000</output><button id="step" title="Next frame">+</button>
 </div>
 <p id="note">Loading the model… Internet access and WebGL 2 required.</p></header>
+<section id="programme" aria-label="Wild West programme" hidden>
+ <div><button id="cuePlay">Play</button><button id="previousAct" aria-label="Previous act">‹</button>
+ <select id="actPicker" aria-label="Choose an act"></select>
+ <button id="nextAct" aria-label="Next act">›</button><button id="sound" aria-pressed="false">Sound</button></div>
+ <button id="bill" aria-haspopup="dialog">Programme</button>
+ <input id="timeline" type="range" min="0" step="1" aria-label="Programme time">
+ <output id="actClock"></output>
+</section>
+<dialog id="playbill" aria-labelledby="billTitle">
+ <form method="dialog"><button aria-label="Close programme">Close</button></form>
+ <small>CHICAGO &nbsp; · &nbsp; 1893</small>
+ <h2 id="billTitle">Buffalo Bill’s Wild West</h2>
+ <h3>Congress of Rough Riders of the World</h3>
+ <p>Three surviving programmes and two Chicago newspaper reports inform this reconstruction. Choose a timed scene to watch. Other numbers appear here in summary.</p>
+ <div id="billSources"></div>
+ <ol></ol>
+ <p>The show used racial stereotypes and staged violence to sell a story of western expansion. Its billing reflects the producers’ views. The mounted scenes use anonymous performers, with original timing, choreography and sound.</p>
+</dialog>
 <img id="plate" alt=""><svg id="marks" viewBox="0 0 700 560"></svg>
 <footer><section id="archive">
 <select id="picker" aria-label="Historical photograph or plan"></select> <a id="credit" target="_blank" rel="noopener"></a>
@@ -75,6 +93,13 @@ input{vertical-align:middle;max-width:120px}
 <script src="grounds.js"></script>
 <script src="manufacturesPlan.js"></script>
 <script src="showPlan.js"></script>
+<script src="showProgramme.js"></script>
+<script src="hallPlan.js"></script>
+<script src="publicHalls.js"></script>
+<script src="courtHalls.js"></script>
+<script src="industrialHalls.js"></script>
+<script src="gardenInteriors.js"></script>
+<script src="civicInteriors.js"></script>
 <script src="greatRoof.js"></script>
 <script src="wings.js"></script>
 <script src="chime.js"></script>
@@ -92,6 +117,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="siteTrees.js"></script>
 <script src="site.js"></script>
 <script src="atlas.js"></script>
+<script src="exteriorFinishes.js"></script>
 <script src="finishes.js"></script>
 <script src="rotunda.js"></script>
 <script src="electricFacade.js"></script>
@@ -106,6 +132,10 @@ input{vertical-align:middle;max-width:120px}
 <script src="showStand.js"></script>
 <script src="showCamp.js"></script>
 <script src="showRider.js"></script>
+<script src="showWagons.js"></script>
+<script src="showPerformance.js"></script>
+<script src="playbill.js"></script>
+<script src="showSound.js"></script>
 <script src="showReview.js"></script>
 <script src="wildWest.js"></script>
 <script type="module">
@@ -146,9 +176,10 @@ function finish(){
  for(const [key,list] of Object.entries(parts)){
   const mesh=new T.Mesh(mergeGeometries(list),mats[key])
   mesh.name=group.name+'_'+key
-  projectSurface(key,mesh.geometry)
+  projectSurface(key,mesh.geometry,group.userData.materialAngle)
   if(key==='parquet')shadeHallFloor(T,mesh.geometry,FAIR.navigation.electricity,ft)
   mesh.castShadow=mesh.receiveShadow=key!=='floorShade'
+  if(['gardenGlazing','tankPane'].includes(key))mesh.castShadow=false
   group.add(mesh)
   list.forEach(g=>g.dispose())
  }
@@ -316,27 +347,6 @@ drum(ax,0,212,14,4,'gold',11)
 drum(ax,0,216,10,4,'trim',10)
 start('Administration_Rotunda',['D1','A1'])
 makeRotunda({T,box,drum,rod,put,pillar,facade},ax)
-function hall(name,x,y,w,d,h,face,refs){
- start(name,refs)
- const edge=y+face*d/2
- box(x,y,-2,w,d,2,'stone')
- box(x,y-face*7,0,w,d-14,h-6)
- box(x,y,h-6,w,d,6,'trim')
- box(x,edge-face*14,7,w-10,1,h-16,'shade')
- const count=Math.round(w/19)
- for(let i=0;i<=count;i++){
-  const a=x+(w-12)*(i/count-.5)
-  pillar(a,edge-face*5,0,h-6,2.6)
- }
- for(const i of [-1,0,1]){
-  const a=x+i*(w/2-38),height=name==='Manufactures'?(i?97:122):h+(i?12:28)
-  box(a,edge-face*33,0,76,66,height-4)
-  box(a,edge-face*33,height-4,78,68,4,'trim')
-  box(a,edge,0,36,1,height*.52,'glass')
-  put(new T.CylinderGeometry(18,18,2,32).rotateX(Math.PI/2),a,edge,height*.52,'glass')
-  for(const j of sides) pillar(a+j*26,edge+face*2,0,height*.78,3)
- }
-}
 const hallKit={T,box,drum,rod,oval,put,pillar,dome,start,mats,figure,facade,ft,pennant,current:()=>group}
 start('Manufactures',['D1','D1-224','M1','P1','P2-001','P2-002','P2-003','P2-005','P2-115','ML-ASSEMBLY','D1-228','D1-229'])
 for(const sign of sides)for(const long of [false,true])buildManufacturesFacade(hallKit,sign,long)
@@ -344,20 +354,10 @@ buildWings(hallKit,65,1138.5)
 buildGreatRoof(hallKit,65,1138.5)
 buildManufactures(hallKit,FAIR.navigation.manufactures)
 model.userData.manufactures=JSON.stringify(FAIR.navigation.manufactures)
-hall('Agriculture',70,-545,800,500,65,1,['M1'])
-drum(70,-545,65,64,22)
-dome(70,-545,87,64,42,'roof')
-for(const x of [-305,-280,42,98,421,446])pennant(x,-304,77)
-for(const x of [-292,432]) dome(x,-332,77,32,23,'roof')
-hall('Machinery',-1050,-565,850,500,62,1,['M1','D1'])
-for(const y of [-430,-565,-700])
- put(new T.CylinderGeometry(1,1,795,32).scale(62.5,1,36).rotateZ(Math.PI/2),-1050,y,62,'roof')
-buildElectricity({T,box,drum,rod,oval,put,pillar,dome,facade,start,pennant,figure},FAIR.navigation.electricity)
-hall('Mines',-1300,645,350,700,65,-1,['M1'])
-for(const s of sides){
- const len=s===1?246:260
- hall(s===1?'Music_Hall':'Casino',820-len/2,s*370,len,140,65,-s,['D1','M1'])
-}
+const publicHalls=FAIR.navigation.publicHalls
+for(const room of publicHalls.rooms)buildPublicHall(hallKit,room)
+model.userData.publicHalls=JSON.stringify(publicHalls)
+buildElectricity(hallKit,FAIR.navigation.electricity)
 // Plate 115 shows roof flags. Plain fabric keeps unidentified designs provisional.
 function pennant(x,y,base){
  drum(x,y,base,.34,22,'bronze',.19,8)
@@ -486,7 +486,7 @@ for(const s of sides){
   drum(-625+24*Math.cos(a),s*210+24*Math.sin(a),2.5,.6,.5,'bronze',.6,8)
  }
 }
-buildFairSite({T,mats,box,drum,rod,oval,put,pillar,dome,facade,start,pennant,figure},FAIR.grounds)
+buildFairSite(hallKit,FAIR.grounds)
 const wildWest=FAIR.grounds.wildWest
 const review=buildWildWest(hallKit,wildWest)
 finish()
@@ -536,7 +536,7 @@ scene.add(highFill)
 const domeFill=new T.PointLight(0xffe7c0,410,36,2)
 domeFill.position.set(ax*ft,142*ft,0)
 scene.add(domeFill)
-const lightingPoints=[...FAIR.hallLighting.points,...FAIR.navigation.manufactures.lights]
+const lightingPoints=[...FAIR.hallLighting.points,...FAIR.navigation.manufactures.lights,...publicHalls.lights]
 // Reuse six lights across the two exhibition halls. Keep the complete
 // rigs in the export and avoid a shader variant for every room.
 const hallLights=lightingPoints.slice(0,6).map(([e,n,h,color,power])=>{
@@ -582,7 +582,7 @@ function daylightAt(p){
  renderer.shadowMap.needsUpdate=true
 }
 let previousView="",explorer=null
-const graphics=makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,touch:touchMode})
+const graphics=makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,publicHalls,touch:touchMode})
 let quality=graphics.initial
 if(touchMode){
  try{
@@ -643,10 +643,72 @@ $('#spray').onclick=()=>{
 setLight(lighting)
 play(running)
 
-let comparing=false,match=FAIR.match,tracking=false
+let comparing=false,match=FAIR.match,tracking=false,inShow=false
+const programme=wildWest.programme,sound=makeShowSound(),player=$('#programme'),actPicker=$('#actPicker')
+const bill=makePlaybill(programme,display=>{selectAct(display);play(true)},id=>openArchive(id))
+const cueNow=()=>review.cueAt(frame()/fps)
+const displayTime=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+let lastCue
+for(const cue of programme.cues)actPicker.add(new Option((cue.number?cue.number+' · ':'')+cue.title,cue.number))
+$('#timeline').max=programme.duration*fps-1
+function setShow(active){
+ if(inShow!==active)shadowX=shadowZ=NaN
+ inShow=active
+ player.hidden=!active
+ review.setProgramme(active)
+ lastCue=null
+ if(active)seconds=0
+ else{
+  sound.stop()
+  $('#sound').setAttribute('aria-pressed','false')
+ }
+}
+function selectAct(cue){
+ const resume=running
+ seek(cue.start*fps)
+ tracking=true
+ mode(true)
+ reviewCam.classList.add('active')
+ camera.fov=reviewFov()
+ camera.updateProjectionMatrix()
+ lastCue=null
+ play(resume)
+}
+actPicker.onchange=()=>{
+ actPicker.blur()
+ selectAct(programme.cues[actPicker.selectedIndex])
+}
+for(const [control,step] of [['previousAct',-1],['nextAct',1]])$('#'+control).onclick=()=>{
+ const cues=programme.cues
+ selectAct(cues[(cues.indexOf(cueNow())+step+cues.length)%cues.length])
+}
+$('#bill').onclick=()=>{
+ keys.clear()
+ explorer?.reset()
+ bill.show(cueNow())
+}
+$('#timeline').oninput=e=>seek(Number(e.target.value))
+$('#cuePlay').onclick=()=>play(!running)
+$('#sound').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(sound.toggle()))
+function syncProgramme(){
+ const t=frame()/fps%programme.duration,cue=cueNow()
+ if(!comparing&&cue!==lastCue){
+  actPicker.value=String(cue.number)
+  $('#note').textContent=cue.note
+  lastCue=cue
+ }
+ $('#cuePlay').textContent=running?'Pause':'Play'
+ $('#timeline').value=Math.round(t*fps)
+ $('#actClock').textContent=displayTime(t)+' / '+displayTime(programme.duration)
+ sound.update(t,cue,running&&!document.hidden&&!explorer?.menu.open&&!comparing)
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)sound.update(0,null,false)
+ clock.getDelta()
+})
 // Preserve a useful horizontal field for the lead pair on a narrow screen.
 function reviewFov(){
- const radians=T.MathUtils.degToRad(wildWest.review.tracking.vfov)
+ const radians=T.MathUtils.degToRad(inShow?38:wildWest.review.tracking.vfov)
  const width=Math.max(.43,Math.min(1,camera.aspect))
  return T.MathUtils.radToDeg(2*Math.atan(Math.tan(radians/2)/width))
 }
@@ -676,15 +738,21 @@ const stopKeys=['1','2','3','4','5','6','7','9','0','B','G']
 const hallStops=FAIR.navigation.manufactures.stops
 const firstHall=stops.findIndex(s=>s[0]===hallStops[0])
 const firstShow=stops.findIndex(s=>s[0]===wildWest.stops[0])
+const firstPublic=stops.findIndex(s=>s[0]===publicHalls.stops[0])
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
-exhibits.setAttribute('aria-label','Manufactures, Wild West and film viewpoints')
-exhibits.add(new Option('L  Manufactures & film',''))
+exhibits.setAttribute('aria-label','Exhibition interiors, Wild West and film viewpoints')
+exhibits.add(new Option('Interiors & film',''))
 exhibits.options[0].disabled=true
-for(const [id,label] of stops.slice(firstHall))if(hallStops.includes(id))exhibits.add(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
+for(const [title,rows] of [['Exhibition interiors',stops.slice(firstPublic)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
+ const section=document.createElement('optgroup')
+ section.label=title
+ for(const [id,label] of rows)section.append(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
+ exhibits.append(section)
+}
 const showGroup=document.createElement('optgroup')
 showGroup.label='Buffalo Bill’s Wild West'
-for(const [id,label] of stops.slice(firstShow))showGroup.append(new Option(label,id))
+for(const [id,label] of stops.slice(firstShow,firstPublic))showGroup.append(new Option(label,id))
 exhibits.append(showGroup)
 const films=document.createElement('optgroup')
 films.label='Film views'
@@ -704,7 +772,9 @@ function mode(f){
  $('#fly').textContent=f?'Walk · F':'Fly · F'
 }
 function visit(i){
+ if(tracking)shadowX=shadowZ=NaN
  if(comparing) closeStudy()
+ setShow(false)
  index=i
  exhibits.value=i>=firstHall?stops[i][0]:''
  tracking=false
@@ -736,16 +806,18 @@ reviewCam.textContent='V  Watch Wild West'
 reviewCam.title='Restart at frame zero and follow the riders'
 function watchReview(){
  seek(0)
- goToId('C8')
+ goToId('C9')
  play(true)
 }
 reviewCam.onclick=watchReview
 $('nav').append(midwayCam,reviewCam,exhibits)
 function overview(id){
+ if(tracking)shadowX=shadowZ=NaN
  const view=flightViews[-id-1]
  if(comparing)closeStudy()
  exhibits.value=view.id
- tracking=view.id==='C8'
+ setShow(view.id==='C9')
+ tracking=inShow||view.id==='C8'
  index=id
  mode(true)
  camera.position.copy(point(...view.eye))
@@ -787,7 +859,7 @@ function walkGrade(x,y,previous=0){
      !m.obstacles.some(b=>inside(x,y,b))))return 0
   return NaN
  }
- if(y>=270&&x>=-1005&&x<=-659){
+ if(y>=270&&y<=1020&&x>=-1005&&x<=-659){
   for(const [e,from,to,half] of hall.stairs){
    const t=(y-from)/(to-from)
    if(Math.abs(x-e)<=half&&t>=0&&t<=1&&Math.abs(t*hall.level-previous)<=maxRise)return t*hall.level
@@ -843,6 +915,7 @@ const canvas=renderer.domElement
 function releaseTracking(){
  if(!tracking||comparing)return
  tracking=false
+ shadowX=shadowZ=NaN
  reviewCam.classList.remove('active')
  $('#note').textContent='Free camera · Select Watch Wild West to follow the riders again.'
 }
@@ -861,8 +934,9 @@ if(!touchMode){
 const clock=new T.Clock()
 function draw(){
  const elapsed=clock.getDelta(),dt=Math.min(elapsed,.08)
- if($('#atlas').open){requestAnimationFrame(draw);return}
+ if(bill.open||$('#atlas').open){sound.update(0,null,false);requestAnimationFrame(draw);return}
  if(running&&!document.hidden&&!explorer?.menu.open)seconds+=elapsed
+ if(inShow)syncProgramme()
  const gesture=explorer?.input
  if(gesture&&(gesture.lookX||gesture.lookY))turn(gesture.lookX*dt*1.82,gesture.lookY*dt*1.42)
  const axis=(a,b)=>Number(keys.has('Key'+a))-Number(keys.has('Key'+b))
@@ -905,7 +979,7 @@ function draw(){
   fountains.update(t,lighting,showSpray)
   buildHorology.update(t)
   if((!tracking||comparing)&&graphics.reviewVisible(p))review.update(t)
-  graphics.render(scene,camera)
+  graphics.render(scene,camera,tracking&&!comparing)
   previousView=view
  }
  requestAnimationFrame(draw)
@@ -973,7 +1047,7 @@ $('#local').onchange=e=>{
 $('#study').onclick=()=>openArchive()
 function openArchive(id){
  if(comparing)return closeStudy()
- const records=index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===stops[index][0])?.records
+ const records=inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===stops[index][0])?.records
  listPlates(records)
  picker.value=id??records?.[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
@@ -1042,7 +1116,7 @@ $('#still').onclick=()=>{
  fountains.update(frame()/fps,lighting,showSpray)
  buildHorology.update(frame()/fps)
  review.update(frame()/fps,tracking&&!comparing?camera:null)
- graphics.render(scene,camera)
+ graphics.render(scene,camera,tracking&&!comparing)
  canvas.toBlob(blob=>{
   if(blob)download(name,blob)
   else if(explorer)explorer.message('Unable to encode this frame.')
@@ -1068,7 +1142,7 @@ $('#export').onclick=async()=>{
   const follow=tracking&&!comparing
   shot.userData={...shotState(),tracking:follow,aspect:camera.aspect,vfov:camera.fov,shiftY:comparing?match.shiftY??0:0,reference:comparing&&selected().id===match.photo?match.id:null}
   model.add(shot)
-  const data=await new GLTFExporter().parseAsync(model,{binary:true,animations:[review.clip(frame(),fps,follow?shot:null)]})
+  const data=await new GLTFExporter().parseAsync(model,{binary:true,animations:[review.clip(frame(),fps,shot,follow)]})
   download('Court-of-Honor.glb',data)
  }catch(e){if(explorer)explorer.message(e.message);else $('#note').textContent=e.message}
  finally{
@@ -1081,15 +1155,16 @@ if(touchMode){
  const entries=(from,to)=>stops.slice(from,to).map(([,label],i)=>[from+i,label])
  const groups=[
   ['Court of Honor',entries(0,11)],
+  ['Exhibition interiors',entries(firstPublic)],
   ['Manufactures and Liberal Arts',entries(firstHall,firstShow)],
   ['Jackson Park',entries(11,28)],
   ['Midway Plaisance',entries(28,firstHall)],
-  ['Buffalo Bill’s Wild West',entries(firstShow)],
+  ['Buffalo Bill’s Wild West',entries(firstShow,firstPublic)],
   ['Film views',flightViews.map(({label},i)=>[-i-1,label])]
  ]
  explorer=createTouchExplorer({
   canvas,groups,turn,watchReview,resetKeys:()=>keys.clear(),setQuality,toggleReflection,
-  state:()=>({index,atShow:index>=firstShow||['C7','C8'].includes(flightViews[-index-1]?.id),flying,lighting,quality,reflections:reflection.visible,running}),
+  state:()=>({index,atShow:(index>=firstShow&&index<firstPublic)||['C7','C8'].includes(flightViews[-index-1]?.id),flying,lighting,quality,reflections:reflection.visible,running}),
   go:i=>i<0?overview(i):visit(i)
  })
 }

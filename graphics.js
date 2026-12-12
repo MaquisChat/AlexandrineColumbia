@@ -1,6 +1,6 @@
 // Display-only quality levels. Movement, authored materials, source records
 // and the model exported for Blender are independent of the active preset.
-function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,touch}){
+function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,publicHalls,touch}){
  const initial=touch?'balanced':'high'
  const levels={
   low:      {ratio:.78,pixels:1100000,shadow:0,   lamps:2,margin:180},
@@ -14,6 +14,10 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,touc
  const riders={e:east,n:north,w:794,d:794,h:550,groups:['Wild_West_Review']}
  const rooms=[
   riders,
+  ...publicHalls.rooms.map(({x,y,angle,w,d,interior})=>{
+   const c=Math.abs(Math.cos(angle)),s=Math.abs(Math.sin(angle))
+   return {e:x,n:y,w:(w*c+d*s)/2,d:(w*s+d*c)/2,h:165,groups:[interior]}
+  }),
   {e:65,n:1138.5,w:393.5,d:843.5,h:237.6,
    groups:['Columbia_Avenue','Roof_Elevators','Meneely_Chime','Manufactures_Galleries','Manufactures_Stands']},
   {e:-832,n:645,w:172.5,d:350,h:169,
@@ -57,10 +61,19 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,touc
   return Math.max(Math.abs(e-room.e)-room.w,Math.abs(n-room.n)-room.d,h-room.h)<=level.margin
  }
  function reviewVisible(p){return visibleAt(riders,p.x/ft,-p.z/ft,p.y/ft)}
- function render(scene,camera){
+ function render(scene,camera,inArena=false){
   const p=camera.position,e=p.x/ft,n=-p.z/ft,h=p.y/ft
   const reflect=reflection.visible,hidden=[]
   try{
+   // The tracking lenses are enclosed by the grandstand and scene cloth.
+   // Skip the distant campus and its reflector during these shots only.
+   if(inArena){
+    reflection.visible=false
+    for(const g of model.children)if(g.visible&&!g.name.startsWith('Wild_West_')){
+     hidden.push(g)
+     g.visible=false
+    }
+   }
    if(Math.abs(e-65)<371&&Math.abs(n-1138.5)<740&&h<62)reflection.visible=false
    for(const room of rooms){
     const cull=!visibleAt(room,e,n,h)

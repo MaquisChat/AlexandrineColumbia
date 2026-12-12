@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 11,
+  "revision": 12,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -1555,6 +1555,286 @@ const FAIR = {
       "sha256": "26e1a6d6bed1d0039b6668d77a36e08131a6e1f0ded6356806598ea7e71a7ebb",
       "credit": "James Wilson Pierce · 1893 · p. 299",
       "record": "https://archive.org/details/photographichist00pier/page/299/mode/1up"
+    },
+    {
+      "id": "P2-018",
+      "title": "Agricultural Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/018_25.jpg",
+      "sha256": "1d6eece7937f1d8dc7c5c29c987979585a31f4312cd300806bb748d24930d37d",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_18",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-022",
+      "title": "Palace Of Mechanic Arts",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/022_25.jpg",
+      "sha256": "4532589acc8d97cba3f397593c6ef1a539c5d2df6734cab73518f04cf9e160f0",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_22",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-025",
+      "title": "Section Of Palace Of Mechanic Arts And Administration Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/025_25.jpg",
+      "sha256": "643fbf50e18cfa76f2ca906cecaa190510bfc27623ac78f97f79610fd25be9c4",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_25",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-034",
+      "title": "Mines Building · From The North",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/034_25.jpg",
+      "sha256": "4f740139e9614df7c85c83e2588fe9ae646da11cb9deeae8a7081eb3c4c3ecba",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_34",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-035",
+      "title": "Venetian Boat On The Lagoon At North Entrance Of Mines Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/035_25.jpg",
+      "sha256": "f94f7aec143654bf13c42aafe26407c854328dba18bd3b50c866064ce8cd76a6",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_35",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-040",
+      "title": "A German Gateway In Wrought Iron ·  Transportation Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/040_25.jpg",
+      "sha256": "f482ca8549ae9c497b6dcbfce2455ac454e12b0d612e2e9270a8d19993c1d632",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_40",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-046",
+      "title": "Brazil · Sweden · Cafe De La Marine · Fisheries Looking East From Woman'S Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/046_25.jpg",
+      "sha256": "87e71212cf89399d07f89a5c878dc13c7a9ced1a16b591db04eee4a590bb52ab",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_46",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-057",
+      "title": "Wooded Island Near Horticultural Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/057_25.jpg",
+      "sha256": "99dcf6db4cc579d673bf6e6bfb643418c85ef22759d07f775d8a5999902d7702",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_57",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-060",
+      "title": "Palace Of Fine Arts ·  Section Of South Front",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/060_25.jpg",
+      "sha256": "e77314126084f98d8d4eb4265fe1d37941b90ea53e156784c45150f9d3dfc951",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_60",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-061",
+      "title": "Interior Of Palace Of Fine Arts",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/061_25.jpg",
+      "sha256": "9ca8507776d47cac4b0232f71878babd2ca93b1e799d9f38b8604423a17f50fc",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_61",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-064",
+      "title": "New York State Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/064_25.jpg",
+      "sha256": "d6b033a84bfdd8eddff663ae6019caa294328f2cf896b031fbdda14693edb541",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_64",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-065",
+      "title": "Pennsylvania Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/065_25.jpg",
+      "sha256": "3ad79b8c0b6db93d10f8ee4d78940d6d5bb584db6fa9a3eec67b1c934cf91249",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_65",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-067",
+      "title": "United States Life Saving Station",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/067_25.jpg",
+      "sha256": "e53878c4b08a224aa1e439ec1ec7fe566f15ebad13e866ee2eee024587c1dd9e",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_67",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-071",
+      "title": "Great Britain, Victoria House",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/071_25.jpg",
+      "sha256": "e7143deda5c6c0f779045c7ee3ab11f575b34a96991c813ed09407d002c861de",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_71",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-072",
+      "title": "Buildings Of Spanish And German Governments",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/072_25.jpg",
+      "sha256": "b41d36ecc2c7552f2fad6d91a4472c021697a77957f223b023070af66a5d355a",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_72",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-074",
+      "title": "The Brazilian Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/074_25.jpg",
+      "sha256": "575f38ae0b95e7a5c045787e33ffd1c23cd85d5fe877f8b2e79e9fe824e3f5dd",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_74",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-075",
+      "title": "Government Buildings, Sweden, Hayti And New South Wales",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/075_25.jpg",
+      "sha256": "47daab9c8faf3d1e18814172e5de1ce2e13092b7ab12b0b163e32b34a0ec41ad",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_75",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-076",
+      "title": "Government Building, Venezuela",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/076_25.jpg",
+      "sha256": "34bd1d720c1edb103c62cb71e9db59eb722c155232543edb08986df497b23953",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_76",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-078",
+      "title": "Guatemala Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/078_25.jpg",
+      "sha256": "8e6aebcaa6f644e376ef9600c33424c7dd2bde22c7552d1c0709b34180ee0755",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_78",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "P2-079",
+      "title": "The Ceylon Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/079_25.jpg",
+      "sha256": "11678f360704f39b775c3097a5c36728dcf80b0005de175229e57ea24300b3db",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_79",
+      "credit": "Arnold & Higinbotham · Project Gutenberg"
+    },
+    {
+      "id": "D1-833",
+      "title": "Horticultural Building · ground floor",
+      "url": "https://archive.org/download/officialdirector00worl/page/833.jpg",
+      "sha256": "ae8ad3f5654878c80b45d3203e7c74071c7cbec1f0e3de16924bc5437b722a52",
+      "record": "https://archive.org/details/officialdirector00worl/page/833/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-834",
+      "title": "Horticultural Building · gallery",
+      "url": "https://archive.org/download/officialdirector00worl/page/834.jpg",
+      "sha256": "baa7477f7374118762573619b278b2bc7757753d59717f451d45592b3c9b19bd",
+      "record": "https://archive.org/details/officialdirector00worl/page/834/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-1016",
+      "title": "Fish and Fisheries · ground floor",
+      "url": "https://archive.org/download/officialdirector00worl/page/1016.jpg",
+      "sha256": "1855157b2be475a8381f1b43d2aa3b6e94fe30ebaed56ee09110e93ca6ea4419",
+      "record": "https://archive.org/details/officialdirector00worl/page/1016/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-1017",
+      "title": "Fish and Fisheries · gallery",
+      "url": "https://archive.org/download/officialdirector00worl/page/1017.jpg",
+      "sha256": "3e8aa52ae375818e1d13d73cbd9414946bb1c0296deebaae1ee2763a0f20d323",
+      "record": "https://archive.org/details/officialdirector00worl/page/1017/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-1018",
+      "title": "Fish and Fisheries · Angling Pavilion",
+      "url": "https://archive.org/download/officialdirector00worl/page/1018.jpg",
+      "sha256": "b8bbeca13e8048a563423c6c953e27883e04f530970ed6eb7b82090466e3e0a6",
+      "record": "https://archive.org/details/officialdirector00worl/page/1018/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-436",
+      "title": "Machinery Hall · exterior",
+      "url": "https://archive.org/download/officialdirector00worl/page/436.jpg",
+      "sha256": "17557f1341002e8b46ad39b4cb5bf49790a8d3fc1e66e3a48f5308277dd840bf",
+      "record": "https://archive.org/details/officialdirector00worl/page/436/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-492",
+      "title": "Agricultural Building · exterior",
+      "url": "https://archive.org/download/officialdirector00worl/page/492.jpg",
+      "sha256": "a7895b5ce13ca386f58ff5f0bee3251f254fcc8ec3f1adba366ffc23d0a080fb",
+      "record": "https://archive.org/details/officialdirector00worl/page/492/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-445",
+      "title": "Machinery Hall · installation plan",
+      "url": "https://archive.org/download/officialdirector00worl/page/445.jpg",
+      "sha256": "458c0295861f8e0a5dac085517847b9740116c3c6cbbbc1e10f6ae1eaa83057e",
+      "record": "https://archive.org/details/officialdirector00worl/page/445/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-500",
+      "title": "Agriculture · installation plan",
+      "url": "https://archive.org/download/officialdirector00worl/page/500.jpg",
+      "sha256": "669b051ec0448e35ad57fac3b47849e55b1a23ff04532e4ceb0ea8156b42ff14",
+      "record": "https://archive.org/details/officialdirector00worl/page/500/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "D1-501",
+      "title": "Agriculture · installation plan (continued)",
+      "url": "https://archive.org/download/officialdirector00worl/page/501.jpg",
+      "sha256": "55bd28ae389a739d89923a2389ab342bba921b155e89f730d7490f8fb897d757",
+      "record": "https://archive.org/details/officialdirector00worl/page/501/mode/1up",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893"
+    },
+    {
+      "id": "WW-LOC",
+      "title": "Wild West · programme with Little Bighorn ending",
+      "url": "https://archive.org/download/buffalobillswild00buff/page/n7.jpg",
+      "sha256": "3c92a8de23f367e4717b2296bf231d48517f9f81291386dd4261d21aa415b87a",
+      "record": "https://archive.org/details/buffalobillswild00buff/page/n7/mode/1up",
+      "credit": "Library of Congress · 1893"
+    },
+    {
+      "id": "WW-BLAKELEY",
+      "title": "Wild West · programme with cabin ending",
+      "url": "https://archive.org/download/buffalobillswild00buff_1/page/n9.jpg",
+      "sha256": "adf44c445f3020efab4b257014a298be0db181e323f2e4e4977c9446bc955765",
+      "record": "https://archive.org/details/buffalobillswild00buff_1/page/n9/mode/1up",
+      "credit": "Blakeley Print. · Allen County Public Library · 1893"
+    },
+    {
+      "id": "WW-MAY",
+      "title": "Thousands See the Wild West · two columns",
+      "url": "previews/tribune-may8.jpg",
+      "sha256": "125cdd0ea82d0575471fabece46cd4645ba3a67486d1c72dc7f24780df9c29ba",
+      "record": "https://archive.org/details/per_chicago-daily-tribune_the-chicago-daily-tribun_1893-05-08_52_128/page/n1/mode/1up",
+      "credit": "Chicago Daily Tribune · May 8, 1893 · p. 2"
+    },
+    {
+      "id": "WW-COACH",
+      "title": "Deadwood coach · programme p. 23",
+      "url": "https://archive.org/download/GR_784/page/n24.jpg",
+      "sha256": "99eae28d5a3510dddbddc7b41b431d289ce27e01f76bbb2ba498b0f3c53f20ac",
+      "record": "https://archive.org/details/GR_784/page/n24/mode/1up",
+      "credit": "Newberry Library · Graff 784 · 1893"
+    },
+    {
+      "id": "WW-TEAM",
+      "title": "Deadwood coach · programme p. 24",
+      "url": "https://archive.org/download/GR_784/page/n25.jpg",
+      "sha256": "5fc5fd37938ed4d9b419890e10a38beef0ecb142971779b39995a70e5d154995",
+      "record": "https://archive.org/details/GR_784/page/n25/mode/1up",
+      "credit": "Newberry Library · Graff 784 · 1893"
     }
   ],
   "match": {

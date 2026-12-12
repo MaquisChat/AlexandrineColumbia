@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 11. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 12. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,13 +8,13 @@ Revision 11. The scene is a spatial hypothesis. No stop has been cleared for his
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1 and 99 catalog images including M1 and two installation plans. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of the D1 transcript and every image in [the Archive catalog](world.js), including M1 and the installation plans. The [Study 12 source map](#study-12--public-halls-and-smaller-pavilions) links the thirteen new interior stops to the records. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
 ```
 
-In the rotated crop (1442 × 1358 approx), Administration is near (559,687), the fountain (681,686), Republic (1067,677) and Peristyle (1159,676). Agriculture spans about 253 pixels for 800 ft, or 3.16 ft/px. Approximate local feet by subtracting 898 from pixel x and multiplying by 3.16. North is roughly (681 − pixel y) × 3.16. Straighten the centerline, round placements and prioritize named dimensions over drawn widths. These are court-local axes, **not geographic bearings**. The guide map is distorted. Study 08 traces a simplified shoreline and keeps a provisional connection to the earlier Court. Recover true azimuth before simulating sunlight.
+In the rotated crop (1442 × 1358 approx), Administration is near (559,687), the fountain (681,686), Republic (1067,677) and Peristyle (1159,676). Agriculture spans about 253 pixels for 800 ft, or 3.16 ft/px. Approximate local feet by subtracting 898 from pixel x and multiplying by 3.16. North is roughly (681 − pixel y) × 3.16. Straighten the centerline, round placements and prioritize named dimensions over drawn widths. These are court-local axes, distinct from geographic bearings. The guide map is distorted. Study 08 traces a simplified shoreline and keeps a provisional connection to the earlier Court. Recover true azimuth before simulating sunlight.
 
 ## Landmark readings
 
@@ -27,11 +27,12 @@ All dimensions in feet. E and N denote local center positions relative to nomina
 | Columbian_Fountain | D1 21134–21166, M1 E −680. D1 spells it McMonnies. Search also MacMonnies and Columbian Fountain | Ship and figures are markers. Electric fountains described as 50 across at 21136 and apparatus basins as 60 at 21164. Use 60 outer diameter provisionally. |
 | Republic | D1 21755–21760 gives 65 for figure alone. M1 E +530 | Add provisional 34 pedestal, total 99. Verify against sculptor records before using as scale control. |
 | Peristyle | D1 21576–21586, pp. 201–202, 600 × 60 × 60 with 48 columns. M1 E +800 | Portal and rooftop group reach an assumed 86. Column arrangement needs photographs. |
-| Casino and Music_Hall | D1 21008–21010 says both 140 × 260. Specific Music Hall entry 21342–21344 gives 140 × 246 and about 65 high | Adopt 246 north, 260 south. Use 65 for both pending plans. |
+| Casino and Music_Hall | D1 21008–21010 says both 140 × 260. Specific Music Hall entry 21342–21344 gives 140 × 246 and about 65 high | Study 12 uses 246 north and 260 south. Music Hall has a documented auditorium. The Casino furnishings are conjectural. |
 | Manufactures | M1 width 787 clarifies corrupted D1 OCR. D1 23045–23050, p. 224, length 1687, wall 66, pavilions 97 and 122, central roof 237.6, span 382 | Vault profile, setbacks and bays approximate |
-| Machinery | D1 60510–60556, split OCR columns, 850 × 500 and three spans about 125 each | M1 label differs. Verify scan and annex boundary. Roof heights provisional. |
+| Machinery | D1 60504–60580 and D1-445, 850 × 500 with three spans of about 125 each | D1 governs the main hall where M1 differs. Roof heights and annex limits remain provisional. See S52. |
 | Electricity | D1 99934–99945, 345 × 700, flat roof 62, nave 115 wide and 114 high | Adopt D1 over M1. Study 07 replaces the earlier rectangular roof proxy with pitched, glazed arms, a south arch and corner towers. See the plans and exhibit evidence below. |
-| Mines and Agriculture | M1 footprint labels 350 × 700 and 800 × 500 respectively | Heights, domes and portals are placeholders |
+| Mines | D1 104652–104738, M1, P2-034 and P2-035, 350 × 700 | The photographs show the north entrance. Study 12 adapts its design for the south approach at S53. |
+| Agriculture | D1 66860–66940, M1 and D1-500, 800 × 500 with a 100 ft rotunda inside the north entrance | Study 12 places the rotunda from the floor plan. Roof profiles and sculpture remain estimates. See S51. |
 
 ## Tour research queue
 
@@ -60,7 +61,7 @@ No archival images are embedded in the model. Confirm item-specific rights and c
 
 ## Study 02 · photographic registration
 
-The Archive picker indexes P1 and six P2 plates (001, 015, 017, 023, 024, 115). The original record link, image URL, credit and SHA-256 are retained in [world.js](world.js). P2 IDs correspond to the plate numbers, using the small scans. Plate 017 is a reverse view and 115 is an elevated view from Administration. Plate 017 is now fitted below. Study 04 adds a tentative fit for the larger Plate 115 scan. Do not treat these photographs as simultaneous or infer a precise capture date from publication.
+In Study 02 the Archive picker indexed P1 and six P2 plates (001, 015, 017, 023, 024, 115). The original record link, image URL, credit and SHA-256 are retained in [world.js](world.js). P2 IDs correspond to the plate numbers, using the small scans. Plate 017 is a reverse view and 115 is an elevated view from Administration. Plate 017 is now fitted below. Study 04 adds a tentative fit for the larger Plate 115 scan. Do not treat these photographs as simultaneous or infer a precise capture date from publication.
 
 **COH-P1** looks northeast across the basin toward Manufactures from near the south side. This replaces the earlier S4 research suggestion for P1. The photograph does not show the return toward Administration. The 700 × 560 scan includes its border. Use the identical crop for comparisons. The camera is an estimate in blockout coordinates only.
 
@@ -234,11 +235,11 @@ The three types of source should remain separate in any tour. The map locates a 
 |---|---|---|
 | S11–S13 | Terminal, Transportation and Horticulture · P2-036, 039, 041, 043 | Train sheds, station clocks, roof profiles, Golden Door colors |
 | S14–S17 | Wooded Island, Hō-ō-den, Fisheries and Government · M1, P2-043, 053, 054, 055 | Verify the bridge endpoints, exhibits, waterways and garden paths |
-| S18–S22 | Woman’s Building, Illinois, Fine Arts, state and foreign courts · P2-045, 047, 059, 063, M1 | House designs are shared proxies. Illinois wings are compressed. Verify the exact north and south terraces |
+| S18–S22 | Woman’s Building, Illinois, Fine Arts, state and foreign courts · P2-045, 047, 059, 063, M1 | Study 12 refines selected houses. Illinois wings remain compressed. Verify the exact north and south terraces |
 | S23–S27 | Lakefront, Great Pier, La Rabida, livestock and Forestry · P2-083, 084, D1, M1 | M1 labels the pier 2,500 ft long. D1's 2,300 ft controls this version. Confirm the shoreline and landing limits |
 | S28–S34 | Eastern approach through the Midway to its west gate · M1, D1, W1, P2-091, 093–101, 103, 105, 106, 108, 111 | Review lot identification, concession dates, facades and crowds before close shots or narration |
 
-D1 lines 15276–78 describe the rose garden. Lines 21914–15 and 126597–606 inform the island planting. Tree species, rose beds, colors, street furniture, viaduct profiles, gates and landscape beyond the fence are scenic estimates. State and international buildings, stock pens, industrial structures and minor attractions are representative massing. Several small exhibits, utilities, waterways, bridges and service structures remain unmodeled. Chicago beyond the exposition is left as terrain. The axes, lights and camera views are production aids. Additional photographic alignment and a dated inventory are needed for a historical tour.
+D1 lines 15276–78 describe the rose garden. Lines 21914–15 and 126597–606 inform the island planting. Tree species, rose beds, colors, street furniture, viaduct profiles, gates and landscape beyond the fence are scenic estimates. Study 08 used representative forms for the state and international buildings, stock pens, industrial structures and minor attractions. Study 12 adds individual facades and rooflines at selected sites. Several small exhibits, utilities, waterways, bridges and service structures remain unmodeled. Chicago beyond the exposition is left as terrain. The axes, lights and camera views are production aids. Additional photographic alignment and a dated inventory are needed for a historical tour.
 
 ## Study 09 · Manufactures and Liberal Arts
 
@@ -315,7 +316,7 @@ The model uses 48 ft truss centers with 16 ft setbacks at the ends. The central 
 
 ## Study 10 · Exhibition details and photographic checks
 
-This revision adds 22 records to the viewer. All 92 image records retain a credit, landing page, direct URL and SHA-256 in `world.js`. Run `python fetch_sources.py` to obtain the scans under `references/` and verify them plus the directory transcript. The archive groups the records associated with the selected stop first. A full scan and its reduced copy are **one exposure**. They cannot corroborate one another. For redistribution, review each institution's terms separately. The scene contains original geometry, procedural lettering and designed ornament.
+Study 10 added 22 records to the viewer. Its 92 image records retain a credit, landing page, direct URL and SHA-256 in `world.js`. Run `python fetch_sources.py` to obtain the scans under `references/` and verify them plus the directory transcript. The archive groups the records associated with the selected stop first. A full scan and its reduced copy are **one exposure**. They cannot corroborate one another. For redistribution, review each institution's terms separately. The scene contains original geometry, procedural lettering and designed ornament.
 
 ### Columbia Avenue and the Otis elevators
 
@@ -430,14 +431,14 @@ The model’s local origin is 520 ft west and 1,858 ft south of the Midway entra
 | View | Evidence and interpretation |
 |---|---|
 | S47 · 63rd Street | WW-GATE, the [Chicago Inter Ocean advertisement, May 21, p. 22](https://worldsfairchicago1893.com/wp-content/uploads/2020/02/18930521-Chicago-Inter-Ocean-p22-Buffalo-Bill-advert.jpg), gives this entrance, admission of 50 cents, 25 cents under ten and performances at 3 and 8:30 p.m. The [April 30 Tribune ad, p. 39](https://archive.org/details/per_chicago-daily-tribune_1893-04-30_52_120/page/n38/mode/1up) gives the same prices and an 8 p.m. evening show. Signs use the May advertisement. WW-COVER informed the decorative lettering. The facade, lamps, ticket windows and tunnel are invented. |
-| S48 · Grand Review | WW-PROGRAM, [Newberry Library, Graff 784, Chicago title page](https://archive.org/details/GR_784/page/n2/mode/1up) and [programme, scan n3](https://archive.org/details/GR_784/page/n3/mode/1up), lists a Cowboy Band overture followed by the Grand Review. The [May 8 Tribune report via Chicagology](https://chicagology.com/columbiaexpo/fair025/) also describes the review. The model stages a short mounted interpretation of number 1. Music, later acts and specific historical individuals are outside this scene. |
+| S48 · Grand Review | WW-PROGRAM, [Newberry Library, Graff 784, Chicago title page](https://archive.org/details/GR_784/page/n2/mode/1up) and [programme, scan n3](https://archive.org/details/GR_784/page/n3/mode/1up), lists a Cowboy Band overture followed by the Grand Review. The [May 8 Tribune report via Chicagology](https://chicagology.com/columbiaexpo/fair025/) also describes the review. The model stages a short mounted interpretation of number 1. C9 adds music and further selections. No individual likenesses are modeled. |
 | S49 · West grandstand | WW-STAND, a [photograph reproduced by Chicagology](https://chicagology.com/wp-content/themes/revolution-20/goldenage/wildwestshow1893.jpg), shows performers in front of timber posts, shaded tiers, high openings and curved chair backs. Chicago 1893 is the supplied caption. The photographic accession remains unverified. The model’s 19 bench rows, boxes, 46.2 ft ridge, bunting and 2,342 spectator cutouts are illustrative. The opening report’s estimate of 10,000 in the stands and the May ad’s claim of 18,000 seats are different measures. |
 | S50 · Camp | WW-MAP marks camp and tents. WW-PROGRAM number 5 describes an emigrant wagon train. The arrangement of 45 canvas shelters, seven wagons, 15 stationary horses, pickets and stores is speculative. |
 | C7 and C8 · Film | The grounds overview and moving camera are new compositions. The four groups of six horses, formation, costumes, markings, gait, pace and path are staging choices. No archival camera fit is claimed. |
 
 ### Source images and provenance
 
-The seven records WW-GUIDE, WW-MAP, WW-OPEN, WW-GATE, WW-COVER, WW-PROGRAM and WW-STAND have links and SHA-256 digests in [world.js](world.js). The [illustrated cover](https://chicagology.com/wp-content/themes/revolution-20/goldenage/wildwestshow.jpg), locator and group portrait share the [Chicagology record](https://chicagology.com/columbiaexpo/fair025/). The following supplemental checksums preserve the full scans and independent cross-checks. Image labels are research identifiers. Only the WW-OPEN detail ships in the repository.
+The seven records WW-GUIDE, WW-MAP, WW-OPEN, WW-GATE, WW-COVER, WW-PROGRAM and WW-STAND have links and SHA-256 digests in [world.js](world.js). The [illustrated cover](https://chicagology.com/wp-content/themes/revolution-20/goldenage/wildwestshow.jpg), locator and group portrait share the [Chicagology record](https://chicagology.com/columbiaexpo/fair025/). The following supplemental checksums preserve the full scans and independent cross-checks. Image labels are research identifiers. The WW-OPEN and WW-MAY details ship in the repository.
 
 | Record | Original image | SHA-256 |
 |---|---|---|
@@ -455,3 +456,128 @@ The seven records WW-GUIDE, WW-MAP, WW-OPEN, WW-GATE, WW-COVER, WW-PROGRAM and W
 | Museum itinerary | [codytour.pdf](https://buffalobill.org/wp-content/uploads/2026/02/Did-He-Visit-Your-Town-2025_9_18-2.pdf) | `8d7a0bcf965b660c048c9b713c1e4f3d9dd4d74ad7aa0d6977ffc195447ec95d` |
 
 The museum’s itinerary lists the Chicago engagement from April 3. Use April 26 for the first public show, on the evidence of the two contemporaneous newspaper accounts. Retain both dates for follow-up.
+
+## Study 12 · Public halls and smaller pavilions
+
+### Source map for the thirteen new interiors
+
+Use the stop ID in [hallPlan.js](hallPlan.js) to find each modeled entrance, walk and camera. Directions here follow the building’s own axes before site rotation. M1 gives the neighborhood. D1 line numbers refer to the transcript above. Numbered D1 images show printed pages, and P2 numbers identify photographic plates. The photographs mostly show exteriors. [P2-040](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_40) and [P2-061](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_61) are particularly useful for checking interior details.
+
+| Stop and modeled entrance | D1 lines for the space | Plans, drawings and photographs |
+|---|---|---|
+| S51 · Agriculture · north | 66860–66940, 67205–67224 | [D1-500](https://archive.org/details/officialdirector00worl/page/500/mode/1up), [D1-501](https://archive.org/details/officialdirector00worl/page/501/mode/1up), [D1-492](https://archive.org/details/officialdirector00worl/page/492/mode/1up), [P2-018](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_18), [P2-024](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_24) |
+| S52 · Machinery · north | 60504–60605 | [D1-445](https://archive.org/details/officialdirector00worl/page/445/mode/1up), [D1-436](https://archive.org/details/officialdirector00worl/page/436/mode/1up), [P2-022](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_22), [P2-025](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_25) |
+| S53 · Mines and Mining · south | 104652–104738, 104748–104786 | [P2-034](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_34), [P2-035](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_35) |
+| S54 · Music Hall · south | 21342–21354, 21384–21419 | [P2-012](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_12), [P2-013](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_13) |
+| S55 · Casino · north | 21007–21011, 21416–21419 | [P2-013](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_13), [P2-012](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_12), [P2-016](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_16) |
+| S56 · Transportation · east | 120979–121034 | [P2-040](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_40), [P2-041](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_41), [P2-039](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_39) |
+| S57 · Terminal Station · east | 21824–21842 | [P2-036](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_36) |
+| S58 · Woman’s Building · east | 19400–19431, 19620–19634 | [P2-045](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_45), [P2-046](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_46) |
+| S59 · Horticulture · east | 126479–126598 | [D1-833](https://archive.org/details/officialdirector00worl/page/833/mode/1up), [D1-834](https://archive.org/details/officialdirector00worl/page/834/mode/1up), [P2-043](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_43), [P2-057](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_57) |
+| S60 · Fish and Fisheries · south | 169549–169627 | [D1-1016](https://archive.org/details/officialdirector00worl/page/1016/mode/1up), [D1-1017](https://archive.org/details/officialdirector00worl/page/1017/mode/1up), [D1-1018](https://archive.org/details/officialdirector00worl/page/1018/mode/1up), [P2-053](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_53), [P2-046](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_46) |
+| S61 · Palace of Fine Arts · south | 135934–136030 | [P2-061](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_61), [P2-060](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_60), [P2-059](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_59) |
+| S62 · Illinois · south | 10853–10883, 10934–11011 | [P2-047](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_47) |
+| S63 · U.S. Government · south | 16092–16111, 16341–16381 | [P2-054](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_54) |
+
+The new walks stay at ground level along selected aisles. The model levels some thresholds, clears exhibits from crossings and leaves upper galleries, stairs and secondary doors as scenery. The plans record assigned space. Check the final installations and dates against further photographs before describing a particular visitor’s experience. Sign designs, colors, light levels, furnishings, ornamental details and most exact object positions are interpretations.
+
+### Court of Honor and the Peristyle
+
+**S51 · Agriculture.** D1 p. 495 gives a 65 ft cornice, a central pavilion 144 ft square, a 64 ft opening and Corinthian columns 50 ft high and 5 ft across. [D1-500](https://archive.org/details/officialdirector00worl/page/500/mode/1up) puts the 100 ft rotunda about 190 ft north of the building center, beneath the glass dome rising to 130 ft. When the exhibit labels are upright, north points down on both Agriculture plans and on the Machinery plan. [P2-018](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_18) and [D1-492](https://archive.org/details/officialdirector00worl/page/492/mode/1up) guide the pediments, arcades, high windows and globe groups above the corner domes rising to 96 ft. Lines 21717–21725 list sculpture for both halls.
+
+The Directory specifies eight-inch platforms and three-foot counters and permits pyramids and cones (67004–67009). The two plans guide the broad country and state groupings. The sheaves, cereal pyramids, casks and brewing vessels draw on lines 67880–67919, 70386–70423, 14062–14074 and 14264–14270.
+
+**S52 · Machinery.** D1 pp. 441–442 describe arched iron trusses roughly 50 ft apart, broad raised roof monitors and three domed bays each covering a 125 ft square. The 50 ft deep outer section opens to galleries on the north and east. Each nave had a traveling crane. The central avenue measured 25 ft wide. See lines 60636–60637 for the shaft height and 60691–60692 for railings. The two principal entrances faced north and east. The east portal is scenic here. The paired towers, corner domes, lower arches, upper loggia and “Palace of Mechanic Arts” frieze draw on the exterior views.
+
+Lines 14257–14262 describe the German iron gateway with 50 ft obelisks. For belts, engines, pumps and printing presses see 61415–61422 (Alexander and Allis), 61618–61629 (Crane), 61905–61912 (Myers and National Meter), 63226–63229 (Babcock) and 63302–63305 (Goss). The individual machines and their positions are illustrative.
+
+**S53 · Mines and Mining.** D1 pp. 689–690 give a 25 ft wide, 56 ft high arch, corner domes, a 60 ft gallery 25 ft above the floor, clerestories, ten cantilever trusses and 1½ acres of skylight. [P2-034](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_34) guides the seven bays and roofline. [P2-035](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_35) shows the recessed loggia, columns and MINING lettering. The long elevations are inferred. Bullion Boulevard divided international exhibits to the west from American states to the east. The Directory places precious minerals mainly south and building stones north. The New York geological obelisk, Montana silver figure, Colorado nuggets, North Carolina gems and machines below the gallery represent those exhibits. The walk omits the tunnel and oil exhibits.
+
+**S54 · Music Hall.** D1 pp. 200–201 describe a 126 ft audience chamber. A 66 ft wide, 54 ft high arch frames the 50 ft deep eastern hemicycle with a quarter-spherical ceiling, orchestral platform and rising chorus steps. The main western entrance led through three arches to a 60 × 80 ft vestibule. The model keeps those doors closed and gives visitors an approach from the basin through a secondary south opening. The account also describes rising seats, a surrounding passage, curved balcony, skylight, paintings, electric lighting, composers’ names and 12 ft statues. Line 49209 mentions the organ. The modeled seats suggest the layout without reproducing capacity. The composer choices, organ design and decoration are conjectural.
+
+**S55 · Casino.** D1 p. 197 describes the restaurants and Bureau of Public Comfort rest room. The Music Hall description links the Roman Corinthian treatment of both buildings to the Peristyle. The views establish their relationship across the lake approach. The dining tables, counters, gallery, lights, lounges and signs are speculative.
+
+### Western halls and railway station
+
+**S56 · Transportation.** D1 p. 783 describes the 960 × 250 ft main hall, gilded Golden Door, high arcaded nave, 165 ft cupola and facing locomotives. The northern 200 ft held vehicles behind brass railings with etched signs. The model samples these displays with fourteen engines and six carriages. The annex remains a separate block. [P2-040](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_40) documents a wrought-iron German gateway. Its position near the rear wall and the simplified tracery are conjectural.
+
+**S57 · Terminal Station.** [P2-036](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_36) guides the three recessed portals, parapets and gables. D1 describes the 200 ft vestibule section, 25 ft gallery, two broad stairs, waiting rooms, lunch and checking facilities. Twenty-four 5 ft clocks showed world times in the frieze, and two 10 ft clock globes outside gave local time. The model assumes an overall 600 × 120 ft envelope. Stair and counter locations, wing layouts and clock readings are estimates. The walk ends inside the passenger hall.
+
+**S58 · Woman’s Building.** Sophia Hayden’s 400 × 200 ft design had a triple entrance, upper loggia, corner colonnades and a first floor about ten feet above grade. The model levels the approach and omits the entrance stair. D1 p. 179 describes the 40 ft wide lobby leading to a 70 × 65 ft skylit court with two open arcade tiers. The porcelain, embroidered hangings and tapestries illustrate the applied arts listed at 19652–19667, 173242–173279 and 173686–173723. The assembly and committee rooms are omitted.
+
+### Conservatory and aquarium
+
+**S59 · Horticulture.** D1 pp. 829–830 describe four 270 ft connecting wings, two 117 × 250 ft end pavilions and an open center beneath a glass dome 187 ft across and 114 ft high inside. The plans show the east entry, gallery, irregular planting islands and two open courts. The model puts citrus north, aquatics south, fruit tables west and tropical plants east. Lines 126551–126562 describe the mountain, falls, palms and crystalline cave. The modeled cave spans the west walk for access. Its profile and exact plantings are estimates. [P2-043](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_43) guides the radial frame, lantern, rooflets, scalloped frieze and vestibule.
+
+**S60 · Fish and Fisheries.** D1 pp. 1012–1014 locate angling in the west pavilion and aquaria in the east. The arcade, tiled roof and marine ornament follow the description. [P2-053](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_53) guides the paired turrets, arched windows and clerestories. The three plans show ground and gallery layouts and radial angling displays. The Directory gives a 30 ft gallery, a 60 ft aquarium rotunda, a 26 ft planted rock pool and ten large aquaria separated from smaller tanks by a roughly 15 ft aisle. The model sets tank faces about 33 ft from the pool center to clear the curved walk. The smaller tank count, species and boat placements are estimates. The fish and waterfalls are static.
+
+### Art, state and federal exhibits
+
+Positions below are local feet east and north of the hall center. All three walks use a level path through the middle of the south steps.
+
+**S61 · Palace of Fine Arts.** D1 pp. 875–876 describe a 500 × 320 ft main building of light gray staff over brick with iron framing and overhead glass. The 100 ft wide, 70 ft high nave and transept have a 60 ft clear center and 20 ft side galleries 24 ft above grade. The 60 ft dome rises to 125 ft beneath Winged Victory. [P2-059](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_59) and [P2-060](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_60) guide the south colonnade, Ionic capitals and carved frieze. [P2-061](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_61) shows iron railings, suspended lights, groups of framed drawings, models and plinths. The model uses medallions for the frieze and moves sculpture to the sides to clear both aisles. The figures, framed studies, landscapes and architectural models are original illustrations. The walk omits perimeter rooms and annexes.
+
+**S62 · Illinois.** D1 describes a 450 × 160 ft main block, 47 ft sides, 72 ft high south wing, 54 ft ends and a 72 ft diameter dome rising to 235 ft. Light entered through windows starting at 14 ft, ridge skylights and flat aisle roofs. The model compresses the wings, including Memorial Hall to the north. Lines 10878–10880 announce five model classrooms. Lines 10934–10947 describe an equipped room with books, charts and plans. The model includes one. Lines 10955–10984 and 10993–11003 describe grain standards, west wing geological cases, a northwest pavilion of thatched corn stalks and four fish tanks. The 17 × 9 ft plaster map originally stood at the center (11005–11011), at two miles per horizontal inch and 500 ft per vertical inch. The model uses an approximate outline at (+19, +21) with no reconstructed elevations.
+
+**S63 · U.S. Government.** The historical front faced **west**. The model repeats the arch and winged ornaments from [P2-054](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_54) on a south entrance for the walk. The 350 × 420 ft hall had a 120 ft octagonal dome rising to 150 ft. D1 places postal and agricultural exhibits to the south and the Fish Commission, Smithsonian and Interior to the north. Lines 16246–16266 and 16997–17013 support the mineral cases, fisheries and California sequoia section in the rotunda. The model offsets the trunk to (+25, +27).
+
+The Chicago post office branch had paneled oak, bronze grilles, beveled glass and sorting cases. Immediately north, visitors could watch clerks through the glazed east side of the 70 ft railway mail car *Benjamin Harrison*. The static reconstruction places the counter at (−31, −134) and car at (−23, −82) with open window bays. The livery, furnishings and precise positions are estimates.
+
+### Smaller pavilions, Wooded Island and the south grounds
+
+**Reading the model.** M1 gives approximate locations. The model compresses some plans to preserve existing paths and clearances. For example, D1 lines 12059–12078 give New York as 160 × 105 ft with a 57 ft cornice. The model fits it into a 79 × 64 ft lot with a 41 ft cornice. California’s 144 × 435 ft description (10335–10357) is represented within 144 × 351 ft. D1 measurements below are historical reference values. The model combines selected heights and silhouettes with interpretive widths, facades, secondary elevations and colors. These smaller buildings have no interior walks.
+
+**States.** Compare [P2-063](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_63) for the avenue, [P2-064](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_64) for New York’s striped awnings, planted roof terrace and two belvederes, and [P2-065](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_65) for Pennsylvania’s brick Independence Hall front, clock stage and bell tower (D1 12257–12279). The clock face is static. D1 also supports California’s mission towers, Colorado’s twin 98 ft towers (10377–10388), Florida’s four bastions (10634–10645), Idaho’s projecting balconies (10707–10723), Indiana’s pair of approximately 150 ft spires (11291–11307), Maine’s octagonal mass and 86 ft lantern (11501–11506), Ohio’s eight columns (12189–12196) and Virginia’s Mount Vernon portico and cupola (12517–12539). Other state houses share simplified residential forms.
+
+**Foreign buildings.** [P2-046](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_46) gives the lagoon skyline. Compare [P2-071](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_71) for the projecting timber gables of Victoria House (D1 14474–14482), [P2-072](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_72) for Germany’s steep tiled roofs and 105 ft tower and Spain’s parapet (14185–14200 and 15623–15631), and [P2-074](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_74) for Brazil’s cross plan, dome and four campaniles (13304–13312). [P2-075](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_75) informs Sweden’s polygonal hall and spire, Haiti’s gilded dome and the Doric portico of New South Wales (15889–15898, 14773–14780, 15317–15333). [P2-076](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_76) and D1 16043–16047 guide Venezuela’s 36 ft center and 21 ft wings. [P2-078](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_78) and D1 14741–14750 show Guatemala’s four domed corner towers. [P2-079](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_79) and D1 13542–13559, 13618–13627 inform Ceylon’s stepped roofs. These are fair-era labels. The pavilion designs reflect the organizers’ and exhibitors’ choices.
+
+**Island and public services.** [P2-054](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_54), [P2-055](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_55) and D1 15016–15036 guide Hō-ō-den’s three linked timber buildings, screens and copper roofs. The wing details share a common design here. D1 distinguishes three historical styles. [P2-067](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_67) and D1 17091–17105 support the Life Saving Station’s west boat doors, watch tower and roof deck. The separate lighthouse in the view is omitted. D1 20937–20947 describes the Children’s Building’s twin north entries, blue frieze and shaded rooftop garden. D1 21106–21122 describes Festival (Choral) Hall as a rounded auditorium with four Doric porticoes, including 6½ ft columns at the principal entrance.
+
+**Southern sites.** Compare [P2-084](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_84) for La Rabida’s masonry, small openings and bell tower. D1 183086–183143 describes Forestry’s triple tree trunks, identification tablets and eastern pine vestibule. The tablets are blank pending a verified list of positions. D1 66969–66977 guides the Dairy balcony. D1 184885–184895 gives the Live Stock Pavilion’s 300 × 440 ft dimensions, Romanesque exterior and crowning balustrade. Its oval geometry and seat rows are illustrative. Shared workshop glazing, barn partitions and roof vents are inferred.
+
+### Exterior finishes
+
+Compare the light cast ornament against the darker continuous windows in P2-018 and P2-034, the roof and entrance in D1-436 and P2-022, and the masonry, awnings and rooflines on the state and foreign avenues in P2-063–065 and P2-071–079. The photos constrain tonal contrast and construction patterns. These monochrome images do not establish exact paint colors. The procedural tiles in [exteriorFinishes.js](exteriorFinishes.js) interpret staff panel joints, dressed stone, sheet-metal seams, copper oxidation, woven cloth and glazing. The pane divisions, panel spacing, reflections, weathering and color choices are estimates. Several different buildings share a material. Consult each hall's record before assigning an object or finish to a particular maker.
+
+## Study 12 · The Chicago programme
+
+The show at C9 is a 147-second selection. It combines three surviving printed orders with two Chicago newspaper accounts. The papers describe specific performances. The programmes advertise an order, and a shared printing does not count as independent eyewitness confirmation. No source gives the shot lengths, camera positions, complete choreography or a sound recording.
+
+| Record | Original | Reading for the tour |
+|---|---|---|
+| WW-PROGRAM | [Newberry Library, Graff 784, n3](https://archive.org/details/GR_784/page/n3/mode/1up) | Cowboy Band overture under William Sweeny and 19 numbered items. Number 18 is the cabin scene. |
+| WW-BLAKELEY | [Allen County Public Library, Blakeley printing, n9](https://archive.org/details/buffalobillswild00buff_1/page/n9/mode/1up) | A second copy with the cabin scene. |
+| WW-LOC | [Library of Congress, n7](https://archive.org/details/buffalobillswild00buff/page/n7/mode/1up) | The Little Bighorn scene occupies number 18. These copies alone cannot date the change or establish which ending played on May 7. |
+| WW-OPEN | [Chicago Daily Tribune, April 27, p. 2](https://archive.org/details/per_chicago-daily-tribune_1893-04-27_52_117/page/n1/mode/1up) · [detail](previews/tribune-opening.jpg) | The April 26 performance, covered stands and eastern mountain scenery. |
+| WW-MAY | [“Thousands See the Wild West,” Chicago Daily Tribune, May 8, p. 2](https://archive.org/details/per_chicago-daily-tribune_the-chicago-daily-tribun_1893-05-08_52_128/page/n1/mode/1up) · [both columns](previews/tribune-may8.jpg) | Sunday matinee on May 7. The reporter describes the race, canvas scenery, pony post, wagon train, Syrian group, Cossacks, mail coach and salute to the Duke of Veragua. |
+
+The [full May 8 scan](https://archive.org/download/per_chicago-daily-tribune_the-chicago-daily-tribun_1893-05-08_52_128/page/n1.jpg) has SHA-256 `4e0cdbd6c551c0c9e21ed4fee8091d49b5f2a02a9da9e158e488e103d53a6e23`. The small reading copy places the two parts of the article side by side. On a quarter-size decode the crop rectangles, in pixels from top left, are (1608,3606)–(2062,4495) and (2059,268)–(2516,1212). The page links, file URLs and reading-copy digests are in [world.js](world.js). Run `python fetch_sources.py` to cache and verify 134 image records plus the directory transcription.
+
+### Running order and interpretation
+
+| Number | Programme and report | What appears in the viewer |
+|---|---|---|
+| Overture | The three printings name the Cowboy Band and “Star Spangled Banner”. | New, abbreviated instrumental arrangement in B flat. The approaching riders are a visual introduction. Select **Sound** to hear it. |
+| 1 | Grand Review. The May reporter places it before three o’clock. | Four companies of six in paired files. Number of riders and uniforms are illustrative. |
+| 2 | Annie Oakley | Programme entry only. |
+| 3 | The print lists five entries. The reporter names a cowboy, a Cossack, a Mexican and a Choctaw racer. | Four race in a straight pass. The rider in buckskin finishes first, following the report. A fifth participant could have gone unmentioned. |
+| 4 | Pony Express. The May report mentions a rider delivering mail. | One courier rides past two slower riders. The reporter describes a different rider disappearing through the canvas mountain. The scene doors here stay closed. |
+| 5 | Prairie emigrant train. The report describes a train of prairie schooners. | Three covered wagons with paired horses and mounted escorts. Only the crossing is staged. |
+| 6 | Syrian and Arabian horsemanship. The May report mentions Syrian performers. | Two circling files. The patterns are invented and make no claim to specific cultural practices. |
+| 7 | Cossacks. The reporter describes “a dozen Cossacks mounted on yellow ponies” and calls the riders “red-gowned”. | Twelve mounted performers in red. The account mentions singing. The reconstruction leaves the song unresolved. |
+| 8–9 | Johnny Baker and Mexican riders demonstrating rope skills | Programme entries only. |
+| 10 | A race featuring female riders | Three adult riders. Costumes, lane order and finish are invented. |
+| 11 | Cowboy games | Programme entry only. The May report mentions bucking horses. |
+| 12 | Mounted military exercises | A formation wheels together. Membership and manoeuvres are illustrative. |
+| 13 | Deadwood mail coach | Six horses draw a coach across the ring. The staged capture and rescue are omitted. |
+| 14–17 | Bareback race, portrayal of a Native settlement, Cody appearance and buffalo hunt | Programme entries only. |
+| 18 | Two different advertised finales | Both variants are summarized in the programme. Neither is staged. |
+| 19 | Salute | A mounted company slows and bows toward the boxes. The gesture draws on the salute reported during the cavalry exercises. Its reuse here is an editorial choice. |
+
+The modern titles summarize historical billing. The promoter and the reporter frame Native people and other participants through stereotypes. These scenes document a commercial spectacle. They cannot serve as evidence of the everyday life of the peoples it portrayed. A future tour should include perspectives from participants and descendant communities. The anonymous models depict no named headliners. Hooves, wheels, applause and the musical arrangement are newly synthesized for this reconstruction.
+
+### Programme vehicles
+
+The retained 1893 Chicago programme lists an emigrant wagon train as item 5 and a Deadwood mail coach as item 13. Its accompanying essay, “A Historical Coach of the Deadwood Line,” describes the illustrated coach as a Concord stage intended for six horses, hung from heavy leather underbraces and fitted with boots at the rear and driver’s footboard and leather window blinds. See [printed page 23, WW-COACH](https://archive.org/download/GR_784/page/n24.jpg) and [page 24, WW-TEAM](https://archive.org/download/GR_784/page/n25.jpg), also [the Library of Congress copy, OCR lines 1782–1799](https://archive.org/download/buffalobillswild00buff/buffalobillswild00buff_djvu.txt). The original programme presents staged violence in racialized terms. The model isolates the vehicles and teams. No individual identities are assigned to passengers or drivers.
+
+The coach follows the silhouette and equipment in the illustration. The covered wagon uses a representative bowed cover. Vehicle dimensions, team size for the wagons, paint, cargo, clothing, trace routing and speeds are interpretive. Wheel motion follows the distance traveled divided by the radius of each axle's tires.
