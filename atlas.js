@@ -206,12 +206,13 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
  const groups=['Midway Plaisance','Court of Honor','North grounds','Lagoon & island','Lakefront & pier','South grounds','Wild West · outside the fair','Exhibition interiors']
  for(const [i,[id,title,e,n]] of fair.stops.entries()){
   const hall=fair.navigation.manufactures.stops
-  if(hall.includes(id)&&id!==hall[0])continue
+  const roof=id===fair.navigation.manufactures.roof.stops[0]
+  if(hall.includes(id)&&id!==hall[0]&&!roof)continue
   if(i<11&&![1,7,8].includes(i))continue
   const [x,y]=project([e,n])
   const [mx,my]=project(midway.origin)
   let zone=5
-  if(fair.navigation.publicHalls.stops.includes(id))zone=7
+  if(roof||fair.navigation.publicHalls.stops.includes(id))zone=7
   else if(show.stops.includes(id))zone=6
   else if(x<mx+midway.length+5&&Math.abs(y-my)<330)zone=0
   else if(i<11||id===hall[0]||['Terminal Station','Golden Door'].includes(title))zone=1

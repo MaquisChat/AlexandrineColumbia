@@ -244,14 +244,28 @@ if power:
     mesh.update()
     lamps = bpy.data.objects.new('Incandescent lamps',mesh)
     rig.objects.link(lamps)
-    material = bpy.data.materials.new('Warm filament')
-    material.use_nodes = True
-    nodes = material.node_tree.nodes
-    emission = nodes.new('ShaderNodeEmission')
-    emission.inputs['Color'].default_value=(1,.55,.2,1)
-    emission.inputs['Strength'].default_value=12*power
-    material.node_tree.links.new(emission.outputs[0], nodes.get('Material Output').inputs['Surface'])
-    mesh.materials.append(material)
+    # Eight faces per socket. Keep filament and arc fixtures separately
+    # adjustable in the film scene while sharing a single lightweight mesh.
+    for label, tint in [('Warm filament',(1,.55,.2,1)),('Opal arc',(.76,.87,1,1))]:
+        material = bpy.data.materials.new(label)
+        material.use_nodes = True
+        nodes = material.node_tree.nodes
+        emission = nodes.new('ShaderNodeEmission')
+        emission.inputs['Color'].default_value=tint
+        emission.inputs['Strength'].default_value=12*power
+        material.node_tree.links.new(emission.outputs[0], nodes.get('Material Output').inputs['Surface'])
+        mesh.materials.append(material)
+    mesh.polygons.foreach_set('material_index', [int(w >= 1.85) for w in weights for _ in range(8)])
+    # Recreate the four fixed sources without baking the WebGL haze shader.
+    from math import cos, sin
+    for i, (x,y,z,a) in enumerate(manufactures['roof']['lamps']):
+        axis = Vector((cos(a)*cos(.24), sin(a)*cos(.24), sin(.24)))
+        lamp = Vector((x,y,z+4.97)) + axis*2.16
+        projector = light('Roof electric light '+str(i+1), 'SPOT',lamp,lamp+axis,
+                          '#d7e7ff',90000*power)
+        projector.spot_size = radians(5)
+        projector.spot_blend = .48
+        projector.shadow_soft_size = .31
 print('Lighting',preset,'frame',scene.frame_current,'rig objects',len(rig.objects))
 
 for screen in bpy.data.screens:

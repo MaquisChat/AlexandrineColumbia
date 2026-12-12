@@ -91,7 +91,16 @@ if world['revision'] >= 9:
     for front in hall['fronts']:
         assert front['ref'] in entities['coh.Exhibit_'+front['kind']]['refs']
     assert len(hall['fronts']) == (8 if world['revision'] >= 10 else 7) and len(hall['fingers']) == 86 and len(hall['stairs']) == 30
-    assert len(hall['stops']) == (12 if world['revision'] >= 10 else 9)
+    assert len(hall['stops']) == (16 if world['revision'] >= 14 else 12 if world['revision'] >= 10 else 9)
+    if world['revision'] >= 14:
+        roof = hall['roof']
+        assert set(roof['records']) <= catalog
+        assert roof['stops'] == ['S64','S65','S66','S67']
+        assert roof['records'] == entities['coh.Roof_Promenade']['refs']
+        assert all(views[s]['eye'][2] == roof['level'] + 5.5 for s in roof['stops'])
+        assert len(sockets['weights']) > 9000
+        assert sum(abs(y/.3048-140) < .01 and w == 2
+                   for y, w in zip(sockets['positionsMetersThree'][1::3], sockets['weights'])) == 414
     for sid in hall['stops']:
         action = next(a for a in world['interactions'] if a['stop'] == sid)
         assert views[sid]['records'] == action['records'] and views[sid]['note']

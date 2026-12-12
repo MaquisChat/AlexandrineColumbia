@@ -2,15 +2,38 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 13 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 14 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
+
+## Study 14 · Above the fair
+
+![Electric fountains, Administration and the Grand Basin seen from the Manufactures roof at night](previews/roof-night.jpg)
+
+Choose **Rooftop observation deck** on the fair map or under **Manufactures · Roof** in the viewpoint list. On a phone tap the place name to see that list. Walk the full circuit with the move stick or **WASD**. At the south rail, open **Archive** for the photograph of the actual walk, its benches and its visitors.
+
+| Viewer link suffix | Starting point |
+|---|---|
+| `?light=night#S64` | South terrace overlooking the illuminated Grand Basin |
+| `#S46` | Otis elevators on Columbia Avenue. Choose **Elevator to roof** to go up. |
+| `#S65` | Northwest corner beside the electric searchlight |
+| `#S66` | Interior bridge. Walk out to either side or choose **Elevator down**. |
+| `#S67` | North terrace facing Government, Fisheries and Fine Arts |
+| `?light=night#C10` | Ferris wheel and the Midway illuminations |
+
+The elevator transfers you directly between landings. The reported trip took about a minute. The building’s roof peaks at 237.6 ft. The reconstruction places the walk at the reported lift height of 220 ft and estimates the width and arrangement of the terraces.
+
+**Night** lights the walks, façades, Ferris wheel and roof searchlights. Look up inside Manufactures to see five rings of electric light. Switch between day, dusk and night with **T** or the phone menu. Choose **Reflections** for the mirror effect on the Grand Basin. Use **Timeline & people** to hide visitors for an unobstructed shot.
+
+Looking steeply up or down reveals **Level view**. It restores the horizon and keeps your position and direction. Press **Home** to level the view at any angle.
+
+See the [roof and lighting evidence](SOURCES.md#study-14--roof-and-electric-lighting) and [game and film notes](GAME.md#study-14--the-roof-and-night-lighting).
 
 ## Study 13 · The changing fairgrounds
 
 Open **Timeline & people** or press **Y**. On a phone choose **☰ → Timeline & people**. For a matched comparison choose **Grand Basin**, then move the slider without touching the camera. Choose **Photos** for period evidence.
 
-- **Summer 1893** is the walkable fair. On the south bridge or at the Republic, open the panel and tap a visitor to hide that figure. Use the list to bring it back. **All people** controls 143 modeled visitors together with the Wild West audience and performers. Switching it on restores everyone.
+- **Summer 1893** is the walkable fair. On the south bridge or at the Republic, open the panel and tap a visitor to hide that figure. Use the list to bring it back. **All people** controls 171 modeled visitors together with the Wild West audience and performers. Switching it on restores everyone.
 - **Other dates** are exterior flight studies. Choose **Monument site** to see the smaller Republic from 1918 onward. The park views share a later landscape and retain a simplified Fine Arts shell. Selecting a normal tour destination returns to summer 1893.
 - **Films** offers nine viewing copies on demand and six additional archive records or leads. The current stop or act determines which films appear first. **See the 1893 model** returns to a matching scene. None of these films has been authenticated as footage of the fair in operation.
 
@@ -86,7 +109,7 @@ Choose a view from the place menu on mobile or **Interiors & film** on desktop. 
 | `#S36` · Norway | Open **Archive** and fade P2-011 to compare the original entrance with the 3D screen. Turn on **Points** to inspect the differences. |
 | `#S44` · French Republic Room | Walk toward the allegory of France between the lace cabinets. D1 pp. 117–118 describe the red plush room and its contents. |
 | `#S45` · Century Clock | Use **Play** or **☰ → Play effects** to set the hands, pendulum and four groups of miniature figures moving. Waterbury advertised a 20 ft clock and 100 figures. Their arrangement and motion are interpretations. |
-| `#S46` · Otis roof elevators | Look up through the steelwork of four shafts shown on the plan. The cars are stationary. |
+| `#S46` · Otis roof elevators | Look up through the steelwork of four shafts shown on the plan. Select **Elevator to roof** to reach the bridge. |
 | `#C4`, `#C5`, `#C6` · Film views | Inspect [Columbia’s barge](previews/barge.jpg) above the basin, the [south portal](previews/entrance.jpg) and [Columbia Avenue from above](previews/avenue.jpg). |
 
 | French Republic Room | Waterbury Century Clock |

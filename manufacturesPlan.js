@@ -139,7 +139,7 @@ function planManufactures(fair){
   fair.interactions.push({id:'coh.inspect.'+id,stop:id,target:'coh.'+group,radius:11,records})
   stops.push(id)
  }
- view('Manufactures',-7,-204,0,6,-98,34,'Columbia_Avenue',['ML-AVENUE','D1-228'],'Columbia Avenue · The Directory gives this aisle a width of 50 feet. Walk north to the chime or turn right toward France.')
+ view('Manufactures',-7,-204,0,6,-98,34,'Columbia_Avenue',['ML-AVENUE','WI-304','WI-305','BF-143','D1-228'],'Columbia Avenue · The Directory gives this aisle a width of 50 feet. Walk north to the chime or turn right toward France.')
  view('Norway',-14,-617,0,25,-602,14,'Exhibit_norway',['P2-011','P2-011-XL','D1-329','D1-330','D1-228'],'Section K · The carved arch frames a raised display of wheels and costumes. Open Archive to compare the photograph.')
  view('Russia',-15,-529,0,26,-494,24,'Exhibit_russia',['P2-007','D1-228'],'Section K · The Russian exhibit included carved furniture, silks and metalwork. Its tower height is estimated.')
  view('Belgium & France',-14,-409,0,23,-342,21,'Exhibit_belgium',['P2-010','D1-107','D1-267','D1-228'],'Section L · Belgium occupied 140 feet of frontage. France continued north toward the central clock.')

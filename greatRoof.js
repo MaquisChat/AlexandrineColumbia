@@ -73,41 +73,57 @@ function buildGreatRoof({T,put},x,y){
     beam(at(j*12,j%2?82:100),at(j*12+12,j%2?100:82),1.2)
    }
   }
-  // Long roof lights alternate with solid strips below a raised ridge vent.
-  const profile=[[0,237.6],[16,233.1],[34,228],[34,212.6],
-    ...nodes.slice(3,11).map(([u,z])=>[u,z+2]),[191,160]]
+  // BC-001: the long ventilator ends before the gables. Leave the
+  // nave open to the bridge and the monitor above the 220 ft walk.
+  const profile=[...nodes.slice(4,11).map(([u,z])=>[u,z+2]),[191,160]]
+  // BC-001 and SH-047: the ends slope AWAY from the walk. Hip each
+  // rectangular course into the next, matching the existing wing sill.
+  const end=u=>544+(u-69)*96/122
   for(let j=0;j<profile.length-1;j++){
    const [u,z]=profile[j],[U,Z]=profile[j+1]
-   const p=(n,t=0)=>[a*(u+t*(U-u)),n,z+t*(Z-z)]
-   const key=[0,1,3,7].includes(j)?'soffit':'dayGlass'
-   panel(key,p(-640),p(640),p(640,1),p(-640,1))
-   if(j!==2){
-    // Glazed tympana filled down to the same sill at both ends.
-    for(const n of [-640,640])panel('dayGlass',p(n),p(n,1),[a*U,n,123],[a*u,n,123])
+   const p=n=>[a*u,n,z],q=n=>[a*U,n,Z],m=end(u),M=end(U)
+   const key=j===2?'soffit':'dayGlass'
+   panel(key,p(-m),p(m),q(M),q(-M))
+   beam([a*u,-m,z-.61],[a*u,m,z-.61],1.35,1.18)
+   for(let n=12*Math.ceil(-m/12);n<m;n+=12){
+    const w=n%48?.45:1.12
+    beam([a*u,n,z-w*.58],[a*U,n,Z-w*.58],w)
    }
-   if(j||a===1)rail(a*u,z-.61,1.35,1.18)
-   if(key==='dayGlass'&&j!==2){
-    const [e,,h]=p(0,.5)
-    rail(e,h-.2,.5,.52)
+   for(const d of signs){
+    panel(key,[0,d*m,z],p(d*m),q(d*M),[0,d*M,Z])
+    beam([a*u,d*m,z-.55],[a*U,d*M,Z-.55],1.1)
+    beam([0,d*m,z-.46],[a*u,d*m,z-.46],.83)
+    for(let e=a===1?0:12;e<u;e+=12)beam([a*e,d*m,z-.38],[a*e,d*M,Z-.38],.7)
    }
-   for(let n=-636;n<=636;n+=12){
-    if(n%48&&key==='soffit')continue
-    // Glazing bars sit just beneath the surface.
-    const width=n%48?.38:1.12
-    const l=p(n),r=p(n,1)
-    if(U===191)r[0]-=a*.4
-    l[2]-=width*.54
-    r[2]-=width*.54
-    beam(l,r,width,width)
-   }
-   if(j===2)for(let n=-624;n<624;n+=48)for(const s of signs)
-    beam([a*34,n,220+7*s],[a*34,n+48,220-7*s],.49)
   }
+  for(const d of signs){
+   for(const [w,n,h,H] of [[69,544,207.2,219.4],[191,640,123,160]])
+    panel('dayGlass',[0,n*d,h],[0,n*d,H],[w*a,n*d,H],[w*a,n*d,h])
+   for(let j=1;j<=8;j++)beam([a*j*8,d*544,207],[a*j*8,d*544,219.5],.64)
+  }
+  const edge=(n,h)=>[a*69,n,h]
+  panel('dayGlass',edge(-544,207.2),edge(-544,219),edge(544,219),edge(544,207.2))
+  for(let n=-544;n<=544;n+=8)beam(edge(n,207),edge(n,219),.65)
+  beam(edge(-544,208),edge(544,208),1)
+  // The roof narrows above the flanking walks. A raised bay admits
+  // passengers from the interior bridge at the north elevator tower.
+  for(const [from,to,h] of [[-528,376,221],[376,424,232],[424,528,221]]){
+   const crown=n=>[0,n,237.6],eave=n=>[a*53,n,h]
+   panel('soffit',crown(from),eave(from),eave(to),crown(to))
+   for(let n=Math.ceil(from/12)*12;n<=to;n+=12)
+    beam([0,n,237.15],[a*53,n,h-.45],.6,.55)
+   if(h===221)panel('soffit',eave(from),eave(to),[a*53,to,220],[a*53,from,220])
+  }
+  for(const n of [-528,528])panel('soffit',[0,n,237.6],[a*53,n,221],[a*53,n,220],[0,n,220])
+  for(const n of [376,424])panel('dayGlass',[0,n,237.6],[a*53,n,232],[a*53,n,221],[0,n,237.6])
 
   // Arch web members, radial struts and alternating diagonals.
   for(let i=-13;i<=13;i++){
    const n=station(i)
-   const list=nodes.map(([u,z,v,h])=>[[a*u,n,z],[a*v,n,h]])
+   const limit=Math.abs(n)>544?207.2-47.2*(Math.abs(n)-544)/96-2:212
+   const list=nodes.map(([u,z,v,h])=>[
+    [a*u,n,Math.min(z,limit)],[a*v,n,Math.min(h,limit-8.1)]
+   ])
    for(let j=0;j<list.length-1;j++){
     if(!i&&j>=13)break
     const [p,q]=list[j],[r,s]=list[j+1]
@@ -131,13 +147,15 @@ function buildGreatRoof({T,put},x,y){
    }else{
     beam([a*190,n,109],[a*190,n,82],2,3.5)
    }
-   beam([a*34,n,212],[0,n,236.8],.96,1.18)
-   beam([a*16,n,212],[a*16,n,232.6],1)
-   if(a===1)beam([0,n,212],[0,n,237],1)
+   if(Math.abs(n)<528&&(n<376||n>424)){
+    beam([a*45,n,212],[0,n,236.8],.96,1.18)
+    beam([a*16,n,212],[a*16,n,232],1)
+    if(a===1)beam([0,n,212],[0,n,237],1)
+   }
    // High pendants inspired by P2-007. Keep the central view unobstructed.
    if(i%2){
     const u=a*104
-    beam([u,n,150],[u,n,183],.27,.27,'bronze')
+    beam([u,n,150],[u,n,Math.min(limit-8,183)],.27,.27,'bronze')
     beam([u,n,147.5],[u,n,150],3.7,3.7,'iron',true)
     beam([u,n,143],[u,n,147.5],3.1,3.1,'bulb',true)
     beam([u,n,142.5],[u,n,143],3.6,3.6,'bronze',true)
@@ -148,24 +166,8 @@ function buildGreatRoof({T,put},x,y){
   for(const b of signs){
    const n=639.15*b
    const edge=(u,z)=>[a*u,n,z]
-   for(let i=0;i<profile.length-1;i++){
-    const [u,z]=profile[i],[U,Z]=profile[i+1]
-    if(U===u)continue
-    for(const t of [0,.5]){
-     if(!u&&!t&&a<0)continue
-     const e=u+(U-u)*t
-     beam(edge(e,123),edge(e,z+(Z-z)*t-.76),1.03,1.45)
-    }
-   }
-   for(let z=124;z<=228;z+=10){
-    const end=profile.findIndex(([,h])=>h<=z)
-    let e=191
-    if(end>0){
-     const [u,h]=profile[end-1],[U,H]=profile[end]
-     e=u+(U-u)*(h-z)/(h-H)
-    }
-    beam(edge(0,z),edge(e,z),z===124?1.9:1.1,1.65)
-   }
+   for(let e=a===1?0:12;e<191;e+=12)beam(edge(e,123),edge(e,159.5),1.03,1.45)
+   for(let z=124;z<=160;z+=9)beam(edge(0,z),edge(191,z),z===124?1.9:1.1,1.65)
    for(let j=0;j<6;j++){
     const u=j*31.5
     for(const s of signs)beam(edge(u,141+15*s),edge(u+31.5,141-15*s),.68)

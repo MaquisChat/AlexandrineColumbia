@@ -200,3 +200,13 @@
 #playbill li.printed strong{font:italic 16px Georgia;color:inherit}
 #playbill span{display:block;margin-top:3px;line-height:1.4}
 #playbill li button{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+
+#roofLift{
+ position:fixed;z-index:3;bottom:195px;left:50%;transform:translateX(-50%);
+ padding:11px 18px;background:#ffe0a0;color:#163645;font-weight:650;
+ border:1px solid #ffedcbab;box-shadow:0 3px 10px #10212c55;border-radius:24px;
+ min-height:44px;white-space:nowrap;touch-action:manipulation
+}
+.touch #roofLift{bottom:auto;top:calc(var(--top) + 62px)}
+body:has(header[hidden],#touchHud[hidden],#historyPanel:not([hidden])) #roofLift,.compare #roofLift{display:none}
+@media(max-height:600px){html:not(.touch) #roofLift{bottom:41%}}

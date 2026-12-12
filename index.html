@@ -49,7 +49,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="graphics.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 13</small>
+<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 14</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="showFilms" aria-haspopup="dialog">Films</button><button id="historyToggle" aria-controls="historyPanel" aria-expanded="false">Timeline &amp; people</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -60,6 +60,7 @@ input{vertical-align:middle;max-width:120px}
 <button id="levelView" aria-keyshortcuts="Home" title="Face the horizon here (Home)" hidden>Level view</button>
 </div>
 <p id="note">Loading the model… Internet access and WebGL 2 required.</p></header>
+<button id="roofLift" hidden></button>
 <section id="programme" aria-label="Wild West programme" hidden>
  <div><button id="cuePlay">Play</button><button id="previousAct" aria-label="Previous act">‹</button>
  <select id="actPicker" aria-label="Choose an act"></select>
@@ -99,6 +100,8 @@ input{vertical-align:middle;max-width:120px}
 <script src="showPlan.js"></script>
 <script src="showProgramme.js"></script>
 <script src="hallPlan.js"></script>
+<script src="roofWalk.js"></script>
+<script src="roofLamp.js"></script>
 <script src="publicHalls.js"></script>
 <script src="courtHalls.js"></script>
 <script src="industrialHalls.js"></script>
@@ -136,6 +139,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="parkRestoration.js"></script>
 <script src="history.js"></script>
 <script src="filmArchive.js"></script>
+<script src="fairLamps.js"></script>
 <script src="atmosphere.js"></script>
 <script src="fountains.js"></script>
 <script src="barge.js"></script>
@@ -160,7 +164,7 @@ const ft=FAIR.metersPerFoot, scene=new T.Scene(), model=new T.Group(), $=s=>docu
 scene.add(model)
 model.name='Court_of_Honor_1893'
 model.userData={revision:FAIR.revision,units:'meters',axes:'east up south',origin:'nominal basin center at promenade grade'}
-const palette={planks:0xd3ad7e,velvet:0x742630,midnight:0x253a51,grove:0x335740,elm:0x52774a,linden:0x72934e,willow:0x91ab67,walk:0xe2cda9,iron:0x394548,parquet:0xc49b6e,soffit:0x897663,dayGlass:0xabc6d3,bulb:0xffeda1,rubyLamp:0xcb4134,aquaLamp:0x5cc9ca,gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
+const palette={opal:0xf0f3e9,planks:0xd3ad7e,velvet:0x742630,midnight:0x253a51,grove:0x335740,elm:0x52774a,linden:0x72934e,willow:0x91ab67,walk:0xe2cda9,iron:0x394548,parquet:0xc49b6e,soffit:0x897663,dayGlass:0xabc6d3,bulb:0xffeda1,rubyLamp:0xcb4134,aquaLamp:0x5cc9ca,gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
  roof:0x899da0,gold:0xdba64b,water:0x306c78,paving:0xe4d3b6,lawn:0x809a55,bronze:0x425753}
 const mats={}
 for(const [name,color] of Object.entries(palette)){
@@ -447,6 +451,7 @@ const wildWest=FAIR.grounds.wildWest
 const review=buildWildWest(hallKit,wildWest)
 const visitors=buildCourtVisitors(hallKit)
 addWheelVisitors(visitors,FAIR.grounds.midway)
+addRoofVisitors(visitors,FAIR.navigation.manufactures)
 finish()
 model.userData.filmArchive=JSON.stringify(FAIR.filmArchive)
 model.userData.history=JSON.stringify(FAIR.history)
@@ -706,12 +711,14 @@ const hallStops=FAIR.navigation.manufactures.stops
 const firstHall=stops.findIndex(s=>s[0]===hallStops[0])
 const firstShow=stops.findIndex(s=>s[0]===wildWest.stops[0])
 const firstPublic=stops.findIndex(s=>s[0]===publicHalls.stops[0])
+const roof=FAIR.navigation.manufactures.roof
+const firstRoof=stops.findIndex(s=>s[0]===roof.stops[0])
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
 exhibits.setAttribute('aria-label','Exhibition interiors, Wild West and film viewpoints')
 exhibits.add(new Option('Interiors & film',''))
 exhibits.options[0].disabled=true
-for(const [title,rows] of [['Exhibition interiors',stops.slice(firstPublic)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
+for(const [title,rows] of [['Manufactures · Roof',stops.slice(firstRoof)],['Exhibition interiors',stops.slice(firstPublic,firstRoof)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
  const section=document.createElement('optgroup')
  section.label=title
  for(const [id,label] of rows)section.append(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
@@ -816,6 +823,9 @@ function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
 function walkGrade(x,y,previous=0){
  const n=FAIR.navigation, hall=n.electricity, maxRise=1.4
  const m=n.manufactures
+ if(Math.abs(previous-m.roof.level)<=maxRise){
+  return m.roof.walk.some(b=>inside(x,y,b))&&!m.roof.blocks.some(b=>inside(x,y,b))?m.roof.level:NaN
+ }
  if(m.ground.some(b=>inside(x,y,b))){
   for(const [a,b,c,d,half] of m.stairs){
    const t=a===c?(y-b)/(d-b):(x-a)/(c-a)
@@ -851,7 +861,8 @@ $('#fly').onclick=()=>{
  if(!flying)mode(true)
  else{
   const p=camera.position,x=p.x/ft,y=-p.z/ft
-  const choices=[p.y/ft-5.5,FAIR.navigation.electricity.level,0]
+  const eye=p.y/ft-5.5
+  const choices=[eye,...(eye>=roof.level?[roof.level]:[]),FAIR.navigation.electricity.level,0]
   const grade=choices.map(h=>walkGrade(x,y,h)).find(Number.isFinite)
   if(grade===undefined)return visit(1)
   mode(false)
@@ -954,6 +965,21 @@ historyView=makeHistory({T,model,mats,ft,visitors,camera,canvas,invalidate,refra
   invalidate()
  }
 })
+const liftButton=$('#roofLift')
+const lift=roof.elevator
+function showLift(p){
+ const up=Math.abs(p.y/ft-5.5-roof.level)<1
+ const near=Math.hypot(p.x/ft-lift.center[0],-p.z/ft-lift.center[1])<=lift.radius
+ liftButton.hidden=flying||!historyView.fair||!near||(!up&&Math.abs(p.y/ft-5.5)>1)
+ if(!liftButton.hidden){
+  const dest=up?lift.lower:lift.upper
+  if(liftButton.dataset.stop!==dest){
+   liftButton.dataset.stop=dest
+   liftButton.textContent=up?'Elevator down':'Elevator to roof'
+  }
+ }
+}
+liftButton.onclick=()=>goToId(liftButton.dataset.stop)
 const requested=location.hash.slice(1)
 goToId(requested)
 
@@ -1006,12 +1032,13 @@ function draw(){
  }
  $('#readout').textContent=(flying?'Flight':'Walk')+'   ·   East '+p.x.toFixed(1)+' m   /   North '+(-p.z).toFixed(1)+' m   /   Height '+p.y.toFixed(2)+' m'
  updateStudy()
- const view=[p.x,p.y,p.z,camera.rotation.x,camera.rotation.y,camera.fov,camera.aspect,canvas.width,canvas.height,reflection.visible,frame(),showSpray].join('/')
+ const view=[p.x,p.y,p.z,camera.rotation.x,camera.rotation.y,camera.fov,camera.aspect,flying,canvas.width,canvas.height,reflection.visible,frame(),showSpray].join('/')
  if(previousView!==view){
+  showLift(p)
   levelButton.hidden=comparing||Math.abs(camera.rotation.x)<T.MathUtils.degToRad(60)
   const t=frame()/fps
   $('#frame').textContent=String(frame()).padStart(5,'0')
-  const clip=Math.max(.28,p.y*.018)
+  const clip=flying?Math.max(.28,p.y*.018):.28
   if(Math.abs(clip-camera.near)>.02){
    camera.near=clip
    camera.updateProjectionMatrix()
@@ -1045,9 +1072,10 @@ function listPlates(records=[]){
  const available=[...catalog.keys()].filter(id=>!nearby.has(id))
  section('Official Views · Library of Congress',available.filter(id=>id.startsWith('OV-')))
  section('Official Views · Boston College',available.filter(id=>id.startsWith('BC-')))
- section('Construction · 1892',available.filter(id=>/^(G92|BF)-/.test(id)))
+ section('Manufactures · Roof and lighting',available.filter(id=>/^(BF-14|WI-|RA-|RM-|SH-|FG-)/.test(id)))
+ section('Construction · 1892',available.filter(id=>/^(G92|BF)-/.test(id)&&!id.startsWith('BF-14')))
  section('After the fair',available.filter(id=>/^(AF|JP)-/.test(id)))
- section('Fair archive',available.filter(id=>!/^(OV|BC|G92|BF|AF|JP)-/.test(id)))
+ section('Fair archive',available.filter(id=>!/^(BF-14|WI-|RA-|RM-|SH-|FG-)/.test(id)&&!/^(OV|BC|G92|BF|AF|JP)-/.test(id)))
 }
 let backup
 function openPlate(){
@@ -1206,7 +1234,8 @@ if(touchMode){
  const entries=(from,to)=>stops.slice(from,to).map(([,label],i)=>[from+i,label])
  const groups=[
   ['Court of Honor',entries(0,11)],
-  ['Exhibition interiors',entries(firstPublic)],
+  ['Manufactures · Roof',entries(firstRoof)],
+  ['Exhibition interiors',entries(firstPublic,firstRoof)],
   ['Manufactures and Liberal Arts',entries(firstHall,firstShow)],
   ['Jackson Park',entries(11,28)],
   ['Midway Plaisance',entries(28,firstHall)],
@@ -1220,6 +1249,7 @@ if(touchMode){
  })
 }
 const query=new URLSearchParams(location.search)
+if(Object.hasOwn(FAIR.lighting,query.get('light')))setLight(query.get('light'))
 if(query.has('period'))historyView.restore(query.get('period'))
 if(query.get('people')==='off'&&historyView.fair)$('#allPeople').click()
 if(FAIR.filmArchive.records.some(r=>r.id===requested))showFilms(undefined,requested)

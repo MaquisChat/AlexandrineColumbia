@@ -79,6 +79,43 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
  }
  for(const [z,r] of [[-2,83],[2,81],[5.8,82]])ring(-680,0,z,r,90)
  for(let i=-16;i<=16;i++)point(-918,i*8,65)
+ // Amber incandescent rows, brighter white arc standards and five
+ // suspended coronas. One shared socket list for WebGL and Blender.
+ addFairLamps({T,point,ring,model,ft,mats,power})
+ const hall=FAIR.navigation.manufactures
+ for(const [e,n,h] of naveGlobes(hall.center))point(e,n,h,2)
+ for(const side of [-1,1])for(const v of [381,400,419])
+  point(hall.center[0]+side*38,hall.center[1]+v,hall.roof.level+10,2)
+ // Align each short column of illuminated haze with its modeled drum.
+ // SH-056 and WI-309 support the display. The bearings are illustrative.
+ const shafts=new T.Group()
+ shafts.name='Promenade light in haze'
+ scene.add(shafts)
+ const mist=new T.ShaderMaterial({
+  uniforms:{power},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  vertexShader:`
+   varying float glow;
+   void main(){
+    vec4 p=modelViewMatrix*vec4(position,1.);
+    float facing=max(dot(normalize(normalMatrix*normal),normalize(-p.xyz)),0.);
+    glow=pow(1.-uv.y,3.)*sqrt(facing);
+    gl_Position=projectionMatrix*p;
+   }`,
+  fragmentShader:`
+   uniform float power;
+   varying float glow;
+   void main(){ gl_FragColor=vec4(.72,.83,1.,glow*power*.33); }`
+ })
+ for(const [x,y,z,a] of hall.roof.lamps){
+  const length=740*ft,tilt=.24
+  const dir=new T.Vector3(Math.cos(a)*Math.cos(tilt),Math.sin(tilt),-Math.sin(a)*Math.cos(tilt))
+  const socket=new T.Vector3(x*ft,(z+4.97)*ft,-y*ft).addScaledVector(dir,2.16*ft)
+  point(socket.x/ft,-socket.z/ft,socket.y/ft,4.5)
+  const haze=new T.Mesh(new T.CylinderGeometry(31*ft,2.05*ft,length,24,16,true),mist)
+  haze.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir)
+  haze.position.copy(socket).addScaledVector(dir,length*.5)
+  shafts.add(haze)
+ }
  // A single draw call of luminous points. They are display effects, not navigation geometry.
  const bulbs=new T.BufferGeometry()
  bulbs.setAttribute('position',new T.Float32BufferAttribute(sockets,3))
@@ -86,23 +123,39 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
  const lights=new T.Points(bulbs,new T.ShaderMaterial({
   uniforms:{power},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
   vertexShader:`
-   attribute float weight; varying float lampIntensity;
+   attribute float weight; varying float lampIntensity,arc;
    void main(){
     vec4 p=modelViewMatrix*vec4(position,1.);
+    arc=step(1.85,weight);
+    p.z+=.23*arc;
     gl_Position=projectionMatrix*p;
-    gl_PointSize=clamp(810.*weight/max(-p.z,1.),4.,30.);
-    lampIntensity=mix(.65,1.,smoothstep(0.,1.,weight))*min(1.,300./max(-p.z,1.));
+    gl_PointSize=clamp(930.*weight/max(-p.z,1.),3.5+arc*2.,weight>4.?98.:44.);
+    lampIntensity=mix(.68,1.,smoothstep(0.,1.,weight))*min(1.,(420.+arc*125.)/max(-p.z,1.));
    }`,
   fragmentShader:`
-   uniform float power; varying float lampIntensity;
+   uniform float power; varying float lampIntensity,arc;
    void main(){
     float r=length(gl_PointCoord-.5)*2.;
-    vec3 c=vec3(1.,.56,.18)*exp(-r*3.9)+vec3(1.,.94,.75)*(1.-smoothstep(.08,.27,r));
+    vec3 hue=mix(vec3(1.,.51,.15),vec3(.60,.78,1.),arc);
+    vec3 c=hue*exp(-r*4.5)+vec3(1.,.94,.80)*(1.-smoothstep(.06,.235,r));
     gl_FragColor=vec4(c,power*lampIntensity*(1.-smoothstep(.8,1.,r)));
    }`
  }))
  lights.name='FeteLights'
  scene.add(lights)
+ // Pools below the six suspended opal globes and four corner lamps.
+ mats.deckBoards.onBeforeCompile=s=>{
+  s.uniforms.power=power
+  s.vertexShader='varying vec3 deckPosition;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ndeckPosition=position;')
+  s.fragmentShader='varying vec3 deckPosition; uniform float power;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`
+   #include <emissivemap_fragment>
+   vec2 q=abs(vec2(deckPosition.x,-deckPosition.z)/.3048-vec2(65.,1138.5));
+   vec2 d=vec2(q.x-38.,abs(q.y-400.)-19.*step(9.5,abs(q.y-400.)));
+   vec2 corner=q-vec2(64.,539.);
+   float lamp=exp(-dot(d,d)/93.)+.7*exp(-dot(corner,corner)/74.);
+   totalEmissiveRadiance += diffuseColor.rgb*vec3(.80,.72,.56)*power*lamp;
+  `)
+ }
  // Warm falloff projected onto the pavement under the repeating lamp standards.
  mats.paving.onBeforeCompile=s=>{
   s.uniforms.power=power
@@ -156,12 +209,14 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
   scene.fog.color.set(a.horizon)
   scene.fog.density=a.haze
   power.value=a.electric
-  lights.visible=power.value>0
+  lights.visible=shafts.visible=power.value>0
+  mats.opal.emissive.set(0xeff8ff).multiplyScalar(3.6*a.electric)
+  mats.deckBoards.emissive.set(0xf8b578).multiplyScalar(.018*a.electric)
   drumWash(a.electric)
   fountainBeam(a.electric)
   republicBeam(a.electric)
   renderer.shadowMap.needsUpdate=true
-  mats.glass.emissive.set(0xffb459).multiplyScalar(.003*a.electric)
+  mats.glass.emissive.set(0xffbc68).multiplyScalar(.26*a.electric)
   mats.lantern.emissive.set(0xffcc73).multiplyScalar(2*a.electric)
   mats.gold.emissive.set(0xffae47).multiplyScalar(.095*a.electric)
   mats.staff.emissive.set(0xffdcad).multiplyScalar(.042*a.electric)

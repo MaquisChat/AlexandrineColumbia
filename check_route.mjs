@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
-const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','history']
+const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','roofWalk','history']
 let previous=-1
 for(const script of scripts){
  const position=html.indexOf('src="'+script+'.js"')
@@ -21,7 +21,7 @@ for(const xy of [[-958,-10],[-958,10],[-1115,0],[-1050,-55]])assert(!walkable(..
 const path=FAIR.route
 for(const a of FAIR.interactions){
  const stop=stops.find(s=>s[0]===a.stop)
- assert([...path,...FAIR.navigation.manufactures.routes.flat(),...FAIR.electricityRoute,...FAIR.grounds.routes.flatMap(r=>r.points)].some(([x,y])=>x===stop[2]&&y===stop[3]))
+ assert([...path,...FAIR.navigation.manufactures.routes.flat(),...FAIR.navigation.manufactures.roof.routes.flat(),...FAIR.electricityRoute,...FAIR.grounds.routes.flatMap(r=>r.points)].some(([x,y])=>x===stop[2]&&y===stop[3]))
  assert(a.radius>0)
 }
 let distance=0
@@ -180,6 +180,31 @@ assert(!walkable(65,664,m.level))
 assert.equal(walkGrade(-143,1006.5,0),0)
 assert.equal(walkGrade(-143,1006.5,m.level),m.level)
 console.log(m.stops.length,'Manufactures stops,',m.routes.length,'route segments and all 30 flights verified')
+
+// The lift joins two disconnected walking levels. Never allow an ordinary
+// walking step to snap to the ground or onto the surrounding glass roof.
+const roof=m.roof, [cx,cy]=m.center
+assert.deepEqual([...roof.stops],['S64','S65','S66','S67'])
+assert.equal(roof.level,220)
+assert.equal(roof.lamps.length,4)
+for(const route of roof.routes){
+ follow(route)
+ follow([...route].reverse())
+}
+for(const [dx,dy] of [[0,0],[0,400],[69,0],[55,110],[0,-544],[64,539],[-64,-539]])
+ assert(!walkable(cx+dx,cy+dy,roof.level))
+for(const id of [roof.elevator.lower,roof.elevator.upper]){
+ const [,,e,n,h]=stops.find(s=>s[0]===id)
+ const [u,v]=roof.elevator.center
+ assert(Math.hypot(e-u,n-v)<=roof.elevator.radius)
+ assert.equal(walkGrade(e,n,h-5.5),id===roof.elevator.upper?roof.level:0)
+}
+assert.equal(walkGrade(cx-11,cy+400,0),0)
+assert.equal(walkGrade(cx-11,cy+400,roof.level),roof.level)
+const bulbs=vm.runInNewContext(readFileSync('avenue.js','utf8')+';naveGlobes()')
+assert.equal(new Set(bulbs.map(p=>p.join())).size,414)
+assert(bulbs.every(p=>p[2]===140))
+console.log('Roof circuit, elevator landings, four camera stops and 414 opal globes verified')
 
 // The separately ticketed attraction remains outside the park. Walk
 // both ends of the promenade, but never cross the rail or horse track.

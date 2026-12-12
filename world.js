@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 13,
+  "revision": 14,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -2275,6 +2275,118 @@ const FAIR = {
       "record": "https://chicagology.com/parksystem/southparks/",
       "credit": "Rand McNally · via Chicagology",
       "sha256": "8483fc52ad6b621e8c6779d27bdd0d353d179d6da1d753667c60dbd6777dcffb"
+    },
+    {
+      "id": "BF-140",
+      "title": "On the Roof of Manufactures Building · p. 140",
+      "url": "https://columbus.iit.edu/bookfair/1500/00064042.jpg",
+      "sha256": "aab4cb00aeebc5b9d8d29e53477dfe6da4e7ed06d93f14b14567e1b85fae0480",
+      "record": "https://columbus.iit.edu/bookfair/00064042.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-143",
+      "title": "Elevator, Manufactures Building · The Clock Tower · p. 143",
+      "url": "https://columbus.iit.edu/bookfair/1500/00064045.jpg",
+      "sha256": "3d872a371fdb9025da4f0f7d78b8a1b1dbf281bac9135e0311c91660c5561bc4",
+      "record": "https://columbus.iit.edu/bookfair/00064045.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BC-001",
+      "title": "Manufactures and Liberal Arts Building",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n6.jpg",
+      "sha256": "987b01421ef89264c28a250acb200d31e394b0f2b2e43eb29bc517ced62b294d",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n6/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "RA-TOWER",
+      "title": "Grand View Tower and Roof Promenade · advertisement before p. 21",
+      "url": "https://archive.org/download/randmcnallycosad00chic/page/n24.jpg",
+      "sha256": "b8551ab2585c8429113fec1231320bae2f6a0bf8156c81dbc3d3908dc51e7309",
+      "record": "https://archive.org/details/randmcnallycosad00chic/page/n24/mode/1up",
+      "credit": "Rand, McNally & Co. · Advance Guide, 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "WI-309",
+      "title": "Electricity · The northwest corner of the roof promenade · p. 309",
+      "url": "https://archive.org/download/worldscolumbian00whit/page/n315.jpg",
+      "sha256": "6827c96a5ea75cb9eb35afadedbbef4ee6403c44b63ffc437d14b671b4e51bfe",
+      "record": "https://archive.org/details/worldscolumbian00whit/page/n315/mode/1up",
+      "credit": "White & Igleheart · The World’s Columbian Exposition, 1893 · Smithsonian Libraries via Internet Archive"
+    },
+    {
+      "id": "FG-165",
+      "title": "Manufactures Building Promenade · visitor fee · p. 165",
+      "url": "https://archive.org/download/officialguidetow00flin/page/n170.jpg",
+      "sha256": "9088cc1f003ad22cdbafef0798df4d9c780aabb369919eb72eea43d19355bca2",
+      "record": "https://archive.org/details/officialguidetow00flin/page/n170/mode/1up",
+      "credit": "John J. Flinn · Official Guide, 1893 · University of Pittsburgh Library System via Internet Archive"
+    },
+    {
+      "id": "RM-13A",
+      "title": "Bird’s-eye view from the north end of the roof · 13a",
+      "url": "https://archive.org/download/gri_33125001080387/page/n200.jpg",
+      "sha256": "a18f2f8b9241be8c1580ea4bc41cd735bc81b3853e30a7d9f4aec012e89ac94d",
+      "record": "https://archive.org/details/gri_33125001080387/page/n200/mode/1up",
+      "credit": "Rand, McNally & Co. · The Columbian Exposition Album, 1893 · Getty Research Institute via Internet Archive"
+    },
+    {
+      "id": "SH-TITLE",
+      "title": "Shepp’s World’s Fair Photographed · title page",
+      "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n6.jpg",
+      "sha256": "97187c6fdfe1ea01fa40e259829392a420e4101f06a855573575e2f23da90ff0",
+      "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n6/mode/1up",
+      "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive"
+    },
+    {
+      "id": "SH-044",
+      "title": "Elevator, Manufactures and Liberal Arts Building · p. 44",
+      "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n49.jpg",
+      "sha256": "cd0b8ba6f6a5c849e51c49c2b44db410ad4da84b6a65bb29dc902e44fe4700ff",
+      "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n49/mode/1up",
+      "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive"
+    },
+    {
+      "id": "SH-047",
+      "title": "Looking South from Roof of Manufactures and Liberal Arts Building · p. 47",
+      "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n52.jpg",
+      "sha256": "4d67c79c9e36f660d21da8050bf6398c094db776379793036750de7335cc5683",
+      "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n52/mode/1up",
+      "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive"
+    },
+    {
+      "id": "SH-056",
+      "title": "Illumination of the Court and the Manufactures searchlight · p. 56",
+      "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n61.jpg",
+      "sha256": "0e003f81607880418b9a0ff030600c4cbf2e11874056f5a51e1953822585c7b8",
+      "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n61/mode/1up",
+      "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive"
+    },
+    {
+      "id": "SH-057",
+      "title": "Search-Light, Roof of Manufactures and Liberal Arts Building · p. 57",
+      "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n62.jpg",
+      "sha256": "0d91aa770fd1bc28c0254c7f3c56afcd769670d2801c0cabcbe41abacd080fe6",
+      "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n62/mode/1up",
+      "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive"
+    },
+    {
+      "id": "WI-304",
+      "title": "Electricity · Manufactures and Liberal Arts · five suspended coronas · p. 304",
+      "url": "https://archive.org/download/worldscolumbian00whit/page/n310.jpg",
+      "sha256": "505f4b6b296d03373c306d7c6f5a71858c530a8da307651f8b9c5557dd8459b4",
+      "record": "https://archive.org/details/worldscolumbian00whit/page/n310/mode/1up",
+      "credit": "White & Igleheart · The World’s Columbian Exposition, 1893 · Smithsonian Libraries via Internet Archive"
+    },
+    {
+      "id": "WI-305",
+      "title": "Electricity · Opal globes and reflected light in the nave · p. 305",
+      "url": "https://archive.org/download/worldscolumbian00whit/page/n311.jpg",
+      "sha256": "bd21865812b93bd3c4e5c6c78236c7a11849766e02b2e09a9b4171f24400855c",
+      "record": "https://archive.org/details/worldscolumbian00whit/page/n311/mode/1up",
+      "credit": "White & Igleheart · The World’s Columbian Exposition, 1893 · Smithsonian Libraries via Internet Archive"
     }
   ],
   "match": {

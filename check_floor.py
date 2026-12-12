@@ -183,12 +183,18 @@ def check_manufactures(e, n, grade, tolerance):
     return obj.name
 
 samples = 0
-for route in hall['routes']:
+for route in hall['routes'] + hall['roof']['routes']:
     for a,b in zip(route,route[1:]):
         count = ceil(hypot(b[0]-a[0],b[1]-a[1]))
         for i in range(count):
             e,n,h = [u+(v-u)*(i+.5)/count for u,v in zip(a,b)]
-            check_manufactures(e,n,h,.61 if 0 < h < hall['level'] else .35)
+            surface = check_manufactures(e,n,h,.61 if 0 < h < hall['level'] else .35)
+            if h == hall['roof']['level']:
+                assert surface == 'Roof_Promenade_deckBoards', (surface,e,n)
+                # No truss or hanging fabric in the bridge or through lanes.
+                hit, point, _, _, obj, _ = scene.ray_cast(
+                    graph, (e*scale,n*scale,h*scale+.04), (0,0,1), distance=6.5*scale)
+                assert not hit, (e,n,obj,point)
             samples += 1
 assert len(hall['stairs']) == 30
 for x,y,e,n,half in hall['stairs']:

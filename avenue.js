@@ -114,7 +114,7 @@ function buildAvenue({T,box,drum,put,mats},m){
   g.computeVertexNormals()
   put(g,x,v,105,'union')
   box(x,v,126,29,.6,.57,'gold')
-  for(const a of sides)box(x+12.5*a,v,126,.09,.09,77,'iron')
+  for(const a of sides)box(x+12.5*a,v,126,.09,.09,i===3?55:77,'iron')
  }
  // Drapery runs between adjacent trusses. The 3-D folds retain their
  // outline in a low-angle view or a shot from the upper gallery.
@@ -126,7 +126,9 @@ function buildAvenue({T,box,drum,put,mats},m){
    for(let j=0;j<p.count;j++){
     const u=uv.getX(j),v=uv.getY(j),droop=4*u*(1-u),fold=Math.sin(12*pi*v+.6*Math.cos(2*pi*u))
     const a=central?v*span:125+v*span
-    const z=h-(central?7:20)*v-(central?10:16)*droop+.51*fold
+    // Carry the last bays down with the hipped ends under the promenade.
+    const drop=central?Math.max(0,Math.abs(n-y+48*u)-530)*.39:0
+    const z=h-drop-(central?7:20)*v-(central?10:16)*droop+.51*fold
     p.setXYZ(j,side*a,z,-48*u-.23*fold*droop)
     uv.setXY(j,.48+.5*v,central?u+.054*v*(1-v)*droop:v)
    }
@@ -134,15 +136,59 @@ function buildAvenue({T,box,drum,put,mats},m){
    put(g,x,n,0,'union')
   }
  }
- for(const s of sides)for(const v of [144,288,480,576]){
-  const b=y+s*v,r=31,z=146,count=36
-  for(const h of [0,2.1])put(new T.TorusGeometry(r,.16,4,count).rotateX(pi/2),x,b,z+h,'bronze')
-  for(let j=0;j<count;j++){
-   const a=2*pi*j/count,e=x+r*Math.cos(a),n=b+r*Math.sin(a)
-   box(e,n,z-1.14,.17,.17,j%9===0?56:3.35,'gilt')
-   put(new T.SphereGeometry(.67,6,4),e,n,z-1.48,'bulb')
+ // WI-304 describes each corona as a walkable lamp trimmer's gallery.
+ // The iron deck, rails and ladders are a reconstruction in the 48 ft bays.
+ const truss=n=>y+48*Math.round((n-y)/48)
+ const chord=u=>203.9-.1*(u-16)
+ for(const {e,n,h,r} of naveCoronas(m.center)){
+  const deck=h+1.65
+  const section=[[r-4.16,-.35],[r+.16,-.35],[r+.16,0],[r-4.16,0],[r-4.16,-.35]]
+  put(new T.LatheGeometry(section.map(([a,b])=>new T.Vector2(a,b)),64),e,n,deck,'iron')
+  for(const radius of [r-4,r]){
+   put(new T.TorusGeometry(radius,.095,4,64).rotateX(pi/2),e,n,deck+3,'bronze')
+   for(let j=0;j<16;j++){
+    const a=2*pi*j/16
+    box(e+radius*Math.cos(a),n+radius*Math.sin(a),deck,.13,.13,3,'iron')
+   }
+  }
+  // Four ties run to the lower chords clear of the elevator shafts.
+  const u=r*Math.SQRT1_2,rise=chord(u)-deck
+  for(const s of sides)for(const t of sides){
+   const b=n+t*u,run=truss(b)-b
+   const tie=new T.BoxGeometry(.19,Math.hypot(run,rise),.19).rotateX(-Math.atan2(run,rise))
+   put(tie,e+s*u,b+run/2,deck+rise/2,'iron')
+  }
+  const b=truss(n),a=Math.sqrt((r-3)**2-(b-n)**2),height=chord(a)-deck
+  for(const s of sides)box(e+a+s*.83,b,deck,.15,.15,height,'iron')
+  for(let z=1;z<height;z+=1.24)box(e+a,b,deck+z,1.65,.12,.12,'iron')
+ }
+ for(const [e,n,h] of naveGlobes(m.center)){
+  put(new T.CylinderGeometry(.16,.42,.97,6,1,true),e,n,h+.96,'bronze')
+  put(new T.SphereGeometry(.67,6,4),e,n,h,'opal')
+ }
+}
+
+// WI-304–305 fix the diameters, level and lamp totals. RA-TOWER places the
+// northernmost corona over the lifts. Infer the pitch and divide each pair
+// of rings to keep the globe spacing close to 4½ ft on both circuits.
+function naveCoronas([e,n]=[65,1138.5]){
+ return [-400,-200,0,200,400].map(offset=>({
+  e,n:n+offset,h:140,r:offset?30:37.5,outer:offset?42:54,inner:offset?36:48
+ }))
+}
+
+// Absolute feet in the same order for the physical lamps and night halos.
+function naveGlobes(center){
+ const lamps=[]
+ for(const {e,n,h,r,outer,inner} of naveCoronas(center)){
+  for(const [radius,count,phase] of [[r,outer,0],[r-4,inner,.5]]){
+   for(let j=0;j<count;j++){
+    const a=2*Math.PI*(j+phase)/count
+    lamps.push([e+radius*Math.cos(a),n+radius*Math.sin(a),h])
+   }
   }
  }
+ return lamps
 }
 
 // Four inline Otis elevators. The symbols on ML-GROUND are scaled from
@@ -161,8 +207,8 @@ function buildLifts({T,box,put,drum,facade},m,lettering){
   const a=x+s*4.7
   for(let j=-2;j<=2;j++){
    const n=y+8*j
-   box(a,n,0,.53,.49,213,'iron')
-   box(a+s*.23,n,0,.16,.8,213,'bronze')
+   box(a,n,0,.53,.49,220,'iron')
+   box(a+s*.23,n,0,.16,.8,220,'bronze')
    box(a,n,0,.94,.95,2.1,'bronze')
    for(const h of [2.1,9.3,12.6,16])box(a,n,h,1,1,.32,'gilt')
   }

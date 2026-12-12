@@ -39,7 +39,7 @@ function buildManufactures(kit,m){
  map.colorSpace=T.SRGBColorSpace
  map.anisotropy=8
  mats.inscriptions=new T.MeshStandardMaterial({name:'inscriptions',map,roughness:.64})
- start('Columbia_Avenue',['D1','D1-224','P2-010','P2-007','D1-228','D1-229','ML-GROUND','ML-AVENUE','P2-009'])
+ start('Columbia_Avenue',['RA-TOWER','WI-304','WI-305','BF-143','D1','D1-224','P2-010','P2-007','D1-228','D1-229','ML-GROUND','ML-AVENUE','P2-009'])
  // A soft occlusion pass holds the large hall together without relying
  // on a single hard sun shadow through eleven acres of roof glazing.
  const boards=new T.PlaneGeometry(787,1687,132,284).rotateX(-Math.PI/2)
@@ -73,8 +73,9 @@ function buildManufactures(kit,m){
  box(x,2015,-.56,34,66,.5,'walk')
  box(511,y,-.56,40,34,.5,'walk')
  buildAvenue(kit,m)
- start('Roof_Elevators',['ML-GROUND','D1-238','D1-224'])
+ start('Roof_Elevators',['ML-GROUND','D1-238','D1-224','BF-143','RA-TOWER','SH-044'])
  buildLifts(kit,m,lettering)
+ buildRoofWalk(kit,m,lettering)
  start('Meneely_Chime',['D1','D1-386','ML-TOWER','ML-GROUND','ML-AVENUE'])
  buildChime(kit,x,y)
 

@@ -27,7 +27,7 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  const $=s=>document.querySelector(s),{phases}=FAIR.history
  const original=model.children.slice(),layers=new Map()
  const audience=model.getObjectByName('Wild_West_Grandstand_showAudience')
- const shells=['Administration','Manufactures','Agriculture','Machinery','Mines','Music_Hall','Casino',
+ const shells=['Administration','Manufactures','Roof_Promenade','Agriculture','Machinery','Mines','Music_Hall','Casino',
   'Transportation','Terminal','Womans_Building','Horticulture','Fisheries','Illinois','Government','Electricity',
   'Peristyle','Columbian_Fountain','Republic','State_Pavilions','Foreign_Pavilions','South_Grounds',
   'Stock_Grounds','Lakefront','West_Grounds','North_Grounds','Railway_Yard','Great_Pier','Avenues','Midway','Ferris_Wheel']

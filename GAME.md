@@ -165,7 +165,7 @@ Schema 1, spatial revision 10. All previous stop, action and entity IDs remain. 
 |---|---|---|
 | S44 · French Republic Room | `coh.Exhibit_france` | Open the central lane into the room. The path ends before the sculpture. See D1-117, D1-118 and P2-010. |
 | S45 · Century Clock | `coh.Exhibit_horology` | A 20 ft clock with a central approach and two side corridors. The eight local pivots are children of `Century_Mechanism`. D1-341 gives the advertised size and figure count. |
-| S46 · Otis roof elevators | `coh.Roof_Elevators` | Four stationary shafts just north of Austria. Keep the perimeter blocked. No transport interaction. See ML-GROUND and D1-238. |
+| S46 · Otis roof elevators | `coh.Roof_Elevators` | Four stationary shafts just north of Austria. Keep the perimeter blocked. Revision 14 adds a transfer to S66. See ML-GROUND and D1-238. |
 
 The new `navigation.manufactures.lifts` array gives four [east, north, grade] centers in feet. The ground network branches around both the centerline chairs and the shafts. Routes 0 and 2 run on opposite sides of Columbia Avenue, 11 ft from center, and reconnect at each end. Route 1 traverses the perpendicular avenue. Use intermediate segment joins. The preexisting approaches from the park still connect to all four portals. Check the new side admissions as well as the routes to each camera. The nearby action radius remains independent of the walking collision.
 
@@ -230,3 +230,13 @@ Schema 1, revision 13. The 82 groups in the 1893 model include three newly separ
 - The GLB root stores JSON strings `history`, `filmArchive` and `selection`. Match the selection and revision across **Game data** and **Export GLB**. The camera JSON and Scout extras include the period, master setting and hidden IDs.
 
 Run `python check_game.py coh.json Court-of-Honor.glb` to verify visible layers, archival joins, figure ranges and animation where present. Use `check_floor.py` on the complete, populated summer 1893 scene in Blender. The other dates have no calibrated walking surface.
+
+## Study 14 · The roof and night lighting
+
+Schema 1, revision 14. Preserve S0–S63, C1–C10 and V001–V143. Load `roofWalk.js` after `hallPlan.js` so the four roof stops are appended. V144–V171 belong to the roof. The fair has 84 entity groups.
+
+- **Travel.** Read `navigation.manufactures.roof` in Game data. Coordinates are east, north and up in feet. The rectangle arrays use west, south, east and north. Build the upper navigation surface from the union of `walk` minus `blocks`, at `level` 220. The raw deck slabs extend into the clearance margins. Do not join this surface to the exhibits directly beneath it. The separate `routes` contain three-dimensional test polylines.
+- **Lifts.** The two-way interaction in `roof.elevator` joins S46 and S66 within 44 ft of the shaft center at the corresponding grade. Place the player at the destination’s recorded position, heading and eye height. The transport is an instant transfer. The car models are static. The reported journey time is available for a future animated ride.
+- **Camera.** S64 faces the Basin, S65 the northwest searchlight, S66 the bridge exit and S67 the northern grounds. Each composition has its own reference list. Walking uses a 0.28 m near plane even on the roof. The level action cancels held input, ends automatic tracking and zeros pitch and roll without moving the camera or changing the lens.
+- **Lighting.** The summer 1893 night export has 9,648 sampled positions in `lampRows`. Coordinates are Three.js meters in east, up, south order. Each weight controls apparent size. Values at or above 1.85 use the cool arc tint. Use these as emissive instances with local lights for close shots. The browser and Blender enable the festive display at dusk and night only during the operating fair. Blender builds an editable lamp mesh with separate filament and opal materials and four roof spotlights. The WebGL haze, light pools and planar reflections stay in the viewer.
+- **Validation.** Run `node check_route.mjs` and `python check_touch.py http://localhost:8000/` with the viewer running. Download Game data and Export GLB without changing the date or the people selection. Run the paired export and Blender checks described above with the full fair and people visible. The roof checks cover walking in both directions and clearance above the deck.
