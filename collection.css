@@ -1,0 +1,81 @@
+/* Date comparison stays off the scene centre. Mobile uses the spare space
+   above the move pads and can collapse the controls back to a date chip. */
+#historyPanel,#historyBadge {
+ position:fixed;z-index:4;right:max(14px,3vw);bottom:170px;max-width:94vw;
+ color:#fff2d7;background:#102a34f7;border:1px solid #f9dfac7d;
+ border-radius:9px;box-shadow:0 4px 22px #10212c47
+}
+#historyPanel{width:360px;max-height:calc(100dvh - 254px);overflow:auto;padding:12px 15px;overscroll-behavior:contain}
+#historyBadge{background:#ffdf9f;color:#163645;font-weight:600}
+.compare #historyBadge,.compare #historyToggle,body:has(header[hidden],#touchHud[hidden]) :is(#historyPanel,#historyBadge){display:none}
+#historyPanel :is(button,select){font:600 13px system-ui;border:1px solid #ffe5b25c;padding:6px 9px;background:#1d4250;color:#fff7e5;border-radius:5px;min-height:32px}
+#historyPanel button:disabled{opacity:.46;cursor:default}
+#historyPanel button:enabled:hover,#historyToggle[aria-expanded=true]{background:#ffe0a0;color:#193441}
+#historyPanel .chronTitle,#historyPanel .dates,#historyPanel .perspectives,#individualControls:not([hidden]){display:flex;align-items:center;gap:8px}
+.chronTitle{justify-content:space-between;font:18px Georgia,serif;color:#ffe0a0}
+#historyPanel .chronTitle button,#historyPanel .dates button{font:22px Georgia;width:33px;flex:none;padding:0}
+#period{flex:1;max-width:none;min-width:0;accent-color:#ffdc97;height:32px;cursor:ew-resize}
+#historyPanel .dates{margin-top:6px}
+.tickLabels{position:relative;margin:0 50px 4px;font:10px system-ui;color:#f3dfbd;height:16px}
+.tickLabels span{position:absolute;transform:translateX(-50%)}
+#historyPanel p{font:13px/1.4 system-ui;margin:6px 0 10px;text-shadow:none}
+#historyPanel :is(#periodView,#visitorList){min-width:0;flex:1;text-overflow:ellipsis}
+#historyPanel a{font-size:13px;color:#ffdf99}
+#peopleControls,#historyPanel #flyNote{margin:12px 0 0;border-top:1px solid #ffdf9947;padding-top:10px}
+#population{float:right;font:13px/1.6 system-ui}
+#allPeople{accent-color:#ffdf99;width:18px;height:18px;margin:0 6px 0 0}
+#individualControls{margin-top:9px}
+#peopleControls p{font-size:12px;color:#d8e7e3;margin-bottom:1px}
+.past #readout{font-variant-numeric:tabular-nums}
+#filmRoom{
+ width:min(920px,95vw);max-height:90dvh;max-width:95vw;overscroll-behavior:contain;
+ background:#fff6e4;color:#213c3e;border:4px double #925b34;padding:clamp(14px,3vw,30px)
+}
+#filmRoom::backdrop{background:#0b1f2ace}
+#filmRoom form{float:right;margin:0}
+#filmRoom small,#filmRoom strong{color:#893d20}
+#filmRoom h2{font:normal clamp(26px,4vw,40px) Georgia;margin:6px 0}
+#filmRoom h3{font:normal 24px Georgia;margin:0 0 6px}
+#filmRoom button{color:#fff4d8;background:#143e42;min-height:40px}
+#filmRoom button:hover{background:#874124}
+#filmRoom p{font:14px/1.48 system-ui;text-shadow:none;margin:6px 0 10px}
+#filmRoom select{width:100%;font:16px system-ui;background:#fffbf1;border:1px solid #987f5f;color:#143e42;padding:9px 5px;margin:6px 0 16px}
+.filmLayout{display:flex;align-items:start;gap:20px}
+.projector{flex:1.16;min-width:0;position:relative;background:#102832}
+#filmRoom video{width:100%;max-height:47dvh;aspect-ratio:4/3;display:block;object-fit:contain}
+#filmRoom .screen{position:absolute;right:50%;transform:translateX(50%);bottom:20%;white-space:nowrap;background:#ffe0a0;color:#10343d;font-weight:700;box-shadow:0 2px 8px #132b36}
+.reelInfo{flex:1}
+#filmRoom a{color:#09575a;font-weight:600}
+.reelLinks,.filmFoot{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.filmFoot{border-top:1px solid #b69568;padding-top:12px;margin-top:15px}
+.filmStatus{color:#843b21}
+#programme #cueFilms{color:#ffe0a0;font-size:12px;border:0;background:none;padding:2px;height:auto;text-decoration:underline}
+#programme #timeline{width:calc(100% - 230px)}
+#playbill li button.billFilm{position:static;transform:none;background:none;font-weight:600;color:#15575a;padding:0 4px 0 0;text-decoration:underline;min-height:32px}
+#playbill li button.billFilm:focus-visible{outline:2px solid}
+#where i{font-style:normal}
+@media(min-width:1261px) and (max-width:1520px){aside button{font-size:13px;padding:8px 7px}}
+@media(max-width:1260px){#historyPanel{bottom:140px;max-height:calc(100dvh - 180px)}}
+@media(max-height:740px){#historyPanel{bottom:12px;max-height:calc(100dvh - 95px)}}
+@media(max-width:660px){.filmLayout{display:block}.projector{margin-bottom:12px}#filmRoom .filmFoot button{width:100%}}
+.touch #historyPanel,.touch #historyBadge{bottom:calc(var(--bottom) + var(--pad) + 30px);right:var(--right);max-width:calc(100vw - var(--left) - var(--right))}
+.touch #historyPanel{max-height:calc(100dvh - var(--pad) - 130px)}
+.touch #historyPanel :is(button,select){min-height:40px}
+.touch #historyPanel select{font-size:16px}
+.touch #historyPanel button{padding:5px}
+.touch #historyPanel .dates button{width:40px}
+.touch #historyPanel .tickLabels{margin-inline:58px}
+@media(max-width:400px){.tickLabels span:nth-child(even){top:11px}.tickLabels{height:24px}}
+@media(orientation:landscape) and (max-height:540px){
+ .touch #historyPanel{right:var(--right);bottom:var(--bottom);max-height:calc(100dvh - var(--top) - var(--bottom) - 62px);width:min(345px,51vw)}
+ .touch body:has(#historyPanel:not([hidden])) .rightPad{visibility:hidden}
+}
+
+.touch body:has(#historyPanel:not([hidden])) #thumbs{visibility:hidden}
+.touch #historyPanel{bottom:var(--bottom);max-height:calc(100dvh - var(--top) - var(--bottom) - 68px)}
+.touch .past #touchFly{visibility:hidden}
+#historyPanel .perspectives button{padding-inline:7px}
+.past #fly{display:none}
+#historyPanel #periodSource{white-space:nowrap}
+@media(max-width:400px){.touch #historyPanel{padding:10px 12px}.touch #historyPanel .perspectives{gap:4px}}
+@media(max-height:500px) and (orientation:landscape){.touch #historyPanel{max-height:calc(100dvh - var(--top) - var(--bottom) - 65px)}}

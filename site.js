@@ -66,14 +66,16 @@ function buildFairSite(kit,plan){
   }
  }
  // The visual lot index also feeds the atlas and the game handoff.
- const zones={State_Pavilions:['P2-063','P2-064','P2-065'],Foreign_Pavilions:['P2-046','P2-071','P2-072','P2-074','P2-075','P2-076','P2-078','P2-079'],Wooded_Island:['P2-043','P2-054','P2-055'],
+ const zones={German_Building:['P2-071'],La_Rabida:['P2-084'],Fine_Arts_Annexes:['P2-059'],State_Pavilions:['P2-063','P2-064','P2-065'],Foreign_Pavilions:['P2-046','P2-071','P2-072','P2-074','P2-075','P2-076','P2-078','P2-079'],Wooded_Island:['P2-043','P2-054','P2-055'],
   South_Grounds:['P2-084'],Stock_Grounds:[],Lakefront:['P2-083'],West_Grounds:['P2-036','P2-039'],North_Grounds:['P2-059','P2-067']}
  const stacks={}
  for(const [i,item] of lots.entries()){
   const [name,x,y,w,d,turn,key,h]=item
   if(key==='court')continue
   if(FAIR.navigation.publicHalls.rooms.some(room=>room.kind===key))continue
-  const label=key==='state'?'State_Pavilions':key==='foreign'?'Foreign_Pavilions':
+  // These buildings outlasted the temporary exhibition groups.
+  const label=name==='Germany'?'German_Building':name==='La Rabida'?'La_Rabida':
+   name==='Fine Arts annex'?'Fine_Arts_Annexes':key==='state'?'State_Pavilions':key==='foreign'?'Foreign_Pavilions':
    ['japan','garden'].includes(key)?'Wooded_Island':['barn','arena'].includes(key)?'Stock_Grounds':
    ['jetty','berth','kiosk'].includes(key)?'Lakefront':y< -530&&x>-850?'South_Grounds':x< -900?'West_Grounds':'North_Grounds'
   ;(stacks[label]??=[]).push([item,i])

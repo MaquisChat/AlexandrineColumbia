@@ -1,5 +1,5 @@
 // Parallel reading order for scenes and printed numbers lacking a filmed take.
-function makePlaybill(programme,watch,read){
+function makePlaybill(programme,watch,read,film){
  const sheet=document.querySelector('#playbill')
  const list=sheet.querySelector('ol')
  const rowByNumber=new Map()
@@ -26,6 +26,14 @@ function makePlaybill(programme,watch,read){
    const play=button(li,'▶  '+item.duration+'s',()=>watch(item))
    play.setAttribute('aria-label','Watch '+item.title)
   }else li.className='printed'
+  if(FAIR.filmArchive.acts[item.number]){
+   const reel=document.createElement('button')
+   reel.className='billFilm'
+   reel.textContent='Later film ↗'
+   reel.setAttribute('aria-label','Film references for '+item.title)
+   reel.onclick=()=>film(item.number)
+   li.append(reel)
+  }
   list.append(li)
   rowByNumber.set(item.number,li)
  }

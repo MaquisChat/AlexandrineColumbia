@@ -1,30 +1,91 @@
-"""Cache the map, directory and photo catalog locally. Never overwrite a changed record."""
-import hashlib, json
+"""Verify and cache the map, directory and photographs, or selected films."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen, Request
 
-sources = [
+base = Path(__file__).resolve().parent
+folder = base / "references"
+documents = [
     ("directory.txt", "https://archive.org/download/officialdirector00worl/officialdirector00worl_djvu.txt",
      "03f49b6eb7378fdabba4800898a99b45718d15d45c62231fd4b0fb3c739d6141"),
     ("map.jpg", "https://upload.wikimedia.org/wikipedia/commons/b/bf/Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
      "14c67bc9d11467557108782ef4f07fbae152ba29e4b2d559a3d551094a871791")
 ]
-folder = Path(__file__).resolve().parent / "references"
-world = json.loads((folder.parent / "world.js").read_text(encoding="utf8").split("=",1)[1])
-sources.extend((p["id"]+".jpg", p["url"], p["sha256"]) for p in world["photos"] if p["id"] != "M1")
-folder.mkdir(exist_ok=True)
-for name, url, checksum in sources:
+
+
+def film_sources(ids, parser):
+    films = {}
+    with (base / "films.csv").open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            ref = row["reference"]
+            url, checksum = row["viewing_copy"], row["sha256_viewing_copy"]
+            if not url or not checksum:
+                continue  # Catalog-only entries have no verified local copy.
+            if (not re.fullmatch(r"F[0-9]{2}", ref) or ref in films
+                    or not url.startswith("https://") or not re.fullmatch(r"[0-9a-f]{64}", checksum)):
+                parser.error(f"Invalid viewing copy in films.csv for {ref!r}")
+            films[ref] = (ref + ".mp4", url, checksum)
+    # Reject the whole selection before opening a network connection.
+    for ref in ids:
+        if ref not in films:
+            parser.error(f"No verified viewing copy for {ref}. Choose from {', '.join(films)}.")
+    return [films[ref] for ref in dict.fromkeys(ids or films)]
+
+
+def verify(handle, name, checksum, output=None):
+    digest = hashlib.sha256()
+    for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+        digest.update(chunk)
+        if output is not None:
+            output.write(chunk)
+    if digest.hexdigest() != checksum:
+        raise ValueError(f"{name} has changed. Review the source and citations before updating.")
+
+
+def open_source(url):
+    if url.startswith("previews/"):
+        return (base / url).open("rb")
+    agent = "AlexandrineColumbia/1.0 (https://github.com/MaquisChat/AlexandrineColumbia)"
+    return urlopen(Request(url, headers={"User-Agent": agent}), timeout=90)
+
+
+def cache(name, url, checksum):
     path = folder / name
     if path.exists():
-        data = path.read_bytes()
-    elif url.startswith("previews/"):
-        data = (folder.parent / url).read_bytes()
+        with path.open("rb") as handle:
+            verify(handle, name, checksum)
     else:
-        with urlopen(Request(url, headers={"User-Agent": "AlexandrineColumbia/1.0 (https://github.com/MaquisChat/AlexandrineColumbia)"}), timeout=90) as response:
-            data = response.read()
-    if hashlib.sha256(data).hexdigest() != checksum:
-        raise ValueError(f"{name} has changed. Review the source and citations before updating.")
-    if not path.exists():
-        with path.open("xb") as handle:
-            handle.write(data)
+        # Stage on the same filesystem. Only link a complete verified file,
+        # and never replace a destination created by another process.
+        with TemporaryDirectory(dir=folder) as staging:
+            temp = Path(staging) / name
+            with open_source(url) as source, temp.open("xb") as output:
+                verify(source, name, checksum, output)
+            os.link(temp, path)
     print("Verified", path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--films", nargs="*", type=str.upper, metavar="ID",
+                        help="Cache only verified films. List IDs such as F01 F09 or omit IDs for all nine (413 MB).")
+    args = parser.parse_args()
+    if args.films is None:
+        world = json.loads((base / "world.js").read_text(encoding="utf8").split("=", 1)[1])
+        sources = documents + [(p["id"] + ".jpg", p["url"], p["sha256"])
+                               for p in world["photos"] if p["id"] != "M1"]
+    else:
+        sources = film_sources(args.films, parser)
+    folder.mkdir(exist_ok=True)
+    for item in sources:
+        cache(*item)
+
+
+if __name__ == "__main__":
+    main()

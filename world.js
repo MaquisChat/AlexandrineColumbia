@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 12,
+  "revision": 13,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -1835,6 +1835,446 @@ const FAIR = {
       "sha256": "5fc5fd37938ed4d9b419890e10a38beef0ecb142971779b39995a70e5d154995",
       "record": "https://archive.org/details/GR_784/page/n25/mode/1up",
       "credit": "Newberry Library · Graff 784 · 1893"
+    },
+    {
+      "id": "OV-TITLE",
+      "title": "Official Views · title page, Library of Congress copy",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n4.jpg",
+      "sha256": "e5e88530481d32df2794784b762eb7d6e9e6979c9d212485839c88799a4fd666",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n4/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-007",
+      "title": "Russian Exhibit · Manufactures Building",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n32.jpg",
+      "sha256": "fc7b8022971c42430c54f5b302a4d6d84a2ac668b60e0c52f01d4844505dc8ab",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n32/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-010",
+      "title": "French and Belgian Sections · Manufactures Building",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n44.jpg",
+      "sha256": "3d021744ba1609c64063bb37139e29cafe56007505ddceea4d2364b7629803f4",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n44/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-017",
+      "title": "Looking West from Peristyle",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n72.jpg",
+      "sha256": "afd801a04da38f562cc6436a3ac7121c9d1500119ca903c31676e08baeaff927",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n72/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-019",
+      "title": "Looking North from the Colonnade",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n80.jpg",
+      "sha256": "5bc134c15cfe515637f8253361b6dbf72fcc7881af473fa08b08259dd8ccc50e",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n80/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-021",
+      "title": "The Liberal Arts Building from Colonnade",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n88.jpg",
+      "sha256": "6f3e154acd61c746fb710363ca248deeb066ad7319bd67a07710c5bb24f83a6f",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n88/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-024",
+      "title": "The Columbian Fountain",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n96.jpg",
+      "sha256": "a975636d8452c51bb75746a5e997826663315ca413a9f06cfd05c32afc154213",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n96/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-026",
+      "title": "Band Stand at Administration Building",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n104.jpg",
+      "sha256": "ad0869aa372fcd3a4febf77c01c7f84b6093030313e72fc8244226ef482a1fdd",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n104/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-027",
+      "title": "View from Electricity Building · Looking Southeast",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n108.jpg",
+      "sha256": "d8ae8eaf091979226ce6daa12c184405cc6e83ed3c306e619061d810a31bb90f",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n108/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-033",
+      "title": "Administration Building from Wooded Island",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n132.jpg",
+      "sha256": "ba1fa03f7ad30ba5aebef707eddac3f88363ad491e77481ff2e5eb47058a7835",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n132/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-038",
+      "title": "Looking North from Terminal Station",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n154.jpg",
+      "sha256": "96464dd2107355a6f97c80063439fab7e1ad210ed0247cc137b50142a37d6681",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n154/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-044",
+      "title": "Looking South from Loggia of Woman’s Building",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n176.jpg",
+      "sha256": "53bd76c983c0dbccf487b723c8cbbf95b77bd715df6a32d9d1c94a2a2463d054",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n176/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-061",
+      "title": "Feeding the Ducks",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n240.jpg",
+      "sha256": "dd2a003bc747da9b0b8ffdef5332739f7d4bbbd67000f181e776177e1f93d43b",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n240/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-076",
+      "title": "Government Building, Venezuela",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n298.jpg",
+      "sha256": "7c868542b5f9cee706443645d97347e63c2d6a88cb8ad477a9d95d8fa52c8591",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n298/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-103",
+      "title": "A Minaret in the Cairo Street, on the Midway",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n406.jpg",
+      "sha256": "c44d5bc1f57a044dc75feb2b6dc9cba058b8bcbea2854e2e252a4c4d7887adc6",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n406/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "OV-107",
+      "title": "Sausage Vender, Old Vienna on the Midway",
+      "url": "https://archive.org/download/officialviewsofw00worl/page/n422.jpg",
+      "sha256": "48ae42e23c52dc585465bf46b3913a0417907d06efb2dce68873dd7d82a2d9ea",
+      "record": "https://archive.org/details/officialviewsofw00worl/page/n422/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "BC-TITLE",
+      "title": "Official Views · title page, Boston College copy",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n2.jpg",
+      "sha256": "1b1c9f6463854684331d160be24198dfb3f4090134d4d1aa1aaf682b77da7f59",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n2/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-016",
+      "title": "View from President Higinbotham’s Room · Administration Building",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n66.jpg",
+      "sha256": "9f940fa639f06d5e3fe00ed12026ae51d44d8e2614b38ef3f6758db7035ef70d",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n66/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-018",
+      "title": "Agricultural Building · Chicago Day",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n74.jpg",
+      "sha256": "f048b407d88d51f8c8cd036b206a7eff4e683ab6370dbce877f628edc3f4fe57",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n74/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-019",
+      "title": "General View · Looking Towards Colonnade",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n78.jpg",
+      "sha256": "eb76519a062f55d44575bc5742f5c3a5176f98344cf68d3884d7aafa7b92f6d1",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n78/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-025",
+      "title": "Band Stand near Machinery Hall",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n102.jpg",
+      "sha256": "4fdb349e73ef1bd466bcb0093bb4b9acd3dd8f7b5b38ecbb100a789445fdeeb4",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n102/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-026",
+      "title": "Administration Building from Roof of Manufactures Building",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n106.jpg",
+      "sha256": "1bd6bbbc041eed13d7517b5427bd0223c7b4bd8c38e856136f3857b4cb2b9059",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n106/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-032",
+      "title": "Electricity Building and South West Pavilion of Manufactures Building · Chicago Day",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n130.jpg",
+      "sha256": "16b431763d194d6f1b0acbc2aa36a44428b60f1b21ef7b6f4f2267e7e1434d46",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n130/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-061",
+      "title": "Interior of Palace of Fine Arts",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n246.jpg",
+      "sha256": "b11132d874014fd17528ff157a89b82fe6345e52b48bf99e5a1193361f546b4b",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n246/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-107",
+      "title": "The Midway, Looking East from Dahomey Village",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n430.jpg",
+      "sha256": "e2d6b3f5a89c1c6f9c33b906e6d2fbd8ff90cdd16269e1aef4b2e8e2df6a3813",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n430/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BC-113",
+      "title": "Japanese Bazaar · On the Midway",
+      "url": "https://archive.org/download/officialviewsofw1893worl/page/n454.jpg",
+      "sha256": "b0a1f96332f03e9bd2ed477e3ff5538e6e87803cea2d8fe33e1cc34dfe817eba",
+      "record": "https://archive.org/details/officialviewsofw1893worl/page/n454/mode/1up",
+      "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive"
+    },
+    {
+      "id": "BF-TITLE",
+      "title": "The Book of the Fair · title page",
+      "url": "https://columbus.iit.edu/bookfair/1500/00264004.jpg",
+      "sha256": "8c6020edee32b085410dba74f99f0987547a468977d912fb8cbf9e719bca421c",
+      "record": "https://columbus.iit.edu/bookfair/00264004.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-038",
+      "title": "Manufactures under construction · derrick and hoist · p. 38",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054036.jpg",
+      "sha256": "41a81b186432e28728fa14cc5a62e1d3d58befa875ffc6e50161456d043fdf78",
+      "record": "https://columbus.iit.edu/bookfair/00054036.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-041",
+      "title": "Frame of the Horticultural dome · p. 41",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054039.jpg",
+      "sha256": "8bbc6bfeb1528d27dd493850f134f3d3c1a7a73ba3a54f4aac40ac5722526953",
+      "record": "https://columbus.iit.edu/bookfair/00054039.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-042",
+      "title": "Agriculture · pediment in the workshop · p. 42",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054040.jpg",
+      "sha256": "433009cf5f98827e55520da92ad66841a72a67b73fb168a9d602291b1378c0b6",
+      "record": "https://columbus.iit.edu/bookfair/00054040.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-043",
+      "title": "Electricity · frame and application of staff · p. 43",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054041.jpg",
+      "sha256": "4658fffc99b13be0d01c7296c796b56623a54fe62859849017ea0cc10cbb730d",
+      "record": "https://columbus.iit.edu/bookfair/00054041.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-045",
+      "title": "Manufactures · first arches · p. 45",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054043.jpg",
+      "sha256": "d6dc9720ace5983544d60fc9a9661cabd2a8392048247e68cb93bdabcc065bf2",
+      "record": "https://columbus.iit.edu/bookfair/00054043.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-046",
+      "title": "Manufactures · foot of an arch · p. 46",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054044.jpg",
+      "sha256": "cb0001c64dd3442714a0eecd9bd70ee59314110cf0f2b5c9f38a67bbc5184943",
+      "record": "https://columbus.iit.edu/bookfair/00054044.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-047",
+      "title": "Upper section of an arch and the exposition site · p. 47",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054045.jpg",
+      "sha256": "daf24f0e3f6e421cea619c75e6288223902ce7a9dc19f2b576fa6836a3fe13f8",
+      "record": "https://columbus.iit.edu/bookfair/00054045.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-048",
+      "title": "Breaking ground and Jackson Park beach · p. 48",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054046.jpg",
+      "sha256": "e763a457283cd753654aa0c2ef4ed23d3663f09d69f85086aeca8c12112c4617",
+      "record": "https://columbus.iit.edu/bookfair/00054046.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-049",
+      "title": "Administration under construction · work in 1892 · p. 49",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054047.jpg",
+      "sha256": "85b3689b3ab4afcf642d680989cdc24a9f279d9813d6acb2aca098fc33d52071",
+      "record": "https://columbus.iit.edu/bookfair/00054047.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-051",
+      "title": "Autumn 1892 · account of work under the roof of Manufactures · p. 51",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054049.jpg",
+      "sha256": "d32919bc8aee5363a8335c0d60bb86fba8600eca986c3e4713a4f1d561063cae",
+      "record": "https://columbus.iit.edu/bookfair/00054049.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-052",
+      "title": "Jackson Park · preparing the site · p. 52",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054050.jpg",
+      "sha256": "351353724065ec9d361dd502ffe38a6e5fbdcbb9ea3ea30fad8b182620fb9485",
+      "record": "https://columbus.iit.edu/bookfair/00054050.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-068",
+      "title": "Decoration · Millet spraying machine · p. 68",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054066.jpg",
+      "sha256": "a25a18b280aab336fa151307bfb80fc831e4cf547b37316d98b4c801f3ecca35",
+      "record": "https://columbus.iit.edu/bookfair/00054066.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-090",
+      "title": "Jackson Park · earthworks and temporary tracks · p. 90",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054088.jpg",
+      "sha256": "6281ed050e62cc4ff4760d82f43e18016d332ce3aa8c21672855792402778718",
+      "record": "https://columbus.iit.edu/bookfair/00054088.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "BF-091",
+      "title": "Gallery of Fine Arts and Agriculture · p. 91",
+      "url": "https://columbus.iit.edu/bookfair/1500/00054089.jpg",
+      "sha256": "c8bf8965c37306d2640264f96bafde819fbfdfdd5c21c71d1b46b19c8a01f27a",
+      "record": "https://columbus.iit.edu/bookfair/00054089.html",
+      "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library"
+    },
+    {
+      "id": "G92-TITLE",
+      "title": "Official Guide during Construction · October 1892",
+      "url": "https://archive.org/download/officialguidetog01worl/page/n2.jpg",
+      "sha256": "a403cfa07e75e296ea8a85c68eef3472f6d841b27dcf7cbeddf1c207126d26ab",
+      "record": "https://archive.org/details/officialguidetog01worl/page/n2/mode/1up",
+      "credit": "Department of Publicity and Promotion · 1892 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "G92-FEES",
+      "title": "General information · admission during construction",
+      "url": "https://archive.org/download/officialguidetog01worl/page/n31.jpg",
+      "sha256": "8b28685659c3d2726cc2a470155ea39f9e80d62ce8f820f6319f43b41f3cca00",
+      "record": "https://archive.org/details/officialguidetog01worl/page/n31/mode/1up",
+      "credit": "Department of Publicity and Promotion · 1892 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "G92-DATES",
+      "title": "Dedication ceremonies · October 20–22, 1892",
+      "url": "https://archive.org/download/officialguidetog01worl/page/n39.jpg",
+      "sha256": "9bae0d99000711a9fe3ea37fdef10281bae284e09ba8e00b0b66e601a2daed6b",
+      "record": "https://archive.org/details/officialguidetog01worl/page/n39/mode/1up",
+      "credit": "Department of Publicity and Promotion · 1892 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "G92-HALL",
+      "title": "Dedication in Manufactures · program",
+      "url": "https://archive.org/download/officialguidetog01worl/page/n41.jpg",
+      "sha256": "f662613f35cf27cb4194d37238bcefb37e2880e31f0948be8cf5bd1a3da19b2b",
+      "record": "https://archive.org/details/officialguidetog01worl/page/n41/mode/1up",
+      "credit": "Department of Publicity and Promotion · 1892 · Library of Congress via Internet Archive"
+    },
+    {
+      "id": "AF-ADMIN",
+      "title": "Administration · after the fair",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/melanderadministrationbuilding1893.jpg",
+      "sha256": "7615cdb23c83b7b492138aaa046747e114b1efdedb34c86486d24ced9adc5196",
+      "record": "https://chicagology.com/columbiaexpo/fair015/",
+      "credit": "Attributed to Lewis Melander · reproduced by Chicagology"
+    },
+    {
+      "id": "AF-COURT",
+      "title": "Manufactures, Mining and Electricity · after the fair",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian2/melandernov1893manufacturesminingelectricitybuildings.jpg",
+      "sha256": "357ef0c1f25a78421b59d0280e9cac57b1d819cc698f98330c1f49b3c7457ff6",
+      "record": "https://chicagology.com/columbiaexpo/fair010/",
+      "credit": "Attributed to Lewis Melander · reproduced by Chicagology"
+    },
+    {
+      "id": "AF-REPUBLIC",
+      "title": "The Republic · after the fair",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian2/melander1893statueoftherepublic.jpg",
+      "sha256": "f6db26588d2ec54c1e4f13e8cb8aa0bc2006ef8fa831cfea45ebc408b1a434e2",
+      "record": "https://chicagology.com/columbiaexpo/fair011/",
+      "credit": "Attributed to Lewis Melander · reproduced by Chicagology"
+    },
+    {
+      "id": "AF-RUINS",
+      "title": "Casino, Peristyle and Music Hall · January 1894",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/ruinsjan81894.jpg",
+      "sha256": "b924fcaa491d0e5d1787f4203fc59fc2d8dec9d7a41950ef03bab1122f565e96",
+      "record": "https://chicagology.com/columbiaexpo/fair096/",
+      "credit": "Chicagology"
+    },
+    {
+      "id": "AF-ICE",
+      "title": "The Republic after the January 1894 fire",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/afterthefire1894.jpg",
+      "sha256": "ebd2f66c93efd498c87bc024c9f865d40722dfcbf629dbeddd4fbc2d0d9b85f5",
+      "record": "https://chicagology.com/columbiaexpo/fair096/",
+      "credit": "Chicagology"
+    },
+    {
+      "id": "AF-FRANCE",
+      "title": "Liberal Arts · French section after the January fire",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/peristyleafterfire1894.jpg",
+      "sha256": "1a4e930e5855cf7611a3d74ecfc76439e660911d4a405c3831274fefb8193031",
+      "record": "https://chicagology.com/columbiaexpo/fair096/",
+      "credit": "Chicagology"
+    },
+    {
+      "id": "AF-JULY",
+      "title": "Ruins of the fair · July 7, 1894",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/fairruinsjuly1894.jpg",
+      "sha256": "4ec75f19e0b6d4b7c8757e7f03f289a71548d6041e16ba1e7e8cbb311e70b13a",
+      "record": "https://chicagology.com/columbiaexpo/fair096/",
+      "credit": "Chicagology"
+    },
+    {
+      "id": "AF-SALVAGE",
+      "title": "The Republic and surviving arches · May 1895",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/printersinkgraphicmay1895statuerepublic.jpg",
+      "sha256": "15147b7c02b29fdb895fdc6abe97c23308c8b21c68cb2170c14e3b7e8524f5b8",
+      "record": "https://chicagology.com/columbiaexpo/fair096/",
+      "credit": "Printer’s Ink · May 1895 · reproduced by Chicagology"
+    },
+    {
+      "id": "AF-PARK",
+      "title": "Jackson Park proposal · May 23, 1895",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/chicagotribunegraphic23may1895jacksonpark.jpg",
+      "sha256": "d48b9bf30d548c27773dda1e3c48153a1ac06ec8583d40517ddedf0220de35e5",
+      "record": "https://chicagology.com/columbiaexpo/fair096/",
+      "credit": "Chicago Tribune · May 23, 1895 · reproduced by Chicagology"
+    },
+    {
+      "id": "JP-MAP",
+      "title": "Jackson Park and the South Parks · 1912",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/chicagoimages7/1912chicagosouthparks.jpg",
+      "record": "https://chicagology.com/parksystem/southparks/",
+      "credit": "Rand McNally · via Chicagology",
+      "sha256": "8483fc52ad6b621e8c6779d27bdd0d353d179d6da1d753667c60dbd6777dcffb"
     }
   ],
   "match": {
@@ -2552,5 +2992,459 @@ const FAIR = {
       ],
       "description": "Columbia Avenue · An elevated look at the centerline seating, suspended lamps and striped swags, inspired by the color plate."
     }
-  ]
+  ],
+  "filmArchive": {
+    "records": [
+      {
+        "id": "F01",
+        "title": "Buffalo Bill on tour · Gould can 5507",
+        "date": "1908 in the catalogue",
+        "place": "Venue unknown",
+        "collection": "Prelinger Archives",
+        "record": "https://archive.org/details/0780_Gould_can_5507_Buffalo_Bill_14_57_25_00",
+        "cue": "01:43–02:23",
+        "notes": "A crowd gathers under the “Main Entrance” sign. From about 01:51, riders file past a stationary horseman and covered stands. The camera cuts wider by 02:21. Compare sightlines and rider spacing with Chicago’s Grand Review, item 1. The reel also contains staged scenes. The date applies to the catalogue entry and the venue remains unidentified.",
+        "mp4": "https://archive.org/download/0780_Gould_can_5507_Buffalo_Bill_14_57_25_00/0780_Gould_can_5507_Buffalo_Bill_14_57_25_00.mp4",
+        "sha256": "c40ccea32640adda44f8ec214e1ecc69b5d0941a1bef36053e6d696519921583",
+        "start": 103
+      },
+      {
+        "id": "F02",
+        "title": "Wild West performers · Lumière 559",
+        "date": "1896 or 1897",
+        "place": "Probably United States",
+        "collection": "Library of Congress",
+        "record": "https://www.loc.gov/item/79710460/",
+        "cue": "00:16–00:55",
+        "notes": "Dancers gather in the foreground as mounted performers cross behind them. This early outdoor view shows how separate groups shared the ring. The Library of Congress places it in the US with high probability. The city is unknown.",
+        "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087619/02087619.mp4",
+        "sha256": "41470dad619d0a2b24e860a246b0767aea467c813a35da3e0a60048bf0f8e936",
+        "start": 16,
+        "related": "https://catalogue-lumiere.com/buffalo-bill-peaux-rouges/"
+      },
+      {
+        "id": "F03",
+        "title": "Bucking Broncho",
+        "date": "16 October 1894",
+        "place": "West Orange, New Jersey",
+        "collection": "Library of Congress",
+        "record": "https://www.loc.gov/item/00694113/",
+        "cue": "00:15–00:29",
+        "notes": "Lee Martin and Frank Hammitt of the Wild West appear in an enclosure at Edison’s laboratory. Compare the riding with the cowboy games in item 11 and the May report of bucking horses. The fence belongs to the filming site.",
+        "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00180334/00180334.mp4",
+        "sha256": "b76e62f12ce381dc01f1a493d90600822a82adf57c1693b7c009a09f5d15a096",
+        "start": 15
+      },
+      {
+        "id": "F04",
+        "title": "Buffalo Dance",
+        "date": "24 September 1894",
+        "place": "West Orange, New Jersey",
+        "collection": "Library of Congress",
+        "record": "https://www.loc.gov/item/00694114/",
+        "cue": "00:17",
+        "notes": "Lakota performers from the company at the Black Maria studio. The Library of Congress names the dancers and drummers. Use their credits when discussing this recording.",
+        "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00183862/00183862.mp4",
+        "sha256": "845f6fe3c27cbd7808cd6634e107c166929d2d9ae9ec18cd5d90da20ab1ef939",
+        "start": 17
+      },
+      {
+        "id": "F05",
+        "title": "Lakota Grass Dance",
+        "date": "24 September 1894",
+        "place": "West Orange, New Jersey",
+        "collection": "Library of Congress",
+        "record": "https://www.loc.gov/item/00694139/",
+        "cue": "00:19–00:25",
+        "notes": "The viewing copy carries an older, incorrect title. The Library of Congress explains the identification as a Grass Dance. Treat both studio films as specific recorded performances. Neither establishes the content of item 15 in Chicago.",
+        "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00211296/00211296.mp4",
+        "sha256": "72e445c5445c3c19bdb4e5176646048bcb94d0f2d7dad1ba60fe0ec8168fe958",
+        "start": 19
+      },
+      {
+        "id": "F06",
+        "title": "Annie Oakley",
+        "date": "1 November 1894",
+        "place": "West Orange, New Jersey",
+        "collection": "Library of Congress",
+        "record": "https://www.loc.gov/item/00694108/",
+        "cue": "00:19",
+        "notes": "Oakley was billed second in the Chicago programme. The Library of Congress distinguishes the 1894 recording date at the Black Maria from the 1895 publication year displayed on the title card.",
+        "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00179286/00179286.mp4",
+        "sha256": "95c8590fa4c6786e2a3658c051c11c17eb44e8cc49684c849823396320d9a052",
+        "start": 19
+      },
+      {
+        "id": "F07",
+        "title": "Parade of Buffalo Bill’s Wild West Show No. 2",
+        "date": "20 May 1898",
+        "place": "Newark, New Jersey",
+        "collection": "Library of Congress",
+        "record": "https://www.loc.gov/item/2015600173/",
+        "cue": "00:17–00:32",
+        "notes": "William Heise’s street view shows riders approaching between lines of spectators. Compare the distance between successive groups. The William F. Cody Archive has another viewing option.",
+        "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01849979/01849979.mp4",
+        "sha256": "8bba4d6af16a086105164c3f1be7df087428b73ad727c4b8c38ad4827b53e110",
+        "start": 17,
+        "related": "https://codyarchive.org/item/wfc.vid00001"
+      },
+      {
+        "id": "F08",
+        "title": "Buffalo Bill’s Wild West Parade",
+        "date": "1 April 1901",
+        "place": "Fifth Avenue, New York",
+        "collection": "Library of Congress",
+        "record": "https://www.loc.gov/item/00694397/",
+        "cue": "00:38–01:45",
+        "notes": "Frederick S. Armitage filmed spectators moving alongside the procession. The Library of Congress identifies Cody tipping his hat. Study the shifting foreground crowd for street scenes. The film was copyrighted in 1902.",
+        "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01588607/01588607.mp4",
+        "sha256": "9a1a60474f24f196cbfb5610ee339316a2c2d5ed891511d0dc8a16bde6c8f0a4",
+        "start": 38,
+        "related": "https://codyarchive.org/item/wfc.vid00020"
+      },
+      {
+        "id": "F09",
+        "title": "The original Ferris wheel · Lumière 338",
+        "date": "11–20 September 1896",
+        "place": "Clark and Wrightwood, Chicago",
+        "collection": "Catalogue Lumière",
+        "record": "https://catalogue-lumiere.com/grande-roue/",
+        "cue": "00:04–00:38",
+        "notes": "Alexandre Promio filmed street traffic with the revolving wheel partly visible at upper left. By then it had moved north from the Midway. Compare the cars against people and carriages. This brief, obstructed view cannot establish a revolution time or the 1893 boarding layout.",
+        "mp4": "https://archive.org/download/chicago-grande-roue-in-1896/Chicago%2C%20Grande%20Roue%20in%201896.mp4",
+        "sha256": "1d09587ac02ae69ef332cf1b001f991f37f22173561647eac762435a73fdd940",
+        "start": 4,
+        "related": "https://archive.org/details/chicago-grande-roue-in-1896"
+      },
+      {
+        "id": "F10",
+        "title": "Palace of Fine Arts · J.E. Hunter home movies",
+        "date": "1925–1928",
+        "place": "Jackson Park, Chicago",
+        "collection": "Chicago Film Archives · Rod Nordberg Collection",
+        "record": "https://collections.chicagofilmarchives.org/Detail/objects/22643",
+        "cue": "10:24–10:30 and 24:51–24:52",
+        "notes": "The first shot pans across the domed building. A second glimpse shows it in winter. The reel bears the title “Home Movies 1926”. Use its silhouette and approach for camera studies. Check finishes and landscaping against fair photographs."
+      },
+      {
+        "id": "F11",
+        "title": "Lumière 560 · horse roping",
+        "date": "1896 or 1897",
+        "place": "Probably United States",
+        "collection": "Catalogue Lumière",
+        "record": "https://catalogue-lumiere.com/buffalo-bill-lassage-de-chevaux/",
+        "cue": "Catalogue only",
+        "notes": "The catalogue records surviving film elements. A playable copy was not verified in this search."
+      },
+      {
+        "id": "F12",
+        "title": "Lumière 561 · horse training",
+        "date": "1896 or 1897",
+        "place": "Probably United States",
+        "collection": "Catalogue Lumière",
+        "record": "https://catalogue-lumiere.com/buffalo-bill-cow-boys/",
+        "cue": "Catalogue only",
+        "notes": "The catalogue records surviving film elements. A playable copy was not verified in this search."
+      },
+      {
+        "id": "F13",
+        "title": "Aerial views of the former fairgrounds",
+        "date": "1914",
+        "place": "Chicago",
+        "collection": "Chicago’s 1893 World’s Fair · secondary account",
+        "record": "https://worldsfairchicago1893.com/2017/11/13/see-the-midway-german-building-and-palace-of-fine-arts-on-film/",
+        "cue": "03:45, 04:15 and 04:30 as reported",
+        "notes": "The article describes the Midway, the beach followed by the German Building, then the former Palace of Fine Arts in a Chicago Tribune comparison film. Its video link is missing. These times come from the article."
+      },
+      {
+        "id": "F14",
+        "title": "Wooded Island",
+        "date": "1928",
+        "place": "Chicago",
+        "collection": "Chicago Film Archives",
+        "record": "https://collections.chicagofilmarchives.org/Detail/objects/14324",
+        "cue": "Catalogue lead",
+        "notes": "The later park setting is useful for landscape comparison. The pavilion visible around 16:10 remains unidentified."
+      },
+      {
+        "id": "F15",
+        "title": "Midway Plaisance",
+        "date": "About 1935",
+        "place": "Chicago",
+        "collection": "Chicago Film Archives",
+        "record": "https://collections.chicagofilmarchives.org/Detail/objects/4691",
+        "cue": "01:05–03:04",
+        "notes": "The park corridor appears decades after the exhibits were removed. Compare the open space with the mapped fair concessions."
+      }
+    ],
+    "views": {
+      "S47": [
+        "F01",
+        "F07",
+        "F08"
+      ],
+      "S48": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "S49": [
+        "F01",
+        "F02"
+      ],
+      "S50": [
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "C7": [
+        "F01",
+        "F07"
+      ],
+      "C8": [
+        "F01",
+        "F07"
+      ],
+      "C9": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ],
+      "S14": [
+        "F14"
+      ],
+      "S15": [
+        "F14"
+      ],
+      "S20": [
+        "F10",
+        "F13"
+      ],
+      "S61": [
+        "F10",
+        "F13"
+      ],
+      "S22": [
+        "F13"
+      ],
+      "S23": [
+        "F13"
+      ],
+      "S31": [
+        "F09",
+        "F15"
+      ],
+      "C3": [
+        "F09",
+        "F15",
+        "F13"
+      ],
+      "C10": [
+        "F09"
+      ],
+      "C2": [
+        "F13",
+        "F10",
+        "F14"
+      ],
+      "S28": [
+        "F15",
+        "F09"
+      ],
+      "S29": [
+        "F15"
+      ],
+      "S30": [
+        "F15"
+      ],
+      "S32": [
+        "F09",
+        "F15"
+      ],
+      "S33": [
+        "F15"
+      ],
+      "S34": [
+        "F15"
+      ]
+    },
+    "acts": {
+      "0": [
+        "F01"
+      ],
+      "1": [
+        "F01",
+        "F07"
+      ],
+      "2": [
+        "F06"
+      ],
+      "3": [
+        "F03"
+      ],
+      "4": [
+        "F03"
+      ],
+      "5": [
+        "F07"
+      ],
+      "6": [
+        "F02"
+      ],
+      "7": [
+        "F07"
+      ],
+      "9": [
+        "F11"
+      ],
+      "10": [
+        "F03"
+      ],
+      "11": [
+        "F03",
+        "F12"
+      ],
+      "12": [
+        "F07"
+      ],
+      "13": [
+        "F08"
+      ],
+      "19": [
+        "F08"
+      ]
+    }
+  },
+  "history": {
+    "default": "fair",
+    "phases": [
+      {
+        "id": "works",
+        "date": "Summer 1892",
+        "title": "Under construction",
+        "description": "Timber staging and exposed roofs mark work in progress. The building sequence is illustrative. The Ferris wheel concession came later that year.",
+        "source": "1892 construction guide",
+        "url": "https://archive.org/details/officialguidetog01worl",
+        "records": [
+          "BF-038",
+          "BF-041",
+          "BF-043",
+          "BF-045",
+          "BF-049",
+          "BF-090",
+          "BF-091",
+          "G92-HALL",
+          "G92-TITLE"
+        ]
+      },
+      {
+        "id": "fair",
+        "date": "Summer 1893",
+        "title": "The fair in operation",
+        "description": "The wheel opened June 21. The people and exhibits combine observations from different days of the fair.",
+        "source": "Official Views",
+        "url": "https://archive.org/details/officialviewsofw1893worl",
+        "records": [
+          "OV-017",
+          "BC-016",
+          "OV-027",
+          "BC-018",
+          "BC-032",
+          "OV-TITLE",
+          "BC-TITLE"
+        ]
+      },
+      {
+        "id": "closed",
+        "date": "November 1893",
+        "title": "Packing up",
+        "description": "The fair formally closed October 30. Visitors and exhibits departed gradually. This quiet exterior study shows the main buildings still standing.",
+        "source": "Closing reports",
+        "url": "https://chicagology.com/columbiaexpo/fair083/",
+        "records": [
+          "AF-ADMIN",
+          "AF-COURT",
+          "AF-REPUBLIC"
+        ]
+      },
+      {
+        "id": "january",
+        "date": "January 1894",
+        "title": "The eastern court opens",
+        "description": "The January 8 fire destroyed the Peristyle, Casino and Music Hall. The damaged Manufactures roof is simplified. The basin ice is interpretive.",
+        "source": "Tribune, January 9",
+        "url": "https://chicagology.com/columbiaexpo/fair096/",
+        "records": [
+          "AF-RUINS",
+          "AF-ICE",
+          "AF-FRANCE"
+        ]
+      },
+      {
+        "id": "july",
+        "date": "July 1894",
+        "title": "After the July 5 fire",
+        "description": "The Administration Building and six other halls burned. The original Republic remained. The Field Columbian Museum had opened at Fine Arts on June 2.",
+        "source": "Tribune, July 6",
+        "url": "https://chicagology.com/columbiaexpo/fair096/",
+        "records": [
+          "AF-JULY"
+        ]
+      },
+      {
+        "id": "salvage",
+        "date": "May 1895",
+        "title": "Salvage and removal",
+        "description": "The Republic and skeletal Machinery Hall arches stood among the ruins. Crews cleared the site in stages. The wheel was being relocated to North Clark Street.",
+        "source": "Printer’s Ink, May 1895",
+        "url": "https://chicagology.com/columbiaexpo/fair096/",
+        "records": [
+          "AF-SALVAGE",
+          "AF-PARK"
+        ]
+      },
+      {
+        "id": "park",
+        "date": "1897",
+        "title": "Jackson Park returns",
+        "description": "The original Republic was removed in August 1896. Open lawns, tree belts and curving drives represent several years of park work.",
+        "source": "Park history and maps",
+        "url": "https://chicagology.com/parksystem/southparks/",
+        "records": [
+          "AF-PARK",
+          "JP-MAP"
+        ]
+      },
+      {
+        "id": "jubilee",
+        "date": "May 1918",
+        "title": "A smaller Republic",
+        "description": "A 24 ft gilded bronze was dedicated May 11 near the former Administration site, across the court from the original.",
+        "source": "Chicago Park District",
+        "url": "https://www.chicagoparkdistrict.com/parks-facilities/statue-republic",
+        "records": [
+          "JP-MAP",
+          "AF-SALVAGE"
+        ]
+      },
+      {
+        "id": "museum",
+        "date": "June 1933",
+        "title": "A new museum",
+        "description": "The Museum of Science and Industry opened June 19 in the rebuilt Palace of Fine Arts. The 1893 exterior approximates its outline. The German Building had burned in 1925.",
+        "source": "Museum history",
+        "url": "https://www.griffinmsi.org/about#history",
+        "records": [
+          "JP-MAP",
+          "P2-059",
+          "BC-061"
+        ]
+      }
+    ]
+  }
 }

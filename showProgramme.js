@@ -9,7 +9,7 @@ function planProgramme(fair){
   programme.duration+=duration
  }
  act(0,12,'Overture','The programme names the Cowboy Band and “The Star-Spangled Banner”. This short arrangement and the procession are new.',[...printing,'WW-OPEN'])
- act(1,12,'Grand Review','The May 8 Tribune puts the Grand Review before three o’clock. The size and spacing of these mounted companies are inferred.')
+ act(1,12,'Grand Review','The May 8 Tribune places the review before three o’clock. The passing files and waiting rider draw on later tour footage (F01). Chicago’s formation is inferred.')
  act(3,15,'Horse race','Five entries in print. The May 8 account describes four racers and a winner in buckskin. This finish follows the reporter.')
  act(4,13,'Pony Express','The reporter saw a pony post-rider delivering mail. Here a courier passes two waiting riders on the way to the painted mountains.')
  act(5,16,'Prairie train','The Tribune saw a train of prairie schooners. This crossing shows the travelling party. The staged attack is omitted.')

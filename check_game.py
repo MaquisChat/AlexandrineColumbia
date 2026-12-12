@@ -20,10 +20,16 @@ with args.model.open('rb') as stream:
     binary_offset = stream.tell()
     assert binary_kind == b'BIN\0' and binary_offset + binary_length == length
 assert world['schema'] == 1 and world['units'] == 'ft'
+selection = world.get('selection', {})
+active = set(selection.get('visibleLayers', []))
+fair_open = selection.get('period','fair') == 'fair'
 entities = {item['id']:item for item in world['entities']}
 assert len(entities) == len(world['entities']) > 0
 for key, item in entities.items():
     candidates = [n for n in nodes if n.get('extras',{}).get('id') == key]
+    if world['revision'] >= 13 and item['node'] not in active:
+        assert not candidates, key
+        continue
     assert len(candidates)==1 and candidates[0]['name']==item['node'],key
     assert candidates[0]['extras']['refs']==item['refs']
 assert any(n.get('extras',{}).get('revision')==world['revision'] for n in nodes)
@@ -90,6 +96,42 @@ if world['revision'] >= 9:
         action = next(a for a in world['interactions'] if a['stop'] == sid)
         assert views[sid]['records'] == action['records'] and views[sid]['note']
     print(len(hall['stops']), 'Manufactures views, exhibit records and navigation verified')
+
+if world['revision'] >= 13:
+    assert json.loads(root['filmArchive']) == world['filmArchive']
+    assert json.loads(root['history']) == world['history']
+    assert json.loads(root['selection']) == selection
+    assert selection['period'] == shot['period'] == world['look']['period']
+    assert 'C10' in views
+    names = {node.get('name') for node in nodes}
+    assert active <= names
+    people = selection['visitors']
+    shown = {v['id'] for v in people if v['visible']}
+    assert len({v['id'] for v in people}) == len(people)
+    assert set(selection['hiddenVisitors']) == {v['id'] for v in people} - shown
+    geometry = set()
+    for node in nodes:
+        meta = node.get('extras',{})
+        if 'visitors' not in meta:
+            continue
+        ids, ends = meta['visitors'], meta['visitorFaceEnds']
+        assert len(ids) == len(ends) and geometry.isdisjoint(ids)
+        geometry.update(ids)
+        if ids:
+            assert all(a < b for a,b in zip([0]+ends,ends))
+            mesh = next(nodes[n]['mesh'] for n in node['children'] if 'mesh' in nodes[n])
+            primitive = gltf['meshes'][mesh]['primitives'][0]
+            assert gltf['accessors'][primitive['indices']]['count'] == ends[-1]*3
+    assert geometry == (shown if fair_open else set())
+    assert ('Wild_West_Grandstand_showAudience' in names) == (fair_open and selection['people'])
+    print(selection['period'],len(geometry),'visible visitors, archival films and timeline verified')
+    if not fair_open:
+        assert not gltf.get('animations') and not gltf.get('skins') and not shot['spray']
+        assert 'Wild_West_Review' not in active
+        assert next(phase for phase in world['history']['phases'] if phase['id']==selection['period'])
+        assert 'Jackson_Park' in active
+        print('Verified historical exterior snapshot')
+        raise SystemExit(0)
 
 if world['revision'] >= 10:
     assert {'D1-224','D1-238','D1-245','D1-267','D1-341'} <= catalog
@@ -187,6 +229,11 @@ if world['revision'] >= 11:
     else:
         assert 'leadName' not in shot and 'takeFrames' not in shot
         clip_name, frames = 'Grand Review', take['takeSeconds']*fps
+    if not selection.get('people',True):
+        assert not gltf.get('animations') and not gltf.get('skins') and not shot['tracking']
+        assert 'Wild_West_Review' not in active
+        print('Verified unpopulated fair')
+        raise SystemExit(0)
     clip = next(a for a in gltf['animations'] if a['name'] == clip_name)
     tracks, timelines = set(), set()
     for channel in clip['channels']:
@@ -229,7 +276,8 @@ if world['revision'] >= 11:
         # ends with stationary horses and moving riders.
         for actor in cast:
             assert (actor,'translation') in tracks or (
-                cue['number']==19 and (actor+'_rider','rotation') in tracks), actor
+                (cue['number']==19 or (cue['number']==1 and actor=='Review_03'))
+                and (actor+'_rider','rotation') in tracks), actor
         if cue['number'] in (5,13):
             assert sum(n['name'].startswith('Cast_draft_') for n in mounts) == 6
             vehicles = ['Deadwood_Mail_1'] if cue['number']==13 else [f'Prairie_Wagon_{i}' for i in range(1,4)]

@@ -2,9 +2,29 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 12 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 13 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
+
+## Study 13 · The changing fairgrounds
+
+Open **Timeline & people** or press **Y**. On a phone choose **☰ → Timeline & people**. For a matched comparison choose **Grand Basin**, then move the slider without touching the camera. Choose **Photos** for period evidence.
+
+- **Summer 1893** is the walkable fair. On the south bridge or at the Republic, open the panel and tap a visitor to hide that figure. Use the list to bring it back. **All people** controls 143 modeled visitors together with the Wild West audience and performers. Switching it on restores everyone.
+- **Other dates** are exterior flight studies. Choose **Monument site** to see the smaller Republic from 1918 onward. The park views share a later landscape and retain a simplified Fine Arts shell. Selecting a normal tour destination returns to summer 1893.
+- **Films** offers nine viewing copies on demand and six additional archive records or leads. The current stop or act determines which films appear first. **See the 1893 model** returns to a matching scene. None of these films has been authenticated as footage of the fair in operation.
+
+| Viewer link suffix | Starting point |
+|---|---|
+| `?period=works` · `?period=fair` · `?period=closed` | Construction, the operating fair and the first weeks after closure |
+| `?period=january` · `?period=july` · `?period=salvage` | After the 1894 fires and during the 1895 clearance |
+| `?period=park` · `?period=jubilee` · `?period=museum` | Jackson Park, the 1918 monument and the 1933 museum opening |
+| `?people=off#S2` · `#C10` | Empty south bridge and the Ferris wheel from the east approach |
+| `#F01` · `#F09` | Touring arena at 01:43 and the relocated wheel in 1896 |
+
+The [illustrated guide](films.html) and [film ledger](films.csv) preserve times, dates, locations, caveats and sources. Open the HTML guide in a browser. Use `python fetch_sources.py` for stills and the directory. Run `python fetch_sources.py --films F01 F09` to cache two films or `python fetch_sources.py --films` for all nine (413 MB). Serve the folder and append `?archive=local` before the stop fragment to use those copies. Playback depends on browser codec and archive availability.
+
+See [photographs, films and time](SOURCES.md#study-13--photographs-films-and-time) and [game and film export notes](GAME.md#study-13--periods-and-people).
 
 ## Study 12 · Thirteen new interiors
 
@@ -146,7 +166,7 @@ Press **8** for a panorama across the basin toward Administration. **T** cycles 
 
 ## Compare photographs and export a game scene
 
-Keep all the JavaScript files and `touch.css` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. P2-011 adds a fourth comparison inside the Norwegian exhibit. The archive contains 134 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
+Keep all the JavaScript and CSS files, films.csv, films.html and the previews folder beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. P2-011 adds a fourth comparison inside the Norwegian exhibit. The archive contains 134 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
 
 To keep the photographs and plans locally, run `python fetch_sources.py` from the extracted repository. The script verifies the image checksums and the directory transcript. Open `index.html?archive=local#S36` to read the cached images first. Missing images fall back to their original URLs. The normal viewer still uses the web for Three.js.
 
@@ -162,7 +182,7 @@ Start in flight. Press **2** for the western approach. Drag to look, use **WASD*
 blender -b --factory-startup --python-exit-code 1 -P import_scene.py -- Court-of-Honor.glb
 ```
 
-Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies eight landmark heights. The **Fairground views** collection includes 28 exterior stops, 12 Manufactures viewpoints, 13 more interior stops and nine flight compositions. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the Electricity Building views at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387), **COH-P2-115** (1100 × 761, provisional) or **ML-P2-011** (1108 × 766, shifted lens) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset and restores the Century Clock animation. The raw GLB holds a single clock pose and an animated Wild West take. Set the active camera to Scout to use the moving shot captured from C8 or C9. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
+Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies eight landmark heights. The **Fairground views** collection includes 28 exterior stops, 12 Manufactures viewpoints, 13 more interior stops and ten flight compositions. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the Electricity Building views at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387), **COH-P2-115** (1100 × 761, provisional) or **ML-P2-011** (1108 × 766, shifted lens) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset and restores the Century Clock animation. A full 1893 GLB with people enabled holds a single clock pose and an animated Wild West take. Set the active camera to Scout to use the moving shot captured from C8 or C9. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
 
 [Read the evidence and tour ledger](SOURCES.md) before treating a measurement as historical. The scene combines period dimensions with estimated placements, proxy sculpture, an estimated water level and simplified walking boundaries. The viewer is a browser prototype. Unreal integration, additional photo alignment, final materials, detailed architecture and film rendering remain future work.
 

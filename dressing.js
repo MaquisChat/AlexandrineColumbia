@@ -85,15 +85,6 @@ function createDressing({T,box,drum,put,rod,oval,ft},name){
     }
    }
   }
-  // P1 shows a rail supported by turned balusters. Omit the landings.
-  for(const side of pair)for(const x of [-405,-386,469,488]){
-   box(x+9.5,151*side,3.24,19,1.3,.42,'trim')
-   for(let i=1;i<=9;i++){
-    const a=x+i*1.9
-    drum(a,151*side,1,.29,1.12,'staff',.49,6)
-    drum(a,151*side,2.12,.49,1.12,'staff',.23,6)
-   }
-  }
  }
 
  // Bell-shaped echinus, stepped neck moulding and outward leaf tips.

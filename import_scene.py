@@ -29,6 +29,12 @@ from bpy_extras.object_utils import world_to_camera_view
 world = json.loads(Path(__file__).with_name('world.js').read_text(encoding='utf8').split('=',1)[1])
 assert bpy.data.objects['Court_of_Honor_1893']['revision'] == world['revision'], 'Use matching scene and world revisions'
 scale = world['metersPerFoot']
+selection = json.loads(bpy.data.objects['Court_of_Honor_1893'].get('selection', '{}'))
+period = selection.get('period','fair')
+scene['period'] = period
+fair_open = period == 'fair'
+cast = fair_open and selection.get('people',True)
+scene['people'] = cast
 size = scene.render.resolution_x, scene.render.resolution_y
 for key in ('match','westMatch','eastMatch','interiorMatch'):
     record = world[key]
@@ -61,6 +67,8 @@ for key in ('match','westMatch','eastMatch','interiorMatch'):
         assert sorted(errors)[1] < .02*width
 scene.render.resolution_x, scene.render.resolution_y = size
 for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), ('Manufactures',237.6), ('Electricity',169), ('Ferris_Wheel',265), ('Illinois',235), ('Transportation',165)]:
+    if not fair_open and name not in bpy.data.objects:
+        continue
     root = bpy.data.objects[name]
     height = max((o.matrix_world @ v.co).z for o in root.children_recursive
                  if o.type == 'MESH' for v in o.data.vertices)
@@ -126,7 +134,10 @@ scene.render.fps = world['effects']['fps']
 scene.frame_start = 0
 review = json.loads(root['wildWest'])['review']
 duration = review['takeSeconds'] * scene.render.fps
-marker = 'Grand Review'
+marker = 'Grand Review' if cast else period
+if not cast:
+    duration = 0
+    scene.frame_start = int(scene['reference_frame'])
 # C9 ends at the current cue boundary, sometimes just one frame away.
 # Zero is a valid cue index. Other views retain the complete Review take.
 if 'programmeCue' in scene.camera:
@@ -166,7 +177,8 @@ def animate_century_clock(scene):
         pivot.driver_add('rotation_euler', axis).driver.expression = expression
     scene.frame_set(scene.frame_current)
 
-animate_century_clock(scene)
+if fair_open:
+    animate_century_clock(scene)
 
 rig = bpy.data.collections.new('Court lighting - '+preset)
 scene.collection.children.link(rig)
@@ -186,28 +198,29 @@ def light(label, kind, position, target, color, power):
     obj.rotation_euler = (Vector(target)-Vector(position)).to_track_quat('-Z','Y').to_euler()
     return lamp
 
-for elevation, strength in [(54,1200),(142,1000)]:
-    fill=light('Rotunda bounce '+str(elevation),'POINT',(-1050,0,elevation),(-1050,5,0),'#ffe0ae',strength*(.38 if preset=='night' else 1))
-    fill.shadow_soft_size=4
-for i, (e,n,h,color,weight) in enumerate(world['hallLighting']['points']):
-    power = weight * (1.4 + 1.15*settings['electric'])
-    fill = light('Electricity bounce '+str(i+1),'POINT',(e,n,h),(e,n,0),color,power)
-    fill.shadow_soft_size = 3
-for i, (e,n,h,color,weight) in enumerate(manufactures['lights']):
-    fill = light('Columbia Avenue '+str(i+1),'POINT',(e,n,h),(e,n,0),color,
-                 weight * (1.4 + 1.15*settings['electric']))
-    fill.shadow_soft_size = 4
-# The browser moves six lights among these positions. Bake the full set of
-# editable fills so a shot can cross hall boundaries without light changes.
-for i, (e,n,h,color,weight) in enumerate(public_halls['lights']):
-    fill = light('Exhibition hall '+str(i+1),'POINT',(e,n,h),(e,n,0),color,
-                 weight * (1.4 + 1.15*settings['electric']))
-    fill.shadow_soft_size = 3
-    fill.use_custom_distance = True
-    fill.cutoff_distance = 38
+if fair_open:
+    for elevation, strength in [(54,1200),(142,1000)]:
+        fill=light('Rotunda bounce '+str(elevation),'POINT',(-1050,0,elevation),(-1050,5,0),'#ffe0ae',strength*(.38 if preset=='night' else 1))
+        fill.shadow_soft_size=4
+    for i, (e,n,h,color,weight) in enumerate(world['hallLighting']['points']):
+        power = weight * (1.4 + 1.15*settings['electric'])
+        fill = light('Electricity bounce '+str(i+1),'POINT',(e,n,h),(e,n,0),color,power)
+        fill.shadow_soft_size = 3
+    for i, (e,n,h,color,weight) in enumerate(manufactures['lights']):
+        fill = light('Columbia Avenue '+str(i+1),'POINT',(e,n,h),(e,n,0),color,
+                     weight * (1.4 + 1.15*settings['electric']))
+        fill.shadow_soft_size = 4
+    # The browser moves six lights among these positions. Bake the full set of
+    # editable fills so a shot can cross hall boundaries without light changes.
+    for i, (e,n,h,color,weight) in enumerate(public_halls['lights']):
+        fill = light('Exhibition hall '+str(i+1),'POINT',(e,n,h),(e,n,0),color,
+                     weight * (1.4 + 1.15*settings['electric']))
+        fill.shadow_soft_size = 3
+        fill.use_custom_distance = True
+        fill.cutoff_distance = 38
 key = light('Sky key', 'SUN', settings['sunENU'], (0,0,0), settings['sunColor'], settings['sunStrength'])
 key.angle = radians(2)
-power = settings['electric']
+power = settings['electric'] if fair_open else 0
 if power:
     light('Administration facade','SPOT',(-863,0,75),(-1050,0,127),'#ffe0ae',28000*power).spot_size = 1.1
     light('Administration to fountain','SPOT',(-910,0,45),(-680,0,12),'#ffe0ae',42000*power).spot_size = .88

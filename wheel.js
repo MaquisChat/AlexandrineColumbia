@@ -131,6 +131,10 @@ function buildFairWheel({T,box,put},x,y,angle){
     block(u,0,z+8.48,13,27,.52,'wine')
     for(const t of signs){
       shaft(u,t*15,pivot,.66,.45,'bronze',8)
+      // W1-2 shows the sill beams from below and close-set bars on the
+      // lower glazing. Both read most clearly from the avenue.
+      block(u+t*5.9,0,z-.32,.31,26.9,.35,'iron')
+      block(u,t*13.1,z-.34,12.8,.31,.38,'bronze')
       const outside=u+t*6.43
       block(outside,0,z+2,.14,27,.19,'ivory')
       for(let j=0;j<=5;j++)block(u+6.35*t,(j-2.5)*5.3,z+2.1,.26,.26,5.7,'ivory')
@@ -144,6 +148,7 @@ function buildFairWheel({T,box,put},x,y,angle){
         pane(outside,m,z+.65,4.7,1.05,t,'gilt',true)
         pane(outside+.02*t,m,z+.77,4.46,.8,t,'planks',true)
         for(const n of [-1,0,1])pane(outside,m+n*1.29,z+2.14,.055,4.15,t,'iron',true)
+        for(const n of [-3,-1,1,3])pane(outside,m+n*.645,z+2.16,.053,1.33,t,'ivory',true)
       }
       for(const k of signs){
         block(u+k*1.62,t*13.32,z+.45,.21,.31,7.33,'ivory')
@@ -274,6 +279,26 @@ function buildFairWheel({T,box,put},x,y,angle){
       put(roof,...at(U,V),11.19,'patina',angle)
     }
   }
+  // A tall lamp at the edge of the sign in W1-1 provides a second
+  // scale cue below the cars. Its height and bracket profile are estimates.
+  const lampPost=(z,h,r,key,top=r)=>
+    put(new T.CylinderGeometry(top,r,h,10),...at(76.3,28),z+h/2,key,angle)
+  lampPost(-.2,1.6,.77,'iron',.65)
+  lampPost(1.4,1.3,.65,'bronze',.33)
+  lampPost(2.7,11.6,.33,'iron',.21)
+  lampPost(14.3,.71,.21,'bronze',.71)
+  lampPost(15.01,.16,.77,'gilt')
+  lampPost(15.17,.95,.36,'bulb',.76)
+  lampPost(16.12,1.12,.76,'bulb',.65)
+  lampPost(17.24,.61,.65,'bulb',.31)
+  for(const t of signs){
+    beam([76.3,28+t*.54,15.1],[76.3,28+t*.98,16],.12,'bronze')
+    beam([76.3,28+t*.98,16],[76.3,28+t*.65,18.46],.12,'bronze')
+  }
+  lampPost(17.85,.55,.34,'bronze',.51)
+  lampPost(18.4,.21,1.08,'iron')
+  lampPost(18.61,.44,1.08,'bronze',.19)
+  lampPost(19.05,.55,.16,'gilt',.03)
   for(const [m,{coords,indices}] of Object.entries(parts)){
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.Float32BufferAttribute(coords,3))
@@ -282,4 +307,24 @@ function buildFairWheel({T,box,put},x,y,angle){
     g.computeVertexNormals()
     put(g,x,y,0,m,angle)
   }
+}
+
+// W1-1, east approach. Static figures for scale at the foot of the arch.
+// The 1896 Lumière film informs framing only. Use the 1893 fair wardrobe
+// and keep both passageways clear. The paving here sits .11 ft below grade.
+function addWheelVisitors(visitors,{wheel:[x,y],angle}){
+  const c=Math.cos(angle),s=Math.sin(angle)
+  function visitor(u,v,turn,style,pose){
+    return {x:x+c*u-s*v,y:y+s*u+c*v,z:-.11,angle:angle+turn,style,pose}
+  }
+  visitors.add('Wheel_Visitors','Ferris Wheel',['W1-1','P2-105'],[
+    visitor(92,-27,1.61,'coat','walk'),
+    visitor(101,-7,-1.46,'dress','walk'),
+    visitor(97,-11,-1.72,'coat','cane'),
+    visitor(89,10,2.1,'dress','look'),
+    visitor(105,28,1.4,'coat','walk'),
+    visitor(123,50,-1.17,'dress','parasol'),
+    visitor(119,52,-1.5,'coat','walk'),
+    visitor(91,51,2.91,'coat','guide')
+  ])
 }

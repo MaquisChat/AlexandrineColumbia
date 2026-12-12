@@ -44,12 +44,13 @@ input{vertical-align:middle;max-width:120px}
 @media(max-width:720px){#look button{font-size:11px;padding:5px}header,footer{padding:10px 2vw}#note{display:none}}
 </style>
 <link rel="stylesheet" href="touch.css">
+<link rel="stylesheet" href="collection.css">
 <script src="touch.js"></script>
 <script src="graphics.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 12</small>
-<h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
+<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 13</small>
+<h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="showFilms" aria-haspopup="dialog">Films</button><button id="historyToggle" aria-controls="historyPanel" aria-expanded="false">Timeline &amp; people</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
 <button id="spray" aria-pressed="true" title="Toggle the fountain jets">Jets</button>
@@ -63,6 +64,7 @@ input{vertical-align:middle;max-width:120px}
  <select id="actPicker" aria-label="Choose an act"></select>
  <button id="nextAct" aria-label="Next act">›</button><button id="sound" aria-pressed="false">Sound</button></div>
  <button id="bill" aria-haspopup="dialog">Programme</button>
+ <button id="cueFilms" aria-haspopup="dialog">Films</button>
  <input id="timeline" type="range" min="0" step="1" aria-label="Programme time">
  <output id="actClock"></output>
 </section>
@@ -78,6 +80,7 @@ input{vertical-align:middle;max-width:120px}
 </dialog>
 <img id="plate" alt=""><svg id="marks" viewBox="0 0 700 560"></svg>
 <footer><section id="archive">
+<button id="plateFilms" aria-haspopup="dialog">Films</button>
 <select id="picker" aria-label="Historical photograph or plan"></select> <a id="credit" target="_blank" rel="noopener"></a>
 <label>Local copy <input id="local" type="file" accept="image/*"></label> <span id="error"></span>
 <div id="adjust"><label>Photo <input type="range" id="fade"></label>
@@ -125,6 +128,13 @@ input{vertical-align:middle;max-width:120px}
 <script src="electricTower.js"></script>
 <script src="electricity.js"></script>
 <script src="dressing.js"></script>
+<script src="courtSurfaces.js"></script>
+<script src="visitors.js"></script>
+<script src="construction.js"></script>
+<script src="clearance.js"></script>
+<script src="parkRestoration.js"></script>
+<script src="history.js"></script>
+<script src="filmArchive.js"></script>
 <script src="atmosphere.js"></script>
 <script src="fountains.js"></script>
 <script src="barge.js"></script>
@@ -177,6 +187,7 @@ function finish(){
   const mesh=new T.Mesh(mergeGeometries(list),mats[key])
   mesh.name=group.name+'_'+key
   projectSurface(key,mesh.geometry,group.userData.materialAngle)
+  if(group.name==='Ground')finishCourtSurface(T,mesh,key,mats,ft)
   if(key==='parquet')shadeHallFloor(T,mesh.geometry,FAIR.navigation.electricity,ft)
   mesh.castShadow=mesh.receiveShadow=key!=='floorShade'
   if(['gardenGlazing','tankPane'].includes(key))mesh.castShadow=false
@@ -204,65 +215,9 @@ function pillar(x,y,z,h,r){
  box(x,y,z+h*.9,2.7*r,2.7*r,h*.1,'trim')
 }
 const sides=[-1,1]
-start('Ground',['M1','D1','P1','P2-115','P2-017','P2-023','P2-013','N2'])
-// The park terrain and lake are assembled below from the full site plan.
-// Extrude the two banks around the canal. ExtrudeGeometry is non-indexed.
-function bank(shape){
- const g=new T.ExtrudeGeometry(shape,{depth:10,bevelEnabled:false,curveSegments:32})
- g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i))
- put(g.rotateX(-Math.PI/2),0,0,-10,'paving')
-}
-const offset=Math.sqrt(150**2-10**2)
-const west=new T.Shape()
-west.moveTo(-1225,-345)
-west.lineTo(-560,-345)
-west.lineTo(-560,-offset)
-const theta=Math.acos(-10/150)
-west.absarc(-550,0,150,-theta,theta,true)
-west.lineTo(-560,345)
-west.lineTo(-1225,345)
-bank(west)
-const east=new T.Shape()
-east.moveTo(-420,-345)
-east.lineTo(865,-345)
-east.lineTo(865,345)
-east.lineTo(-420,345)
-east.lineTo(-420,150)
-east.lineTo(530,150)
-east.absarc(530,0,150,Math.PI/2,-Math.PI/2,true)
-east.lineTo(-420,-150)
-bank(east)
-box(-10,0,-10,1400,308,2,'water')
-box(-490,0,-10,140,1820,1.96,'water')
+start('Ground',['M1','D1','P1','P2-115','P2-017','P2-023','P2-013','N2','P2-003','P2-005','P2-015','P2-018','P2-024','P2-025','OV-017','OV-027'])
+buildCourtSurfaces({T,box,put,rod,drum,oval,ft,mats})
 for(const s of sides){
- // Twin shallow spans suggested by P1. Keep the walking grade at the provisional deck elevation.
- box(-490,s*239,-1.5,180,104,1.86,'stone')
- box(-490,s*239,-10,10,104,9,'trim')
- for(const center of [-525,-455]){
-  for(let j=-16;j<=16;j++){
-   const rise=6*(j/16)**2
-   box(center+2*j,s*239,-2.3-rise,2.04,104,.88+rise,'trim')
-  }
- }
- for(const y of [188,290]){
-  box(-490,s*y,.36,172,2,1,'stone')
-  for(let j=-20;j<=20;j++)box(-490+4*j,s*y,1.36,1.2,1.2,2)
-  box(-490,s*y,3.36,172,2,.6,'trim')
-  for(const x of [-573,-490,-407])box(x,s*y,.36,4,4,4.5,'trim')
- }
- // Two clipped lawns with a cross aisle on each bank, per M1 and P2-115.
- for(const x of [-145,295]){
-  box(x,s*218,0,390,58,.3,'lawn')
-  for(const t of sides){
-   box(x,s*218+28*t,.25,388,1,.45,'stone')
-   // Low slatted seats face the basin, outside the walking corridor.
-   for(let j=0;j<3;j++)box(x+t*157,s*(191+j*.9),1.4,10,.76,.24,'bronze')
-   for(const u of sides)box(x+t*157+u*4,s*192,0,.48,2.8,1.5,'bronze')
-  }
- }
- for(let j=0;j<4;j++)box(55,s*(149-2*j),-8,950,2,8-j,'stone')
- box(55,s*151,0,950,3,1,'trim')
- for(let x=-405;x<=530;x+=19)box(x,s*151,1,2,2,2.6,'trim')
  for(let x=-355;x<530;x+=95){
   const y=s*156
   drum(x,y,0,1.4,2,'bronze')
@@ -489,7 +444,11 @@ for(const s of sides){
 buildFairSite(hallKit,FAIR.grounds)
 const wildWest=FAIR.grounds.wildWest
 const review=buildWildWest(hallKit,wildWest)
+const visitors=buildCourtVisitors(hallKit)
+addWheelVisitors(visitors,FAIR.grounds.midway)
 finish()
+model.userData.filmArchive=JSON.stringify(FAIR.filmArchive)
+model.userData.history=JSON.stringify(FAIR.history)
 model.userData.wildWest=JSON.stringify(wildWest)
 model.userData.routeNetwork=JSON.stringify(FAIR.grounds.routes)
 // Blender converts nested glTF arrays to display strings. Keep a lossless
@@ -552,7 +511,7 @@ function illuminateHalls(p){
   const [x,y,z,color,power]=nearest[i]
   lamp.position.set(x*ft,z*ft,-y*ft)
   lamp.color.set(color)
-  lamp.intensity=power*(.32+.58*FAIR.lighting[lighting].electric)
+  lamp.intensity=historyView.fair?power*(.32+.58*FAIR.lighting[lighting].electric):0
  }
 }
 const skyLight=new T.HemisphereLight(0xfffaff,0xdac7ad,1.62)
@@ -603,16 +562,24 @@ const fountains=createFountains(T,scene,ft)
 const fps=FAIR.effects.fps
 let lighting='day',running=!touchMode&&!matchMedia('(prefers-reduced-motion: reduce)').matches,seconds=0,showSpray=true
 const frame=()=>Math.floor(seconds*fps)
-const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray,reflections:reflection.visible})
+let historyView
+function sceneSelection(){
+ const view=historyView.state()
+ return {...view,visitors:visitors.people,visibleLayers:model.children.filter(g=>g.visible&&!g.isCamera).map(g=>g.name)}
+}
+const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray&&historyView.fair,
+ reflections:reflection.visible,...historyView.state()})
 function setLight(name){
  lighting=name
- atmosphere.apply(name)
+ const fairOpen=historyView?.fair??true
+ atmosphere.apply(name,fairOpen)
  shadowX=shadowZ=NaN
- const power=FAIR.lighting[name].electric
+ const power=fairOpen?FAIR.lighting[name].electric:0
  mats.dayGlass.emissive.set(0xd6f1ff).multiplyScalar(.83*(1-power)+.012)
  for(const [material,color] of [['bulb',0xffb958],['rubyLamp',0xf62c14],['aquaLamp',0x31dbff]]){
   mats[material].emissive.set(color).multiplyScalar(.7+1.6*power)
  }
+ highFill.visible=domeFill.visible=fairOpen
  highFill.intensity=name==='night'?180:470
  domeFill.intensity=name==='night'?165:430
  for(const b of document.querySelectorAll('[data-light]')){
@@ -645,7 +612,7 @@ play(running)
 
 let comparing=false,match=FAIR.match,tracking=false,inShow=false
 const programme=wildWest.programme,sound=makeShowSound(),player=$('#programme'),actPicker=$('#actPicker')
-const bill=makePlaybill(programme,display=>{selectAct(display);play(true)},id=>openArchive(id))
+const bill=makePlaybill(programme,display=>{selectAct(display);play(true)},id=>openArchive(id),n=>showFilms(n))
 const cueNow=()=>review.cueAt(frame()/fps)
 const displayTime=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 let lastCue
@@ -700,7 +667,7 @@ function syncProgramme(){
  $('#cuePlay').textContent=running?'Pause':'Play'
  $('#timeline').value=Math.round(t*fps)
  $('#actClock').textContent=displayTime(t)+' / '+displayTime(programme.duration)
- sound.update(t,cue,running&&!document.hidden&&!explorer?.menu.open&&!comparing)
+ sound.update(t,cue,running&&historyView.cast&&!document.hidden&&!explorer?.menu.open&&!comparing)
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)sound.update(0,null,false)
@@ -772,6 +739,7 @@ function mode(f){
  $('#fly').textContent=f?'Walk · F':'Fly · F'
 }
 function visit(i){
+ historyView.leave()
  if(tracking)shadowX=shadowZ=NaN
  if(comparing) closeStudy()
  setShow(false)
@@ -812,6 +780,7 @@ function watchReview(){
 reviewCam.onclick=watchReview
 $('nav').append(midwayCam,reviewCam,exhibits)
 function overview(id){
+ historyView.leave()
  if(tracking)shadowX=shadowZ=NaN
  const view=flightViews[-id-1]
  if(comparing)closeStudy()
@@ -841,7 +810,7 @@ function goToId(id){
  if(view>=0)return overview(-1-view)
  visit(Math.max(0,stops.findIndex(row=>row[0]===id)))
 }
-goToId(location.hash.slice(1))
+
 function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
 // Track the current level where the two gallery bridges overlap the nave.
 // maxRise allows one full frame of sprinting up a flight, never a jump.
@@ -878,6 +847,7 @@ function walkGrade(x,y,previous=0){
 }
 function walkable(x,y,grade=0){return Number.isFinite(walkGrade(x,y,grade))}
 $('#fly').onclick=()=>{
+ if(!historyView.fair)return historyView.present(true)
  if(!flying)mode(true)
  else{
   const p=camera.position,x=p.x/ft,y=-p.z/ft
@@ -890,6 +860,7 @@ $('#fly').onclick=()=>{
 }
 const keys=new Set()
 onkeydown=e=>{
+ if(e.key==='Escape'&&historyView.open){historyView.present(false);return}
  if(e.key==='Escape'&&comparing){closeStudy();return}
  if(e.target.matches('input,select'))return
  keys.add(e.code)
@@ -901,6 +872,7 @@ onkeydown=e=>{
  if(e.code==='KeyV')watchReview()
  if(e.code==='KeyP')midwayCam.click()
  if(e.code==='KeyM')$('#map').click()
+ if(e.code==='KeyY')$('#historyToggle').click()
  if(e.code==='KeyT')setLight(({day:'dusk',dusk:'night',night:'day'})[lighting])
  if(e.code==='KeyR')toggleReflection()
  if(e.code==='KeyF')$('#fly').click()
@@ -912,6 +884,67 @@ onkeydown=e=>{
 onkeyup=e=>keys.delete(e.code)
 onblur=()=>keys.clear()
 const canvas=renderer.domElement
+function invalidate(){
+ previousView=''
+ renderer.shadowMap.needsUpdate=true
+}
+function readyPanel(){
+ if(comparing)closeStudy()
+ keys.clear()
+ explorer?.reset()
+}
+function reframe(key){
+ const views={
+  court:[[-668,-260,218],[105,85,30],53],
+  midway:[FAIR.midwayView.eye,FAIR.midwayView.target,FAIR.midwayView.vfov],
+  fineArts:[[-280,3550,84],[-104,4163,54],36],
+  republic:[[-1140,-42,8],[-1050,0,17],34],
+  east:[[854,30,14],[530,0,23],32],
+  roof:[[-378,-21,152],[45,550,75],45],
+  map:[FAIR.fairView.eye,FAIR.fairView.target,FAIR.fairView.vfov]
+ }
+ const [eye,target,fov]=views[key]
+ if(inShow)setShow(false)
+ tracking=false
+ mode(true)
+ camera.position.copy(point(...eye))
+ camera.lookAt(point(...target))
+ camera.fov=fov
+ camera.updateProjectionMatrix()
+ reviewCam.classList.remove('active')
+ invalidate()
+}
+const filmRoom=makeFilmArchive(FAIR.filmArchive,(id,number)=>{
+ if(bill.open)$('#playbill').close()
+ goToId(id)
+ if(number!==undefined){
+  selectAct(programme.cues.find(c=>c.number===number))
+  play(true)
+ }
+},new URLSearchParams(location.search).get('archive')==='local')
+const currentStop=()=>index<0?flightViews[-index-1].id:stops[index][0]
+function showFilms(number,id){
+ keys.clear()
+ explorer?.reset()
+ filmRoom.show(currentStop(),number??(inShow?cueNow().number:undefined),id)
+}
+for(const key of ['showFilms','cueFilms','plateFilms'])$('#'+key).onclick=()=>showFilms()
+historyView=makeHistory({T,model,mats,ft,visitors,camera,canvas,invalidate,reframe,ready:readyPanel,
+ change(phase,fairOpen){
+  // Interior, gallery and tracked cameras can be left inside a missing set.
+  if(!fairOpen&&(tracking||inShow||!flying||camera.position.y<3))reframe('court')
+  if(inShow)setShow(false)
+  $('#spray').disabled=!fairOpen
+  $('#fly').disabled=!fairOpen
+  if(explorer){explorer.sync();$('#touchFly').disabled=!fairOpen}
+  $('#note').textContent=phase.date+' · '+phase.title+(fairOpen?'':' · Flight study')
+  setLight(lighting)
+  invalidate()
+ }
+})
+const requested=location.hash.slice(1)
+goToId(requested)
+
 function releaseTracking(){
  if(!tracking||comparing)return
  tracking=false
@@ -934,7 +967,7 @@ if(!touchMode){
 const clock=new T.Clock()
 function draw(){
  const elapsed=clock.getDelta(),dt=Math.min(elapsed,.08)
- if(bill.open||$('#atlas').open){sound.update(0,null,false);requestAnimationFrame(draw);return}
+ if(bill.open||filmRoom.open||$('#atlas').open){sound.update(0,null,false);requestAnimationFrame(draw);return}
  if(running&&!document.hidden&&!explorer?.menu.open)seconds+=elapsed
  if(inShow)syncProgramme()
  const gesture=explorer?.input
@@ -976,7 +1009,7 @@ function draw(){
   illuminateHalls(p)
   daylightAt(p)
   atmosphere.advance(t)
-  fountains.update(t,lighting,showSpray)
+  fountains.update(t,lighting,showSpray&&historyView.fair)
   buildHorology.update(t)
   if((!tracking||comparing)&&graphics.reviewVisible(p))review.update(t)
   graphics.render(scene,camera,tracking&&!comparing)
@@ -999,7 +1032,12 @@ function listPlates(records=[]){
   picker.append(group)
  }
  section('At this stop',[...nearby])
- section('Fair archive',[...catalog.keys()].filter(id=>!nearby.has(id)))
+ const available=[...catalog.keys()].filter(id=>!nearby.has(id))
+ section('Official Views · Library of Congress',available.filter(id=>id.startsWith('OV-')))
+ section('Official Views · Boston College',available.filter(id=>id.startsWith('BC-')))
+ section('Construction · 1892',available.filter(id=>/^(G92|BF)-/.test(id)))
+ section('After the fair',available.filter(id=>/^(AF|JP)-/.test(id)))
+ section('Fair archive',available.filter(id=>!/^(OV|BC|G92|BF|AF|JP)-/.test(id)))
 }
 let backup
 function openPlate(){
@@ -1047,7 +1085,9 @@ $('#local').onchange=e=>{
 $('#study').onclick=()=>openArchive()
 function openArchive(id){
  if(comparing)return closeStudy()
- const records=inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===stops[index][0])?.records
+ const periodPhotos=(!id&&historyView.open)||!historyView.fair
+ historyView.present(false)
+ const records=periodPhotos?historyView.phase.records:inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===stops[index][0])?.records
  listPlates(records)
  picker.value=id??records?.[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
@@ -1069,7 +1109,7 @@ picker.onchange=openPlate
 $('#reset').onclick=openPlate
 $('#fade').oninput=e=>photo.style.opacity=e.target.value/100
 $('#lens').oninput=e=>{camera.fov=+e.target.value;camera.updateProjectionMatrix()}
-$('#world').onclick=()=>download('coh.json',JSON.stringify({...FAIR,look:shotState(),lampRows:atmosphere.lamps,entities:model.children.filter(g=>g.isGroup).map(g=>({...g.userData,node:g.name}))},null,2))
+$('#world').onclick=()=>download('coh.json',JSON.stringify({...FAIR,look:shotState(),selection:sceneSelection(),lampRows:atmosphere.lamps,entities:model.children.filter(g=>g.isGroup&&g.userData.id).map(g=>({...g.userData,node:g.name}))},null,2))
 function updateStudy(){
  if(!comparing){
   const p=camera.position
@@ -1113,7 +1153,7 @@ function download(name,data){
 $('#still').onclick=()=>{
  const name='Court-'+lighting+'-'+frame()+'.png'
  atmosphere.advance(frame()/fps)
- fountains.update(frame()/fps,lighting,showSpray)
+ fountains.update(frame()/fps,lighting,showSpray&&historyView.fair)
  buildHorology.update(frame()/fps)
  review.update(frame()/fps,tracking&&!comparing?camera:null)
  graphics.render(scene,camera,tracking&&!comparing)
@@ -1126,7 +1166,7 @@ $('#still').onclick=()=>{
 $('#save').onclick=()=>{
  camera.updateMatrixWorld()
  const p=camera.position
- download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),tracking:tracking&&!comparing,lastStop:index<0?flightViews[-index-1].id:stops[index][0],reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
+ download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),tracking:tracking&&!comparing&&historyView.cast,lastStop:currentStop(),reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
   cameraWorldMatrixThreeColumnMajor:camera.matrixWorld.toArray(),verticalFovDegrees:camera.fov,aspect:camera.aspect,shiftY:comparing?match.shiftY??0:0},null,2))
 }
 $('#export').onclick=async()=>{
@@ -1139,10 +1179,11 @@ $('#export').onclick=async()=>{
   model.userData.lampWeights=atmosphere.lamps.weights
   const shot=camera.clone()
   shot.name='Scout'
-  const follow=tracking&&!comparing
+  const follow=tracking&&!comparing&&historyView.cast
+  model.userData.selection=JSON.stringify(sceneSelection())
   shot.userData={...shotState(),tracking:follow,aspect:camera.aspect,vfov:camera.fov,shiftY:comparing?match.shiftY??0:0,reference:comparing&&selected().id===match.photo?match.id:null}
   model.add(shot)
-  const data=await new GLTFExporter().parseAsync(model,{binary:true,animations:[review.clip(frame(),fps,shot,follow)]})
+  const data=await new GLTFExporter().parseAsync(model,{binary:true,animations:historyView.cast?[review.clip(frame(),fps,shot,follow)]:[]})
   download('Court-of-Honor.glb',data)
  }catch(e){if(explorer)explorer.message(e.message);else $('#note').textContent=e.message}
  finally{
@@ -1164,10 +1205,14 @@ if(touchMode){
  ]
  explorer=createTouchExplorer({
   canvas,groups,turn,watchReview,resetKeys:()=>keys.clear(),setQuality,toggleReflection,
-  state:()=>({index,atShow:(index>=firstShow&&index<firstPublic)||['C7','C8'].includes(flightViews[-index-1]?.id),flying,lighting,quality,reflections:reflection.visible,running}),
+  state:()=>({index,atShow:historyView.fair&&((index>=firstShow&&index<firstPublic)||['C7','C8'].includes(flightViews[-index-1]?.id)),flying,lighting,quality,reflections:reflection.visible,running}),
   go:i=>i<0?overview(i):visit(i)
  })
 }
+const query=new URLSearchParams(location.search)
+if(query.has('period'))historyView.restore(query.get('period'))
+if(query.get('people')==='off'&&historyView.fair)$('#allPeople').click()
+if(FAIR.filmArchive.records.some(r=>r.id===requested))showFilms(undefined,requested)
 draw()
 $('#touchLoad').remove()
 </script></html>

@@ -74,7 +74,7 @@ function buildShowReview({T,ft,mats,current},show){
   }
   if(camera)track(camera)
  }
- const performance=createPerformance(T,mats,stage,show,pairs,shadow,ft,procession)
+ const performance=createPerformance(T,mats,stage,show,pairs,shadow,ft)
  let programme=false
  function setProgramme(enabled){
   programme=enabled

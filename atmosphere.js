@@ -51,8 +51,7 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
  }
  for(const s of [-1,1]){
   for(let x=-416;x<530;x+=6){
-   point(x,141*s,-5,.8)
-   point(x,149*s,.6)
+   if(x<25||x>106){point(x,147.6*s,-5,.8);point(x,149*s,.6)}
   }
   for(let x=-563;x<=-420;x+=6)point(x,s*186,3)
   for(let k=0;k<=17;k++){
@@ -140,8 +139,9 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
     `)
     .replace('#include <tonemapping_fragment>','gl_FragColor.a=.57;\n#include <tonemapping_fragment>')
  }
- function apply(mode){
-  const a=FAIR.lighting[mode]
+ function apply(mode,fairOpen=true){
+  const a={...FAIR.lighting[mode]}
+  if(!fairOpen)a.electric=0
   for(const field of ['zenith','horizon','sunColor'])uniforms[field].value.set(a[field])
   uniforms.cloud.value=a.cloud
   uniforms.night.value=Number(mode==='night')

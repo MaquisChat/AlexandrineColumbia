@@ -141,6 +141,31 @@ def check(browser, url):
     page.select_option('#places','-4')
     page.wait_for_function("document.querySelector('#readout').textContent.startsWith('Flight')")
     assert page.inner_text('#where b') == 'Columbia’s barge'
+    page.select_option('#places','-10')
+    page.locator('#touchMenu').tap()
+    page.locator('#touchFilms').tap()
+    assert page.locator('#filmRoom select').input_value() == 'F09'
+    assert not page.locator('#filmRoom video').get_attribute('src')
+    page.locator('#filmRoom form button').tap()
+    page.locator('#touchMenu').tap()
+    page.locator('#touchHistory').tap()
+    assert page.locator('#visitorList option').count() == 143
+    page.locator('#toggleVisitor').tap()
+    assert page.inner_text('#population').startswith('142 /')
+    page.locator('#allPeople').tap()
+    assert page.inner_text('#population').startswith('0 /')
+    page.locator('#allPeople').tap()
+    assert page.inner_text('#population').startswith('143 /')
+    page.locator('#earlier').tap()
+    assert '1892' in page.inner_text('#epoch')
+    page.locator('#periodPhotos').tap()
+    assert page.locator('#picker').input_value() == 'BF-038'
+    page.locator('#closeArchive').tap()
+    page.locator('#historyBadge').tap()
+    page.locator('#resetFair').tap()
+    page.locator('#closeHistory').tap()
+    assert page.locator('#historyBadge').is_hidden()
+    print('Touch film selection, people, timeline and dated photograph links passed')
     assert not errors, errors
     print("Touch controls, map, flight, release, landscape, programme, Grand Review, exhibit views and photo comparison passed")
 

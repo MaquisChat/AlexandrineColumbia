@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
-const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan']
+const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','history']
 let previous=-1
 for(const script of scripts){
  const position=html.indexOf('src="'+script+'.js"')
@@ -206,3 +206,22 @@ assert.equal(time,duration)
 const order=[...cues.map(c=>c.number),...show.programme.archiveOnly.map(row=>row[0])].sort((a,b)=>a-b)
 assert.deepEqual(order,Array.from({length:20},(_,i)=>i))
 console.log(cues.length,'programme cues with archive links over',duration,'seconds')
+
+// Keep subsequent films distinct from the 1893 photograph picker.
+const archive=FAIR.filmArchive, filmIDs=new Set(archive.records.map(r=>r.id))
+assert.equal(archive.records.length,filmIDs.size)
+assert.equal(archive.records.filter(f=>f.mp4).length,9)
+for(const film of archive.records){
+ assert(!records.has(film.id) && film.record.startsWith('https://') && film.place && film.date)
+ if(film.mp4)assert(film.mp4.startsWith('https://') && film.start>=0 && /^[a-f0-9]{64}$/.test(film.sha256))
+}
+const cameras=new Set([...stops.map(([id])=>id),...FAIR.detailViews.map(v=>v.id),FAIR.fairView.id,FAIR.midwayView.id,FAIR.filmView.id])
+for(const [key,films] of Object.entries(archive.views))assert(cameras.has(key)&&films.every(f=>filmIDs.has(f)),key)
+for(const [key,films] of Object.entries(archive.acts))assert(order.includes(Number(key))&&films.every(f=>filmIDs.has(f)),key)
+for(const phase of FAIR.history.phases){
+ assert(phase.url.startsWith('https://')&&phase.records.length&&phase.records.every(id=>records.has(id)),phase.id)
+}
+assert(FAIR.history.phases.some(p=>p.id===FAIR.history.default))
+assert.equal(new Set(FAIR.history.phases.map(p=>p.id)).size,9)
+for(const a of FAIR.interactions)assert(a.records.every(id=>records.has(id)),a.stop)
+console.log(filmIDs.size,'film records, C10, album references and nine dated views checked')

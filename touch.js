@@ -33,7 +33,7 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
   <div class="touchBar">
    <button id="touchMap">${icon('map')}Map</button>
    <label id="where">
-    <span>CHICAGO · 1893</span>
+    <span>CHICAGO · <i data-year>1893</i></span>
     <span class="destination"><b></b>${icon('down')}</span>
     <select id="places" aria-label="Go to a viewpoint"></select>
    </label>
@@ -66,6 +66,10 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
     <button id="expand">${icon('full')}<span>Full screen</span></button>
     <button id="hideHud">${icon('hide')}Hide controls</button>
    </div>
+   <div class="twoAcross">
+    <button id="touchHistory">Timeline &amp; people</button>
+    <button id="touchFilms" aria-haspopup="dialog">Films</button>
+   </div>
    <div class="sectionLabel">Lighting</div>
    <div id="sunOptions"><button>Day</button><button>Dusk</button><button>Night</button></div>
    <label class="qualityRow">Graphics<select id="quality">
@@ -86,7 +90,7 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
     <div class="twoAcross">
      <button id="touchSave">Save camera</button><button id="touchGame">Game data</button>
     </div>
-    <p>The complete 3D model is about 126 MB. Exporting it needs extra memory and may close the tab on smaller devices.</p>
+    <p>The complete 3D model is about 185 MB. Exporting it needs extra memory and may close the tab on smaller devices.</p>
     <button id="touchExport">Export GLB</button>
    </details>
    <details><summary>Touch guide</summary>
@@ -172,8 +176,8 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
   $('#watchReview').hidden=!state().atShow
   places.value=String(index)
   const label=places.selectedOptions[0]?.textContent||'Fairgrounds'
-  $('#where b').textContent=label
-  $('#where b').classList.toggle('longName',label.length>13)
+  $('#where .destination b').textContent=label
+  $('#where .destination b').classList.toggle('longName',label.length>13)
   $('#exploreMenu h3').textContent=label
   $('#altitude').hidden=!flying
   $('#touchFly').innerHTML=flying?icon('walk')+'Walk':icon('fly')+'Fly'
@@ -237,7 +241,7 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
  $('#effects').onclick=()=>{$('#play').click();refresh()}
  $('#mirror').onclick=()=>{toggleReflection();refresh()}
  $('#touchArchive').onclick=()=>{menu.close();$('#study').click()}
- for(const [link,action] of [['#touchStill','#still'],['#touchSave','#save'],['#touchGame','#world'],['#touchExport','#export']]){
+ for(const [link,action] of [['#touchHistory','#historyToggle'],['#touchFilms','#showFilms'],['#touchStill','#still'],['#touchSave','#save'],['#touchGame','#world'],['#touchExport','#export']]){
   $(link).onclick=()=>{menu.close();$(action).click()}
  }
  $('#touchMenu').onclick=()=>{
