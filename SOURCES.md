@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 2. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 3. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -54,11 +54,11 @@ No archival images are embedded in the model. Confirm item-specific rights and c
 
 ## Study 02 · photographic registration
 
-The Archive picker indexes P1 and six P2 plates (001, 015, 017, 023, 024, 115). The original record link, image URL, credit and SHA-256 are retained in [world.js](world.js). P2 IDs correspond to the plate numbers, using the small scans. Plate 017 is a reverse view and 115 is an elevated view from Administration. Both remain candidates for independent alignment. Do not treat these photographs as simultaneous or infer a precise capture date from publication.
+The Archive picker indexes P1 and six P2 plates (001, 015, 017, 023, 024, 115). The original record link, image URL, credit and SHA-256 are retained in [world.js](world.js). P2 IDs correspond to the plate numbers, using the small scans. Plate 017 is a reverse view and 115 is an elevated view from Administration. Plate 017 is now fitted below. Plate 115 remains a candidate for independent alignment. Do not treat these photographs as simultaneous or infer a precise capture date from publication.
 
 **COH-P1** looks northeast across the basin toward Manufactures from near the south side. This replaces the earlier S4 research suggestion for P1. The photograph does not show the return toward Administration. The 700 × 560 scan includes its border. Use the identical crop for comparisons. The camera is an estimate in blockout coordinates only.
 
-Run `python fit_camera.py` with NumPy and SciPy to reproduce the bounded least-squares fit. The match object records [label, E,N,U feet, pixel x,y] with top-left image origin, yaw clockwise from local north and upward pitch in radians. Assume centered principal point, square pixels, no lens distortion or roll. Fit position, yaw, pitch and focal length against six hand-picked points at the southwest and southeast corners and west entrance. Compare three withheld points from the same scan. Points are nominal architectural references, including an inferred west portal absent from the simplified mesh. They are not a survey or an independent test on a second photograph.
+Run `python fit_camera.py` with NumPy and SciPy to reproduce the bounded least-squares fit. The match object records [label, E,N,U feet, pixel x,y] with top-left image origin, yaw clockwise from local north and upward pitch in radians. Assume centered principal point, square pixels, no lens distortion or roll. Fit position, yaw, pitch and focal length against six hand-picked points at the southwest and southeast corners and west entrance. Compare three withheld points from the same scan. Points are nominal architectural references, including a west portal that was absent in Study 02 and has since been added. They are not a survey or an independent test on a second photograph.
 
 | Measurement | Error at original resolution |
 |---|---:|
@@ -69,3 +69,30 @@ Run `python fit_camera.py` with NumPy and SciPy to reproduce the bounded least-s
 | Median of three checks | 6.09 px |
 
 The bridge exceeds 2% of the image width (14 px). The roof profile, foreground fountain and missing west facade also differ visibly. Do not move the bridge based on one ambiguous point. Check the crossing against another view and a dimensioned plan. Record the image hash, point definitions, revision and residuals with each subsequent fit.
+
+## Study 03 · architectural and waterline revisions
+
+These notes supersede the original proxy descriptions above. The M1 plan remains the basis for the building envelopes, shore outline and canal alignment. No new engineering survey was available. The buildings, bridges and control coordinates have not been shifted to absorb photographic residuals.
+
+| Feature | Evidence | Interpretation and remaining limits |
+|---|---|---|
+| Administration | D1 lines 20603–20624, P2-023 front view and P2-017 distant view | Four corner pavilions, arched windows, parapets, a recessed 50 ft wide and high portal on each side, 50 ft upper colonnade, ribbed dome and crown. Drum fenestration, arch depth, rib count and the elevations within the 220 ft envelope are estimates. Sculptural groups omitted. |
+| Manufactures | D1 lines 23045–23048 and 23060–23077, P1, P2-001 and P2-115 | 40 × 80 ft principal openings, four central and four corner pavilions, repeated arches, stepped clerestory. The 1280 ft central hall length now governs the vault proxy. The structural span of 382 ft is distinct from the 380 ft hall width. Reverse elevations, bay counts and roof profile are inferred. Small poles are placeholders. Openings are facade studies with no interiors. |
+| Republic | P2-017 reverse view and P2-015 oblique view, D1 statue entry | Square stepped base, fluted robe, raised arms, staff and globe. The west-facing figure remains a geometric silhouette. The 65 ft envelope includes the accessories in this study. Face, hair, eagle and fine drapery require separate sculpture research. |
+| Basin and bridges | M1, P1 bridge at left, P2-115 promenade banks, P2-017 looking west | Recessed water, continuous bank meshes, stepped edges, paired shallow spans and balustrades. The water plane at −8 ft, pier dimensions and application of the same profile to both canals are modeling assumptions. Clearance for navigation by boat is unverified. |
+
+### COH-P2-017 · Looking west from Peristyle
+
+[Plate 17 record](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_17) · P2-017 · 552 × 387 pixels. Geometry and camera were developed with the same plate. The checks measure consistency within this study. They cannot establish the historical accuracy of the statue or its position.
+
+Use the same projection conventions as P1. Six fit points cover Administration's outer feet and crown plus the Republic's foot, globe and staff. The estimated camera is E 769 ft, N −47.09 ft, U 72.81 ft. The east coordinate reaches the solver's upper bound, one foot west of the assumed Peristyle face. The actual photographer's station and elevation remain uncertain. See the explicit bounds in fit_camera.py and observations in world.js under westMatch.
+
+| Error | Native pixels |
+|---|---:|
+| Median of six fitted points | 4.80 |
+| Administration arch apex | 4.88 |
+| Dome spring | 5.09 |
+| Republic head | 6.73 |
+| Median of three checks | 5.09 |
+
+P1 remains at 6.09 px median across three checks. The 20.64 px bridge discrepancy remains open. P2-115 is a useful next test because it looks back in the opposite direction. Check the pedestal and bridge against independent measured drawings before adjusting the plan.

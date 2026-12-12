@@ -28,3 +28,11 @@ For Unreal, generate a Data Table or Primary Data Assets from the JSON. Build in
 ## Acceptance for the first game prototype
 
 Walk S1 → S2 → S4 → S3 and back without flight, jumps or invisible water crossings. Test a controller and remappable keyboard input. Save at S2, reload, collect in reverse order and confirm no duplicate rewards. Remove the photo cache and verify that movement, journal text and completion still work. Reimport a revised hall and verify interaction targets, saved progress and historical cameras. Track frame times separately from offline film quality.
+
+## Revision 3 compatibility
+
+The 12 entity IDs, four interaction anchors, route and coordinate conventions remain stable. The expanded canal exclusion reaches the ends of the bridge railings. Keep the bridge approach open on both ends. The ground mesh now includes vertical banks, water below grade and shallow spans. Retain separate collision surfaces for character movement. The openings in building facades do not indicate enterable rooms.
+
+After importing the revision 3 GLB with import_scene.py, run `blender -b Court-of-Honor.blend --python-exit-code 1 -P check_floor.py`. The test casts vertical rays from 2 m at intervals of at most one foot along the route centerline. It checks the landing surface, normal and grade at interval midpoints. It does not test capsule width, edge transitions or the whole walkable region. Keep native engine movement tests in the production plan.
+
+The game JSON retains match for P1 and adds westMatch for P2-017. Treat both as optional camera metadata. They are elevated archival viewpoints, unsuitable as player spawn locations.
