@@ -1,5 +1,7 @@
 """Run python check_touch.py http://localhost:3000/ with optional CHROMIUM executable."""
 import argparse
+import json
+import math
 import os
 import shutil
 from urllib.parse import urldefrag
@@ -61,6 +63,47 @@ def check(browser, url):
         page.locator("#atlas .dismiss").tap()
         page.locator("#atlas").wait_for(state="hidden")
         return bearing
+
+    def camera():
+        # Check the direction used by saved shots, independently of the HUD.
+        with page.expect_download() as saved:
+            page.evaluate("document.querySelector('#save').click()")
+        shot = json.loads(saved.value.path().read_text())
+        m = shot["cameraWorldMatrixThreeColumnMajor"]
+        return (math.asin(-m[9]), math.atan2(m[8], m[10]),
+                shot["eastNorthUpMeters"], shot["verticalFovDegrees"])
+
+    # Losing capture before the first move can retarget pointerup to the
+    # canvas without ever firing lostpointercapture on the stick.
+    initial = camera()
+    page.evaluate("""window.addEventListener('pointerdown',
+        e => e.target.releasePointerCapture(e.pointerId), {once:true})""")
+    rect = page.locator("#lookStick").bounding_box()
+    dispatch("touchStart", [{"x":rect["x"] + rect["width"] / 2, "y":rect["y"] + 14}])
+    dispatch("touchMove", [{"x":180, "y":410}])
+    dispatch("touchEnd", [])
+    page.evaluate(frames)
+    assert not page.locator("#lookStick.held").count() and camera() == initial
+
+    # An intentional overhead shot must allow immediate downward movement.
+    dispatch("touchStart", [{"x":160, "y":600}])
+    dispatch("touchMove", [{"x":220, "y":110}])
+    dispatch("touchEnd", [])
+    page.locator("#levelView").wait_for()
+    up = camera()
+    assert 1.5 < up[0] < math.pi / 2
+    dispatch("touchStart", [{"x":170, "y":240}])
+    dispatch("touchMove", [{"x":170, "y":282}])
+    dispatch("touchEnd", [])
+    tilted = camera()
+    page.evaluate(frames)
+    assert tilted[0] < up[0] - .1 and camera() == tilted
+    page.locator("#levelView").tap()
+    page.locator("#levelView").wait_for(state="hidden")
+    level = camera()
+    assert level[0] == 0 and math.isclose(level[1], up[1], abs_tol=1e-8)
+    assert level[2:] == up[2:]
+    print("Interrupted Look, reverse tilt and level in place passed")
 
     hold("#moveStick", "Math.hypot(p[0]-old[0],p[1]-old[1]) > .15", dy=-1)
     before = heading()

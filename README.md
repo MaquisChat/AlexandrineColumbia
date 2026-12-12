@@ -102,6 +102,7 @@ Open the hosted viewer in a WebGL 2 browser. The compact interface appears autom
 ![Flight controls next to the Ferris wheel](previews/mobile-flight.jpg)
 
 - **Move** with the left stick. **Look** with the right stick or drag the scene. Use both thumbs to turn while walking. Tap **Fast** for longer journeys.
+- When looking steeply up or down, tap **Level view** to face the horizon at your current position and heading. On a keyboard press **Home** at any angle.
 - Tap **Fly** and hold the arrows to rise or descend. Tap **Walk** to land. If you’re outside the walking routes, Walk returns you to the Court approach.
 - Tap the **place name** at the top for all viewpoints, including the interiors. Tap **Map** to pan, pinch to zoom and select a marked destination.
 - Open **☰** for full screen, lighting, graphics, the historical archive, saved stills and export controls. When fullscreen is unavailable, the viewer hides its controls. Tap the corner icon to restore them.

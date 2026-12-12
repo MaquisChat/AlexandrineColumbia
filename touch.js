@@ -8,7 +8,76 @@ const touchMode=(()=>{
  return enabled
 })()
 
-function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,setQuality,toggleReflection}){
+// Share one drag path across mouse, pen and touch. Each control owns one
+// contact. The movement stick can stay down while another finger looks.
+function bindViewPointers(canvas,turn,resetKeys){
+ const active=new Map()
+ function reset(){
+  for(const contact of active.values())contact.cancel()
+  resetKeys()
+ }
+ function checkCapture(){
+  // A pending capture can disappear without a lostpointercapture event.
+  // Never keep integrating a stick after its contact has gone away.
+  for(const [id,contact] of active)if(!contact.el.hasPointerCapture(id))contact.cancel()
+ }
+ function hold(el,update,release,look=false){
+  let owner=null
+  function cancel(){
+   if(owner===null)return
+   const id=owner
+   owner=null
+   active.delete(id)
+   el.classList.remove('held')
+   release()
+   if(el.hasPointerCapture(id))el.releasePointerCapture(id)
+  }
+  el.onpointerdown=e=>{
+   if(e.button!==0||owner!==null)return
+   e.preventDefault()
+   try{el.setPointerCapture(e.pointerId)}
+   catch(error){
+    if(error.name==='NotFoundError')return // Already ended before delivery.
+    throw error
+   }
+   if(!el.hasPointerCapture(e.pointerId))return
+   // A swipe takes over from the Look stick, and vice versa.
+   if(look)for(const contact of active.values())if(contact.look)contact.cancel()
+   owner=e.pointerId
+   active.set(owner,{el,cancel,look,type:e.pointerType})
+   el.classList.add('held')
+   update(e)
+  }
+  el.onpointermove=e=>{
+   if(e.pointerId!==owner)return
+   if(!el.hasPointerCapture(owner)||!(e.buttons&1))return cancel()
+   update(e)
+  }
+  el.onlostpointercapture=e=>{if(e.pointerId===owner&&!el.hasPointerCapture(owner))cancel()}
+  el.oncontextmenu=e=>e.preventDefault()
+ }
+ // If the browser retargets the release to another element it still reaches
+ // the window first. A new primary contact also ends any stale gesture.
+ for(const event of ['pointerup','pointercancel']){
+  window.addEventListener(event,e=>active.get(e.pointerId)?.cancel(),true)
+ }
+ window.addEventListener('pointerdown',e=>{
+  for(const [id,contact] of active){
+   if(id===e.pointerId||(e.isPrimary&&contact.type===e.pointerType))contact.cancel()
+  }
+ },true)
+ for(const event of ['pagehide','blur','resize'])window.addEventListener(event,reset)
+ document.addEventListener('visibilitychange',reset)
+ let swipe=null
+ hold(canvas,e=>{
+  if(swipe)turn((e.clientX-swipe.x)*.004,(e.clientY-swipe.y)*.004)
+  swipe={x:e.clientX,y:e.clientY}
+ },()=>swipe=null,true)
+ return {hold,reset,checkCapture}
+}
+
+function createTouchExplorer({groups,go,watchReview,controls,state,setQuality,toggleReflection}){
+ const {hold,reset}=controls
  const $=s=>document.querySelector(s)
  const paths={
   map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16',
@@ -94,7 +163,7 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
     <button id="touchExport">Export GLB</button>
    </details>
    <details><summary>Touch guide</summary>
-    <p>Move with the left stick. Drag the scene or hold the right stick to look around. Tap the title to jump to another viewpoint.</p>
+    <p>Move with the left stick. Drag the scene or hold the right stick to look around. Tap Level view when looking steeply up or down to face the horizon. Tap the title to jump to another viewpoint.</p>
     <p>Tap Fly and hold the arrows to change height. Walk returns you to the ground or gallery. If you are outside the marked walks, you return to the Court approach.</p>
     <p>Low reduces resolution and turns shadows off. High adds sharper shadows and basin reflections. If your browser cannot enter full screen, the viewer hides the controls instead.</p>
    </details>
@@ -103,35 +172,12 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
  <div id="touchMessage" role="status"></div>`)
  const hud=$('#touchHud'),menu=$('#exploreMenu'),places=$('#places')
  const input={x:0,y:0,lookX:0,lookY:0,up:0,down:0,fast:false}
- const resets=[]
- // Give each contact one owner. Displacement is radial so diagonal travel
- // and single-axis travel have the same maximum speed.
- function hold(el,update,release){
-  let owner=null
-  const cancel=()=>{
-   const id=owner
-   owner=null
-   if(id!==null&&el.hasPointerCapture(id))el.releasePointerCapture(id)
-   el.classList.remove('held')
-   release()
-  }
-  el.onpointerdown=e=>{
-   if(owner!==null||e.button!==0)return
-   e.preventDefault()
-   owner=e.pointerId
-   el.setPointerCapture(owner)
-   el.classList.add('held')
-   update(e)
-  }
-  el.onpointermove=e=>{if(e.pointerId===owner)update(e)}
-  el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===owner)cancel()}
-  el.oncontextmenu=e=>e.preventDefault()
-  resets.push(cancel)
- }
- function stick(selector,a,b){
+ // Radial displacement keeps diagonal and single-axis speeds equal.
+ function stick(selector,a,b,look=false){
   const pad=$(selector),knob=pad.querySelector('span')
   hold(pad,e=>{
    const rect=pad.getBoundingClientRect(),range=rect.width*.32
+   if(!range)return
    const dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2
    const distance=Math.hypot(dx,dy),radius=Math.min(distance/range,1)
    const gain=Math.max(0,(radius-.1)/.9)/Math.max(distance,.001)
@@ -141,24 +187,13 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
   },()=>{
    input[a]=input[b]=0
    knob.style.transform=''
-  })
+  },look)
  }
  stick('#moveStick','x','y')
- stick('#lookStick','lookX','lookY')
+ stick('#lookStick','lookX','lookY',true)
  hold($('#ascend'),()=>input.up=1,()=>input.up=0)
  hold($('#descend'),()=>input.down=1,()=>input.down=0)
- // client coordinates work on touch browsers without movementX/movementY.
- let swipe=null
- hold(canvas,e=>{
-  if(swipe)turn((e.clientX-swipe.x)*.004,(e.clientY-swipe.y)*.004)
-  swipe={x:e.clientX,y:e.clientY}
- },()=>swipe=null)
- function reset(){
-  resets.forEach(cancel=>cancel())
-  resetKeys()
- }
- for(const event of ['pagehide','blur','resize'])window.addEventListener(event,reset)
- document.addEventListener('visibilitychange',reset)
+ $('#thumbs .travel').prepend($('#levelView'))
  $('#speed').onclick=()=>{
   input.fast=!input.fast
   $('#speed').setAttribute('aria-pressed',input.fast)
@@ -258,5 +293,5 @@ function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,
  menu.onkeydown=e=>e.stopPropagation()
  menu.onclose=reset
  sync()
- return {input,reset,sync,focusView,menu,message}
+ return {input,sync,focusView,menu,message}
 }

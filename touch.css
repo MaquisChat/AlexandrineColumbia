@@ -77,8 +77,13 @@
 .stick.held span{background:var(--gold);color:#102832}
 #thumbs .stick svg{width:54%;height:54%;stroke-width:1.6}
 .padLabel{color:#fff9e8;font:700 10px system-ui;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 4px #01151d,0 0 10px #01151d}
-.travel{display:grid;gap:6px;margin-bottom:18px}
+.travel{position:relative;display:grid;gap:6px;margin-bottom:18px}
 #touchHud .travel button{font-size:13px;padding:8px 10px;min-width:82px;border-radius:30px}
+.touch #touchHud .travel #levelView{
+ position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+ color:#142d36;background:var(--gold);white-space:nowrap
+}
+.touch .past #touchHud .travel #levelView{bottom:calc(100% - 44px)}
 #touchHud .travel svg{width:18px;height:18px}
 #altitude:not([hidden]){display:flex;gap:6px;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 12px)}
 #touchHud #altitude button{padding:9px;touch-action:none;border-radius:50%}
