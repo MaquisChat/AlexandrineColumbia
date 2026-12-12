@@ -758,7 +758,12 @@ function visit(i){
  camera.updateProjectionMatrix()
  const [id,label,x,y,h,a,b,c,note]=stops[i]
  camera.position.copy(point(x,y,h))
- camera.lookAt(point(a,b,c))
+ // A narrow portrait crop can miss the searchlight and Administration
+ // dome altogether. Frame the two landmarks on entry, then leave the
+ // visitor in full control even if the device rotates.
+ if(camera.aspect<.8&&id===roof.stops[0])camera.lookAt(point(-744,0,24))
+ else if(camera.aspect<.8&&id===roof.stops[1])camera.lookAt(point(x-1,b,c))
+ else camera.lookAt(point(a,b,c))
  mode(i===0)
  $('#note').textContent=note
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent.startsWith(stopKeys[i]+' ')))
