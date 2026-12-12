@@ -20,3 +20,18 @@ assert any(n.get('extras',{}).get('revision')==world['revision'] for n in nodes)
 for action in world['interactions']:
     assert action['target'] in entities and action['stop'] in [s[0] for s in world['stops'][1:]]
 print(len(entities),'linked entities,',len(world['interactions']),'interaction anchors')
+
+# Compare the design data rather than the advancing playback times between downloads.
+if world['revision'] >= 5:
+    assert set(world['lighting']) == {'day','dusk','night'}
+    assert world['effects']['electricJetsPerPool'] * len(world['effects']['jetPools']) == 304
+    assert world['effects']['fps'] == world['look']['fps'] == 24
+    sockets = world['lampRows']
+    root = next(n['extras'] for n in nodes if n.get('name') == 'Court_of_Honor_1893')
+    assert root['lampWeights'] == sockets['weights']
+    assert root['lampPositions'] == sockets['positionsMetersThree']
+    assert len(root['lampPositions']) == len(root['lampWeights'])*3 > 0
+    shot = next(n['extras'] for n in nodes if n.get('name') == 'Scout')
+    assert shot['preset'] in world['lighting'] and shot['frame'] >= 0
+    assert {p['id'] for p in world['photos']} >= {'N1','N2','N3'}
+    print(len(root['lampWeights']), 'lamp locations and Scout preset', shot['preset'])

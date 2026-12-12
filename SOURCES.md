@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 4. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 5. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,7 +8,7 @@ Revision 4. The scene is a spatial hypothesis. No stop has been cleared for hist
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and twelve image files. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and fifteen image files. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
@@ -128,3 +128,27 @@ Use the 1100 × 761 image P2-115-L. The bounded solution reaches E −950 ft, th
 | Three checks, median | 29.19 px (2.65%) |
 
 The check exceeds the project target of 22 px. The Blender import tests that the camera reproduces this known residual. It leaves the two earlier camera thresholds intact. Do not use this view to certify placement. The next survey should isolate fountain diameter, camera station and the extent of the eastern wings with independent dimensions before moving the landmarks.
+
+
+## Study 05 · Finishes, planting and illumination
+
+Night represents a festive illumination. The [Official Directory, D1](https://archive.org/details/officialdirector00worl) describes a special lighting scheme. A visitor on another evening could have seen a different display. The references below document visual choices at different times, and no single image establishes all of them at once.
+
+| Archive record | Reading | Limits |
+|---|---|---|
+| [N1 · Administration Building at Night, from Electricity Building](https://commons.wikimedia.org/wiki/File:Administration_Building_at_Night_(3410235668).jpg) | William Henry Jackson, *The White City (As It Was)*, 1893. Field Museum Library GN90799d_JWH_007w. Individual lights pick out dome ribs. The illuminated upper drum contrasts with deep shadows behind the colonnade. | The printed image cannot establish brightness or bulb color. |
+| [N2 · Agricultural Building at Night, from North West](https://commons.wikimedia.org/wiki/File:Agricultural_Building_At_Night,_From_North_West,_William_Henry_Jackson,_1893.jpg) | William Henry Jackson, 1893. Ball State University, halftone reproduction. Trace the bright shoreline, vertical light streaks in the basin and the fountain rim at right. A banded planting bed occupies the foreground. | Exposure and reproduction affect the apparent width of beams and reflections. |
+| [N3 · At Night in the Grand Court](https://commons.wikimedia.org/wiki/File:At_Night_in_the_Grand_Court_(3405437752).jpg) | Charles S. Graham, *The World's Fair in Water Colors*, 1893. Field Museum Library GN90799d_WFWC_09w. The artist juxtaposes coral, pale and blue-green fountain streams with warm architectural highlights. | Watercolor. Use as a palette reference only. Exclude from geometric fitting. |
+
+### Decisions to carry into tours and shots
+
+- **Staff.** D1 lines 21772–21791 describe a grayish-white cast facing of plaster, cement and reinforcing fiber, with joints finished in wet plaster. D1 lines 23065–23069 describe the marble effect of the Manufactures facade. Preserve a light, continuous finish with subtle variation. Exact tints, grain size, gloss and weathering remain estimates.
+- **Landscape.** Inspect the fronds at the foreground railing in P1, the specimen at lower right in P2-023, the divided lawns in P2-115-L and the patterned bed in N2. These support localized planting with clear views along the basin. Plant species, container material, spacing and flower colors need independent confirmation.
+- **Festive lighting.** D1 lines 21090–21101 and 21185–21189 describe paired shoreline rows, lit loggias, a ring around Administration's colonnade and lamps at the fountain tiers. The account also describes light cast from Administration toward MacMonnies and from Electricity toward the Republic. The layout is evidence for placement. Rendering intensities, sky color, direction of sunlight and haze are artistic choices.
+- **Water displays.** Distinguish the water falling over the MacMonnies tiers from the two flanking electrical fountains. D1 lines 21134–21136 and 21161–21171 describe 304 jets across the pair, water reaching 150 ft, 38 concealed arc lights and changes in the display. Timing, jet trajectories, spray density and color sequence remain interpretive.
+
+The linked records identify N1 and N3 as having no known copyright restrictions and N2 as public domain in the United States. Preserve the institutional credits. Check item terms for planned distribution in each territory. The dates of digital scans and uploads are separate from the dates of the historical works.
+
+### Reconstruction limits
+
+The surface grain and planted margins are procedural studies. The loggias, arch moldings, fanlights, balusters and capitals use repeated simplified details from P1, P2-013 and P2-023. Blank panels preserve space for inscriptions. The night treatment uses representative lamp spacing and wall lighting. Lamp points, light intensities and the 24 fps sequence are modern production choices. The 16 low jets on the central pool are illustrative. The concealed lighting machinery and full set of searchlight beams are omitted. C1 is a contemporary view inspired by the composition of N3. It has no fitted camera or historical accuracy score.

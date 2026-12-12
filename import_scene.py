@@ -64,6 +64,75 @@ for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), (
                  if o.type == 'MESH' for v in o.data.vertices)
     print(name, height, 'm')
     assert abs(height - feet * .3048) < .001
+
+# Editable lighting reference for the selected browser preset.
+from mathutils import Color
+def rgb(value):
+    return Color(tuple(v/255 for v in bytes.fromhex(value[1:]))).from_srgb_to_scene_linear()
+
+preset = scene.camera['preset']
+settings = world['lighting'][preset]
+scene['preset'] = preset
+scene['reference_frame'] = scene.camera['frame']
+scene['effects_note'] = 'Browser spray and planar ripple shaders are not baked into this GLB.'
+scene.render.fps = world['effects']['fps']
+scene.frame_start = 0
+scene.frame_end = max(287, scene['reference_frame'])
+scene.frame_set(scene['reference_frame'])
+rig = bpy.data.collections.new('Court lighting - '+preset)
+scene.collection.children.link(rig)
+scene.world = bpy.data.worlds.new('Court sky - '+preset)
+scene.world.use_nodes = True
+background = scene.world.node_tree.nodes.get('Background')
+background.inputs['Color'].default_value = (*rgb(settings['horizon']), 1)
+background.inputs['Strength'].default_value = settings['ambient']*.55
+
+def light(label, kind, position, target, color, power):
+    lamp = bpy.data.lights.new(label, kind)
+    lamp.energy = power
+    lamp.color = rgb(color)
+    obj = bpy.data.objects.new(label,lamp)
+    rig.objects.link(obj)
+    obj.location = Vector(position)*scale
+    obj.rotation_euler = (Vector(target)-Vector(position)).to_track_quat('-Z','Y').to_euler()
+    return lamp
+
+key = light('Sky key', 'SUN', settings['sunENU'], (0,0,0), settings['sunColor'], settings['sunStrength'])
+key.angle = radians(2)
+power = settings['electric']
+if power:
+    light('Administration facade','SPOT',(-863,0,75),(-1050,0,127),'#ffe0ae',28000*power).spot_size = 1.1
+    light('Administration to fountain','SPOT',(-910,0,45),(-680,0,12),'#ffe0ae',42000*power).spot_size = .88
+    light('Electricity to Republic','SPOT',(-790,275,110),(530,0,60),'#ffe0ae',2300000*power).spot_size = .076
+
+    # Pack the reference bulb locations into one emissive mesh. Exclude from the walk surface.
+    root = bpy.data.objects['Court_of_Honor_1893']
+    xyz, weights = root['lampPositions'], root['lampWeights']
+    assert len(xyz) == 3*len(weights)
+    vertices, faces = [], []
+    for i, weight in enumerate(weights):
+        east, up, south = xyz[i*3:i*3+3]
+        r = .083*weight
+        for x,y,z in [(1,0,0),(0,1,0),(-1,0,0),(0,-1,0),(0,0,1),(0,0,-1)]:
+            vertices.append((east+r*x,-south+r*y,up+r*z))
+        for j in range(4):
+            a, b = 6*i+j, 6*i+(j+1)%4
+            faces.extend([(a,b,6*i+4),(b,a,6*i+5)])
+    mesh = bpy.data.meshes.new('Lamp rows')
+    mesh.from_pydata(vertices,[],faces)
+    mesh.update()
+    lamps = bpy.data.objects.new('Incandescent lamps',mesh)
+    rig.objects.link(lamps)
+    material = bpy.data.materials.new('Warm filament')
+    material.use_nodes = True
+    nodes = material.node_tree.nodes
+    emission = nodes.new('ShaderNodeEmission')
+    emission.inputs['Color'].default_value=(1,.55,.2,1)
+    emission.inputs['Strength'].default_value=12*power
+    material.node_tree.links.new(emission.outputs[0], nodes.get('Material Output').inputs['Surface'])
+    mesh.materials.append(material)
+print('Lighting',preset,'frame',scene.frame_current,'rig objects',len(rig.objects))
+
 for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type == 'VIEW_3D':

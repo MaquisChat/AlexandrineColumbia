@@ -46,3 +46,21 @@ Use the current GLB and world.js together. The route centerline has 2,012 floor 
 The reflective plane is a browser preview layer. R toggles it. Its second camera pass costs extra rendering time. The GLB exports the underlying static water mesh for a film or game material. Keep moving water, reflections, spray, flag motion and animated lighting as separate production effects. The static flags use the fabric material. The figures are suitable for distance and blocking. Budget separate detailed sculpture for close shots.
 
 The optional eastMatch camera is a research view tagged for review. Blender preserves it alongside both earlier cameras. Use the plate aspect ratio for framing checks. The game should never use these cameras as spawn points.
+
+## Revision 5 · Real-time and film lighting
+
+The court keeps the same game entities, interaction IDs and walking footprint. Use a matching revision of the importer and scene. The following optional fields are additive to schema 1.
+
+| Field | How to use it |
+|---|---|
+| lighting | Three artistic presets. sunENU is a direction from the scene toward the light in local east, north, up axes. Normalize it before conversion. Intensities are renderer-specific. |
+| look | Selected preset, effect frame, fps, spray and reflection flags. Pause before downloading related files if the frame must match across exports. |
+| effects | Electric pool origins and rise bounds in feet, counts and source IDs. In fountains.js, each jet follows gravity at 32.174 ft/s². The random seed is fixed at 1893. |
+| lampRows | positionsMetersThree is a flat sequence of triples in **meters** ordered east, up, south. The weight array scales the glow sprites. Convert each triple (x,y,z) to Unreal centimeters as (100x,100z,100y). Never apply the feet conversion to these points. |
+| filmView | C1 stores a scouting eye and target in local feet with vertical field of view in degrees. Exclude it from checkpoint and navigation logic. |
+
+Use a batched emissive mesh or particle system for the lamps. Real-time light actors per bulb would be costly. The viewer uses one points draw for the lights, three for the spray and a second scene pass for basin reflection. The controller allows disabling reflections and jets independently. Pause to reuse still frames when no view changes. Frame stepping evaluates spray and ripples from time without playing through earlier frames.
+
+The GLB carries textured base colors, ornamental geometry, plants, the selected material emission, Scout extras and lamp coordinates. The Blender importer constructs an editable lighting collection for the selected look. It adds two directed lights, a facade light and one emissive lamp mesh when electric lighting is active. Scene frame zero is the start of the effect clock. Browser shaders, procedural sky, spray, reflections, paving light pools and bump response need their own implementation in the target renderer. Do not assume matching exposures.
+
+For handoff, validate the exported pair using check_game.py and check the Blender route with check_floor.py. Test each appearance on the deployment GPU before setting frame budgets. The 24 fps setting controls the effect timeline and does not certify playback performance.

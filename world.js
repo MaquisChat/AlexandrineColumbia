@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -348,6 +348,30 @@ const FAIR = {
       "sha256": "664f8059a89dd7f89f2dca3e78ad115b3f2b2eb84a3c434410feaecd18c5644c",
       "credit": "Arnold & Higinbotham · Project Gutenberg",
       "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_115"
+    },
+    {
+      "id": "N1",
+      "title": "Administration Building at Night, from Electricity Building",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Administration_Building_at_Night_%283410235668%29.jpg",
+      "sha256": "7119f023119eb697740f5ea92e14a47ec5ce0e00279ad71540e6566e30eb7d82",
+      "credit": "William Henry Jackson · Field Museum Library",
+      "record": "https://commons.wikimedia.org/wiki/File:Administration_Building_at_Night_(3410235668).jpg"
+    },
+    {
+      "id": "N2",
+      "title": "Agricultural Building at Night, from North West",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Agricultural_Building_At_Night%2C_From_North_West%2C_William_Henry_Jackson%2C_1893.jpg",
+      "sha256": "6c023ecf0ac9758e9919627bf76af2faa1c6df9d9a6102ecc9f765085dfa7fc9",
+      "credit": "William Henry Jackson · Ball State University",
+      "record": "https://commons.wikimedia.org/wiki/File:Agricultural_Building_At_Night,_From_North_West,_William_Henry_Jackson,_1893.jpg"
+    },
+    {
+      "id": "N3",
+      "title": "At Night in the Grand Court · watercolor",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/At_Night_in_the_Grand_Court_%283405437752%29.jpg",
+      "sha256": "cf4c7e678a76591006200dcbc4177e2fa19763b9b71bafb1d3cbe16f55511e0e",
+      "credit": "Charles S. Graham · Field Museum Library",
+      "record": "https://commons.wikimedia.org/wiki/File:At_Night_in_the_Grand_Court_(3405437752).jpg"
     }
   ],
   "match": {
@@ -626,5 +650,98 @@ const FAIR = {
     "pitch": -0.07849894667741535,
     "focalPx": 1041.3257095425504,
     "status": "Review required"
+  },
+  "lighting": {
+    "day": {
+      "zenith": "#4382ba",
+      "horizon": "#e8ebdf",
+      "sunColor": "#ffefda",
+      "sunStrength": 2.05,
+      "sunENU": [
+        -245,
+        -260,
+        370
+      ],
+      "fill": "#ecf6ff",
+      "bounce": "#ead4b9",
+      "ambient": 1.69,
+      "cloud": 0.56,
+      "haze": 0.00091,
+      "electric": 0
+    },
+    "dusk": {
+      "zenith": "#2e4376",
+      "horizon": "#f3ad83",
+      "sunColor": "#ff994f",
+      "sunStrength": 2.2,
+      "sunENU": [
+        -390,
+        122,
+        50
+      ],
+      "fill": "#bccfe7",
+      "bounce": "#ecac80",
+      "ambient": 0.93,
+      "cloud": 0.27,
+      "haze": 0.00124,
+      "electric": 0.58
+    },
+    "night": {
+      "zenith": "#050d28",
+      "horizon": "#243959",
+      "sunColor": "#9fbffe",
+      "sunStrength": 0.39,
+      "sunENU": [
+        305,
+        285,
+        192
+      ],
+      "fill": "#869fda",
+      "bounce": "#755c59",
+      "ambient": 0.53,
+      "cloud": 0.03,
+      "haze": 0.00122,
+      "electric": 1
+    }
+  },
+  "effects": {
+    "fps": 24,
+    "units": "ft",
+    "jetPools": [
+      [
+        -625,
+        -210,
+        2.54
+      ],
+      [
+        -625,
+        210,
+        2.54
+      ]
+    ],
+    "electricJetsPerPool": 152,
+    "maximumRise": 150,
+    "rimJets": 16,
+    "refs": [
+      "D1",
+      "N1",
+      "N2",
+      "N3"
+    ]
+  },
+  "filmView": {
+    "id": "C1",
+    "eye": [
+      -90,
+      35,
+      18
+    ],
+    "target": [
+      -900,
+      0,
+      63
+    ],
+    "vfov": 32,
+    "description": "Basin panorama · Modern scouting view inspired by N3"
   }
 }
