@@ -97,6 +97,9 @@ def light(label, kind, position, target, color, power):
     obj.rotation_euler = (Vector(target)-Vector(position)).to_track_quat('-Z','Y').to_euler()
     return lamp
 
+for elevation, strength in [(54,1200),(142,1000)]:
+    fill=light('Rotunda bounce '+str(elevation),'POINT',(-1050,0,elevation),(-1050,5,0),'#ffe0ae',strength*(.38 if preset=='night' else 1))
+    fill.shadow_soft_size=4
 key = light('Sky key', 'SUN', settings['sunENU'], (0,0,0), settings['sunColor'], settings['sunStrength'])
 key.angle = radians(2)
 power = settings['electric']

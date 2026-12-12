@@ -40,7 +40,7 @@ input{vertical-align:middle;max-width:120px}
 @media(max-width:1120px){#look{position:static;margin-top:10px}#note{max-width:90vw}}
 @media(max-width:720px){#look button{font-size:11px;padding:5px}header,footer{padding:10px 2vw}#note{display:none}}
 </style>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 05</small>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 06</small>
 <h1>Court of Honor</h1><aside><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -63,6 +63,7 @@ input{vertical-align:middle;max-width:120px}
 </script>
 <script src="world.js"></script>
 <script src="finishes.js"></script>
+<script src="rotunda.js"></script>
 <script src="dressing.js"></script>
 <script src="atmosphere.js"></script>
 <script src="fountains.js"></script>
@@ -77,13 +78,17 @@ const ft=FAIR.metersPerFoot, scene=new T.Scene(), model=new T.Group(), $=s=>docu
 scene.add(model)
 model.name='Court_of_Honor_1893'
 model.userData={revision:FAIR.revision,units:'meters',axes:'east up south',origin:'nominal basin center at promenade grade'}
-const palette={fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
+const palette={gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
  roof:0x899da0,gold:0xdba64b,water:0x306c78,paving:0xe4d3b6,lawn:0x809a55,bronze:0x425753}
 const mats={}
 for(const [name,color] of Object.entries(palette)){
  mats[name]=new T.MeshStandardMaterial({name,color,roughness:name==='gold'?.34:.87,metalness:name==='gold'?.38:0})
 }
-mats.fabric.side=T.DoubleSide
+for(const k of ['fabric','vault','trim','wine','umber','stone','staff'])mats[k].side=T.DoubleSide
+mats.skylight.emissive.set(0xfff5df)
+mats.glaze.emissive.set(0x557784)
+mats.vault.emissive.set(0x24363c)
+mats.gilt.metalness=.28
 const projectSurface=makeFinishes(T,mats)
 let group, parts={}
 function start(name,refs){
@@ -217,7 +222,11 @@ function facade(x,y,angle){
 start('Administration',['D1','M1','P2-023','P2-017','N1'])
 const ax=-1050
 for(const i of sides)for(const j of sides)box(ax+88*i,88*j,0,84,84,57)
-box(ax,0,0,192,192,66)
+// Hollow roof around the open rotunda.
+for(const s of sides){
+ box(ax+s*81,0,56,30,192,10)
+ box(ax,s*81,56,132,30,10)
+}
 for(let i=0;i<4;i++){
  const a=i*Math.PI/2
  const {block,opening,place}=facade(ax-130*Math.sin(a),130*Math.cos(a),a)
@@ -234,26 +243,26 @@ for(let i=0;i<4;i++){
   block(u,0,65,86,3,1,'trim')
   pillar(...place(35*sign,-26),0,55,4)
  }
- opening(0,0,50,50,-34)
+
  block(0,-24,55,94,22,6,'trim')
  block(0,-25,61,91,20,5)
 }
 // Recessed octagonal upper story, drum and gilded ribs.
-drum(ax,0,66,77,50,'shade',77,8)
+put(new T.CylinderGeometry(77,77,50,8,1,true),ax,0,91.0,'shade')
 for(let i=0;i<32;i++){
  const t=i*Math.PI/16
  pillar(ax+80*Math.cos(t),80*Math.sin(t),66,50,3)
 }
-drum(ax,0,116,90,5,'trim',90,8)
-drum(ax,0,121,69,5,'stone',65)
-drum(ax,0,126,64,17)
+put(new T.CylinderGeometry(90,90,5,8,1,true),ax,0,118.5,'trim')
+put(new T.CylinderGeometry(65,69,5,48,1,true),ax,0,123.5,'stone')
+put(new T.CylinderGeometry(64,64,17,48,1,true),ax,0,134.5,'staff')
 for(let i=0;i<24;i++){
  const t=i*Math.PI/12,c=Math.cos(t),s=Math.sin(t)
  box(ax+64*c,64*s,126,3,3,17,'trim',t)
  const b=t+Math.PI/24
  put(new T.CylinderGeometry(3,3,2,16).rotateZ(Math.PI/2),ax+64*Math.cos(b),64*Math.sin(b),134,'shade',b)
 }
-drum(ax,0,143,66,3,'trim')
+put(new T.CylinderGeometry(66,66,3,48,1,true),ax,0,144.5,'trim')
 dome(ax,0,146,60,68)
 for(let i=0;i<24;i++){
  const t=i*Math.PI/12
@@ -262,6 +271,8 @@ for(let i=0;i<24;i++){
 }
 drum(ax,0,212,14,4,'gold',11)
 drum(ax,0,216,10,4,'trim',10)
+start('Administration_Rotunda',['D1','A1'])
+makeRotunda({T,box,drum,rod,put,pillar,facade},ax)
 function hall(name,x,y,w,d,h,face,refs){
  start(name,refs)
  const edge=y+face*d/2
@@ -540,6 +551,12 @@ const camera=new T.PerspectiveCamera(65,1,.28,3200)
 camera.rotation.order='YXZ'
 scene.background=new T.Color(0xb2d4e6)
 scene.fog=new T.FogExp2(0xd4e3e6,.00105)
+const highFill=new T.PointLight(0xffdfa2,460,36,2)
+highFill.position.set(ax*ft,54*ft,0)
+scene.add(highFill)
+const domeFill=new T.PointLight(0xffe7c0,410,36,2)
+domeFill.position.set(ax*ft,142*ft,0)
+scene.add(domeFill)
 const skyLight=new T.HemisphereLight(0xfffaff,0xdac7ad,1.62)
 scene.add(skyLight)
 const sun=new T.DirectionalLight(0xffedd2,2.15)
@@ -560,6 +577,8 @@ const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray,reflecti
 function setLight(name){
  lighting=name
  atmosphere.apply(name)
+ highFill.intensity=name==='night'?180:470
+ domeFill.intensity=name==='night'?165:430
  for(const b of document.querySelectorAll('[data-light]')){
   b.setAttribute('aria-pressed',String(b.dataset.light===name))
  }
@@ -625,11 +644,11 @@ function visit(i){
  camera.lookAt(point(a,b,c))
  mode(i===0)
  $('#note').textContent=note
- document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',j===i))
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent.startsWith((i===7?9:i+1)+' ')))
 }
 stops.forEach((s,i)=>{
  const button=document.createElement('button')
- button.textContent=(i+1)+'  '+s[1]
+ button.textContent=(i===7?9:i+1)+'  '+s[1]
  button.onclick=()=>visit(i)
  $('nav').append(button)
 })
@@ -647,11 +666,13 @@ panorama.onclick=()=>{
  $('#note').textContent=c.description
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===panorama))
 }
-$('nav').append(panorama)
+$('nav').insertBefore(panorama,$('nav').lastChild)
 visit(0)
 function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
 function walkable(x,y){
  const n=FAIR.navigation
+ const room=n.rotunda
+ if(Math.hypot(x-room.center[0],y-room.center[1])<=room.radius||inside(x,y,room.passage))return true
  return inside(x,y,n.bounds)&&!n.boxes.some(b=>inside(x,y,b))&&
   !n.circles.some(([a,b,r])=>Math.hypot(x-a,y-b)<r)
 }
@@ -670,6 +691,7 @@ onkeydown=e=>{
  if(e.repeat)return
  if(e.key>='1'&&e.key<='7')visit(+e.key-1)
  if(e.key==='8')panorama.click()
+ if(e.key==='9')visit(7)
  if(e.code==='KeyT')setLight(({day:'dusk',dusk:'night',night:'day'})[lighting])
  if(e.code==='KeyR')reflection.visible=!reflection.visible
  if(e.code==='KeyF')$('#fly').click()

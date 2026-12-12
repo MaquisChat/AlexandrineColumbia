@@ -2,7 +2,11 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 05 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 06 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+
+## Walk inside Administration
+
+Press **9** for the rotunda. Drag upward to examine the paneled dome and its central opening. Lower the view and hold **W** to exit through the east doors to the Grand Basin. Press **2** and hold **S** to walk back inside. The public ground floor and east passage are the first interior study. Upper levels, offices and other buildings remain closed. See [the interior records](SOURCES.md#interiors-and-entrance-records) for documented dimensions, inferred treatments and reference photographs for later halls.
 
 ## Set the lighting and scout a shot
 
@@ -14,7 +18,7 @@ Press **8** for a panorama across the basin toward Administration. **T** cycles 
 
 ## Compare photographs and export a game scene
 
-Keep all the JavaScript files beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 15 records covering 13 distinct views, including two Jackson night images and a Graham watercolor. Press Escape to return.
+Keep all the JavaScript files beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 19 records covering 17 distinct views, including two Jackson night images and a Graham watercolor. Press Escape to return.
 
 Use **Game data** and **Export GLB** together for an engine-independent handoff. See the [game specification](GAME.md) for navigation, interactions, save design and a first playable scenario. The [research ledger](SOURCES.md) documents the provisional camera and unresolved bridge discrepancy.
 

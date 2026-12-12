@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 5. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 6. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,7 +8,7 @@ Revision 5. The scene is a spatial hypothesis. No stop has been cleared for hist
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and fifteen image files. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and nineteen image files. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
@@ -152,3 +152,16 @@ The linked records identify N1 and N3 as having no known copyright restrictions 
 ### Reconstruction limits
 
 The surface grain and planted margins are procedural studies. The loggias, arch moldings, fanlights, balusters and capitals use repeated simplified details from P1, P2-013 and P2-023. Blank panels preserve space for inscriptions. The night treatment uses representative lamp spacing and wall lighting. Lamp points, light intensities and the 24 fps sequence are modern production choices. The 16 low jets on the central pool are illustrative. The concealed lighting machinery and full set of searchlight beams are omitted. C1 is a contemporary view inspired by the composition of N3. It has no fitted camera or historical accuracy score.
+
+
+### Interiors and entrance records
+
+The [Official Directory, D1](https://archive.org/details/officialdirector00worl) provides dimensions. The P2 views below are 25% scans from Arnold and Higinbotham’s *Official Views of the World's Columbian Exposition*. Keep photographic evidence of individual exhibits separate from claims about the layout of an entire hall.
+
+- **Administration.** [A1 · Columbian Statue in the Administration Portal](https://commons.wikimedia.org/wiki/File:Columbian_Statue_in_the_Administration_Portal_-_Chicago_World%27s_Fair_1893.jpg), J. W. Buel, *The Magic City*, Historical Publishing Company, 1894. The photograph looks inward from outside and shows the recessed arch, mullioned glass screen and doors. D1 lines 20612–20628 describe four 50 × 50 ft vaulted entries, glazed screens, galleries at office level, 30 ft square connecting loggias, a 50 ft second story and an inner dome rising to 200 ft above the floor with a central opening 50 ft in diameter. The text describes relief panels and paintings of the arts and sciences. No photograph of the rotunda itself was verified in this pass. Treat internal proportions between measured features, artwork, floor patterns and colors as provisional.
+- **Manufactures and Liberal Arts.** [P2-007 · Russian exhibit](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_7) and [P2-010 · French and Belgian sections](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_10) show independent exhibition fronts, overhead glazing, exposed trusses, open aisles and seating. D1 lines 23045–23063 describe the central hall, steel spans and crossing avenues 50 ft wide. The ornate exhibit fronts belong to particular exhibitors.
+- **Electricity.** [P2-030 · Interior of Electricity Building](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_30) shows a long trussed roof, glazed openings, elevated circulation and display structures. D1 lines 99934–99945 give the 115 ft wide, 114 ft high nave and matching transept, pitched roof, skylights, two gallery bridges and four grand staircases. The photograph alone does not locate every structural bay or exhibit.
+
+#### Study 06 · Administration rotunda
+
+Only the central floor and east connector are open for walking. The modeled screen has an 18 ft central doorway between side panels, with a reserved 14 ft clear walking strip. Both widths are practical estimates. D1's 50 ft width describes the vault. The inner shell reaches a 50 ft diameter opening at 200 ft, with a luminous cap representing transmitted light. The dome ribs, drum radius, apparent windows, panel spacing, balustrade, colors and floor inlay are speculative. Empty fields stand in for unverified painting and sculpture. The other three entries are closed. No offices, stairs, elevators, exhibits or upper circulation have been reconstructed. The portal photograph illustrates period treatment and does not prove the chosen door arrangement or identify this as the photographed entrance.

@@ -64,3 +64,9 @@ Use a batched emissive mesh or particle system for the lamps. Real-time light ac
 The GLB carries textured base colors, ornamental geometry, plants, the selected material emission, Scout extras and lamp coordinates. The Blender importer constructs an editable lighting collection for the selected look. It adds two directed lights, a facade light and one emissive lamp mesh when electric lighting is active. Scene frame zero is the start of the effect clock. Browser shaders, procedural sky, spray, reflections, paving light pools and bump response need their own implementation in the target renderer. Do not assume matching exposures.
 
 For handoff, validate the exported pair using check_game.py and check the Blender route with check_floor.py. Test each appearance on the deployment GPU before setting frame budgets. The 24 fps setting controls the effect timeline and does not certify playback performance.
+
+## Revision 6 · First walkable interior
+
+S7 (key 9) starts on the floor of the Administration rotunda facing east. Keeping forward motion leads through the open screen to S1, while reversing from S1 leads inside. The route now covers roughly 672 m including this segment. The room adds coh.Administration_Rotunda and coh.inspect.S7. Preserve the original exterior ID. The surrounding walls and roof openings belong to the updated exterior, so import both groups from the same revision.
+
+For the player, union the original walkable region with the circle and passage defined by navigation.rotunda in feet. The corridor is intentionally narrower than the visible doorway. Use a flat collider at grade for the inlay. The upper gallery, offices and other exits are outside the visitor path. Keep these closed when baking navigation. The floor test checks three east doorway rays and samples the clearance between dome shells. It does not replace a full collision bake. The Blender importer adds two editable interior fill lights.

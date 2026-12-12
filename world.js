@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -82,9 +82,24 @@ const FAIR = {
       0,
       19,
       "P2-024 · MacMonnies Fountain. Look for the oars and winged Victory at the prow."
+    ],
+    [
+      "S7",
+      "Rotunda",
+      -1077,
+      0,
+      5.5,
+      -1000,
+      0,
+      61,
+      "D1 · Administration interior study. Look up at the 50 ft opening or walk straight east through the doors."
     ]
   ],
   "route": [
+    [
+      -1077,
+      0
+    ],
     [
       -883,
       0
@@ -212,7 +227,20 @@ const FAIR = {
         -187
       ]
     ],
-    "deckRise": 0.36
+    "deckRise": 0.36,
+    "rotunda": {
+      "center": [
+        -1050,
+        0
+      ],
+      "radius": 47,
+      "passage": [
+        -1010,
+        -7,
+        -905,
+        7
+      ]
+    }
   },
   "interactions": [
     {
@@ -249,6 +277,12 @@ const FAIR = {
       "id": "coh.inspect.S6",
       "stop": "S6",
       "target": "coh.Columbian_Fountain",
+      "radius": 12
+    },
+    {
+      "id": "coh.inspect.S7",
+      "stop": "S7",
+      "target": "coh.Administration_Rotunda",
       "radius": 12
     }
   ],
@@ -372,6 +406,38 @@ const FAIR = {
       "sha256": "cf4c7e678a76591006200dcbc4177e2fa19763b9b71bafb1d3cbe16f55511e0e",
       "credit": "Charles S. Graham · Field Museum Library",
       "record": "https://commons.wikimedia.org/wiki/File:At_Night_in_the_Grand_Court_(3405437752).jpg"
+    },
+    {
+      "id": "A1",
+      "title": "Columbian Statue in the Administration Portal",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Columbian_Statue_in_the_Administration_Portal_-_Chicago_World%27s_Fair_1893.jpg",
+      "sha256": "51920df5f21a7fc903fab977ca72d13600d436ee281cb5ef65501aaefaa38945",
+      "credit": "J. W. Buel · The Magic City (1894)",
+      "record": "https://commons.wikimedia.org/wiki/File:Columbian_Statue_in_the_Administration_Portal_-_Chicago_World%27s_Fair_1893.jpg"
+    },
+    {
+      "id": "P2-007",
+      "title": "Russian exhibit, Manufactures Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/007_25.jpg",
+      "sha256": "20eba656312805684840d260c16571fdee4c015c155dd1869548c6ca517ba223",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_7"
+    },
+    {
+      "id": "P2-010",
+      "title": "French and Belgian sections, Manufactures Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/010_25.jpg",
+      "sha256": "ae8398248eb88408f9bfc29d3de5628b7e6e20cca7bd07bab41bccc7199cb25e",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_10"
+    },
+    {
+      "id": "P2-030",
+      "title": "Interior of Electricity Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/030_25.jpg",
+      "sha256": "39638301e261b820efd740a43848f07e45c6d17dda8b037c1c9a515b9c7e3655",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_30"
     }
   ],
   "match": {

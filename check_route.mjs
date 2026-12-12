@@ -8,7 +8,9 @@ const {stops,walkable,FAIR}=vm.runInNewContext(
   readFileSync('world.js','utf8')+';const stops=FAIR.stops;'+
   section('function inside',"$('"+'#fly'+"').onclick")+';({stops,walkable,FAIR})')
 for(const [id,,x,y] of stops.slice(1)) assert(walkable(x,y),id)
-for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,0],[800,0]])assert(!walkable(x,y))
+for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,60],[-957,12],[800,0]])assert(!walkable(x,y))
+for(let x=-1077;x<=-883;x++)for(const y of [-6,0,6])assert(walkable(x,y))
+for(const xy of [[-958,-10],[-958,10],[-1115,0],[-1050,-55]])assert(!walkable(...xy))
 const path=FAIR.route
 for(const a of FAIR.interactions){
  const stop=stops.find(s=>s[0]===a.stop)
