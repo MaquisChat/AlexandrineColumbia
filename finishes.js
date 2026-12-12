@@ -50,7 +50,7 @@ function makeFinishes(T, mats) {
   return map
  }
  const cast=pattern('cast_staff',15,13), path=pattern('promenade',35,22), grass=pattern('grass',58,36)
- const finishes={parquet:[pattern('floorboards',9,6),3.9,.004],staff:[cast,3,.012],trim:[cast,3,.008],stone:[cast,2,.015],paving:[path,3.25,.022],lawn:[grass,4,.035]}
+ const finishes={planks:[pattern('floorboards',14,7),4.5,.005],parquet:[pattern('floorboards',9,6),3.9,.004],staff:[cast,3,.012],trim:[cast,3,.008],stone:[cast,2,.015],paving:[path,3.25,.022],lawn:[grass,4,.035]}
  for(const [key,[texture,scale,bump]] of Object.entries(finishes)){
   const mat=mats[key]
   mat.map=texture

@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 8,
+  "revision": 9,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -1181,6 +1181,134 @@ const FAIR = {
       "sha256": "028b71597a90ecbc6a7190d1145ba003a14892f905f72c0b91df9838525372fd",
       "credit": "Arnold & Higinbotham · Project Gutenberg",
       "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_55"
+    },
+    {
+      "id": "D1-228",
+      "title": "Manufactures and Liberal Arts · Ground floor, south half",
+      "url": "https://archive.org/download/officialdirector00worl/page/228.jpg",
+      "sha256": "05ff9da807cd70fb711b37d113c9edbb6ae75410622e59b8bfbf10b9e6b48676",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/228/mode/1up"
+    },
+    {
+      "id": "D1-229",
+      "title": "Manufactures and Liberal Arts · Ground floor, north half",
+      "url": "https://archive.org/download/officialdirector00worl/page/229.jpg",
+      "sha256": "0c458d05fab5f94a855a7064d5741174a9917a00b3b9da84e361995a7ff57d30",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/229/mode/1up"
+    },
+    {
+      "id": "D1-230",
+      "title": "Manufactures and Liberal Arts · Gallery plan",
+      "url": "https://archive.org/download/officialdirector00worl/page/230.jpg",
+      "sha256": "b8cbbf9a846906924f561c39040be6ff860bd4f16d1c8814d3d0ad674edec422",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/230/mode/1up"
+    },
+    {
+      "id": "P2-002",
+      "title": "Northern facade of the Liberal Arts Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/002_25.jpg",
+      "sha256": "6da09f362c6fe0eaf78aa6001c0ce4f40b2e26c36628b4022a49fa04fa983e4c",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_2"
+    },
+    {
+      "id": "P2-003",
+      "title": "West entrance, Liberal Arts Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/003_25.jpg",
+      "sha256": "91d8075aebbdd67cf7312a1d1533343c62e71f57f85ed54dd199d57ca71ac374",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_3"
+    },
+    {
+      "id": "P2-005",
+      "title": "Southwest pavilion, Liberal Arts Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/005_25.jpg",
+      "sha256": "640985025b05acb30669bc783f3ffe68db27adb49657499444a9cde186f1e43c",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_5"
+    },
+    {
+      "id": "P2-006",
+      "title": "Tiffany and Gorham exhibits",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/006_25.jpg",
+      "sha256": "610c70a0369eaa8c1f6586775335d0a93db9afcdacfe04f5b61e7fc9537edf38",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_6"
+    },
+    {
+      "id": "P2-008",
+      "title": "Entrance to German exhibit",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/008_25.jpg",
+      "sha256": "1514b69dce831fc0732b5a23511f182674aae3e35e1391bb170723c701ad79e9",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_8"
+    },
+    {
+      "id": "P2-009",
+      "title": "Austrian exhibit",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/009_25.jpg",
+      "sha256": "c69eb579093b1cfa537bf80b5fc39511a3df75601946ba1f2d58036b8e76018b",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_9"
+    },
+    {
+      "id": "P2-011",
+      "title": "Norwegian exhibit",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/011_25.jpg",
+      "sha256": "772ecc20facac0350b165177dba1b4b57ff1fa9596fb9b2ae06731b258f2be2c",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_11"
+    },
+    {
+      "id": "ML-GROUND",
+      "title": "Ground floor plan, Manufactures and Liberal Arts",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/manufacturesbuildingmap1893.jpg",
+      "sha256": "8d3cd573e31eca16c0cea2348994bfed425096207da32b17d747258b201893ce",
+      "credit": "Plan reproduced by Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair010/"
+    },
+    {
+      "id": "ML-GALLERY",
+      "title": "Gallery plan and education index, Manufactures and Liberal Arts",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/galleryplanmanufacturesliberalartsbuilding.jpg",
+      "sha256": "98904dcbc2178132cec4f3c40a8cd03dd1dd52c143532c94ec09f27df4d50b9c",
+      "credit": "Plan reproduced by Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair010/"
+    },
+    {
+      "id": "ML-AVENUE",
+      "title": "Columbia Avenue in the Manufactures Building",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/intmanufacturesbldgcolorkeys.jpg",
+      "sha256": "bab6351a053b67ecc19170841886d509f9d13ac44818b6ddb50d905729983334",
+      "credit": "Color plate · Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair010/"
+    },
+    {
+      "id": "ML-ASSEMBLY",
+      "title": "Interior assembly, Manufactures Building",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/interiormanufactirersbldg.jpg",
+      "sha256": "0785d99780078e749e0318ebe3bc902d0e2b7dadb4de269af1f87b30dd1aec25",
+      "credit": "Photograph · Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair010/"
+    },
+    {
+      "id": "ML-TOWER",
+      "title": "Clock tower, Interior of Liberal Arts Building",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/liberalartstribsupplement.jpg",
+      "sha256": "4b43db8b09e9cc9811167484e8f8782c3ded42563ff78fd98d16c5d7c438c206",
+      "credit": "C. Graham · Chicago Tribune Art Supplement, July 2, 1893 · Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair010/"
+    },
+    {
+      "id": "ML-GERMAN",
+      "title": "German Exhibits Palace, Manufactures and Liberal Arts",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/scientificamericansept1893germanexhibit.jpg",
+      "sha256": "5aef0a5fff3d3b9c55bb4d51bfc9332e37d98d52ccf6524ac3c034861cc26795",
+      "credit": "Scientific American, September 1893 · Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair010/"
     }
   ],
   "match": {

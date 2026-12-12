@@ -5,7 +5,7 @@ import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
 const {stops,walkable,walkGrade,FAIR}=vm.runInNewContext(
-  ['world','midway','grounds'].map(file=>readFileSync(file+'.js','utf8')).join('\n')+';const stops=FAIR.stops;'+
+  ['world','midway','grounds','manufacturesPlan'].map(file=>readFileSync(file+'.js','utf8')).join('\n')+';const stops=FAIR.stops;'+
   section('function inside',"$('"+'#fly'+"').onclick")+';({stops,walkable,walkGrade,FAIR})')
 for(const [id,,x,y,z] of stops.slice(1)) assert(walkable(x,y,z-5.5),id)
 for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,60],[-957,12],[800,0]])assert(!walkable(x,y))
@@ -14,7 +14,7 @@ for(const xy of [[-958,-10],[-958,10],[-1115,0],[-1050,-55]])assert(!walkable(..
 const path=FAIR.route
 for(const a of FAIR.interactions){
  const stop=stops.find(s=>s[0]===a.stop)
- assert([...path,...FAIR.electricityRoute,...FAIR.grounds.routes.flatMap(r=>r.points)].some(([x,y])=>x===stop[2]&&y===stop[3]))
+ assert([...path,...FAIR.navigation.manufactures.routes.flat(),...FAIR.electricityRoute,...FAIR.grounds.routes.flatMap(r=>r.points)].some(([x,y])=>x===stop[2]&&y===stop[3]))
  assert(a.radius>0)
 }
 let distance=0
@@ -34,7 +34,7 @@ function follow(points){
   for(let j=1;j<=count;j++){
    const t=j/count
    grade=walkGrade(x+(e-x)*t,y+(n-y)*t,grade)
-   assert(Math.abs(grade-(z+(h-z)*t))<1e-6,'segment '+i+' step '+j+' grade '+grade)
+   assert(Math.abs(grade-(z+(h-z)*t))<1e-6,JSON.stringify(points)+' at '+(x+(e-x)*t)+','+(y+(n-y)*t)+' segment '+i+' step '+j+' grade '+grade)
   }
   length+=len
  }
@@ -76,7 +76,52 @@ do{
  }
 }while(last!==seen.size)
 for(const route of net.routes)assert(route.points.every(p=>seen.has(p.join())),route.name)
-for(const [id,,x,y] of stops.slice(11))assert(seen.has([x,y].join()),id)
+for(const [id,,x,y] of stops.slice(11).filter(row=>!FAIR.navigation.manufactures.stops.includes(row[0])))assert(seen.has([x,y].join()),id)
 assert(!walkable(...net.midway.wheel))
 assert(!walkable(-4100,0))
 console.log(net.routes.length,'fair routes,',total.toFixed(1),'m of paths,',seen.size,'connected waypoints')
+
+// Walk into Manufactures from all four fair paths. Verify both ways on
+// every flight, above and below the deck and through selected exhibits.
+const m=FAIR.navigation.manufactures
+assert.equal(m.stairs.length,30)
+assert.equal(m.fingers.length,86)
+function onAxis([e,n,z]){
+ return z===0&&m.routes.slice(0,2).some(path=>{
+  const [x,y]=path[0],[u,v]=path.at(-1)
+  return (e-x)*(e-u)<=0&&(n-y)*(n-v)<=0&&(x===u||y===v)
+ })
+}
+for(const [i,route] of m.routes.entries()){
+ if(i>=2)assert(onAxis(route[0]),'Detached route '+i)
+ follow(route)
+ follow([...route].reverse())
+}
+for(const [direction,x,y] of m.fingers){
+ const dx=direction==='side'?Math.sign(x-m.center[0])*91:0
+ const dy=direction==='end'?Math.sign(y-m.center[1])*94:0
+ follow([[x,y,m.level],[x+dx,y+dy,m.level]])
+}
+for(const [x,y,e,n] of m.stairs){
+ const a=Math.sign(e-x)*6,b=Math.sign(n-y)*6
+ const flight=[[x-a,y-b,0],[x,y,0],[e,n,m.level],[e+a,n+b,m.level]]
+ follow(flight)
+ follow(flight.reverse())
+}
+for(const [x,y] of [[65,270],[-375,1138.5],[530,1138.5],[65,2048]]){
+ assert(onApproach(x,y))
+}
+function onApproach(x,y){
+ return y===270?walkable(x,y-1):net.routes.some(({points})=>points.some(([e,n],j)=>{
+  if(!j)return false
+  const [a,b]=points[j-1]
+  return (a===e&&e===x&&(y-n)*(y-b)<=0)||(b===n&&n===y&&(x-e)*(x-a)<=0)
+ }))
+}
+for(const [x,y] of [[40,1163.5],[90,1113.5],[249,1186.5],[95,782.5]]) {
+  assert(!walkable(x,y))
+}
+assert(!walkable(65,664,m.level))
+assert.equal(walkGrade(-143,1006.5,0),0)
+assert.equal(walkGrade(-143,1006.5,m.level),m.level)
+console.log(m.stops.length,'Manufactures stops,',m.routes.length,'route segments and all 30 flights verified')

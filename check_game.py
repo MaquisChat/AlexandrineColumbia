@@ -64,3 +64,19 @@ if world['revision'] >= 8:
         assert all(views[view['id']][k] == v for k, v in view.items())
     assert plan['midway']['length'] == 4620 and plan['midway']['width'] == 600
     print(len(views), 'site cameras and',len(plan['routes']),'route polylines linked')
+
+if world['revision'] >= 9:
+    hall = world['navigation']['manufactures']
+    assert json.loads(root['manufactures']) == hall
+    assert {'P2-002','P2-003','P2-005','D1-228','D1-229','D1-230','ML-GROUND','ML-TOWER','ML-GALLERY',
+            'ML-ASSEMBLY','ML-AVENUE','ML-GERMAN', *[f'P2-{i:03}' for i in range(6,12)]} <= catalog
+    assert {'coh.Manufactures','coh.Meneely_Chime','coh.Columbia_Avenue',
+            'coh.Manufactures_Galleries','coh.Manufactures_Stands'} <= set(entities)
+    for front in hall['fronts']:
+        assert front['ref'] in entities['coh.Exhibit_'+front['kind']]['refs']
+    assert len(hall['fronts']) == 7 and len(hall['fingers']) == 86 and len(hall['stairs']) == 30
+    assert len(hall['stops']) == 9
+    for sid in hall['stops']:
+        action = next(a for a in world['interactions'] if a['stop'] == sid)
+        assert views[sid]['records'] == action['records'] and views[sid]['note']
+    print(len(hall['stops']), 'Manufactures views, exhibit records and navigation verified')

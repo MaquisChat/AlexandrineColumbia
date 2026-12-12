@@ -10,6 +10,7 @@ header,footer{position:fixed;left:0;right:0;padding:24px 3vw;pointer-events:none
 header{top:0;background:linear-gradient(#132532cf,transparent);padding-bottom:80px}
 footer{bottom:0;background:linear-gradient(transparent,#10242df2);padding-top:80px}
 nav{display:flex;gap:5px;flex-wrap:wrap}
+nav select{background:#172e39eb;color:#ffe0a0;pointer-events:auto;cursor:pointer;border-radius:4px;border:1px solid #ffdf996b;font:13px system-ui;padding:6px}
 nav button{padding:8px 9px;font-size:13px}
 button{pointer-events:auto;border:1px solid #ffffff52;border-radius:4px;background:#152d38dc;color:inherit;font:inherit;padding:9px 13px;cursor:pointer}
 button:hover,button.active{background:#fff3d5;color:#19343c}
@@ -41,7 +42,7 @@ input{vertical-align:middle;max-width:120px}
 @media(max-width:1260px){#look{position:static;margin-top:10px}#note{max-width:90vw}}
 @media(max-width:720px){#look button{font-size:11px;padding:5px}header,footer{padding:10px 2vw}#note{display:none}}
 </style>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 08</small>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 09</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -65,6 +66,15 @@ input{vertical-align:middle;max-width:120px}
 <script src="world.js"></script>
 <script src="midway.js"></script>
 <script src="grounds.js"></script>
+<script src="manufacturesPlan.js"></script>
+<script src="greatRoof.js"></script>
+<script src="wings.js"></script>
+<script src="chime.js"></script>
+<script src="russia.js"></script>
+<script src="franceBelgium.js"></script>
+<script src="jewelry.js"></script>
+<script src="germanFront.js"></script>
+<script src="manufactures.js"></script>
 <script src="fairHalls.js"></script>
 <script src="westHalls.js"></script>
 <script src="wheel.js"></script>
@@ -92,7 +102,7 @@ const ft=FAIR.metersPerFoot, scene=new T.Scene(), model=new T.Group(), $=s=>docu
 scene.add(model)
 model.name='Court_of_Honor_1893'
 model.userData={revision:FAIR.revision,units:'meters',axes:'east up south',origin:'nominal basin center at promenade grade'}
-const palette={grove:0x335740,elm:0x52774a,linden:0x72934e,willow:0x91ab67,walk:0xe2cda9,iron:0x394548,parquet:0xc49b6e,soffit:0x897663,dayGlass:0xabc6d3,bulb:0xffeda1,rubyLamp:0xcb4134,aquaLamp:0x5cc9ca,gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
+const palette={planks:0xd3ad7e,velvet:0x742630,midnight:0x253a51,grove:0x335740,elm:0x52774a,linden:0x72934e,willow:0x91ab67,walk:0xe2cda9,iron:0x394548,parquet:0xc49b6e,soffit:0x897663,dayGlass:0xabc6d3,bulb:0xffeda1,rubyLamp:0xcb4134,aquaLamp:0x5cc9ca,gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
  roof:0x899da0,gold:0xdba64b,water:0x306c78,paving:0xe4d3b6,lawn:0x809a55,bronze:0x425753}
 const mats={}
 for(const [name,color] of Object.entries(palette)){
@@ -310,17 +320,19 @@ function hall(name,x,y,w,d,h,face,refs){
   for(const j of sides) pillar(a+j*26,edge+face*2,0,height*.78,3)
  }
 }
-start('Manufactures',['D1','M1','P1','P2-001','P2-115'])
+const hallKit={T,box,drum,rod,oval,put,pillar,dome,start,mats,figure,facade}
+start('Manufactures',['D1','M1','P1','P2-001','P2-002','P2-003','P2-005','P2-115','ML-ASSEMBLY','D1-228','D1-229'])
 // South and west faces in P1. Repeat the bay kit on inferred reverse elevations.
-box(65,1138.5,0,759,1659,65,'stone')
 for(const sign of sides)for(const long of [false,true]){
  const half=long?843.5:393.5
- const {block,opening,place}=long?
-  facade(65+sign*393.5,1138.5,-sign*Math.PI/2):
-  facade(65,1138.5+sign*843.5,sign>0?0:Math.PI)
- block(0,-10,0,2*half,20,8,'stone')
- block(0,-11,8,2*half,18,51)
- block(0,-10,59,2*half+2,24,7,'trim')
+ const angle=long?-sign*Math.PI/2:sign>0?0:Math.PI
+ const {block,opening,place}=facade(65+(long?sign*393.5:0),1138.5+(long?0:sign*843.5),angle)
+ for(const side of sides){
+  const u=side*(half+20)/2
+  block(u,-10,0,half-20,20,8,'stone')
+  block(u,-11,8,half-20,18,51)
+  block(u,-10,59,half-20,24,7,'trim')
+ }
  const count=long?24:9,spacing=(half-130)/count
  for(const side of sides){
   for(let j=0;j<count;j++){
@@ -335,8 +347,7 @@ for(const sign of sides)for(const long of [false,true]){
   opening(corner,0,32,59)
   for(const j of sides)pillar(...place(corner+j*25,2),0,73,3)
  }
- block(0,-26,0,108,60,119)
- opening(0,0,40,80,4)
+ buildArch(hallKit,{block,place},angle)
  for(const side of sides){
   opening(side*39,0,17,44,4)
   for(const u of [27,50])pillar(...place(side*u,6),0,91,3)
@@ -346,16 +357,10 @@ for(const sign of sides)for(const long of [false,true]){
  block(0,-25,117,112,66,5,'trim')
  for(let u=-50;u<=50;u+=25)pennant(...place(u,2),122)
 }
-// D1 central hall 380 × 1280. Stepped clerestory below a segmental vault.
-box(65,1138.5,65,735,1610,10,'roof')
-box(65,1138.5,75,620,1460,24,'stone')
-box(65,1138.5,99,520,1380,18,'glass')
-box(65,1138.5,117,530,1390,6,'trim')
-box(65,1138.5,123,382,1280,30,'roof')
-put(new T.CylinderGeometry(1,1,1280,48).scale(191,1,84.6).rotateX(Math.PI/2),65,1138.5,153,'roof')
-for(let i=-15;i<=15;i++){
- put(new T.TorusGeometry(1,.007,5,32,Math.PI).scale(191,84,170),65,1138.5+42*i,153,'stone')
-}
+buildWings(hallKit,65,1138.5)
+buildGreatRoof(hallKit,65,1138.5)
+buildManufactures(hallKit,FAIR.navigation.manufactures)
+model.userData.manufactures=JSON.stringify(FAIR.navigation.manufactures)
 hall('Agriculture',70,-545,800,500,65,1,['M1'])
 drum(70,-545,65,64,22)
 dome(70,-545,87,64,42,'roof')
@@ -549,7 +554,10 @@ model.userData.routeNetwork=JSON.stringify(FAIR.grounds.routes)
 // Blender converts nested glTF arrays to display strings. Keep a lossless
 // copy of the compositions for the importer, including the two aerials.
 model.userData.siteCameras=JSON.stringify([
- ...FAIR.stops.slice(11).map(([id,label,x,y,z,e,n,h])=>({id,label,eye:[x,y,z],target:[e,n,h],vfov:65})),
+ ...FAIR.stops.slice(11).map(([id,label,x,y,z,e,n,h,note])=>({
+  id,label,eye:[x,y,z],target:[e,n,h],vfov:65,note,
+  records:FAIR.interactions.find(a=>a.stop===id)?.records
+ })),
  {...FAIR.fairView,label:'Fair aerial'},{...FAIR.midwayView,label:'Midway panorama'}
 ])
 
@@ -579,12 +587,25 @@ scene.add(highFill)
 const domeFill=new T.PointLight(0xffe7c0,410,36,2)
 domeFill.position.set(ax*ft,142*ft,0)
 scene.add(domeFill)
-const hallLights=FAIR.hallLighting.points.map(([e,n,h,color,power])=>{
+const lightingPoints=[...FAIR.hallLighting.points,...FAIR.navigation.manufactures.lights]
+// Reuse six lights across the two exhibition halls. Keep the complete
+// rigs in the export and avoid a shader variant for every room.
+const hallLights=lightingPoints.slice(0,6).map(([e,n,h,color,power])=>{
  const lamp=new T.PointLight(color,power,38,2)
  lamp.position.set(e*ft,h*ft,-n*ft)
  scene.add(lamp)
  return lamp
 })
+function illuminateHalls(p){
+ const distance=([x,y])=>(x*ft-p.x)**2+(y*ft+p.z)**2
+ const nearest=[...lightingPoints].sort((a,b)=>distance(a)-distance(b))
+ for(const [i,lamp] of hallLights.entries()){
+  const [x,y,z,color,power]=nearest[i]
+  lamp.position.set(x*ft,z*ft,-y*ft)
+  lamp.color.set(color)
+  lamp.intensity=power*(.32+.58*FAIR.lighting[lighting].electric)
+ }
+}
 const skyLight=new T.HemisphereLight(0xfffaff,0xdac7ad,1.62)
 scene.add(skyLight)
 const sun=new T.DirectionalLight(0xffedd2,2.15)
@@ -624,7 +645,6 @@ function setLight(name){
  shadowX=shadowZ=NaN
  const power=FAIR.lighting[name].electric
  mats.dayGlass.emissive.set(0xd6f1ff).multiplyScalar(.83*(1-power)+.012)
- for(const [i,lamp] of hallLights.entries())lamp.intensity=FAIR.hallLighting.points[i][4]*(.32+.58*power)
  for(const [material,color] of [['bulb',0xffb958],['rubyLamp',0xf62c14],['aquaLamp',0x31dbff]]){
   mats[material].emissive.set(color).multiplyScalar(.7+1.6*power)
  }
@@ -680,6 +700,19 @@ resize()
 const stops=FAIR.stops
 model.userData.stopsFeet=stops
 const stopKeys=['1','2','3','4','5','6','7','9','0','B','G']
+const hallStops=FAIR.navigation.manufactures.stops
+const firstHall=stops.findIndex(s=>s[0]===hallStops[0])
+const exhibits=document.createElement('select')
+exhibits.id='exhibits'
+exhibits.setAttribute('aria-label','Manufactures and Liberal Arts viewpoints')
+exhibits.add(new Option('L  Manufactures',''))
+exhibits.options[0].disabled=true
+for(const [id,label] of stops.slice(firstHall))if(hallStops.includes(id))exhibits.add(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
+exhibits.onchange=()=>{
+ const dest=exhibits.value
+ exhibits.blur()
+ visit(dest?stops.findIndex(s=>s[0]===dest):firstHall)
+}
 let flying,index=0
 const point=(x,y,h)=>new T.Vector3(x*ft,h*ft,-y*ft)
 function mode(f){
@@ -689,6 +722,7 @@ function mode(f){
 function visit(i){
  if(comparing) closeStudy()
  index=i
+ exhibits.value=hallStops.includes(stops[i][0])?stops[i][0]:''
  camera.fov=65
  camera.updateProjectionMatrix()
  const [id,label,x,y,h,a,b,c,note]=stops[i]
@@ -709,6 +743,7 @@ panorama.textContent='8  Basin panorama'
 panorama.onclick=()=>{
  if(comparing)closeStudy()
  const c=FAIR.filmView
+ exhibits.value=''
  index=-1
  mode(true)
  camera.position.copy(point(...c.eye))
@@ -722,9 +757,10 @@ $('nav').insertBefore(panorama,$('nav').children[7])
 const midwayCam=document.createElement('button')
 midwayCam.textContent='P  Midway panorama'
 midwayCam.onclick=()=>overview(FAIR.midwayView,-3)
-$('nav').append(midwayCam)
+$('nav').append(midwayCam,exhibits)
 function overview(view,id){
  if(comparing)closeStudy()
+ exhibits.value=''
  index=id
  mode(true)
  camera.position.copy(point(...view.eye))
@@ -741,12 +777,26 @@ $('#map').onclick=()=>{
  atlas.update(camera.position.x/ft,-camera.position.z/ft,camera.rotation.y)
  atlas.open()
 }
-visit(0)
+// Stable links open a tour stop directly. An unknown ID falls back to the fair.
+const entry=stops.findIndex(([id])=>location.hash==='#'+id)
+visit(entry<0?0:entry)
 function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
 // Track the current level where the two gallery bridges overlap the nave.
 // maxRise allows one full frame of sprinting up a flight, never a jump.
 function walkGrade(x,y,previous=0){
  const n=FAIR.navigation, hall=n.electricity, maxRise=1.4
+ const m=n.manufactures
+ if(m.ground.some(b=>inside(x,y,b))){
+  for(const [a,b,c,d,half] of m.stairs){
+   const t=a===c?(y-b)/(d-b):(x-a)/(c-a)
+   if(Math.abs(a===c?x-a:y-b)<=half&&t>=0&&t<=1&&Math.abs(t*m.level-previous)<=maxRise)return t*m.level
+  }
+  if(Math.abs(previous-m.level)<=maxRise&&m.gallery.some(b=>inside(x,y,b))&&
+     !m.upperBlocks.some(b=>inside(x,y,b)))return m.level
+  if(previous<=maxRise&&(m.admissions.some(b=>inside(x,y,b))||
+     !m.obstacles.some(b=>inside(x,y,b))))return 0
+  return NaN
+ }
  if(y>=270&&x>=-1005&&x<=-659){
   for(const [e,from,to,half] of hall.stairs){
    const t=(y-from)/(to-from)
@@ -785,6 +835,7 @@ onkeydown=e=>{
  const i=stopKeys.indexOf(e.key.toUpperCase())
  if(i>=0)visit(i)
  if(e.key==='8')panorama.click()
+ if(e.code==='KeyL')visit(firstHall)
  if(e.code==='KeyP')midwayCam.click()
  if(e.code==='KeyM')$('#map').click()
  if(e.code==='KeyT')setLight(({day:'dusk',dusk:'night',night:'day'})[lighting])
@@ -832,10 +883,15 @@ function draw(){
    camera.near=clip
    camera.updateProjectionMatrix()
   }
+  illuminateHalls(p)
   daylightAt(p)
   atmosphere.advance(t)
   fountains.update(t,lighting,showSpray)
+  // The basin reflector is hidden by the shell deep in the hall.
+  const reflect=reflection.visible
+  if(Math.abs(p.x/ft-65)<371&&Math.abs(-p.z/ft-1138.5)<740&&p.y<62*ft)reflection.visible=false
   renderer.render(scene,camera)
+  reflection.visible=reflect
   previousView=view
  }
  requestAnimationFrame(draw)

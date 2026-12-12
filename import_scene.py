@@ -85,6 +85,7 @@ for stop, label, e, n, z, u, v, h, note in world['stops']:
 scouts = bpy.data.collections.new('Fairground views')
 scene.collection.children.link(scouts)
 root = bpy.data.objects['Court_of_Honor_1893']
+manufactures = json.loads(root['manufactures'])
 for record in json.loads(root['siteCameras']):
     data = bpy.data.cameras.new('Scout '+record['label'])
     cam = bpy.data.objects.new(data.name, data)
@@ -95,6 +96,10 @@ for record in json.loads(root['siteCameras']):
     data.clip_end = 6500
     data.lens = data.sensor_height / (2*tan(radians(record['vfov'])/2))
     cam['stop'] = record['id']
+    if record['id'] in manufactures['stops']:
+        cam['building'] = 'Manufactures and Liberal Arts'
+        cam['note'] = record['note']
+        cam['records'] = ', '.join(record['records'])
     cam['status'] = 'Interpretive scout view'
 print('Mapped',len(scouts.objects),'new site compositions')
 
@@ -137,6 +142,10 @@ for i, (e,n,h,color,weight) in enumerate(world['hallLighting']['points']):
     power = weight * (1.4 + 1.15*settings['electric'])
     fill = light('Electricity bounce '+str(i+1),'POINT',(e,n,h),(e,n,0),color,power)
     fill.shadow_soft_size = 3
+for i, (e,n,h,color,weight) in enumerate(manufactures['lights']):
+    fill = light('Columbia Avenue '+str(i+1),'POINT',(e,n,h),(e,n,0),color,
+                 weight * (1.4 + 1.15*settings['electric']))
+    fill.shadow_soft_size = 4
 key = light('Sky key', 'SUN', settings['sunENU'], (0,0,0), settings['sunColor'], settings['sunStrength'])
 key.angle = radians(2)
 power = settings['electric']

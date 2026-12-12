@@ -133,3 +133,46 @@ for route in routes:
                 assert abs(point.z)<.015 and normal.z>.99, (route['name'],e,n,point,normal)
                 total += 1
 print('Verified walking grade and clearance at',total,'samples across',len(routes),'site paths')
+
+# Verify the new navigation against the actual GLB. A route is allowed to
+# step onto a thin inlay or display plinth, never over the top of a bench.
+hall = json.loads(bpy.data.objects['Court_of_Honor_1893']['manufactures'])
+def check_manufactures(e, n, grade, tolerance):
+    hit, point, normal, _, obj, _ = scene.ray_cast(
+        graph, (e*scale, n*scale, grade*scale+2), (0,0,-1))
+    assert hit and normal.z > .99 and abs(point.z/scale-grade) < tolerance, (
+        e, n, grade, obj, point.z/scale, normal)
+    return obj.name
+
+samples = 0
+for route in hall['routes']:
+    for a,b in zip(route,route[1:]):
+        count = ceil(hypot(b[0]-a[0],b[1]-a[1]))
+        for i in range(count):
+            e,n,h = [u+(v-u)*(i+.5)/count for u,v in zip(a,b)]
+            check_manufactures(e,n,h,.61 if 0 < h < hall['level'] else .35)
+            samples += 1
+assert len(hall['stairs']) == 30
+for x,y,e,n,half in hall['stairs']:
+    for j in range(44):
+        t = (j+.5)/44
+        for offset in (-3,0,3):
+            a = x+(e-x)*t+(offset if x==e else 0)
+            b = y+(n-y)*t+(offset if y==n else 0)
+            surface = check_manufactures(a,b,(j+1)*hall['level']/44,.01)
+            assert surface == 'Manufactures_Galleries_planks', (surface,a,b,j)
+print('Verified Manufactures at',samples,'route samples and 3960 stair probes')
+
+# Test both ends and the midpoint of every projecting strip. Look through
+# the central void from eye height to catch a surviving solid roof proxy.
+assert len(hall['fingers']) == 86
+cx,cy = hall['center']
+for direction,e,n in hall['fingers']:
+    for step in (2,44,85):
+        a = e+(step if e>cx else -step) if direction=='side' else e
+        b = n+(step if n>cy else -step) if direction=='end' else n
+        assert check_manufactures(a,b,hall['level'],.01) == 'Manufactures_Galleries_planks'
+for offset in (-245,245):
+    hit,point,_,_,obj,_ = scene.ray_cast(graph,(cx*scale,(cy+offset)*scale,2),(0,0,1))
+    assert hit and point.z > 195*scale, (offset,obj,point.z/scale)
+print('Verified 86 projecting gallery strips and high central roof')

@@ -116,3 +116,23 @@ blender -b --factory-startup --python-exit-code 1 -P import_scene.py -P check_fl
 ```
 
 The new floor check casts from two meters above the center and both playable margins at intervals of at most two feet. Study 08 passes 67,590 new probes, along with the Court and interior tests. The avenue surface lies 0.04 ft below Court paving to avoid overlapping faces. This tests route samples, not a moving capsule or every point in the polygon. The complete scene is a desktop blockout. Budget for occlusion, streaming, simplified collision and measured device performance before populating it.
+
+## Study 09 · Manufactures and Liberal Arts
+
+Load `manufacturesPlan.js` after `grounds.js`. Read the assembled `navigation.manufactures` object from Game data or parse the identical JSON string in GLB root property `manufactures`. S35–S43 are visitable on foot and carry `coh.inspect.S35` through `coh.inspect.S43` interactions. The fair map uses S35. Open a stop directly by appending its ID, for example `index.html#S37` for Russia. The nine compositions also appear in `siteCameras`. The Blender importer transfers their source IDs and notes to camera properties. Only the previously registered Court views have photographic camera fits.
+
+### Navigation in local feet
+
+The center of the clock crossing is [65, 1138.5]. Each rectangle is [west, south, east, north]. Build or stream the main exterior and roof together as `coh.Manufactures`. Keep `coh.Columbia_Avenue`, `coh.Meneely_Chime`, `coh.Manufactures_Galleries`, `coh.Manufactures_Stands` and the seven `coh.Exhibit_*` groups as individually replaceable scenery. The floor belongs to Columbia Avenue. Concurrent loading at all four doors keeps long interior sightlines open.
+
+| Field | Use |
+|---|---|
+| ground, obstacles, admissions | Use the union of ground rectangles at grade 0. Exclude obstacles except for the explicitly open admissions. This permits entry along the center of Norway, Russia and Austria and along both jewelry entrances. Most counters and secondary stands are visible from the aisles only. |
+| stairs | Each row is [foot east, foot north, head east, head north, usable half width]. Interpolate from grade 0 to level 26 along the flight centerline. The 12 ft stairs use 44 treads each. Their slope and total rise are working assumptions. |
+| gallery, upperBlocks | At the upper level combine the gallery rectangles and exclude upperBlocks. Where levels overlap, choose the surface continuous with the previous elevation. Test stairs first. The browser allows a maximum 1.4 ft grade change per step and places the eye 5.5 ft above grade. |
+| routes | Ordered arrays of [east, north, grade] points. The first two paths traverse both axes between exterior walks. The remaining paths connect the exhibits, camera marks and stair approach. |
+| fronts, stands | Main exhibit records give the front center, angle, width, depth and plate. Secondary stands store [east, north, angle, label, depth, width, style index, base grade]. Width follows the angle counterclockwise from east. Depth extends 90° farther counterclockwise. |
+| decks, fingers, supports, rails, benches | Scenic construction data. Use the narrower movement surfaces for collision. The projecting strips count both long sides and ends. |
+| lights | [east, north, height, color, power]. The browser reuses six point lights across both exhibition buildings. Blender creates a separate, editable light at every position. Treat intensity as a starting value for each renderer. |
+
+Run the same three tests described in Study 08. They exercise walking in both directions, compare the matching GLB and Game data, and cast against the exported mesh on every staircase and projecting strip. The scene still needs production collision, mesh simplification, occlusion and performance testing on the target platform. The browser's point walker leaves gaps between mapped areas and does not model crowds or headroom dynamically. The decorative archways, chime and exhibits have no gameplay logic or animation.

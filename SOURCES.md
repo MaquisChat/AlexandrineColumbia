@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 8. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 9. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -83,7 +83,7 @@ These notes supersede the original proxy descriptions above. The M1 plan remains
 | Feature | Evidence | Interpretation and remaining limits |
 |---|---|---|
 | Administration | D1 lines 20603–20624, P2-023 front view and P2-017 distant view | Four corner pavilions, arched windows, parapets, a recessed 50 ft wide and high portal on each side, 50 ft upper colonnade, ribbed dome and crown. Drum fenestration, arch depth, rib count and the elevations within the 220 ft envelope are estimates. Sculptural groups omitted. |
-| Manufactures | D1 lines 23045–23048 and 23060–23077, P1, P2-001 and P2-115 | 40 × 80 ft principal openings, four central and four corner pavilions, repeated arches, stepped clerestory. The 1280 ft central hall length now governs the vault proxy. The structural span of 382 ft is distinct from the 380 ft hall width. Reverse elevations, bay counts and roof profile are inferred. Small poles are placeholders. Openings are facade studies with no interiors. |
+| Manufactures | D1 lines 23045–23048 and 23060–23077, P1, P2-001 and P2-115 | 40 × 80 ft principal openings, four central and four corner pavilions, repeated arches, stepped clerestory. The 1280 ft central hall length now governs the vault proxy. The structural span of 382 ft is distinct from the 380 ft hall width. Reverse elevations, bay counts and roof profile are inferred. Small poles are placeholders. The original openings were facade studies. Study 09 opens the four main portals. |
 | Republic | P2-017 reverse view and P2-015 oblique view, D1 statue entry | Square stepped base, fluted robe, raised arms, staff and globe. The west-facing figure remains a geometric silhouette. The 65 ft envelope includes the accessories in this study. Face, hair, eagle and fine drapery require separate sculpture research. |
 | Basin and bridges | M1, P1 bridge at left, P2-115 promenade banks, P2-017 looking west | Recessed water, continuous bank meshes, stepped edges, paired shallow spans and balustrades. The water plane at −8 ft, pier dimensions and application of the same profile to both canals are modeling assumptions. Clearance for navigation by boat is unverified. |
 
@@ -239,3 +239,76 @@ The three types of source should remain separate in any tour. The map locates a 
 | S28–S34 | Eastern approach through the Midway to its west gate · M1, D1, W1, P2-091, 093–101, 103, 105, 106, 108, 111 | Review lot identification, concession dates, facades and crowds before close shots or narration |
 
 D1 lines 15276–78 describe the rose garden. Lines 21914–15 and 126597–606 inform the island planting. Tree species, rose beds, colors, street furniture, viaduct profiles, gates and landscape beyond the fence are scenic estimates. State and international buildings, stock pens, industrial structures and minor attractions are representative massing. Several small exhibits, utilities, waterways, bridges and service structures remain unmodeled. Chicago beyond the exposition is left as terrain. The axes, lights and camera views are production aids. Additional photographic alignment and a dated inventory are needed for a historical tour.
+
+## Study 09 · Manufactures and Liberal Arts
+
+**Reading the plans.** The [Chicagology collection](https://chicagology.com/columbiaexpo/fair010/) reproduces the ML records listed below. Follow the in-viewer source IDs for the individual image URLs and SHA-256 checksums. The two overview plans have north at left and Lake Michigan at top. Rotate them clockwise a quarter turn to compare them with a north-up drawing. Treat their linework as a guide to adjacency. The plans and the photographs may describe different stages of installation.
+
+| Record | What the record supports |
+|---|---|
+| ML-GROUND · Ground floor plan, pp. 6–7 | Columbia Avenue runs through the circular crossing. Four corner piers surround the center. A red box marks roof elevators farther north along the axis. Germany faces the crossing from the northwest, precious metals and jewelry from the northeast, France from the southeast and Great Britain from the southwest. Recheck individual boundaries against D1 pp. 228–229. |
+| ML-GALLERY · Gallery plan and education index | Repeated projecting gallery strips frame rectangular openings. The index printed over the central void lists education exhibitors. The numbered education stands concentrate toward the south, in agreement with D1 lines 49038–40 and 49161–73. The printed index itself is not a floor or an exhibit. |
+| ML-AVENUE · Columbia Avenue, color plate | A long view toward the clock tower shows distinct islands of back-to-back seating, hanging light rings, striped swags, flags and varied-height exhibit fronts. The color reproduction is suggestive only. |
+| ML-ASSEMBLY · Interior of Manufactures Building | A crowd photograph shows a horizontal gallery edge, open ironwork and long strips of glazed roof and wall. An assembly configuration cannot establish normal booth spacing or visitor density. The host caption gives no precise date. |
+| ML-TOWER · C. Graham, *Chicago Tribune* art supplement, July 2, 1893 | A tall open arch beneath the clock, paired flanking turrets, an arcaded upper stage and a hanging ring. D1 lines 14273–75 identify the tower opposite the German exhibit. Entry 565, lines 52551–54, lists Clinton H. Meneely Bell Company’s chime in the central clock tower. This illustration does not settle the tower's dimensions or clock time. |
+| ML-GERMAN · *Scientific American*, September 1893 | Illustrated view of the German exhibits. D1 lines 14273–89 specify a quarter-circle corner with square towers, Ionic supports, golden eagles, fountains and wrought iron gates. Distinguish this corner from the separate German government building. |
+
+**Photographs.** The following numbers refer to [Arnold and Higinbotham, *Official Views of the World's Columbian Exposition*](https://www.gutenberg.org/ebooks/22847), at the 25% image size. The Russian and French/Belgian images were already cataloged. These are visual references with no fitted camera or measured depth.
+
+| Record | Visible detail and use |
+|---|---|
+| [P2-002](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_2) | Northern facade, central portal and roof silhouette. |
+| [P2-003](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_3) and [P2-005](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_5) | Compare the west entrance above the bridge with the southwest corner pavilion. Both are exterior approach views. The corner's adjacent arched faces should not be mistaken for the central portal. |
+| [P2-006](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_6) | Tiffany and Gorham flank an existing structural support. Recessed glass cases, curved openings, decorative relief, square piers and grouped chairs provide detail at pedestrian height. |
+| [P2-007](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_7) | Russian exhibit with dark patterned walls, steep towers, a lobed entrance and a low continuous base. |
+| [P2-008](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_8) | German entrance with elaborate open metalwork, stone-colored flanking structures, potted plants and bench groups. The glazed wall and trusses remain visible above the exhibit. |
+| [P2-009](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_9) | Austrian exhibit with multiple arches, high curved pediment, paired end features and parallel bench rows. |
+| [P2-010](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_10) | French and Belgian sections along the aisle show repeated arcades, varying roof heights and freestanding seats. The oblique view provides a visual check on the long exhibition frontage. |
+| [P2-011](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_11) | Norwegian exhibit with a framed portal, carved ornament and close-set cases visible through the opening. |
+
+**Structural readings.** [D1 p. 67](https://archive.org/details/officialdirector00worl/page/67/mode/1up), lines 9366–72, counts 27 trusses during the dedication. That account describes ceremonial decoration. It does not fix the spacing of each truss or the flag arrangement on a summer day. The printed scan of [D1 p. 224](https://archive.org/details/officialdirector00worl/page/224/mode/1up), lines 23037–63, resolves two OCR errors. The building is 1,687 × 787 ft and the truss depth at the apex is 10 ft. The same page gives a 380 × 1,280 ft central hall, 107 ft surrounding nave, 382 ft truss span, 354 ft clear span, 202.9 ft clear height, 212.9 ft truss height and 237.6 ft main roof height. Twenty-seven trusses distributed end-to-end over 1,280 ft would yield 26 intervals averaging about 49.2 ft. Exact offsets require a structural plan.
+
+D1 identifies 50 ft widths for each principal avenue and the perimeter gallery, 86 projecting galleries 12 ft wide, 30 staircases with 12 ft flights and ornamental posts with shielded arc lamps along the aisles. The count of 10,000 electric lights applies to the building as a whole. The [exhibit rules on p. 225](https://archive.org/details/officialdirector00worl/page/225/mode/1up), lines 23103–14, cap platforms at 7 inches, rails at 2 ft 6 in above the platform and passage-side counters at 2 ft 10 in above the floor. They describe design limits rather than measurements of individual exhibits.
+
+Retain the original credits and verify permissions before reproducing scans in a distributable tour, game or film. The ML collection includes plans, a photograph, illustrations and a color plate. Only compare projected geometry against photographs whose framing can be established.
+
+### Manufactures and Liberal Arts · installation plans
+
+The 1893 *Official Directory* (D1, W. B. Conkey Co.) records assigned spaces. Its plans and descriptions constrain the reconstruction at different scales. A section letter marks an area shared by many exhibitors. The exact frontage of each stand and the arrangement on a given day require dated views.
+
+**Ground floor.** Read [D1-228](https://archive.org/details/officialdirector00worl/page/228/mode/1up) to the left of [D1-229](https://archive.org/details/officialdirector00worl/page/229/mode/1up). West is at the top, south at left and north at right. The key fixes I in the southeast. The [Waterbury advertisement, p. 341](https://archive.org/details/officialdirector00worl/page/341/mode/1up) independently locates O-1 east of Columbia Avenue. The binding obscures the crossing. These are the principal fronts encountered walking north from the Court.
+
+| Ground sections | West of Columbia Avenue | East of Columbia Avenue |
+|---|---|---|
+| A / I | Italy with Spain behind | Liberal Arts, including musical instruments ([p. 386](https://archive.org/details/officialdirector00worl/page/386/mode/1up)) |
+| B / K | Switzerland with Brazil behind, then Denmark | Norway, then Russia, which also extends behind Norway |
+| C / L | Canada, then Great Britain | Belgium, then France |
+| D / M | Great Britain | France |
+| E / N | Germany | United States, gold, silver, plated ware and jewelry |
+| F / O | Germany, then Austria | Horology, cotton and silk goods |
+| G / P | Japan, then furs | Woolens and mixed textiles |
+| H / Q | Glass, paints, ceramics and mosaics | Decorations, chemicals, perfumery, weights and measures |
+
+**Placement and dimensions.** [D1 p. 224](https://archive.org/details/officialdirector00worl/page/224/mode/1up) gives 1,687 × 787 ft overall, a 380 × 1,280 ft central hall, a surrounding 107 ft nave and two 50 ft avenues crossing at the center. The four main portals have 40 × 80 ft openings. Steel and glass span the hall with 382 ft trusses, 354 ft clear width and 202.9 ft clear height. The roof reaches 237.6 ft. Ornamental posts carry shielded arc lamps. Fitting the section divisions to the overall length suggests cross-aisles roughly 210, 425 and 600 ft each way from center. Those offsets are estimates from the printed drawing, subject to distortion and lost space in the gutter.
+
+**Pavilions.** [Belgium, p. 107](https://archive.org/details/officialdirector00worl/page/107/mode/1up) has 140 ft of frontage and a 4,500 sq ft pavilion as tall as neighboring France, with a central arch and two smaller arches on each side. [France, p. 117](https://archive.org/details/officialdirector00worl/page/117/mode/1up) describes a semicircle of columns, painted double doors, low railing and 26 arches. Its text says west. The installation key, Germany's position and the compass on the gallery plan support placing France on the east. [Russia, p. 138](https://archive.org/details/officialdirector00worl/page/138/mode/1up) lists furs, silver, carved furniture and silks. [Great Britain, p. 125](https://archive.org/details/officialdirector00worl/page/125/mode/1up) confirms a corner at the crossing with educational and photographic exhibits above. [Austria, p. 106](https://archive.org/details/officialdirector00worl/page/106/mode/1up) places its three eagle-topped entrances north of Germany.
+
+**Clock and fountains.** [Germany, p. 121](https://archive.org/details/officialdirector00worl/page/121/mode/1up) describes a northwest corner facing the large clock tower. A curved arch links two square Ionic towers crowned with golden eagles. Dolphin fountains at their bases and a Neptune group on the arch feed the German basin. [D1 p. 386, entry 565](https://archive.org/details/officialdirector00worl/page/386/mode/1up) places Meneely's chime in the central clock tower. Its exact footprint, height and decorative scheme remain uncertain. Waterbury's separate 20 ft Century Clock was advertised 80 ft east of Columbia Avenue in O-1.
+
+**Gallery.** [D1-230](https://archive.org/details/officialdirector00worl/page/230/mode/1up) shows north up, a large opening to the roof and four smaller open wells in the southeast. Section letters change upstairs. Education wraps the south, Great Britain and Germany face the west side, France occupies H on the east and Manufactures occupies F and G farther north. Books, journals and apparatus appear across the north. [D1 p. 365](https://archive.org/details/officialdirector00worl/page/365/mode/1up) places most Liberal Arts displays upstairs. Page 224 gives a 50 ft gallery on all sides, 86 projecting galleries 12 ft wide and 30 stairs with 12 ft flights. The plan depicts a broader occupied zone than that single width. Stair rise, landing geometry, deck level and the precise projection pattern remain interpretive.
+
+### Stop ledger and interpretive limits
+
+| Stop | First record in Archive | What to check before using it in a tour |
+|---|---|---|
+| S35 · Columbia Avenue | ML-AVENUE | The print shows chairs near the centerline. Here they are staggered to keep the center open. Banner spacing, 44-star design, lamps, textiles and colors are interpretations. |
+| S36 · Norway | P2-011 | Examine the view through the carved portal. Check gate position and cabinet arrangement. |
+| S37 · Russia | P2-007 | Compare the dark facade, lobed entrance and tower. The reconstructed lettering and exhibit contents need review. |
+| S38 · Belgium and France | P2-010 | Belgium uses the published frontage and rectangular depth derived from area. Five principal French bays stand in for the much larger installation. Labels describe exhibit categories. |
+| S39 · Clock | ML-TOWER | The four-way arch, approximately 135 ft crown, four bells and fixed time are a reconstruction. The tower lacks a measured elevation. |
+| S40 · Germany | P2-008 | Compare the decorative gates with ML-GERMAN. The three basins and figures are simplified. Their placement, curved frontage and orientation need review. |
+| S41 · Tiffany and Gorham | P2-006 | The paired openings and welcome inscription follow the plate. Case contents and walk-in depth are scenic. |
+| S42 · Austria | P2-009 | Review the arched and crowned entrance. The booth width and depth are provisional. |
+| S43 · Upper gallery | D1-230 | Compare ML-GALLERY. Check the gallery elevation, actual wells, stair positions and railings against further evidence. |
+
+The model uses 48 ft truss centers with 16 ft setbacks at the ends. The central transfer frame preserves the main east–west crossing. The truss details, lower roofs, portal soffits and skylight subdivisions are estimates. The 26 ft gallery level, 44 treads per flight, distribution of the 86 projecting galleries and inner viewing walks are design decisions. The repeated stands and cross-avenue bays suggest the scale of the installation. The roof elevators marked on ML-GROUND, service rooms, most individual displays, crowds and moving exhibits await further work. These nine camera placements are for exploration and shot planning. No interior view has a calibrated photographic match.
