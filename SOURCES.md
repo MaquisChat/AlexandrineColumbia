@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 7. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 8. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,13 +8,13 @@ Revision 7. The scene is a spatial hypothesis. No stop has been cleared for hist
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and 25 archive images including two floor plans. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of D1 and 54 catalog images including M1 and two installation plans. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
 ```
 
-In the rotated crop (1442 × 1358 approx), Administration is near (559,687), the fountain (681,686), Republic (1067,677) and Peristyle (1159,676). Agriculture spans about 253 pixels for 800 ft, or 3.16 ft/px. Approximate local feet by subtracting 898 from pixel x and multiplying by 3.16. North is roughly (681 − pixel y) × 3.16. Straighten the centerline, round placements and prioritize named dimensions over drawn widths. These are court-local axes, **not geographic bearings**. The guide map is distorted and the model does not reproduce its shoreline. Recover true azimuth before simulating sunlight.
+In the rotated crop (1442 × 1358 approx), Administration is near (559,687), the fountain (681,686), Republic (1067,677) and Peristyle (1159,676). Agriculture spans about 253 pixels for 800 ft, or 3.16 ft/px. Approximate local feet by subtracting 898 from pixel x and multiplying by 3.16. North is roughly (681 − pixel y) × 3.16. Straighten the centerline, round placements and prioritize named dimensions over drawn widths. These are court-local axes, **not geographic bearings**. The guide map is distorted. Study 08 traces a simplified shoreline and keeps a provisional connection to the earlier Court. Recover true azimuth before simulating sunlight.
 
 ## Landmark readings
 
@@ -192,3 +192,50 @@ The model keeps the previous court center of E −832, N 645 ft for the building
 The gallery deck at 26 ft, two 16 ft wide bridges and four flights of 42 steps are working dimensions for navigation. The model leaves more room for walking than the crowded installations in the plates. It does not reproduce the Directory's exact 118,546 square feet of gallery space. G-1 and I-1 guide the exhibit positions. The Bell front is compressed and its lettering abbreviated. The tower's 42 ft base diameter, 104 ft height, twelve columns and diamond pattern are estimates. The Directory's 169 ft figure applies to the exterior towers only.
 
 The glassware cases, demonstration tables, lamps and machines represent types of display. Their repetition, wood grain, banners, coatings, light colors, brightness and placements are interpretive. D1 entry 386 supports a history of telephony exhibit. It does not identify every device. The three new scout cameras are modern compositions. No interior lens or viewpoint has been calibrated against a plate.
+
+## Study 08 · Jackson Park and the Midway
+
+Use **M1** in the Archive to read the original [1893 Rand McNally miniature guide map](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg), Newberry Library, NBY 1799. It gives routes, neighbors and approximate orientations. The fair's central axis runs obliquely on this north-up sheet. Preserve that distinction when relating the Midway to the Court. Building dimensions below are historical reference values in feet. Their accuracy does not transfer automatically to reconstructed positions, elevations or paths.
+
+**D1** line numbers refer to the [1893 Official Directory OCR](https://archive.org/download/officialdirector00worl/officialdirector00worl_djvu.txt). Check the printed page where the text wraps around portraits. **P2** numbers identify [Arnold and Higinbotham's Official Views](https://www.gutenberg.org/ebooks/22847). Archive entries link each scan to its individual plate. The views document particular moments in 1893. Their inclusion does not imply a solved camera pose.
+
+### Midway Plaisance and Ferris Wheel
+
+- **The avenue.** D1 lines 21337–21340 describe a strip between 59th and 60th Streets connecting Jackson and Washington Parks, 600 ft wide and seven-eighths of a mile (4,620 ft) long. The same entry gives 80 acres. The two linear dimensions produce about 63.6 acres as a rectangle. Preserve the discrepancy pending a surveyed boundary. P2-097 looks west along the street and P2-098 looks east from the wheel. The Midway runs horizontally across M1. The Ferris label sits near pixel (875, 954) on the 3600 × 2667 original, west of the German Village. Treat this as a locator.
+- **Wheel geometry.** [W1 · Chicago Tribune, June 18, 1893, transcribed by Chicagology](https://chicagology.com/columbiaexpo/fair007/) describes a 250 ft diameter, 30 ft wide wheel with the rim 15 ft above grade. This yields a **140 ft axle and 265 ft rim top**. It describes 36 hanging cars, 27 × 13 × 9 ft each, with five broad windows per side. D1 [p. 196](https://archive.org/details/officialdirector00worl/page/196/mode/1up), lines 20912–20913, agrees on the diameter but calls the height 137 ft without identifying the datum. The [Chicago Architecture Center](https://www.architecture.org/news/evolving-chicago/chicagos-ferris-wheel-story/) gives 264 ft overall. Use W1's consistent diameter and clearance for this study. Its stated circumference of 825 ft conflicts with its diameter. Derive the rim from the diameter.
+- **Views and operating dates.** P2-091 shows the twin rims and support frames. P2-097 and P2-105 show the wheel nearly edge-on from opposite ends of the Midway, supporting an axle across the street. W1 describes a 150 ft square site with 55 ft passages on either side. D1 lists 50 cents for two circuits. The [Smithsonian account](https://www.smithsonianmag.com/history/history-ferris-wheel-180955300/) dates the launch to June 21, 1893. [Navy Pier's historical summary](https://navypier.org/support-the-pier/articles/history-of-the-centennial-wheel-at-navy-pier/) reports 2,500 incandescent lights. Exact operating sequences and illumination patterns need separate verification.
+- **Concessions.** D1 lines 20812–20813 and 21926–21933 identify multiple private concessions. Compare P2-093 and P2-095 for the two Irish castle views, P2-094 for Hagenbeck's arena, P2-099 and P2-100 for the German Village, P2-103 for the Cairo Street minaret and P2-106 and P2-108 for Old Vienna. P2-096, P2-101 and P2-111 record the fair's Samoan, Johore and Lapland presentations. These were staged attractions shaped by commercial and colonial interests. Distinguish exhibitors' labels from community names and seek participant accounts before scripting tours or encounters.
+
+### Grounds and architectural anchors
+
+| Area | Historical evidence and checks |
+|---|---|
+| Western arrival | D1 lines 21824–21838 and P2-036 place the Terminal Station west of Administration. The central vestibule section measured 200 ft in length. D1 lines 120970–121007 and P2-039/041 show Transportation's 960 × 250 main building, 165 ft cupola, arched Golden Door and western annex. |
+| Horticulture and Woman's Building | D1 [p. 829](https://archive.org/details/officialdirector00worl/page/829/mode/1up), lines 126479–126535, and P2-043 give Horticulture a 1,000 ft lagoon front, maximum depth 287 and a glazed dome 187 across and 114 high **inside**. D1 lines 19400–19431 and P2-045 describe the Woman's Building between Horticulture and Illinois, 400 × 200 with a triple-arched entrance, 60 ft corner pavilions and stepped lagoon terraces. |
+| Lagoons and Wooded Island | D1 lines 21243–21250 describe 23 acres of lagoon around the island and 61 acres of connected internal waterways overall. Lines 20918–20931 describe launches, gondolas and 16 iron-truss bridges. D1 lines 15016–15045 and P2-054 and P2-055 show the Hō-ō-den as three connected buildings in unpainted wood with copper roofs. The Nippon Tea House is separately listed at lines 20818–20819. |
+| Government and Fisheries | D1 lines 16092–16100 and P2-054 describe the west-facing Government Building, 350 × 420 with a 120 ft diameter octagonal dome rising to 150 ft, and a bridge north to Fisheries. D1 lines 169583–169598 and P2-053 give Fisheries an overall 1,100 × 200 envelope with arcades linking polygonal ends and a tiled roof. |
+| Illinois and state grounds | D1 lines 10853–10866 and P2-047 place Illinois on a terrace overlooking the water. The principal block was 450 × 160 with a 72 ft diameter dome rising to 235 ft. P2-063 shows the tree-lined Avenue of State Buildings. Each pavilion needs separate documentation. |
+| Palace of Fine Arts | D1 [pp. 875–876](https://archive.org/details/officialdirector00worl/page/875/mode/2up), lines 135934–135986 and 136002–136030, describe a 500 × 320 main block with two 120 × 200 annexes. The 60 ft diameter dome reaches 125 ft before Winged Victory. The south stair leads to a boat landing, and the north front faces state grounds. Compare P2-059 from across the water. |
+| Southern grounds | D1 lines 184885–184895 place the 300 × 440 Live Stock Pavilion beyond the colonnade joining Machinery and Agriculture. Lines 21278–21285 give the north–south Leather and Shoe Trades Building as 575 × 150. [D1 p. 1107](https://archive.org/details/officialdirector00worl/page/1107/mode/1up), lines 183086–183143, describes Forestry's 200 × 500 timber structure, 60 ft center and 16 ft portico with tree-trunk columns. P2-084 and D1 lines 21073–21077 identify the fair's reproduction of La Rabida. |
+| Lake pier | D1 lines 21588–21590 call Park Haven pier 250 × 2,300 and describe a moving sidewalk with a loop at each end. Lines 20915–20916 list a five-cent one-way fare. P2-083 shows the return loop, seating and long parallel runs. Keep the other piers distinct when tracing M1. |
+
+
+### Registration and scope of the exterior study
+
+Use the original M1 image, 3,600 × 2,667 pixels. The plan in `grounds.js` uses a working crop starting at (1860, 138). In that crop, (829, 1626) represents the Court origin. Multiply offsets by 3.16 ft per pixel, flip image Y and rotate clockwise 22° into the local Court grid. The illustrated atlas undoes this rotation. Registration comes from the same Court anchors as the early blockout. Boundary lines, paths and water polygons are simplified traces. Buildings and paths have been shifted for clearance where map shapes conflict with written dimensions. The schematics show the fair's extent and major spatial relationships. No surveyed position accuracy is claimed.
+
+The east Midway connection is near (1830, 946) on the original sheet. The western edge lies near (245, 954). The strip uses D1's 4,620 ft length and 600 ft width, constrained at the east end. Its stationing is independent of the park scale. The wheel stands 1,845 ft from the west end. W1 guides the six loading levels and 27 × 13 × 9 ft cars. The paint, lights, platform details and wheel angle are inferred. D1 lines 20876–78 advertise captive balloon ascents to 1,500 ft. The balloon is depicted partway up at an illustrative height.
+
+The three types of source should remain separate in any tour. The map locates a site, the Directory gives the organizers' description, and a photograph records the installations visible at the time of exposure. P2-093 through P2-096, P2-099 to P2-101, P2-103, P2-106, P2-108 and P2-111 inform the Midway architecture. The Blarney identification at the mapped Irish Village is provisional. Names refer to fair concessions and their historical marketing. Use independent accounts by the people represented before writing interpretations of cultures or visitor experience.
+
+### Tour crosswalk
+
+| Stop IDs | Areas and records | Items for review |
+|---|---|---|
+| S11–S13 | Terminal, Transportation and Horticulture · P2-036, 039, 041, 043 | Train sheds, station clocks, roof profiles, Golden Door colors |
+| S14–S17 | Wooded Island, Hō-ō-den, Fisheries and Government · M1, P2-043, 053, 054, 055 | Verify the bridge endpoints, exhibits, waterways and garden paths |
+| S18–S22 | Woman’s Building, Illinois, Fine Arts, state and foreign courts · P2-045, 047, 059, 063, M1 | House designs are shared proxies. Illinois wings are compressed. Verify the exact north and south terraces |
+| S23–S27 | Lakefront, Great Pier, La Rabida, livestock and Forestry · P2-083, 084, D1, M1 | M1 labels the pier 2,500 ft long. D1's 2,300 ft controls this version. Confirm the shoreline and landing limits |
+| S28–S34 | Eastern approach through the Midway to its west gate · M1, D1, W1, P2-091, 093–101, 103, 105, 106, 108, 111 | Review lot identification, concession dates, facades and crowds before close shots or narration |
+
+D1 lines 15276–78 describe the rose garden. Lines 21914–15 and 126597–606 inform the island planting. Tree species, rose beds, colors, street furniture, viaduct profiles, gates and landscape beyond the fence are scenic estimates. State and international buildings, stock pens, industrial structures and minor attractions are representative massing. Several small exhibits, utilities, waterways, bridges and service structures remain unmodeled. Chicago beyond the exposition is left as terrain. The axes, lights and camera views are production aids. Additional photographic alignment and a dated inventory are needed for a historical tour.

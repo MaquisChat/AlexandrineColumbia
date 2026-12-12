@@ -111,3 +111,25 @@ for north in nav['electricity']['bridges']:
         if abs(offset) <= 52:
             check_electricity(east + offset, north, .03, parquet, .004)
 print('Verified gallery and nave clearance on both bridge crossings')
+
+
+# Test the full-fair paths at the center and both playable edges. The new
+# paths are .04 ft lower than the original paving at the overlapping joins.
+routes = json.loads(bpy.data.objects['Court_of_Honor_1893']['routeNetwork'])
+total = 0
+for route in routes:
+    for (x,y),(u,v) in zip(route['points'],route['points'][1:]):
+        dx,dy = u-x,v-y
+        length = hypot(dx,dy)
+        count = ceil(length/2)
+        for i in range(count):
+            t = (i+.5)/count
+            for side in (0,route['width']/2-5,5-route['width']/2):
+                e = x+dx*t-side*dy/length
+                n = y+dy*t+side*dx/length
+                hit,point,normal,_,obj,_ = scene.ray_cast(graph,(e*scale,n*scale,2),(0,0,-1))
+                assert hit and obj.name in ('Avenues_walk','Ground_paving','Ground_stone'), (
+                    route['name'], e,n,side,obj)
+                assert abs(point.z)<.015 and normal.z>.99, (route['name'],e,n,point,normal)
+                total += 1
+print('Verified walking grade and clearance at',total,'samples across',len(routes),'site paths')

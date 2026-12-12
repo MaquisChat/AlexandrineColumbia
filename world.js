@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 7,
+  "revision": 8,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -15,7 +15,7 @@ const FAIR = {
       -225,
       0,
       0,
-      "M1 · Approximate layout from Rand McNally. Select a stop to walk."
+      "1893 · Press M to explore Jackson Park and the Midway. Select a stop to walk."
     ],
     [
       "S1",
@@ -949,6 +949,238 @@ const FAIR = {
       "sha256": "c0d1f8ffd8ab976ec2e0a0fcfd494757930a304e9b8a4c3de293a3b5f662cb50",
       "credit": "W. B. Conkey Co. · Official Directory, 1893",
       "record": "https://archive.org/details/officialdirector00worl/page/650/mode/1up"
+    },
+    {
+      "id": "M1",
+      "title": "New indexed miniature guide map, 1893",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
+      "sha256": "14c67bc9d11467557108782ef4f07fbae152ba29e4b2d559a3d551094a871791",
+      "credit": "Rand McNally & Co. · Newberry Library, NBY 1799",
+      "record": "https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg"
+    },
+    {
+      "id": "P2-036",
+      "title": "The Terminal Station",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/036_25.jpg",
+      "sha256": "0f60eb321995baa3303764c9e16c741e3e16f6b2a8d164c630a1c5148266ace8",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_36"
+    },
+    {
+      "id": "P2-039",
+      "title": "Transportation Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/039_25.jpg",
+      "sha256": "452a46599b656b50b9c3280d55946545d39bb90330860b72d9a3bff472f9c6bc",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_39"
+    },
+    {
+      "id": "P2-041",
+      "title": "The Golden Door, Transportation Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/041_25.jpg",
+      "sha256": "33799b272869c1320ca6a741b121b5ac3779ddd038271f55ab464fcabd0950fb",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_41"
+    },
+    {
+      "id": "P2-043",
+      "title": "Horticultural Building from Wooded Island",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/043_25.jpg",
+      "sha256": "dfd6244ac5ed8e7d7d544c8ed8b0c6bcf6a1c7ed4f9f2ac1e73224d92c643150",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_43"
+    },
+    {
+      "id": "P2-045",
+      "title": "Woman's Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/045_25.jpg",
+      "sha256": "4616601e2692433ea1ece520803e6da10bafacb5d5124790fb10559ff3bad716",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_45"
+    },
+    {
+      "id": "P2-047",
+      "title": "The Illinois Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/047_25.jpg",
+      "sha256": "8617d6aa1bd71b05f010199c621ad57afc4307244ff48f386a1c094de482afbd",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_47"
+    },
+    {
+      "id": "P2-053",
+      "title": "Fisheries Building from Wooded Island",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/053_25.jpg",
+      "sha256": "8b1e56a647132783599376f75a1702bca46b617fb3451ecfbd6b3b044eb82fce",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_53"
+    },
+    {
+      "id": "P2-054",
+      "title": "United States Government Building and Japanese Hō-ō-den",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/054_25.jpg",
+      "sha256": "3580b8562ec019039c1e28eb618eaac6b00513994dee8e7041d1a09bebf1f42e",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_54"
+    },
+    {
+      "id": "P2-059",
+      "title": "Palace of Fine Arts",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/059_25.jpg",
+      "sha256": "39129578346f68173325ce241f22838847cdad5bc2e84e203f389878a3a4dfb4",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_59"
+    },
+    {
+      "id": "P2-063",
+      "title": "Avenue of State Buildings",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/063_25.jpg",
+      "sha256": "4b88bf5c17fa6ef5a8c756c56a4a6e6165c269de66d2bb8b18a5b6d89a73c28e",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_63"
+    },
+    {
+      "id": "P2-083",
+      "title": "The moving sidewalk on pier",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/083_25.jpg",
+      "sha256": "0693e781585aead254941298319eaa8f1aff2c507fd0fbe8dc095c27ac913333",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_83"
+    },
+    {
+      "id": "P2-084",
+      "title": "Convent of La Rabida",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/084_25.jpg",
+      "sha256": "1b33ff632be29b64786186512eb6b5c83753a787cfaf33629e82a1d0c72ed675",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_84"
+    },
+    {
+      "id": "P2-091",
+      "title": "The Ferris Wheel",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/091_25.jpg",
+      "sha256": "a3001a643ac248f65cb4d5e8b24d9c4e67ccf3e484190845c7ed2fed38590a83",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_91"
+    },
+    {
+      "id": "P2-093",
+      "title": "Blarney Castle on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/093_12.jpg",
+      "sha256": "af85d257bec10eab0d1869d6b5485a6c9c416128f49ce64f25e4e458cc6bc38a",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_93"
+    },
+    {
+      "id": "P2-094",
+      "title": "Hagenbeck’s Arena on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/094_12.jpg",
+      "sha256": "3f251d5a314400f74b17a0c22468819a3e3bef5615702e69267434a9f776e959",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_94"
+    },
+    {
+      "id": "P2-095",
+      "title": "Donegal Castle on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/095_12.jpg",
+      "sha256": "a26c48f2c1e17083f5e3ba29eb98a240a0be017f6643a1022472108352d2b693",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_95"
+    },
+    {
+      "id": "P2-096",
+      "title": "Samoan Village on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/096_12.jpg",
+      "sha256": "6fd57fa60647ca9f93f96f81b44cfbb8d07d098a9deaf9eb59154c39e2ac344a",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_96"
+    },
+    {
+      "id": "P2-097",
+      "title": "The Midway, looking west",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/097_25.jpg",
+      "sha256": "bc6bda2e16a68936ca33019f7141ba0933685d4caf6240a6227363a96090eda5",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_97"
+    },
+    {
+      "id": "P2-098",
+      "title": "The Midway, from Ferris Wheel, looking east",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/098_25.jpg",
+      "sha256": "d4d1c916a1c4fa0a59bdce768c2bb49bef13fe19c8fc51612423bb27719d02e3",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_98"
+    },
+    {
+      "id": "P2-099",
+      "title": "Entrance to the German Village",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/099_12.jpg",
+      "sha256": "730b73305861b7311734d392590590e1a120206fed950fef2a475b48b319412f",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_99"
+    },
+    {
+      "id": "P2-100",
+      "title": "German Village on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/100_12.jpg",
+      "sha256": "f6c106d2bf3f6dfd05903d5d54bd656781360a8763c93f627e44b96062c27b7e",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_100"
+    },
+    {
+      "id": "P2-101",
+      "title": "Johore Bungalow on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/101_12.jpg",
+      "sha256": "3484356e520c3d9932dff5b9ee33534b63dfd7060d8b2fbe30033438e3c77a03",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_101"
+    },
+    {
+      "id": "P2-103",
+      "title": "A minaret in Cairo Street",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/103_12.jpg",
+      "sha256": "42458cea10f71a75cf93fc5c6ac133c0584cee9fa24d5030747fd79798f9386c",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_103"
+    },
+    {
+      "id": "P2-105",
+      "title": "Ferris Wheel from the west",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/105_25.jpg",
+      "sha256": "a75693daa54aef6feb25d0e24a3bafb6c290a1b7bfc04f80212de0694df7fddc",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_105"
+    },
+    {
+      "id": "P2-106",
+      "title": "Entrance to Old Vienna",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/106_12.jpg",
+      "sha256": "7df92b1218c13cc6c01de1d923bb94d819cd0527cc3389e83c10767d4219bc02",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_106"
+    },
+    {
+      "id": "P2-108",
+      "title": "Old Vienna on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/108_12.jpg",
+      "sha256": "4d0c2c2f4f85208dc637a204f0f64d2891955a0b99bf35a62e8d5d28256509d3",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_108"
+    },
+    {
+      "id": "P2-111",
+      "title": "Lapland Village on the Midway",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/111_12.jpg",
+      "sha256": "460dbbf367b25df61cae1d9df76f69057d29ba791795ca5c9c9bde41abf7adac",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_111"
+    },
+    {
+      "id": "P2-055",
+      "title": "The Japanese Hō-ō-den",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/055_25.jpg",
+      "sha256": "028b71597a90ecbc6a7190d1145ba003a14892f905f72c0b91df9838525372fd",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_55"
     }
   ],
   "match": {
@@ -1489,5 +1721,20 @@ const FAIR = {
         760
       ]
     ]
+  },
+  "fairView": {
+    "id": "C2",
+    "eye": [
+      -2800,
+      -1310,
+      7160
+    ],
+    "target": [
+      -1510,
+      1675,
+      0
+    ],
+    "vfov": 56,
+    "description": "Jackson Park and the Midway · Press M for the fair map. The routes and footprints are approximate."
   }
 }

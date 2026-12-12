@@ -88,3 +88,31 @@ The exterior retains `coh.Electricity`. The remaining demonstration kiosks are i
 - `hallLighting.points` holds [east, north, height, color, intensity] for the six interior fills. Positions are in feet. Rebalance the artistic intensities per renderer. The Blender importer adds these lights and the three named scout cameras. Keep the photographs and floor plans separate from the render layers.
 
 Run `node check_route.mjs` and validate matching JSON and GLB exports using `check_game.py`. Run the Blender import followed by `check_floor.py` to sample the walking surface and 2 m head clearance. The latter checks all 42 treads in three lanes on each of the four stairs. The browser uses conservative walking strips. Additional work includes capsule clearance, detailed exhibit collision, crowd navigation, and a target-device performance pass.
+
+## Revision 8 · Jackson Park and Midway Plaisance
+
+Keep the original `coh` namespace and Court origin for continuity. `world.js` contains the archive, original stops, lighting and existing routes. Load `midway.js` then `grounds.js` after it to append S11–S34, their records, new views and the full site plan. The browser’s **Game data** export includes the assembled plan. The three-dimensional terrain and the interactive map use the same data.
+
+| Field in `grounds` | Use |
+|---|---|
+| land, water, islands | Closed outlines in local feet, without repeated endpoints. Water areas cut through the main ground. Add islands back. The lake extends beyond the park. |
+| lots | [name, east, north, width, depth, angle in radians, kind, height]. Existing Court buildings use kind `court` and a zero height sentinel. Heights for other sites are design inputs. Read actual bounds from the meshes before making colliders. |
+| routes | Each record has a name, width and a polyline of [east, north] pairs. Union the segment capsules at grade with the original navigation area. Use half the width less `clearance` for each radius. The browser checks a point walker. |
+| bridges, pier | A bridge uses two endpoints and a width. The pier is a center, width, depth and angle. The dedicated walk strips determine accessible areas. |
+| midway | The origin is the west end. Station distances increase toward Jackson Park. Rotate local pairs by `angle` before adding the origin. Lots are [name, start, end, inner offset, outer offset, type]. Positive lateral offsets face 59th Street. The wheel center is already in district coordinates. |
+
+The 31 exterior paths total about 13.7 km when their individual lengths are summed. They include alternative paths and both sides of the wheel. They form a network connected to the Court. This figure is neither the length of a historical tour nor a claim about original road mileage. Visitor movement is limited to the designed paths. Use flight to scout the remaining exteriors. The two earlier interiors retain their own walk logic.
+
+The GLB uses 40 named groups. Group the surrounding park separately from the tower, Ferris wheel, Midway, major halls and vegetation. Split secondary districts into smaller cells when implementing streaming. The current exhibit rows and wheel are static, with multiple parts merged per material. A functioning ride will need a new articulated hierarchy. Keep cars upright when the wheel rotates. Live traffic, crowds, interiors of new buildings, game saves and engine collision remain production work.
+
+The GLB root stores `routeNetwork` and `siteCameras` as JSON strings for Blender. The importer adds a **Fairground views** collection with 24 ground compositions plus the C2 fair aerial and C3 Midway panorama. Their framing is artistic. They have no archival registration. **Scout** remains the current camera. Retain source IDs when splitting scene groups. Map pin numbers are display order only. Save stable stop IDs instead.
+
+### Validation
+
+Run `node check_route.mjs` for route continuity and the existing room and stair checks. Download both game data and GLB from the same page, then use `python check_game.py coh.json Court-of-Honor.glb`. To check Blender geometry and camera construction together, use a fresh output location and run
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P import_scene.py -P check_floor.py -- Court-of-Honor.glb
+```
+
+The new floor check casts from two meters above the center and both playable margins at intervals of at most two feet. Study 08 passes 67,590 new probes, along with the Court and interior tests. The avenue surface lies 0.04 ft below Court paving to avoid overlapping faces. This tests route samples, not a moving capsule or every point in the polygon. The complete scene is a desktop blockout. Budget for occlusion, streaming, simplified collision and measured device performance before populating it.

@@ -49,3 +49,18 @@ if world['revision'] >= 7:
     catalog = {p['id'] for p in world['photos']}
     for action in world['interactions']:
         assert set(action.get('records', [])) <= catalog, action
+
+if world['revision'] >= 8:
+    plan = world['grounds']
+    assert json.loads(root['routeNetwork']) == plan['routes']
+    assert {'coh.Ferris_Wheel', 'coh.Midway', 'coh.Fine_Arts', 'coh.Great_Pier',
+            'coh.Transportation', 'coh.Wooded_Island', 'coh.Stock_Grounds'} <= set(entities)
+    assert {'M1','P2-059','P2-097','P2-098','P2-105'} <= catalog
+    views = {v['id']:v for v in json.loads(root['siteCameras'])}
+    for sid, _, x, y, z, u, v, h, _ in world['stops'][11:]:
+        assert views[sid]['eye'] == [x,y,z] and views[sid]['target'] == [u,v,h]
+    for field in ('fairView', 'midwayView'):
+        view = world[field]
+        assert all(views[view['id']][k] == v for k, v in view.items())
+    assert plan['midway']['length'] == 4620 and plan['midway']['width'] == 600
+    print(len(views), 'site cameras and',len(plan['routes']),'route polylines linked')

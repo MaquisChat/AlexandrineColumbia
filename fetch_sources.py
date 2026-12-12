@@ -11,7 +11,7 @@ sources = [
 ]
 folder = Path(__file__).resolve().parent / "references"
 world = json.loads((folder.parent / "world.js").read_text(encoding="utf8").split("=",1)[1])
-sources.extend((p["id"]+".jpg", p["url"], p["sha256"]) for p in world["photos"])
+sources.extend((p["id"]+".jpg", p["url"], p["sha256"]) for p in world["photos"] if p["id"] != "M1")
 folder.mkdir(exist_ok=True)
 for name, url, checksum in sources:
     path = folder / name

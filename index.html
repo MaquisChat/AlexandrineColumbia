@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,"><title>Court of Honor · Alexandrine Columbia</title>
+<link rel="icon" href="data:,"><title>World’s Columbian Exposition · Alexandrine Columbia</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#172a31;color:#fff8e7;font:14px system-ui}
@@ -13,7 +13,7 @@ nav{display:flex;gap:5px;flex-wrap:wrap}
 nav button{padding:8px 9px;font-size:13px}
 button{pointer-events:auto;border:1px solid #ffffff52;border-radius:4px;background:#152d38dc;color:inherit;font:inherit;padding:9px 13px;cursor:pointer}
 button:hover,button.active{background:#fff3d5;color:#19343c}
-h1{margin:4px 0;font:normal clamp(25px,4vw,46px) Georgia}
+h1{margin:4px 0;font:normal clamp(23px,2.5vw,41px) Georgia}
 small{font:bold 11px system-ui;letter-spacing:2px;color:#ffdf99}
 aside{position:absolute;top:24px;right:3vw;display:flex;gap:6px}
 p{margin:10px 0 0;text-shadow:0 1px 3px #162928}
@@ -30,19 +30,19 @@ select{max-width:100%;padding:5px}
 input{vertical-align:middle;max-width:120px}
 #adjust{margin-top:8px}
 #score{padding:0 10px}
-@media(max-width:1060px){aside{position:static;margin-top:8px}}
+@media(max-width:1260px){aside{position:static;margin-top:8px}}
 #look{pointer-events:auto;position:absolute;right:3vw;top:76px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 #look button{font-size:13px;padding:7px 10px}
 #look button[aria-pressed=true]{color:#112933;background:#f8dfa7;border-color:#f8dfa7}
 #look button:disabled{opacity:.55;cursor:default}
 #frame{font:12px ui-monospace,monospace;background:#102831cf;padding:8px 9px;border-radius:4px}
-#note{max-width:43vw;font-size:13px}
+#map{background:#ffe0a0;color:#163645;font-weight:600}#note{max-width:41vw;font-size:13px}
 #spray{margin-left:7px}
-@media(max-width:1120px){#look{position:static;margin-top:10px}#note{max-width:90vw}}
+@media(max-width:1260px){#look{position:static;margin-top:10px}#note{max-width:90vw}}
 @media(max-width:720px){#look button{font-size:11px;padding:5px}header,footer{padding:10px 2vw}#note{display:none}}
 </style>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 07</small>
-<h1>Court of Honor</h1><aside><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 08</small>
+<h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
 <button id="spray" aria-pressed="true" title="Toggle the fountain jets">Jets</button>
@@ -63,6 +63,15 @@ input{vertical-align:middle;max-width:120px}
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
 <script src="world.js"></script>
+<script src="midway.js"></script>
+<script src="grounds.js"></script>
+<script src="fairHalls.js"></script>
+<script src="westHalls.js"></script>
+<script src="wheel.js"></script>
+<script src="satellite.js"></script>
+<script src="siteTrees.js"></script>
+<script src="site.js"></script>
+<script src="atlas.js"></script>
 <script src="finishes.js"></script>
 <script src="rotunda.js"></script>
 <script src="electricFacade.js"></script>
@@ -83,7 +92,7 @@ const ft=FAIR.metersPerFoot, scene=new T.Scene(), model=new T.Group(), $=s=>docu
 scene.add(model)
 model.name='Court_of_Honor_1893'
 model.userData={revision:FAIR.revision,units:'meters',axes:'east up south',origin:'nominal basin center at promenade grade'}
-const palette={iron:0x394548,parquet:0xc49b6e,soffit:0x897663,dayGlass:0xabc6d3,bulb:0xffeda1,rubyLamp:0xcb4134,aquaLamp:0x5cc9ca,gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
+const palette={grove:0x335740,elm:0x52774a,linden:0x72934e,willow:0x91ab67,walk:0xe2cda9,iron:0x394548,parquet:0xc49b6e,soffit:0x897663,dayGlass:0xabc6d3,bulb:0xffeda1,rubyLamp:0xcb4134,aquaLamp:0x5cc9ca,gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
  roof:0x899da0,gold:0xdba64b,water:0x306c78,paving:0xe4d3b6,lawn:0x809a55,bronze:0x425753}
 const mats={}
 for(const [name,color] of Object.entries(palette)){
@@ -138,8 +147,7 @@ function pillar(x,y,z,h,r){
 }
 const sides=[-1,1]
 start('Ground',['M1','D1','P1','P2-115','P2-017','P2-023','P2-013','N2'])
-box(0,0,-14,9000,8500,3,'lawn')
-box(2600,0,-10,3450,7200,3,'water')
+// The park terrain and lake are assembled below from the full site plan.
 // Extrude the two banks around the canal. ExtrudeGeometry is non-indexed.
 function bank(shape){
  const g=new T.ExtrudeGeometry(shape,{depth:10,bevelEnabled:false,curveSegments:32})
@@ -535,7 +543,15 @@ for(const s of sides){
   drum(-625+24*Math.cos(a),s*210+24*Math.sin(a),2.5,.6,.5,'bronze',.6,8)
  }
 }
+buildFairSite({T,box,drum,rod,oval,put,pillar,dome,facade,start,pennant,figure},FAIR.grounds)
 finish()
+model.userData.routeNetwork=JSON.stringify(FAIR.grounds.routes)
+// Blender converts nested glTF arrays to display strings. Keep a lossless
+// copy of the compositions for the importer, including the two aerials.
+model.userData.siteCameras=JSON.stringify([
+ ...FAIR.stops.slice(11).map(([id,label,x,y,z,e,n,h])=>({id,label,eye:[x,y,z],target:[e,n,h],vfov:65})),
+ {...FAIR.fairView,label:'Fair aerial'},{...FAIR.midwayView,label:'Midway panorama'}
+])
 
 const renderer=new T.WebGLRenderer({antialias:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
@@ -553,7 +569,7 @@ reflection.position.set(-10*ft,-7.78*ft,0)
 reflection.material.transparent=true
 reflection.material.depthWrite=false
 scene.add(reflection)
-const camera=new T.PerspectiveCamera(65,1,.28,3200)
+const camera=new T.PerspectiveCamera(65,1,.28,6500)
 camera.rotation.order='YXZ'
 scene.background=new T.Color(0xb2d4e6)
 scene.fog=new T.FogExp2(0xd4e3e6,.00105)
@@ -578,7 +594,23 @@ Object.assign(sun.shadow.camera,{left:-420,right:420,bottom:-350,top:350,near:1,
 sun.shadow.mapSize.set(4096,4096)
 sun.shadow.bias=-.00015
 sun.shadow.normalBias=.12
-scene.add(sun)
+scene.add(sun,sun.target)
+// Stabilize the shadow frustum around each walking district instead of
+// stretching the court shadow texture over several miles.
+let shadowX=0,shadowZ=0
+function daylightAt(p){
+ const x=Math.round(p.x/400)*400,z=Math.round(p.z/400)*400
+ const elev=FAIR.lighting[lighting]
+ scene.fog.density=elev.haze/Math.max(1,p.y/250)
+ if(x===shadowX&&z===shadowZ)return
+ shadowX=x
+ shadowZ=z
+ const [e,n,h]=elev.sunENU
+ sun.position.set(e,h,-n).normalize().multiplyScalar(540)
+ sun.target.position.set(x,0,z)
+ sun.position.add(sun.target.position)
+ renderer.shadowMap.needsUpdate=true
+}
 let previousView=""
 const atmosphere=createAtmosphere({T,renderer,scene,sun,skyLight,reflection,model,mats,ft})
 const fountains=createFountains(T,scene,ft)
@@ -589,6 +621,7 @@ const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray,reflecti
 function setLight(name){
  lighting=name
  atmosphere.apply(name)
+ shadowX=shadowZ=NaN
  const power=FAIR.lighting[name].electric
  mats.dayGlass.emissive.set(0xd6f1ff).multiplyScalar(.83*(1-power)+.012)
  for(const [i,lamp] of hallLights.entries())lamp.intensity=FAIR.hallLighting.points[i][4]*(.32+.58*power)
@@ -665,7 +698,7 @@ function visit(i){
  $('#note').textContent=note
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent.startsWith(stopKeys[i]+' ')))
 }
-stops.forEach((s,i)=>{
+stops.slice(0,stopKeys.length).forEach((s,i)=>{
  const button=document.createElement('button')
  button.textContent=stopKeys[i]+'  '+s[1]
  button.onclick=()=>visit(i)
@@ -686,6 +719,28 @@ panorama.onclick=()=>{
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===panorama))
 }
 $('nav').insertBefore(panorama,$('nav').children[7])
+const midwayCam=document.createElement('button')
+midwayCam.textContent='P  Midway panorama'
+midwayCam.onclick=()=>overview(FAIR.midwayView,-3)
+$('nav').append(midwayCam)
+function overview(view,id){
+ if(comparing)closeStudy()
+ index=id
+ mode(true)
+ camera.position.copy(point(...view.eye))
+ camera.lookAt(point(...view.target))
+ camera.fov=view.vfov
+ camera.updateProjectionMatrix()
+ $('#note').textContent=view.description
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',id===-3&&b===midwayCam))
+}
+const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(FAIR.fairView,-2),onArchive:()=>openArchive('M1')})
+$('#map').onclick=()=>{
+ if(comparing)closeStudy()
+ keys.clear()
+ atlas.update(camera.position.x/ft,-camera.position.z/ft,camera.rotation.y)
+ atlas.open()
+}
 visit(0)
 function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
 // Track the current level where the two gallery bridges overlap the nave.
@@ -702,6 +757,7 @@ function walkGrade(x,y,previous=0){
     !hall.obstacles.some(b=>inside(x,y,b))&&!hall.circles.some(([e,n,r])=>Math.hypot(x-e,y-n)<r))return 0
  }
  if(previous>maxRise)return NaN
+ if(onFairPath(x,y,FAIR.grounds))return 0
  const room=n.rotunda
  if(Math.hypot(x-room.center[0],y-room.center[1])<=room.radius||inside(x,y,room.passage))return 0
  if(!inside(x,y,n.bounds)||n.boxes.some(b=>inside(x,y,b))||
@@ -729,6 +785,8 @@ onkeydown=e=>{
  const i=stopKeys.indexOf(e.key.toUpperCase())
  if(i>=0)visit(i)
  if(e.key==='8')panorama.click()
+ if(e.code==='KeyP')midwayCam.click()
+ if(e.code==='KeyM')$('#map').click()
  if(e.code==='KeyT')setLight(({day:'dusk',dusk:'night',night:'day'})[lighting])
  if(e.code==='KeyR')reflection.visible=!reflection.visible
  if(e.code==='KeyF')$('#fly').click()
@@ -747,6 +805,7 @@ canvas.onpointermove=e=>{
 const clock=new T.Clock()
 function draw(){
  const elapsed=clock.getDelta(),dt=Math.min(elapsed,.08)
+ if($('#atlas').open){requestAnimationFrame(draw);return}
  if(running&&!document.hidden)seconds+=elapsed
  const axis=(a,b)=>Number(keys.has('Key'+a))-Number(keys.has('Key'+b))
  const delta=new T.Vector3(axis('D','A'),flying?axis('E','Q'):0,axis('S','W'))
@@ -768,6 +827,12 @@ function draw(){
  if(previousView!==view){
   const t=frame()/fps
   $('#frame').textContent=String(frame()).padStart(5,'0')
+  const clip=Math.max(.28,p.y*.018)
+  if(Math.abs(clip-camera.near)>.02){
+   camera.near=clip
+   camera.updateProjectionMatrix()
+  }
+  daylightAt(p)
   atmosphere.advance(t)
   fountains.update(t,lighting,showSpray)
   renderer.render(scene,camera)
@@ -808,10 +873,11 @@ $('#local').onchange=e=>{
  const file=e.target.files[0]
  if(file){photo.src=URL.createObjectURL(file);$('#error').textContent='Local image · Check the source and crop.'}
 }
-$('#study').onclick=()=>{
+$('#study').onclick=()=>openArchive()
+function openArchive(id){
  if(comparing)return closeStudy()
  const records=FAIR.interactions.find(a=>a.stop===stops[index]?.[0])?.records
- picker.value=records?.[0]??FAIR.match.photo
+ picker.value=id??records?.[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
  play(false)
  comparing=true
@@ -886,7 +952,7 @@ $('#still').onclick=()=>{
 $('#save').onclick=()=>{
  camera.updateMatrixWorld()
  const p=camera.position
- download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),lastStop:index<0?FAIR.filmView.id:stops[index][0],reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
+ download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),lastStop:index===-3?FAIR.midwayView.id:index===-2?FAIR.fairView.id:index<0?FAIR.filmView.id:stops[index][0],reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
   cameraWorldMatrixThreeColumnMajor:camera.matrixWorld.toArray(),verticalFovDegrees:camera.fov,aspect:camera.aspect},null,2))
 }
 $('#export').onclick=async()=>{

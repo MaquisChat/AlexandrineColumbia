@@ -5,7 +5,7 @@ import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
 const {stops,walkable,walkGrade,FAIR}=vm.runInNewContext(
-  readFileSync('world.js','utf8')+';const stops=FAIR.stops;'+
+  ['world','midway','grounds'].map(file=>readFileSync(file+'.js','utf8')).join('\n')+';const stops=FAIR.stops;'+
   section('function inside',"$('"+'#fly'+"').onclick")+';({stops,walkable,walkGrade,FAIR})')
 for(const [id,,x,y,z] of stops.slice(1)) assert(walkable(x,y,z-5.5),id)
 for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,60],[-957,12],[800,0]])assert(!walkable(x,y))
@@ -14,7 +14,7 @@ for(const xy of [[-958,-10],[-958,10],[-1115,0],[-1050,-55]])assert(!walkable(..
 const path=FAIR.route
 for(const a of FAIR.interactions){
  const stop=stops.find(s=>s[0]===a.stop)
- assert([...path,...FAIR.electricityRoute].some(([x,y])=>x===stop[2]&&y===stop[3]))
+ assert([...path,...FAIR.electricityRoute,...FAIR.grounds.routes.flatMap(r=>r.points)].some(([x,y])=>x===stop[2]&&y===stop[3]))
  assert(a.radius>0)
 }
 let distance=0
@@ -55,3 +55,28 @@ for(const y of FAIR.navigation.electricity.bridges){
 for(const [x,y] of [[-832,310],[-832,385],[-832,645],[-832,995],[-926,295]])assert(!walkable(x,y))
 assert(!walkable(-832,645,26))
 console.log(stops.length-1,'stops,',distance.toFixed(1),'m main route and',branch.toFixed(1),'m Electricity route pass')
+
+// Validate graph connectivity using actual junctions. Include the original
+// Court, so a set of mutually reachable but isolated routes cannot pass.
+const net=FAIR.grounds, seen=new Set()
+let total=0
+for(const route of net.routes){
+ const triples=route.points.map(([e,n])=>[e,n,0])
+ total+=follow(triples)
+ // A segment can start on any of the original approaches.
+ if(route.points.some(([x,y])=>x>=-900&&x<=720&&Math.abs(y)<=278&&walkable(x,y))){
+  for(const p of route.points)seen.add(p.join())
+ }
+}
+let last
+do{
+ last=seen.size
+ for(const route of net.routes){
+  if(route.points.some(p=>seen.has(p.join())))for(const p of route.points)seen.add(p.join())
+ }
+}while(last!==seen.size)
+for(const route of net.routes)assert(route.points.every(p=>seen.has(p.join())),route.name)
+for(const [id,,x,y] of stops.slice(11))assert(seen.has([x,y].join()),id)
+assert(!walkable(...net.midway.wheel))
+assert(!walkable(-4100,0))
+console.log(net.routes.length,'fair routes,',total.toFixed(1),'m of paths,',seen.size,'connected waypoints')

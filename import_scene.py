@@ -12,7 +12,7 @@ bpy.ops.import_scene.gltf(filepath=str(source))
 scene = bpy.context.scene
 scene.unit_settings.system = 'METRIC'
 scene.camera = bpy.data.objects['Scout']
-scene.camera.data.clip_end = 4000
+scene.camera.data.clip_end = 6500
 scene.camera.data.sensor_fit = 'VERTICAL'
 from math import radians, tan
 scene.camera.data.lens = scene.camera.data.sensor_height / (2*tan(radians(scene.camera['vfov'])/2))
@@ -37,7 +37,7 @@ for key in ('match','westMatch','eastMatch'):
     scene.collection.objects.link(cam)
     cam.location = Vector(record['eye']) * scale
     cam.rotation_euler = (pi/2 + record['pitch'], 0, -record['yaw'])
-    data.clip_end = 4000
+    data.clip_end = 6500
     data.sensor_fit = 'VERTICAL'
     width, height = record['size']
     data.lens = data.sensor_height * record['focalPx'] / height
@@ -58,7 +58,7 @@ for key in ('match','westMatch','eastMatch'):
     else:
         assert sorted(errors)[1] < .02*width
 scene.render.resolution_x, scene.render.resolution_y = size
-for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), ('Manufactures',237.6), ('Electricity',169)]:
+for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), ('Manufactures',237.6), ('Electricity',169), ('Ferris_Wheel',265), ('Illinois',235), ('Transportation',165)]:
     root = bpy.data.objects[name]
     height = max((o.matrix_world @ v.co).z for o in root.children_recursive
                  if o.type == 'MESH' for v in o.data.vertices)
@@ -75,11 +75,28 @@ for stop, label, e, n, z, u, v, h, note in world['stops']:
     cam.location = Vector((e,n,z)) * scale
     cam.rotation_euler = (Vector((u,v,h))*scale - cam.location).to_track_quat('-Z','Y').to_euler()
     data.sensor_fit = 'VERTICAL'
-    data.clip_end = 4000
+    data.clip_end = 6500
     data.lens = data.sensor_height / (2*tan(radians(65)/2))
     cam['stop'] = stop
     cam['status'] = 'Interpretive scout view'
     cam['note'] = note
+
+# Move the site views together in their own collection. Scout stays active.
+scouts = bpy.data.collections.new('Fairground views')
+scene.collection.children.link(scouts)
+root = bpy.data.objects['Court_of_Honor_1893']
+for record in json.loads(root['siteCameras']):
+    data = bpy.data.cameras.new('Scout '+record['label'])
+    cam = bpy.data.objects.new(data.name, data)
+    scouts.objects.link(cam)
+    cam.location = Vector(record['eye']) * scale
+    cam.rotation_euler = (Vector(record['target'])*scale - cam.location).to_track_quat('-Z','Y').to_euler()
+    data.sensor_fit = 'VERTICAL'
+    data.clip_end = 6500
+    data.lens = data.sensor_height / (2*tan(radians(record['vfov'])/2))
+    cam['stop'] = record['id']
+    cam['status'] = 'Interpretive scout view'
+print('Mapped',len(scouts.objects),'new site compositions')
 
 # Editable lighting reference for the selected browser preset.
 from mathutils import Color

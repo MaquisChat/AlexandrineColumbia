@@ -2,7 +2,23 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 07 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 08 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+
+## Explore Jackson Park and the Midway Plaisance
+
+![The original Ferris wheel from a raised view looking toward Jackson Park](previews/midway.jpg)
+
+Press **M** to open the fair map. Click a numbered marker or a name in the directory to walk there. Drag the map to pan, use the wheel or **+ / −** to zoom and choose **Fit** to see the full grounds. **1893 map** opens the Rand McNally source. **Aerial view** frames the whole site. **P** takes you above the Midway for a view of the Ferris wheel and the Court in the distance.
+
+| [Fair map](previews/atlas.jpg) | [Full site from above](previews/aerial.jpg) |
+|---|---|
+| ![Interactive map and destination directory](previews/atlas.jpg) | ![Model of Jackson Park, the lakefront and Midway](previews/aerial.jpg) |
+
+**Try a continuous walk.** Start at **2**, turn left and head toward the western side of the Electricity Building. Follow the avenue north between Electricity and Mines. Cross to Wooded Island, turn west toward Horticulture, then head north to the Woman’s Building. The Midway runs west from the park. Walk past the German Village, take either path around the Ferris wheel and continue toward Old Vienna and the west gate. **WASD** moves, dragging turns the camera, and **Shift** increases speed. Press **M** to find your position.
+
+The map has 27 destinations, with 24 new stops across the grounds. The paths also connect to the Palace of Fine Arts, state and foreign pavilions, Government and Fisheries, Great Pier, South Pond district, Forestry and the stock grounds. A network of marked walks covers about 13.7 km in aggregate. Use **F** to fly beyond it.
+
+This is a full-site exterior blockout. Major halls have distinct forms. Repeated buildings indicate the scale and arrangement of smaller sites. The [historical ledger](SOURCES.md#study-08--jackson-park-and-the-midway) separates period dimensions from estimated placements, paths, materials and silhouettes. The wheel, balloon and moving sidewalk are static. Many smaller concessions and service buildings still need individual research. The Court retains its two walkable interiors.
 
 ## Explore the Electricity Building
 
@@ -28,7 +44,7 @@ Press **8** for a panorama across the basin toward Administration. **T** cycles 
 
 ## Compare photographs and export a game scene
 
-Keep all the JavaScript files beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 25 records, including two installation plans, two Jackson night images and a Graham watercolor. Press Escape to return.
+Keep all the JavaScript files beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 54 records, including the 1893 guide map, two installation plans, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
 
 Use **Game data** and **Export GLB** together for an engine-independent handoff. See the [game specification](GAME.md) for navigation, interactions, save design and a first playable scenario. The [research ledger](SOURCES.md) documents the provisional camera and unresolved bridge discrepancy.
 
@@ -42,13 +58,13 @@ Start in flight. Press **2** for the western approach. Drag to look, use **WASD*
 blender -b --factory-startup --python-exit-code 1 -P import_scene.py -- Court-of-Honor.glb
 ```
 
-Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies five landmark heights. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the new browser compositions at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387) or **COH-P2-115** (1100 × 761, provisional) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
+Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies eight landmark heights. The **Fairground views** collection adds 24 ground-level cameras and both new aerial compositions. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the Electricity Building views at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387) or **COH-P2-115** (1100 × 761, provisional) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
 
 [Read the evidence and tour ledger](SOURCES.md) before treating a measurement as historical. The scene combines period dimensions with estimated placements, proxy sculpture, an estimated water level and simplified walking boundaries. The viewer is a browser prototype. Unreal integration, additional photo alignment, final materials, detailed architecture and film rendering remain future work.
 
 ## Original production plan
 
-The following proposal records the initial scope. The playable studies above have since expanded to include two interiors and three lighting presets.
+The following proposal records the initial scope. The playable studies above now cover the grounds and Midway, two interiors and three lighting presets.
 
 The working target is a desktop visitor experience set on a clear summer day in 1893. The exact date, hardware and production budget remain open.
 
