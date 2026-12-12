@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 9. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 10. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -224,7 +224,7 @@ Use **M1** in the Archive to read the original [1893 Rand McNally miniature guid
 
 Use the original M1 image, 3,600 × 2,667 pixels. The plan in `grounds.js` uses a working crop starting at (1860, 138). In that crop, (829, 1626) represents the Court origin. Multiply offsets by 3.16 ft per pixel, flip image Y and rotate clockwise 22° into the local Court grid. The illustrated atlas undoes this rotation. Registration comes from the same Court anchors as the early blockout. Boundary lines, paths and water polygons are simplified traces. Buildings and paths have been shifted for clearance where map shapes conflict with written dimensions. The schematics show the fair's extent and major spatial relationships. No surveyed position accuracy is claimed.
 
-The east Midway connection is near (1830, 946) on the original sheet. The western edge lies near (245, 954). The strip uses D1's 4,620 ft length and 600 ft width, constrained at the east end. Its stationing is independent of the park scale. The wheel stands 1,845 ft from the west end. W1 guides the six loading levels and 27 × 13 × 9 ft cars. The paint, lights, platform details and wheel angle are inferred. D1 lines 20876–78 advertise captive balloon ascents to 1,500 ft. The balloon is depicted partway up at an illustrative height.
+The east Midway connection is near (1830, 946) on the original sheet. The western edge lies near (245, 954). The strip uses D1's 4,620 ft length and 600 ft width, constrained at the east end. Its stationing is independent of the park scale. The wheel stands 1,845 ft from the west end. W1 guides the six platforms per side at three paired levels and 27 × 13 × 9 ft cars. The paint, lights, platform details and wheel angle are inferred. D1 lines 20876–78 advertise captive balloon ascents to 1,500 ft. The balloon is depicted partway up at an illustrative height.
 
 The three types of source should remain separate in any tour. The map locates a site, the Directory gives the organizers' description, and a photograph records the installations visible at the time of exposure. P2-093 through P2-096, P2-099 to P2-101, P2-103, P2-106, P2-108 and P2-111 inform the Midway architecture. The Blarney identification at the mapped Irish Village is provisional. Names refer to fair concessions and their historical marketing. Use independent accounts by the people represented before writing interpretations of cultures or visitor experience.
 
@@ -301,7 +301,7 @@ The 1893 *Official Directory* (D1, W. B. Conkey Co.) records assigned spaces. It
 
 | Stop | First record in Archive | What to check before using it in a tour |
 |---|---|---|
-| S35 · Columbia Avenue | ML-AVENUE | The print shows chairs near the centerline. Here they are staggered to keep the center open. Banner spacing, 44-star design, lamps, textiles and colors are interpretations. |
+| S35 · Columbia Avenue | ML-AVENUE | The print shows chairs near the centerline. Study 09 staggered them for circulation. Study 10 restores the centerline. Banner spacing, 44-star design, lamps, textiles and colors are interpretations. |
 | S36 · Norway | P2-011 | Examine the view through the carved portal. Check gate position and cabinet arrangement. |
 | S37 · Russia | P2-007 | Compare the dark facade, lobed entrance and tower. The reconstructed lettering and exhibit contents need review. |
 | S38 · Belgium and France | P2-010 | Belgium uses the published frontage and rectangular depth derived from area. Five principal French bays stand in for the much larger installation. Labels describe exhibit categories. |
@@ -311,4 +311,102 @@ The 1893 *Official Directory* (D1, W. B. Conkey Co.) records assigned spaces. It
 | S42 · Austria | P2-009 | Review the arched and crowned entrance. The booth width and depth are provisional. |
 | S43 · Upper gallery | D1-230 | Compare ML-GALLERY. Check the gallery elevation, actual wells, stair positions and railings against further evidence. |
 
-The model uses 48 ft truss centers with 16 ft setbacks at the ends. The central transfer frame preserves the main east–west crossing. The truss details, lower roofs, portal soffits and skylight subdivisions are estimates. The 26 ft gallery level, 44 treads per flight, distribution of the 86 projecting galleries and inner viewing walks are design decisions. The repeated stands and cross-avenue bays suggest the scale of the installation. The roof elevators marked on ML-GROUND, service rooms, most individual displays, crowds and moving exhibits await further work. These nine camera placements are for exploration and shot planning. No interior view has a calibrated photographic match.
+The model uses 48 ft truss centers with 16 ft setbacks at the ends. The central transfer frame preserves the main east–west crossing. The truss details, lower roofs, portal soffits and skylight subdivisions are estimates. The 26 ft gallery level, 44 treads per flight, distribution of the 86 projecting galleries and inner viewing walks are design decisions. The repeated stands and cross-avenue bays suggest the scale of the installation. At Study 09 the elevators and working exhibits were absent and all nine views were scouting compositions. Study 10 adds the elevator group, active clock and Norwegian photo comparison. Service rooms, crowds and most individual displays remain open research areas.
+
+## Study 10 · Exhibition details and photographic checks
+
+This revision adds 22 records to the viewer. All 92 image records retain a credit, landing page, direct URL and SHA-256 in `world.js`. Run `python fetch_sources.py` to obtain the scans under `references/` and verify them plus the directory transcript. The archive groups the records associated with the selected stop first. A full scan and its reduced copy are **one exposure**. They cannot corroborate one another. For redistribution, review each institution's terms separately. The scene contains original geometry, procedural lettering and designed ornament.
+
+### Columbia Avenue and the Otis elevators
+
+The [1893 description, D1-224](https://archive.org/details/officialdirector00worl/page/224/mode/1up) gives a 50 ft avenue. The color plate ML-AVENUE shows rows of seating on its centerline, lamps suspended from wires, rings, overhead striped cloth and hanging flags. P2-007 and P2-010 show the curved backs, crossed splats, leg braces and intervals between sets. The model replaces the staggered seating of Study 09 with paired groups of six chairs facing away from one another. It keeps walking lanes on both sides. The count per group, spacing and bentwood finish are interpretations. D1 also describes ornamental posts bearing shielded arc lamps. They are placed along the secondary aisles. The cable spacing, shield profiles, 44-star flag layout, lamp sizes and fabric colors are estimates. Different views may record different dates.
+
+**S46 · [Otis advertisement, D1-238](https://archive.org/details/officialdirector00worl/page/238/mode/1up).** The caption under the Transportation Building drawing identifies four electric elevators carrying visitors to the roof of Manufactures and Liberal Arts. The illustration shows a different building. The four small shaft marks inside the red box in ML-GROUND are north of the clock. On a copy scaled to 1,100 pixels wide, the building spans approximately 1,056 pixels, the crossing is near x = 554 and the shaft group near x = 303. Applying 1,687 ft over that length gives about 401 ft north. The model rounds to 400 ft, with four centers 8 ft apart along the avenue. The ironwork, scissor gates, lettering, machinery, passenger cars and their heights are scenic. The building has no reconstructed roof station or public roof route.
+
+**S39 · [D1-386](https://archive.org/details/officialdirector00worl/page/386/mode/1up)** identifies the central Meneely chime. Its fixed dial is separate from the Waterbury mechanism. **S40 · [D1-121](https://archive.org/details/officialdirector00worl/page/121/mode/1up)** describes the German installation by this crossing.
+
+### Norway and the photographic fit
+
+**S36 · P2-011** is the 1,108 × 766 working photograph. [P2-011-XL](https://www.gutenberg.org/files/22847/22847-h/images/011.jpg) shows the raised tableau behind the cases, spoked wheels, angled shafts, figures in dress and the five openings of the gabled backdrop. [D1-329](https://archive.org/details/officialdirector00worl/page/329/mode/1up) lists woodworking, tankards, carvings and metalware. [D1-330](https://archive.org/details/officialdirector00worl/page/330/mode/1up) lists Norwegian national costumes under Group 104. The wheeled objects, mannequins and carved pedestal have no confirmed individual exhibitor identifications. The straight approach ends before the pedestal. Foreground ornaments, case designs and the depth of the tableau remain provisional.
+
+For **ML-P2-011**, `fit_camera.py` treats photographed verticals as parallel. The model uses zero camera pitch and roll, a centered horizontal principal point and an adjustable vertical shift. Six controls cover the two main posts at the floor and upper band, one rear column base and the front arch crown. Three checks are the two heraldic lozenges and the inner arch crown. The fitted focal length is 883.69 px and the principal point lies 0.17015 frame heights below the image center. Median control error is 3.14 px. The checks miss by 21.56, 20.34 and 15.05 px, a median of 1.84% of image width. All point labels and image and world coordinates are in `interiorMatch`. These residuals describe the alignment of one screen whose proportions were themselves informed by this image. They cannot establish an independent scale, exact historical lens or measured interior position.
+
+### Manufactures Building
+
+**Manufactures exterior.** D1 p. 224 (OCR lines 23045–23048 and 23062–23076) gives 66 ft walls, 97 ft corner pavilions, 122 ft central pavilions, four principal archways 40 ft wide by 80 ft high, and 18 ft eagles on the attic. The model treats these pavilion heights as excluding finials and flags. [P2-001](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_1) and [P2-002](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_2) establish the roofline, alternating corner and central masses and arcades. Compare [P2-003](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_3) for the west entrance, fluted shafts, inscription panels, lower segmental arches, upper tripartite glazing and parapet. [P2-005](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_5) shows paired columns, coffers and a painted lunette at the southwest corner. These are visual comparisons, without a calibrated camera fit.
+
+The four principal barrels remain open. A semicircle springing at 60 ft and a 60 ft passage depth are working assumptions. The existing 24 and nine bays per half elevation, the reverse elevations, profiles, door and sash divisions, and recess depths remain provisional. Corner arches, side doors and the low arcade are scenic recesses outside the playable routes. Cast reliefs, eagles, urns and pennants represent massing. Inscription tablets and mural fields remain blank pending reliable readings.
+
+### French and Belgian installations
+
+- P2-010 shows the French cartouches, layered fabric over the piers and chains between bays. The nearer Belgian frontage shows decorated spandrels, mounted plates, handled vessels, pierced rails and a cord across the center. Visitors can inspect the ceramics from the aisle. The hanging Boch Frères sign agrees with D1 p. 267, Belgian Group 91, no. 29, which lists the La Louvière firm's porcelain tableware, tiles and mural decorations.
+- D1 p. 107 gives Belgium 140 feet of frontage and 4,500 square feet, a central arch with two smaller arches on each side and the same façade height as France. A rectangular plan gives approximately 32.14 feet of depth. The matching 32-foot cornices are estimates. Ornament rises above both.
+- D1 pp. 117–118 describe a semicircular French entrance, painted double doors, a low railing and 26 display rooms. Five modeled bays represent a selection. The account places a female allegory of France, lace cases, paintings of industry and red plush in the first room. At S44 the center aisle leads into an interpretation of that room. Other bays suggest silks, lace, jewelry and the pale green perfume room with its fountain.
+- D1 text places France to the west. The reconstruction follows the mapped section on the east as explained in Study 09. The photograph does not resolve the room layout, French lettering, colors or individual designs. Cabinetry, sculpture pose and attributes, lighting, textile patterns, painted panels, ceramics and the exact positions of exhibits are interpretive. The decorative sheet is generated in franceBelgium.js and travels with the GLB.
+
+Local geometry checks give France 41,030 triangles and Belgium 33,650, a combined increase of 28,048. The French opening is clear across the eight-foot admission lane through 40 feet of depth. The floor inlay is under 0.11 feet high.
+
+### S45 · Waterbury Century Clock · Section O, Block 1
+
+[The 1893 Official Directory, p. 245 (D1-245)](https://archive.org/details/officialdirector00worl/page/245/mode/1up) places Group 99, Horology, in the south part of O-1. Entry 365 lists the Waterbury Watch Company of Waterbury, Connecticut, with watches and a clock. Entries 350, 351 and 361–362 document Waltham watchmaking, Ansonia clocks and Philadelphia watch cases in the group. The positions of those individual stands are uncertain.
+
+[Waterbury’s advertisement, p. 341 (D1-341)](https://archive.org/details/officialdirector00worl/page/341/mode/1up) describes a 20 ft wooden showpiece with 100 moving figures representing scenes of American progress. The same page promotes quick-winding watches in filled-gold and coin-silver cases. It contains text alone. The advertised height and figure count are claims by the exhibitor. The carved case, dial, pendulum, four processions of 25 simplified figures, clothes, timing and surrounding cabinetry are artistic interpretations. The particular historical scenes remain unidentified.
+
+The [ground plan, D1-229](https://archive.org/details/officialdirector00worl/page/229/mode/1up) locates Horology on the east side of Columbia Avenue, north of the jewelry section. We measure the advertisement’s “Eighty feet east of Columbia Avenue” from its centerline to the clock’s center. The actual measuring point is unspecified. This places the showpiece 55 ft back from the eastern edge of the 50 ft avenue. The central Meneely chime stands at the crossing farther south.
+
+#### Replaying the clock
+
+The GLB preserves the selected pose. Each pivot under `Century_Mechanism` rotates in local coordinates. Let `t = frame / fps` in seconds from frame zero. The hands start at 10:10:00. The following absolute angles use radians in Blender’s Z-up coordinates. In Three.js, substitute negative local Z for local Y and positive local Y for local Z.
+
+| Pivot | Blender axis | Angle |
+|---|---|---|
+| `Century_Hour` | Y | `2*pi*(36600+t)/43200` |
+| `Century_Minute` | Y | `2*pi*(36600+t)/3600` |
+| `Century_Second` | Y | `2*pi*floor(t)/60` |
+| `Century_Pendulum` | Y | `-0.173*sin(pi*t)` |
+| `Century_Train_L_Lower`, `Century_Train_R_Lower` | Z | `+2*pi*t/48` left, `-2*pi*t/48` right |
+| `Century_Train_L_Upper`, `Century_Train_R_Upper` | Z | `-2*pi*t/60` left, `+2*pi*t/60` right |
+
+### S6 · MacMonnies' Columbian Fountain
+
+- [D1 p. 198, “Fountains”](https://archive.org/details/officialdirector00worl/page/198/mode/1up), lines 21134–61, identifies winged Victory with trumpet and laurels, Time at the helm and Columbia with her left hand raising a torch and her feet on a globe. It names eight allegorical rowers and describes their shield-supported platforms, windblown drapery and eight mounted sea-horses. The guide gives 12 ft for the smallest figure. This sets an approximate scale for the rowers. Small decorative figures and reliefs are scaled by eye.
+- **P2-024-L** shows the high stem and stern, oar rake, stepped eastern lip, paired mounts on low bases and birds on tall fluted columns. **P2-115-L** shows the stern, four oars per side, four apparent pairs of mounts toward the east, smaller reclining groups to the west and the curved rear balustrade. Both are from C. D. Arnold and H. D. Higinbotham, *Official Views of the World's Columbian Exposition*. The larger scans below are the same exposures as the archived files.
+- The model retains Study 04's provisional center and pool radius. Group spacing, poses, faces, attire, carved motifs, bird species, finishes and heights are interpretive. The plates leave the backs of figures and some fittings obscured. Individual emblems and the order of the eight allegories remain unresolved. The simulated jets provide staging cues. D1 lines 21096–99 describe illuminated falling water at the tiers without locating the individual nozzles.
+
+| Detail source | SHA-256 of full scan |
+|---|---|
+| [Plate 24](https://www.gutenberg.org/files/22847/22847-h/images/024.jpg) | `481a953d6afe064806960e45b34c971976bd9baee6d8bf27c22990230e482326` |
+| [Plate 115](https://www.gutenberg.org/files/22847/22847-h/images/115.jpg) | `360480e350735feb4fdd6dee695b776f7fc4aa532d001b8a78193b851c860b12` |
+
+### Midway street fronts
+
+The locations follow the approximate M1 lots in Study 08. The photographs guide the silhouettes and visible details of five commercial concessions. D1 line numbers refer to the Official Directory OCR linked above.
+
+- [P2-103](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_103) shows Cairo Street's stepped roofline, paired openings, circular lights, canopy, banner and three projecting galleries on the minaret. D1 lines 20767–20770 describe the concession. The repeated shop bays and the corner building's dimensions are inferred.
+- [P2-099](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_99) shows the German Village gate with an eagle and half-timbered ticket bays. The long sign wall and festoon follow [P2-100](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_100). Their separation is provisional. See D1 lines 20777–20782.
+- [P2-093](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_93) shows the pointed Irish Village gate, Blarney Castle sign, projecting parapet and stalls. D1 lines 20812–20813 associate the village with a representation of Blarney Castle. [P2-095](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_95) shows another entrance. Its towers have been kept separate from this interpretation.
+- [P2-106](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_106) and [P2-108](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_108) guide the steep gables, projecting oriel, eagle, low crenellated walls and signs of Old Vienna. D1 lines 21926–21933 list the Austrian village and Vienna café separately.
+- [P2-094](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_94) shows Hagenbeck's arena with a pediment, roundel, paired columns, shutters and awning. The abbreviated sign draws on the concession name in D1 lines 20844–20845.
+
+The photographs record the fair's staging. The colors, lettering, crests, dimensions and closed doors are artistic choices. The entrances are static scenery within the existing lots. The boulevard, wheel passages and playable boundaries are unchanged.
+
+### Midway · Ferris wheel and boarding station
+
+The wheel remains stationary, with a 140 ft axle center, a 250 ft diameter and 36 level cars. D1 lines 20912–13 advertise two circuits for 50 cents. [W1 · Chicago Tribune, June 18, 1893, reproduced by Chicagology](https://chicagology.com/columbiaexpo/fair007/) describes twin iron crowns, 40 ft of radial trusswork, 27 × 13 × 9 ft wood-clad cars with plate glass, and six railed platforms on each side. The north platforms received riders and the south platforms discharged them. The six cars at the bottom of this model stop at **three paired elevations** per side. The two passages around the wheel remain the public walking routes. Boarding and operation are outside this study.
+
+P2-091 and P2-105 show the rhythm of the long window bays and a dark, open framework. The close-up in W1 shows centered end doors, side glazing and fine metal bars. The model uses five large window bays along each long side and end doors facing the landings. The ground view informed the segmented arch and sign. The mirrored second arch, booths, stair geometry, wall panels, individual brace layout and glazing divisions are estimates. The 1894 colored views and Nichols painting support a warm ochre interpretation with pale framing, dark iron and reddish roof trim. They cannot establish paint specifications. The 2,500 small lights follow the total cited in the earlier Navy Pier account. Their distribution across rims, towers, cars and awnings, their size and brightness are artistic choices. They share one emissive material and are not separate game light actors.
+
+The following figures are retained within W1. Checksums identify the particular image files reviewed.
+
+| Image | SHA-256 |
+|---|---|
+| [Ground view](https://chicagology.com/wp-content/themes/revolution-20/columbian2/ferriswheelgroundview.jpg) | `0791ce24cba46b0e02b30579fb0a7012f6cbeb327ad4d3d8e09c7f8ab1912f9e` |
+| [Car and platform detail](https://chicagology.com/wp-content/themes/revolution-20/columbian/ferriswheelcar.jpg) | `d26f6ae837236416d29da39f173d336da3429e71f69d1611d35baa447a75dc58` |
+| [The Ferris Wheel, Picturesque World’s Fair, 1894](https://chicagology.com/wp-content/themes/revolution-20/columbian/picturesquechicagoferriswheel.jpg) | `c58d781386a584923cb5c3d590a7ebd12f7a5f2d7ba1e4ff88e719404ae1b735` |
+| [A View Through the Ferris Wheel, 1894](https://chicagology.com/wp-content/themes/revolution-20/columbian/picturesquechicagoferriswheelspokes.jpg) | `7a9ce85d68052f1aac8ff512dbf51f5f0d8d7d9fd592fd132b2c9fb07c4057c9` |
+| [The Ferris Wheel by Night, 1894](https://chicagology.com/wp-content/themes/revolution-20/columbian/picturesquechicagoferriswheelnight.jpg) | `58b69ff9df1f363f5ca7ce72ad8a9bfb62101279a97ace44198217154ac07cfb` |
+| [Ferris Wheel, Harley Dewitt Nichols](https://chicagology.com/wp-content/themes/revolution-20/columbian/nicholsferriswheel.jpg) | `5470742eddc85028f31466eb5778220df7359b650a62a23c59d5c7508f492d34` |
+
+### Additional film views
+
+C4 looks toward the prow and the rowers from above the water. Compare the barge with P2-024-XL and P2-115-XL, and read D1-198 for the allegorical program. C5 frames the main south arch for a comparison with D1-224 and exterior plates P2-001, P2-003 and P2-005. C6 looks north toward the chime from above the chairs in ML-AVENUE. All three are freely composed views. For a reproducible interior photo alignment, use P2-011 at S36.

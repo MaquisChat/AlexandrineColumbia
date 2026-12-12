@@ -149,6 +149,7 @@ function buildFairSite(kit,plan){
  box(...along(1845),-.38,463,289,.27,'paving',a)
  box(...along(2310),-.42,4620,110,.3,'paving',a)
  buildMidway(kit,midway)
+ buildMidwayDetail(kit,plan)
  // Approximate the street edges at 59th and 60th, just outside the lots.
  // These are scenic margins. Chicago outside the fair is left unbuilt.
  for(const t of sides){
@@ -199,7 +200,7 @@ function buildFairSite(kit,plan){
    drum(...p,19.3,1.85,1.36,'iron',.12,8)
   }
  }
- start('Ferris_Wheel',['D1','M1','W1','P2-091','P2-097','P2-098','P2-105'])
+ start('Ferris_Wheel',['D1','M1','W1','W1-1','W1-2','W1-3','W1-4','W1-5','W1-6','P2-091','P2-097','P2-098','P2-105'])
  buildFairWheel(kit,...midway.wheel,a)
  start('Park_Trees',['M1','D1','P2-043','P2-063'])
  plantFair(kit,plan)

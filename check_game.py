@@ -74,9 +74,21 @@ if world['revision'] >= 9:
             'coh.Manufactures_Galleries','coh.Manufactures_Stands'} <= set(entities)
     for front in hall['fronts']:
         assert front['ref'] in entities['coh.Exhibit_'+front['kind']]['refs']
-    assert len(hall['fronts']) == 7 and len(hall['fingers']) == 86 and len(hall['stairs']) == 30
-    assert len(hall['stops']) == 9
+    assert len(hall['fronts']) == (8 if world['revision'] >= 10 else 7) and len(hall['fingers']) == 86 and len(hall['stairs']) == 30
+    assert len(hall['stops']) == (12 if world['revision'] >= 10 else 9)
     for sid in hall['stops']:
         action = next(a for a in world['interactions'] if a['stop'] == sid)
         assert views[sid]['records'] == action['records'] and views[sid]['note']
     print(len(hall['stops']), 'Manufactures views, exhibit records and navigation verified')
+
+if world['revision'] >= 10:
+    assert {'D1-224','D1-238','D1-245','D1-267','D1-341'} <= catalog
+    assert len(hall['lifts']) == 4 and 'coh.Roof_Elevators' in entities
+    assert world['interiorMatch']['photo'] == 'P2-011'
+    assert 'coh.Exhibit_horology' in entities
+    assert all(views['C1'][k] == v for k, v in world['filmView'].items())
+    for view in world['detailViews']:
+        assert views[view['id']] == view and set(view['records']) <= catalog
+    mechanisms = [n for n in nodes if n.get('name','').startswith('Century_Train_') and 'figures' in n.get('extras',{})]
+    assert len(mechanisms) == 4 and sum(n['extras']['figures'] for n in mechanisms) == 100
+    print('Verified roof elevators, Waterbury trains and Norway reference')

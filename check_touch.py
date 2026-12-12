@@ -86,8 +86,25 @@ def check(browser, url):
     assert quality.input_value() == "low"
     page.locator("#closeMenu").tap()
     menu.wait_for(state="hidden")
+    # Walk-in rooms and archived photographs must be reachable without
+    # the desktop hotkeys. Inspect the registration even offline.
+    for sid,label in [('44','French Republic Room'), ('45','Century Clock'), ('46','Otis roof elevators'), ('36','Norway')]:
+        page.select_option('#places',sid)
+        page.wait_for_function("label => document.querySelector('#where b').textContent === label",arg=label)
+        page.wait_for_function("document.querySelector('#readout').textContent.startsWith('Walk')")
+    page.locator('#touchMenu').tap()
+    page.locator('#touchArchive').tap()
+    page.locator('#archive').wait_for(state='visible')
+    assert page.locator('#picker').input_value() == 'P2-011'
+    page.wait_for_function("document.querySelector('#score').textContent.includes('3 checks 20.3 px')")
+    page.locator('#closeArchive').tap()
+    page.locator('#touchHud').wait_for(state='visible')
+    assert page.locator('#places').input_value() == '36'
+    page.select_option('#places','-4')
+    page.wait_for_function("document.querySelector('#readout').textContent.startsWith('Flight')")
+    assert page.inner_text('#where b') == 'Columbia’s barge'
     assert not errors, errors
-    print("Touch movement, heading, map, flight, release and landscape controls passed")
+    print("Touch controls, map, flight, release, landscape, exhibit views and photo comparison passed")
 
 
 if __name__ == "__main__":

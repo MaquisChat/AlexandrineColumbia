@@ -167,12 +167,12 @@ function buildJewelryFront({T,box,drum,rod,oval,put,pillar,dome},x,y,angle,kind)
   }
  }
  function norway(){
-  // Twin timber arch rings and a deep, scalloped central opening.
-  const arch=(r,n=28)=>arc(0,8.55,r,r,n)
+  // P2-011 screen proportions refined in Study 10. Twin timber arch rings and a deep, scalloped central opening.
+  const arch=(r,n=28)=>arc(0,8.55,r,r+.84,n)
   relief([...arch(10.4),[12,8.55],[12,21.6],[-12,21.6],[-12,8.55]],.37,'umber',5.55)
-  for(const [r,w,v,m] of [[11.98,.59,.23,'soffit'],[11.56,.32,.17,'oak'],[11.07,.77,.16,'ivory'],[10.47,.34,.1,'oak']])
+  for(const [r,w,v,m] of [[11.91,.47,.23,'soffit'],[11.52,.32,.17,'oak'],[11.07,.65,.16,'ivory'],[10.57,.34,.1,'oak']])
    line(arch(r),v,w,m)
-  for(const [u,z] of arc(0,8.55,11.15,11.15,36,3.1,.04)){
+  for(const [u,z] of arc(0,8.55,11.15,11.99,36,3.1,.04)){
    diamond(u,.06,z,.41,.41,'oak')
    diamond(u,.02,z,.21,.21,'gold')
   }
@@ -191,8 +191,8 @@ function buildJewelryFront({T,box,drum,rod,oval,put,pillar,dome},x,y,angle,kind)
   lattice(0,21.8,24,8)
   slab(0,1.27,25,27,3.4,.64,'oak')
   for(const k of pair){
-   const X=k*12.63
-   slab(X,2.95,0,2.14,5.95,25.2,'soffit')
+   const X=k*12.24
+   slab(X,2.95,0,1.86,5.95,25.2,'soffit')
    for(const z of [.36,6.45,8.53,21.11,24.96])slab(X,2.95,z,2.45,6.36,.37,'oak')
    for(const i of [-1,0,1]){
     slab(X+i*.54,-.04,8.84,.23,.11,12.28,'oak')
@@ -237,22 +237,112 @@ function buildJewelryFront({T,box,drum,rod,oval,put,pillar,dome},x,y,angle,kind)
    slab(k*20,60,0,23.5,2.3,14,'soffit')
    slab(k*20,59.41,13.85,23.9,3.91,.63,'oak')
   }
-  // The gabled wall seen along the aisle beyond the carved screen.
-  slab(0,59,0,17.3,1.35,14,'soffit')
-  relief([[-10,13.94],[10,13.94],[0,19.9]],57.95,'umber',2.9)
-  line([[-10,13.94],[0,19.9],[10,13.94]],57.59,.56,'ivory')
-  for(let i=-5;i<=5;i++)slab(i*1.38,58.21,0,1.28,.61,13.48,'umber')
-  slab(0,57.57,0,8.33,.22,10,'oak')
+  // P2-011-L resolves a gable, boarded upper story and miniature figures
+  // between paired sets of raised wheels. No maker is assigned to them.
+  const timber=(u,v,z,U,V,Z,w,m)=>rod(...xy(u,v),z,...xy(U,V),Z,w,w,m)
+  slab(0,59,0,17.3,1.35,18.8,'soffit')
+  relief([[-10,18.74],[10,18.74],[0,24.3]],57.95,'umber',2.9)
+  line([[-10,18.74],[0,24.3],[10,18.74]],57.59,.56,'ivory')
+  for(let j=-10;j<=10;j++){
+   const h=23.73-Math.abs(j)*.43
+   slab(j*.79,57.55,14,.73,.45,h-14,'soffit')
+  }
+  for(const h of [8,14,18.6])slab(0,57.17,h,18.09,.58,.36,'oak')
   for(const k of pair){
-   slab(k*2.05,57.41,.39,3.77,.13,9.27,'soffit')
-   for(const z of [.95,5.22])slab(k*2.05,57.28,z,3.07,.22,3.66,'umber')
-   ball(k*.66,57,4.58,.15,'gold')
+   slab(k*3.6,57.41,7.86,7.11,.33,6.22,'oak')
+   for(let j=1;j<=7;j++)slab(k*(j-.5),57.1,8,.89,.33,5.98,'umber')
+   line([[k*6.7,13.8],[k*.1,8.2]],56.85,.39,'soffit')
+   for(const t of [8.19,14.48])slab(k*t,56.67,8,.55,.72,10.93,'oak')
+   slab(k*11.48,57.79,14.45,6.62,1.3,4.24,'umber')
+   slab(k*11.48,57.79,18.66,6.77,1.43,.43,'oak')
   }
+  slab(0,57.07,15.26,7.19,.64,2.91,'ivory')
   for(let i=-2;i<=2;i++){
-   slab(i*1.5,57.33,10.65,1.31,.42,2.21,'glass')
-   relief(arc(i*1.5,12.84,.65,.75,8),57.12,'glass')
+   slab(i*1.33,56.72,15.68,1.1,.24,1.46,'glass')
+   relief(arc(i*1.33,17.14,.55,.6,8),56.54,'glass')
   }
-  inscription('NORWAY',0,57.84,15.96,10.76,1.83,'trim')
+  // A light, arcing sign is visible above the eaves.
+  const word='NORWAY'
+  for(let j=0;j<6;j++){
+   const u=(j-2.5)*3.48
+   inscription(word[j],u,57.2,27.35-.033*u*u,2.6,2,'gilt')
+  }
+  line(arc(0,15.9,14.71,13.3,36,2.84,.3),57.4,.12,'gilt')
+  for(const k of pair)timber(0,57.5,24.2,k*8.3,57.5,25.9,.044,'iron')
+  slab(0,53,0,28,7.62,7.61,'oak')
+  slab(0,53,7.61,28.29,7.94,.41,'soffit')
+  for(let i=-3;i<=3;i++){
+   const u=i*3.88
+   slab(u,49.16,1,3.57,.21,5.84,'gilt')
+   slab(u,49.01,1.19,3.29,.17,5.47,'umber')
+   diamond(u,48.86,3.93,1.39,2.43,'wine')
+   flower(u,48.83,3.93,1.13,'ivory')
+  }
+  for(const k of pair){
+   // Four raised displays, each with a spoked wheel, shaft and saddle.
+   for(const i of [0,1]){
+    const u=k*(6.18+4.14*i),v=51.19
+    for(const [r,w,m] of [[1.92,.106,'iron'],[1.8,.064,'ivory']])
+     put(new T.TorusGeometry(r,w,5,26),...xy(u,v),10.05,m,angle)
+    for(let j=0;j<16;j++){
+     const a=j*pi/8
+     line([[u,10.05],[u+1.88*Math.cos(a),10.05+1.88*Math.sin(a)]],v-.03,.058,'ivory')
+    }
+    ball(u,v-.08,10.05,.27,'gold')
+    timber(u,v+.18,10.05,u-.57*k,v+.43,13.26,.091,'oak')
+    slab(u-.77*k,v+.43,13.16,1.67,.87,.36,'oak')
+    timber(u,v+.26,10.05,k*(7.64+1.12*i),v+.61,19.3,.065,'iron')
+   }
+  }
+  // Display mannequins in regional dress. D1-330, Group 104.
+  for(const i of [-1,0,1]){
+   const u=i*2.59,v=52
+   const cloth=i?'wine':'midnight'
+   for(const k of pair)column(u+k*.25,v,8,.19,2.39,'iron')
+   if(i){
+    column(u,v,8.15,1.12,2.16,'velvet',.51)
+    relief([[u-.7,8.25],[u+.7,8.25],[u+.36,10.32],[u-.36,10.32]],v-1.04,'ivory')
+   }
+   lathe(u,v,10.27,cloth,[[.62,0],[.53,.22],[.73,1.22],[.23,1.42]])
+   column(u,v,10.32,.64,.15,'gilt')
+   for(const k of pair){
+    timber(u+k*.63,v,11.43,u+k*.87,v-.18,10.63,.185,i?'ivory':cloth)
+    timber(u+k*.87,v-.18,10.63,u+k*.41,v-.73,10.3,.153,i?'ivory':cloth)
+    ball(u+k*.4,v-.72,10.3,.16,'soffit')
+   }
+   ball(u,v,12.06,.46,'soffit')
+   if(i)lathe(u,v,12.13,'ivory',[[.59,0],[.51,.38],[.31,.55],[0,.58]])
+   else lathe(u,v,12.33,'iron',[[.65,0],[.65,.09],[.42,.09],[.45,.61],[0,.61]])
+  }
+  // A carved pedestal centered at the far end of the walking lane.
+  for(const [h,w,b,m] of [[0,3,.41,'oak'],[.41,2.58,2.64,'umber'],[3.05,3.1,.29,'gilt'],[3.34,2.69,.41,'oak']])
+   slab(0,44,h,w,w,b,m)
+  flower(0,42.63,1.79,.94,'gilt')
+  lathe(0,44,3.75,'bronze',[[1,0],[.9,.32],[.57,.68],[.75,1.16],[.38,1.95],[.46,2.68],[.19,2.95]])
+  ball(0,44,7.1,.43,'bronze')
+  for(const k of pair)timber(k*.32,44,6.3,k*1.09,44,5.53,.14,'bronze')
+  // Upper and lower rows of cases frame the raised tableau.
+  for(const k of pair)for(const v of [19,41]){
+   const u=k*10
+   if(k===-1){
+    for(const d of pair)for(const t of pair)slab(u+3.8*d,v+2.18*t,4.89,.17,.17,6.38,'oak')
+    slab(u,v,11.21,8.35,5.03,.47,'oak')
+    for(const h of [5.01,10.93,11.68])slab(u,v,h,8.26,4.96,.16,'gilt')
+    for(const j of [-1,0,1]){
+     lathe(u+2.18*j,v,5.13,'trim',[[.72,0],[.67,.23],[.47,.51],[.65,1.84],[.68,2.05],[0,2.05]])
+     column(u+2.18*j,v,7.16,.76,.16,'gold',.61)
+     line(arc(u+2.18*j+.63,6.3,.44,.67,12,-pi*.5,pi*.5),v,.13,'ivory')
+    }
+   }else{
+    slab(u,v+1.87,4.76,7.81,.56,5.56,'oak')
+    for(const i of [-1,0,1]){
+     slab(u+i*2.47,v+1.51,5.13,2.25,.27,4.76,'umber')
+     for(const h of [6.27,8.61])flower(u+i*2.47,v+1.31,h,.91,'gilt')
+    }
+    for(const t of pair)column(u+3.76*t,v+1.76,4.8,.25,6.11,'gilt')
+    slab(u,v+1.69,10.27,8.12,1.27,.35,'soffit')
+   }
+  }
  }
  const american=kind==='jewelry',half=american?60:32
  if(american)jewelry()

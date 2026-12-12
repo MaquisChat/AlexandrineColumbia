@@ -14,6 +14,7 @@ scene.unit_settings.system = 'METRIC'
 scene.camera = bpy.data.objects['Scout']
 scene.camera.data.clip_end = 6500
 scene.camera.data.sensor_fit = 'VERTICAL'
+scene.camera.data.shift_y = scene.camera.get('shiftY',0)
 from math import radians, tan
 scene.camera.data.lens = scene.camera.data.sensor_height / (2*tan(radians(scene.camera['vfov'])/2))
 scene.render.resolution_x = 1920
@@ -29,7 +30,7 @@ world = json.loads(Path(__file__).with_name('world.js').read_text(encoding='utf8
 assert bpy.data.objects['Court_of_Honor_1893']['revision'] == world['revision'], 'Use matching scene and world revisions'
 scale = world['metersPerFoot']
 size = scene.render.resolution_x, scene.render.resolution_y
-for key in ('match','westMatch','eastMatch'):
+for key in ('match','westMatch','eastMatch','interiorMatch'):
     record = world[key]
     name = record['id']
     data = bpy.data.cameras.new(name)
@@ -40,10 +41,11 @@ for key in ('match','westMatch','eastMatch'):
     data.clip_end = 6500
     data.sensor_fit = 'VERTICAL'
     width, height = record['size']
+    data.shift_y = record.get('shiftY',0)
     data.lens = data.sensor_height * record['focalPx'] / height
     cam['plate'] = record['photo']
     cam['reference_size'] = [width,height]
-    cam['status'] = 'Provisional'
+    cam['status'] = record.get('status', 'Provisional')
     scene.render.resolution_x, scene.render.resolution_y = width, height
     bpy.context.view_layer.update()
     errors = []
@@ -98,8 +100,8 @@ for record in json.loads(root['siteCameras']):
     cam['stop'] = record['id']
     if record['id'] in manufactures['stops']:
         cam['building'] = 'Manufactures and Liberal Arts'
-        cam['note'] = record['note']
-        cam['records'] = ', '.join(record['records'])
+    cam['note'] = record.get('note',record.get('description',''))
+    cam['records'] = ', '.join(record.get('records',[]))
     cam['status'] = 'Interpretive scout view'
 print('Mapped',len(scouts.objects),'new site compositions')
 
@@ -117,6 +119,33 @@ scene.render.fps = world['effects']['fps']
 scene.frame_start = 0
 scene.frame_end = max(287, scene['reference_frame'])
 scene.frame_set(scene['reference_frame'])
+
+# Rebuild the browser's procedural clock from the GLB capture. Local
+# Three +Z becomes Blender -Y. The turntables rotate about Blender +Z.
+def animate_century_clock(scene):
+    rate = scene.render.fps / scene.render.fps_base
+    t = f'(frame/{rate})'
+    motions = {
+        'Hour': (1, f'2*pi*(36600+{t})/43200'),
+        'Minute': (1, f'2*pi*(36600+{t})/3600'),
+        'Second': (1, f'2*pi*floor({t})/60'),
+        'Pendulum': (1, f'-0.173*sin(pi*{t})'),
+        'Train_L_Lower': (2, f'2*pi*{t}/48'),
+        'Train_L_Upper': (2, f'-2*pi*{t}/60'),
+        'Train_R_Lower': (2, f'-2*pi*{t}/48'),
+        'Train_R_Upper': (2, f'2*pi*{t}/60'),
+    }
+    assembly = bpy.data.objects['Century_Mechanism']
+    for name, (axis, expression) in motions.items():
+        pivot = bpy.data.objects['Century_' + name]
+        assert pivot.parent == assembly
+        pivot.rotation_mode = 'XYZ'
+        pivot.rotation_euler = (0, 0, 0)
+        pivot.driver_add('rotation_euler', axis).driver.expression = expression
+    scene.frame_set(scene.frame_current)
+
+animate_century_clock(scene)
+
 rig = bpy.data.collections.new('Court lighting - '+preset)
 scene.collection.children.link(rig)
 scene.world = bpy.data.worlds.new('Court sky - '+preset)

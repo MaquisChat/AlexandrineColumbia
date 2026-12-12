@@ -169,7 +169,7 @@ function makeGrounds(fair,midwayLots){
  stop('Midway entrance',east,mid(3970),19,'Midway',['P2-097','M1'],'P2-097 · Look west along the Midway toward the wheel and Washington Park.')
  stop('Irish Village',mid(3508),mid(3642,87),38,'Midway',['P2-093','P2-095'],'P2-093 · The Irish Village occupied a site on the north side of the boulevard.')
  stop('German Village',mid(2420),mid(2630,102),26,'Midway',['P2-099','P2-100'],'P2-099 · A view of the German Village entrance from the Midway.')
- stop('Ferris Wheel',mid(2195),midway.wheel,116,'Ferris_Wheel',['P2-091','P2-105','P2-098'],'P2-091 · Walk around either side of the wheel. The 36 passenger cars are shown at rest.')
+ stop('Ferris Wheel',mid(2195),midway.wheel,116,'Ferris_Wheel',['P2-091','P2-105','P2-098','W1-1','W1-2','W1-3','W1-4','W1-5','W1-6'],'P2-091 · Walk around either side of the wheel. The 36 passenger cars are shown at rest.')
  stop('Cairo Street',mid(1845,87),mid(1960,195),54,'Midway',['P2-103','M1'],'P2-103 · The street exhibit stood north of the wheel. The facade is a study of the fair concession.')
  stop('Old Vienna',mid(1500),mid(1220,-86),35,'Midway',['P2-106','P2-108'],'P2-106 · Old Vienna occupied a long frontage on the south side.')
  stop('West gate',mid(30),mid(900),28,'Midway',['P2-098','M1'],'M1 · Western limit of the Midway. Look east toward Jackson Park.')

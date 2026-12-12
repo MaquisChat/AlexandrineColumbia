@@ -12,7 +12,7 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch}){
  // approach visible through the doors. Never hide the building exteriors.
  const rooms=[
   {e:65,n:1138.5,w:393.5,d:843.5,h:237.6,
-   groups:['Columbia_Avenue','Meneely_Chime','Manufactures_Galleries','Manufactures_Stands']},
+   groups:['Columbia_Avenue','Roof_Elevators','Meneely_Chime','Manufactures_Galleries','Manufactures_Stands']},
   {e:-832,n:645,w:172.5,d:350,h:169,
    groups:['Electricity_Interior','Electric_Tower','Electrical_Exhibits','Bell_Telephone']},
   {e:-1050,n:0,w:130,d:130,h:220,groups:['Administration_Rotunda']}

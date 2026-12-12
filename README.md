@@ -2,7 +2,25 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 09 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 10 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+
+![Columbia Avenue at the Belgian and French displays](previews/belgium.jpg)
+
+**Start with Study 10.** Choose a view from the place menu on mobile or **Manufactures & film** on desktop. Add the code to the viewer URL to open there directly.
+
+| View | What to look for |
+|---|---|
+| `#S36` · Norway | Open **Archive** and fade P2-011 to compare the original entrance with the 3D screen. Turn on **Points** to inspect the differences. |
+| `#S44` · French Republic Room | Walk toward the allegory of France between the lace cabinets. D1 pp. 117–118 describe the red plush room and its contents. |
+| `#S45` · Century Clock | Use **Play** or **☰ → Play effects** to set the hands, pendulum and four groups of miniature figures moving. Waterbury advertised a 20 ft clock and 100 figures. Their arrangement and motion are interpretations. |
+| `#S46` · Otis roof elevators | Look up through the steelwork of four shafts shown on the plan. The cars are stationary. |
+| `#C4`, `#C5`, `#C6` · Film views | Inspect [Columbia’s barge](previews/barge.jpg) above the basin, the [south portal](previews/entrance.jpg) and [Columbia Avenue from above](previews/avenue.jpg). |
+
+| French Republic Room | Waterbury Century Clock |
+|---|---|
+| ![Red plush walls, painted panels and lace cases](previews/france.jpg) | ![The animated clock with a pendulum and four processions](previews/clock.jpg) |
+
+The [Study 10 ledger](SOURCES.md#study-10--exhibition-details-and-photographic-checks) identifies the evidence for each change and where estimates remain.
 
 ## Explore on a phone or tablet
 
@@ -27,15 +45,17 @@ Press **L** to stand on Columbia Avenue facing the clock tower. Drag to look aro
 |---|---|
 | ![Russian exhibit entrance, woodwork and silver cases](previews/russia.jpg) | ![American jewelry display and welcome inscription](previews/jewelry.jpg) |
 
-**Try the walk from the Court.** Enter the high south arch opposite the Grand Basin. Walk north past Norway, Russia, Belgium and France on the right. Pass under the clock, then look left for Germany’s iron gates and right for Tiffany and Gorham. Austria is farther north. All four main portals connect with outdoor walks. The center passages of Norway, Russia and Austria and the two jewelry entrances let you walk among the cases.
+**Try the walk from the Court.** Enter the high south arch opposite the Grand Basin. Walk north past Norway, Russia, Belgium and France on the right. Pass under the clock, then look left for Germany’s iron gates and right for Tiffany and Gorham. Continue north to Horology on the right and Austria on the left. Walk on either side of the Otis shafts. All four main portals connect with outdoor walks. The center passages of Norway, Russia, France, Horology and Austria and the two jewelry entrances let you walk among the cases.
 
 **For a view from above**, start beneath the clock, turn west and follow the crossing just past the iron truss line. Turn south and take the first staircase on your right. At the top, turn left and take the next narrow gallery back into the hall. The inner railing overlooks the exhibits.
 
-Choose **Archive** at any of the nine viewpoints to see the corresponding period record. The [evidence ledger](SOURCES.md#study-09--manufactures-and-liberal-arts) distinguishes documented dimensions from estimates. Seven exhibit fronts receive individual treatment. Secondary stands repeat, and most booth interiors, crowds, roof elevators and service rooms remain unmodeled.
+Choose **Archive** at any of the 12 hall viewpoints to find the related period records at the top. The [installation plans](SOURCES.md#study-09--manufactures-and-liberal-arts) place the exhibit sections. Eight principal fronts receive individual treatment. Secondary stands repeat, and most booth interiors, crowds and service rooms remain unmodeled.
 
 ## Explore Jackson Park and the Midway Plaisance
 
 ![The original Ferris wheel from a raised view looking toward Jackson Park](previews/midway.jpg)
+
+Compare the station platforms and 36 passenger cars with W1 in the archive at **Ferris Wheel**. The Midway now includes more detailed fronts for [Cairo Street](previews/cairo.jpg), German Village, Irish Village, Old Vienna and Hagenbeck’s arena. Their entrances are scenic.
 
 Press **M** to open the fair map. Click a numbered marker or a name in the directory to walk there. Drag the map to pan, use the wheel or **+ / −** to zoom and choose **Fit** to see the full grounds. **1893 map** opens the Rand McNally source. **Aerial view** frames the whole site. **P** takes you above the Midway for a view of the Ferris wheel and the Court in the distance.
 
@@ -73,7 +93,9 @@ Press **8** for a panorama across the basin toward Administration. **T** cycles 
 
 ## Compare photographs and export a game scene
 
-Keep all the JavaScript files and `touch.css` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 70 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
+Keep all the JavaScript files and `touch.css` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. P2-011 adds a fourth comparison inside the Norwegian exhibit. The archive contains 92 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
+
+To keep the photographs and plans locally, run `python fetch_sources.py` from the extracted repository. The script verifies the image checksums and the directory transcript. Open `index.html?archive=local#S36` to read the cached images first. Missing images fall back to their original URLs. The normal viewer still uses the web for Three.js.
 
 Use **Game data** and **Export GLB** together for an engine-independent handoff. See the [game specification](GAME.md) for navigation, interactions, save design and a first playable scenario. The [research ledger](SOURCES.md) documents the provisional camera and unresolved bridge discrepancy.
 
@@ -87,7 +109,7 @@ Start in flight. Press **2** for the western approach. Drag to look, use **WASD*
 blender -b --factory-startup --python-exit-code 1 -P import_scene.py -- Court-of-Honor.glb
 ```
 
-Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies eight landmark heights. The **Fairground views** collection includes 24 exterior stops, nine Manufactures viewpoints and two aerial compositions. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the Electricity Building views at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387) or **COH-P2-115** (1100 × 761, provisional) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
+Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies eight landmark heights. The **Fairground views** collection includes 24 exterior stops, 12 Manufactures viewpoints and six flight compositions. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the Electricity Building views at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387), **COH-P2-115** (1100 × 761, provisional) or **ML-P2-011** (1108 × 766, shifted lens) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset and restores the Century Clock animation. The raw GLB holds a single pose. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
 
 [Read the evidence and tour ledger](SOURCES.md) before treating a measurement as historical. The scene combines period dimensions with estimated placements, proxy sculpture, an estimated water level and simplified walking boundaries. The viewer is a browser prototype. Unreal integration, additional photo alignment, final materials, detailed architecture and film rendering remain future work.
 

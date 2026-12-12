@@ -174,5 +174,8 @@ for direction,e,n in hall['fingers']:
         assert check_manufactures(a,b,hall['level'],.01) == 'Manufactures_Galleries_planks'
 for offset in (-245,245):
     hit,point,_,_,obj,_ = scene.ray_cast(graph,(cx*scale,(cy+offset)*scale,2),(0,0,1))
-    assert hit and point.z > 195*scale, (offset,obj,point.z/scale)
+    assert hit and obj.name == 'Columbia_Avenue_union' and 185 < point.z/scale < 199, (offset,obj,point)
+    # Test the steel and glazing separately above the newly hung swags.
+    hit,point,_,_,obj,_ = scene.ray_cast(graph,(cx*scale,(cy+offset)*scale,point.z+.02),(0,0,1))
+    assert hit and obj.name.startswith('Manufactures_') and point.z > 195*scale, (offset,obj,point.z/scale)
 print('Verified 86 projecting gallery strips and high central roof')

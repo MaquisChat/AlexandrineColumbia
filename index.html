@@ -27,6 +27,7 @@ header,footer{z-index:2}
 .compare #plate,.compare #marks,.compare #archive{display:block}
 #archive{pointer-events:auto;background:#142934ed;padding:12px;border-radius:6px;width:fit-content;max-width:100%}
 #archive a{color:#ffdf99}
+#picker{max-width:min(86vw,490px)}
 select{max-width:100%;padding:5px}
 input{vertical-align:middle;max-width:120px}
 #adjust{margin-top:8px}
@@ -47,7 +48,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="graphics.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 09</small>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 10</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -70,6 +71,7 @@ input{vertical-align:middle;max-width:120px}
 </script>
 <script src="world.js"></script>
 <script src="midway.js"></script>
+<script src="midwayDetail.js"></script>
 <script src="grounds.js"></script>
 <script src="manufacturesPlan.js"></script>
 <script src="greatRoof.js"></script>
@@ -79,6 +81,8 @@ input{vertical-align:middle;max-width:120px}
 <script src="franceBelgium.js"></script>
 <script src="jewelry.js"></script>
 <script src="germanFront.js"></script>
+<script src="avenue.js"></script>
+<script src="horology.js"></script>
 <script src="manufactures.js"></script>
 <script src="fairHalls.js"></script>
 <script src="westHalls.js"></script>
@@ -96,6 +100,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="dressing.js"></script>
 <script src="atmosphere.js"></script>
 <script src="fountains.js"></script>
+<script src="barge.js"></script>
 <script type="module">
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -136,7 +141,7 @@ function finish(){
   mesh.name=group.name+'_'+key
   projectSurface(key,mesh.geometry)
   if(key==='parquet')shadeHallFloor(T,mesh.geometry,FAIR.navigation.electricity,ft)
-  mesh.castShadow=mesh.receiveShadow=true
+  mesh.castShadow=mesh.receiveShadow=key!=='floorShade'
   group.add(mesh)
   list.forEach(g=>g.dispose())
  }
@@ -325,43 +330,9 @@ function hall(name,x,y,w,d,h,face,refs){
   for(const j of sides) pillar(a+j*26,edge+face*2,0,height*.78,3)
  }
 }
-const hallKit={T,box,drum,rod,oval,put,pillar,dome,start,mats,figure,facade}
-start('Manufactures',['D1','M1','P1','P2-001','P2-002','P2-003','P2-005','P2-115','ML-ASSEMBLY','D1-228','D1-229'])
-// South and west faces in P1. Repeat the bay kit on inferred reverse elevations.
-for(const sign of sides)for(const long of [false,true]){
- const half=long?843.5:393.5
- const angle=long?-sign*Math.PI/2:sign>0?0:Math.PI
- const {block,opening,place}=facade(65+(long?sign*393.5:0),1138.5+(long?0:sign*843.5),angle)
- for(const side of sides){
-  const u=side*(half+20)/2
-  block(u,-10,0,half-20,20,8,'stone')
-  block(u,-11,8,half-20,18,51)
-  block(u,-10,59,half-20,24,7,'trim')
- }
- const count=long?24:9,spacing=(half-130)/count
- for(const side of sides){
-  for(let j=0;j<count;j++){
-   const u=side*(54+spacing*(j+.5))
-   opening(u,10,spacing*.73,43,-2)
-   block(u,0,25,spacing*.8,2,2,'trim')
-   pillar(...place(u-side*spacing/2,0),8,51,2)
-  }
-  const corner=side*(half-38)
-  block(corner,-37,0,76,74,94)
-  block(corner,-37,93,78,78,4,'trim')
-  opening(corner,0,32,59)
-  for(const j of sides)pillar(...place(corner+j*25,2),0,73,3)
- }
- buildArch(hallKit,{block,place},angle)
- for(const side of sides){
-  opening(side*39,0,17,44,4)
-  for(const u of [27,50])pillar(...place(side*u,6),0,91,3)
-  block(side*39,5,58,17,2,21,'stone')
- }
- block(0,-25,91,112,66,6,'trim')
- block(0,-25,117,112,66,5,'trim')
- for(let u=-50;u<=50;u+=25)pennant(...place(u,2),122)
-}
+const hallKit={T,box,drum,rod,oval,put,pillar,dome,start,mats,figure,facade,ft,pennant,current:()=>group}
+start('Manufactures',['D1','D1-224','M1','P1','P2-001','P2-002','P2-003','P2-005','P2-115','ML-ASSEMBLY','D1-228','D1-229'])
+for(const sign of sides)for(const long of [false,true])buildManufacturesFacade(hallKit,sign,long)
 buildWings(hallKit,65,1138.5)
 buildGreatRoof(hallKit,65,1138.5)
 buildManufactures(hallKit,FAIR.navigation.manufactures)
@@ -495,56 +466,11 @@ for(const sign of sides){
 }
 put(new T.SphereGeometry(3.5,16,12),529,11,95.5,'gold')
 drum(529,-10,34,.55,65,'gold')
-start('Columbian_Fountain',['D1','M1','P2-024','P2-024-L','P2-115-L','N2','N3'])
+start('Columbian_Fountain',['D1','D1-198','P2-024-XL','P2-115-XL','M1','P2-024','P2-024-L','P2-115-L','N2','N3'])
 const fx=-680
 for(let j=0;j<6;j++)drum(fx,0,-9+2*j,84-j,2,'stone',84-j,80)
 drum(fx,0,3,78,.2,'water',78,80)
-// The barge heads east. Oars come out in four pairs below the central throne.
-for(const [z,a,b,h] of [[5,34,8,3],[8,38,10,3],[11,39,11,1.3]])
- oval(fx,0,z,a,b,h,z===11?'trim':'stone')
-for(const s of sides){
- for(let i=0;i<4;i++){
-  const x=fx+10*i-15
-  box(x,10*s,10,8,5,1,'trim')
-  figure(x,10*s,11,12,2)
-  rod(x+3,10*s,18,x-6,27*s,5,.32,.27,'stone')
-  rod(x-6,27*s,5,x-8,31*s,3.6,.69,.54,'trim')
- }
- for(let i=0;i<4;i++){
-  const a=(.5+i)*Math.PI/4,x=fx+62*Math.cos(a),y=s*62*Math.sin(a)
-  horse(x,y,3.2,1,1.35)
-  figure(x-1,y,9,12,2.5)
- }
- // Side columns and curved western balustrade in plate 115.
- const y=80*s
- box(fx,y,2,9,9,4,'trim')
- drum(fx,y,6,2.4,35,'staff',1.35)
- drum(fx,y,41,3,2,'trim')
- oval(fx,y,44,3,1,1.8)
- for(let i=0;i<52;i++){
-  const a=i*Math.PI/104
-  drum(fx-82*Math.sin(a),82*s*Math.cos(a),3,.48,2.8,'trim',.48,6)
- }
-}
-put(new T.TorusGeometry(82,.63,6,80,Math.PI).rotateZ(Math.PI/2).rotateX(-Math.PI/2),fx,0,5.8,'trim')
-box(fx,0,12,13,12,9,'stone')
-box(fx,0,21,15,14,2,'trim')
-box(fx-4,0,23,3,10,10)
-// Seated central figure, with knees and feet projecting toward the prow.
-box(fx,0,23,7,8,4,'staff')
-rod(fx,0,27,fx,0,34,1.9,2)
-oval(fx,0,35.4,1.3,1.3,1.5,'trim')
-for(const side of sides){
- rod(fx,1.3*side,27,fx+5,1.3*side,27,1.35,1.1)
- rod(fx+5,1.3*side,27,fx+6,1.3*side,22,1.1,.7)
-}
-rod(fx,-1.5,33,fx+2,-4,28,.68)
-rod(fx,1,33,fx+2,5,41,.7)
-drum(fx+2,5,41,1,2,'trim',1.5)
-figure(fx-29,0,11,14,1)
-figure(fx+29,0,11,14,2)
-for(const s of sides)rod(fx+30,s,18,fx+21,5*s,27,1.8,.4)
-rod(fx+32,0,24,fx+42,0,26,.3,1.25,'trim')
+buildBarge(hallKit,fx)
 for(const s of sides){
  drum(-625,s*210,0,30,2,'stone')
  drum(-625,s*210,2,27,.5,'water')
@@ -553,17 +479,19 @@ for(const s of sides){
   drum(-625+24*Math.cos(a),s*210+24*Math.sin(a),2.5,.6,.5,'bronze',.6,8)
  }
 }
-buildFairSite({T,box,drum,rod,oval,put,pillar,dome,facade,start,pennant,figure},FAIR.grounds)
+buildFairSite({T,mats,box,drum,rod,oval,put,pillar,dome,facade,start,pennant,figure},FAIR.grounds)
 finish()
 model.userData.routeNetwork=JSON.stringify(FAIR.grounds.routes)
 // Blender converts nested glTF arrays to display strings. Keep a lossless
 // copy of the compositions for the importer, including the two aerials.
+const flightViews=[{...FAIR.filmView,label:'Grand Basin'}, {...FAIR.fairView,label:'Fair aerial'},
+ {...FAIR.midwayView,label:'Midway panorama'},...FAIR.detailViews]
 model.userData.siteCameras=JSON.stringify([
  ...FAIR.stops.slice(11).map(([id,label,x,y,z,e,n,h,note])=>({
   id,label,eye:[x,y,z],target:[e,n,h],vfov:65,note,
   records:FAIR.interactions.find(a=>a.stop===id)?.records
  })),
- {...FAIR.fairView,label:'Fair aerial'},{...FAIR.midwayView,label:'Midway panorama'}
+ ...flightViews
 ])
 
 let renderer
@@ -732,14 +660,18 @@ const hallStops=FAIR.navigation.manufactures.stops
 const firstHall=stops.findIndex(s=>s[0]===hallStops[0])
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
-exhibits.setAttribute('aria-label','Manufactures and Liberal Arts viewpoints')
-exhibits.add(new Option('L  Manufactures',''))
+exhibits.setAttribute('aria-label','Manufactures and film viewpoints')
+exhibits.add(new Option('L  Manufactures & film',''))
 exhibits.options[0].disabled=true
 for(const [id,label] of stops.slice(firstHall))if(hallStops.includes(id))exhibits.add(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
+const films=document.createElement('optgroup')
+films.label='Film views'
+for(const view of flightViews)films.append(new Option(view.label,view.id))
+exhibits.append(films)
 exhibits.onchange=()=>{
  const dest=exhibits.value
  exhibits.blur()
- visit(dest?stops.findIndex(s=>s[0]===dest):firstHall)
+ goToId(dest)
 }
 let flying,index=0
 const point=(x,y,h)=>new T.Vector3(x*ft,h*ft,-y*ft)
@@ -770,27 +702,16 @@ stops.slice(0,stopKeys.length).forEach((s,i)=>{
 })
 const panorama=document.createElement('button')
 panorama.textContent='8  Basin panorama'
-panorama.onclick=()=>{
- if(comparing)closeStudy()
- const c=FAIR.filmView
- exhibits.value=''
- index=-1
- mode(true)
- camera.position.copy(point(...c.eye))
- camera.lookAt(point(...c.target))
- camera.fov=c.vfov
- camera.updateProjectionMatrix()
- $('#note').textContent=c.description
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===panorama))
-}
+panorama.onclick=()=>overview(-1)
 $('nav').insertBefore(panorama,$('nav').children[7])
 const midwayCam=document.createElement('button')
 midwayCam.textContent='P  Midway panorama'
-midwayCam.onclick=()=>overview(FAIR.midwayView,-3)
+midwayCam.onclick=()=>overview(-3)
 $('nav').append(midwayCam,exhibits)
-function overview(view,id){
+function overview(id){
+ const view=flightViews[-id-1]
  if(comparing)closeStudy()
- exhibits.value=''
+ exhibits.value=view.id
  index=id
  mode(true)
  camera.position.copy(point(...view.eye))
@@ -798,9 +719,9 @@ function overview(view,id){
  camera.fov=view.vfov
  camera.updateProjectionMatrix()
  $('#note').textContent=view.description
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',id===-3&&b===midwayCam))
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',(id===-3&&b===midwayCam)||(id===-1&&b===panorama)))
 }
-const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(FAIR.fairView,-2),onArchive:()=>openArchive('M1')})
+const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(-2),onArchive:()=>openArchive('M1')})
 $('#map').onclick=()=>{
  if(comparing)closeStudy()
  explorer?.reset()
@@ -809,8 +730,12 @@ $('#map').onclick=()=>{
  atlas.open()
 }
 // Stable links open a tour stop directly. An unknown ID falls back to the fair.
-const entry=stops.findIndex(([id])=>location.hash==='#'+id)
-visit(entry<0?0:entry)
+function goToId(id){
+ const view=flightViews.findIndex(v=>v.id===id)
+ if(view>=0)return overview(-1-view)
+ visit(Math.max(0,stops.findIndex(row=>row[0]===id)))
+}
+goToId(location.hash.slice(1))
 function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
 // Track the current level where the two gallery bridges overlap the nave.
 // maxRise allows one full frame of sprinting up a flight, never a jump.
@@ -934,27 +859,49 @@ function draw(){
   daylightAt(p)
   atmosphere.advance(t)
   fountains.update(t,lighting,showSpray)
+  buildHorology.update(t)
   graphics.render(scene,camera)
   previousView=view
  }
  requestAnimationFrame(draw)
 }
 const photo=$('#plate'), picker=$('#picker')
-function selected(){return FAIR.photos[picker.selectedIndex]}
-for(const item of FAIR.photos)picker.add(new Option(item.id+' · '+item.title,item.id))
+const catalog=new Map(FAIR.photos.map(item=>[item.id,item]))
+const cachedPlates=new URLSearchParams(location.search).get('archive')==='local'
+function selected(){return catalog.get(picker.value)}
+function listPlates(records=[]){
+ picker.replaceChildren()
+ const nearby=new Set(records.filter(id=>catalog.has(id)))
+ function section(title,ids){
+  if(!ids.length)return
+  const group=document.createElement('optgroup')
+  group.label=title
+  for(const id of ids)group.append(new Option(id+' · '+catalog.get(id).title,id))
+  picker.append(group)
+ }
+ section('At this stop',[...nearby])
+ section('Fair archive',[...catalog.keys()].filter(id=>!nearby.has(id)))
+}
 let backup
 function openPlate(){
  const item=selected()
- match=[FAIR.match,FAIR.westMatch,FAIR.eastMatch].find(m=>m.photo===item.id)??FAIR.match
+ match=[FAIR.match,FAIR.westMatch,FAIR.eastMatch,FAIR.interiorMatch].find(m=>m.photo===item.id)??FAIR.match
  $('#marks').replaceChildren()
  $('#score').textContent=''
- photo.src=item.url
+ // Match the checksum-verified filenames written by fetch_sources.py.
+ photo.src=cachedPlates?'references/'+(item.id==='M1'?'map':item.id)+'.jpg':item.url
  photo.alt=item.title
  $('#credit').href=item.record
  $('#credit').textContent=item.credit+' ↗'
  camera.position.copy(point(...match.eye))
  camera.rotation.set(match.pitch,-match.yaw,0,'YXZ')
  camera.fov=T.MathUtils.radToDeg(2*Math.atan(match.size[1]/(2*match.focalPx)))
+ camera.clearViewOffset()
+ // A level architectural photograph can have its horizon below frame center.
+ if(match.shiftY){
+  const [w,h]=match.size
+  camera.setViewOffset(w,h,0,-match.shiftY*h,w,h)
+ }
  mode(true)
  const fitted=item.id===match.photo
  $('#adjust').hidden=!fitted
@@ -963,11 +910,17 @@ function openPlate(){
  $('#plate').style.objectFit='contain'
  $('#plate').style.background=fitted?'transparent':'#142935'
  $('#points').checked=false
- $('#note').textContent=fitted?item.id+' · '+(match.status??'Provisional fit')+' · Drag to look or adjust the lens.':'Catalog only · Camera comparison available for P1, P2-017 and P2-115-L.'
+ $('#note').textContent=fitted?item.id+' · '+(match.status??'Provisional fit')+' · Drag to look or adjust the lens.':'Catalog only · Camera comparison available for P1, P2-017, P2-115-L and P2-011.'
  $('#error').textContent=''
  resize()
 }
-photo.onerror=()=>$('#error').textContent='Image unavailable. Use the source link or select a local copy.'
+photo.onerror=()=>{
+ if(cachedPlates&&photo.getAttribute('src')?.startsWith('references/')){
+  photo.src=selected().url
+  return
+ }
+ $('#error').textContent='Image unavailable. Use the source link or select a local copy.'
+}
 $('#local').onchange=e=>{
  const file=e.target.files[0]
  if(file){photo.src=URL.createObjectURL(file);$('#error').textContent='Local image · Check the source and crop.'}
@@ -975,7 +928,8 @@ $('#local').onchange=e=>{
 $('#study').onclick=()=>openArchive()
 function openArchive(id){
  if(comparing)return closeStudy()
- const records=FAIR.interactions.find(a=>a.stop===stops[index]?.[0])?.records
+ const records=index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===stops[index][0])?.records
+ listPlates(records)
  picker.value=id??records?.[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
  play(false)
@@ -1041,6 +995,7 @@ $('#still').onclick=()=>{
  const name='Court-'+lighting+'-'+frame()+'.png'
  atmosphere.advance(frame()/fps)
  fountains.update(frame()/fps,lighting,showSpray)
+ buildHorology.update(frame()/fps)
  graphics.render(scene,camera)
  canvas.toBlob(blob=>{
   if(blob)download(name,blob)
@@ -1051,16 +1006,17 @@ $('#still').onclick=()=>{
 $('#save').onclick=()=>{
  camera.updateMatrixWorld()
  const p=camera.position
- download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),lastStop:index===-3?FAIR.midwayView.id:index===-2?FAIR.fairView.id:index<0?FAIR.filmView.id:stops[index][0],reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
-  cameraWorldMatrixThreeColumnMajor:camera.matrixWorld.toArray(),verticalFovDegrees:camera.fov,aspect:camera.aspect},null,2))
+ download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),lastStop:index<0?flightViews[-index-1].id:stops[index][0],reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
+  cameraWorldMatrixThreeColumnMajor:camera.matrixWorld.toArray(),verticalFovDegrees:camera.fov,aspect:camera.aspect,shiftY:comparing?match.shiftY??0:0},null,2))
 }
 $('#export').onclick=async()=>{
  try{
+  buildHorology.update(frame()/fps)
   model.userData.lampPositions=atmosphere.lamps.positionsMetersThree
   model.userData.lampWeights=atmosphere.lamps.weights
   const shot=camera.clone()
   shot.name='Scout'
-  shot.userData={...shotState(),aspect:camera.aspect,vfov:camera.fov,reference:comparing&&selected().id===match.photo?match.id:null}
+  shot.userData={...shotState(),aspect:camera.aspect,vfov:camera.fov,shiftY:comparing?match.shiftY??0:0,reference:comparing&&selected().id===match.photo?match.id:null}
   model.add(shot)
   const data=await new GLTFExporter().parseAsync(model,{binary:true})
   download('Court-of-Honor.glb',data)
@@ -1074,17 +1030,12 @@ if(touchMode){
   ['Manufactures and Liberal Arts',entries(firstHall)],
   ['Jackson Park',entries(11,28)],
   ['Midway Plaisance',entries(28,firstHall)],
-  ['Panoramas',[[-1,'Grand Basin'],[-2,'Fair aerial'],[-3,'Midway panorama']]]
+  ['Film views',flightViews.map(({label},i)=>[-i-1,label])]
  ]
  explorer=createTouchExplorer({
   canvas,groups,turn,resetKeys:()=>keys.clear(),setQuality,toggleReflection,
   state:()=>({index,flying,lighting,quality,reflections:reflection.visible,running}),
-  go:i=>{
-   if(i===-1)panorama.click()
-   else if(i===-2)overview(FAIR.fairView,-2)
-   else if(i===-3)midwayCam.click()
-   else visit(i)
-  }
+  go:i=>i<0?overview(i):visit(i)
  })
 }
 draw()

@@ -119,7 +119,7 @@ The new floor check casts from two meters above the center and both playable mar
 
 ## Study 09 · Manufactures and Liberal Arts
 
-Load `manufacturesPlan.js` after `grounds.js`. Read the assembled `navigation.manufactures` object from Game data or parse the identical JSON string in GLB root property `manufactures`. S35–S43 are visitable on foot and carry `coh.inspect.S35` through `coh.inspect.S43` interactions. The fair map uses S35. Open a stop directly by appending its ID, for example `index.html#S37` for Russia. The nine compositions also appear in `siteCameras`. The Blender importer transfers their source IDs and notes to camera properties. Only the previously registered Court views have photographic camera fits.
+Load `manufacturesPlan.js` after `grounds.js`. Read the assembled `navigation.manufactures` object from Game data or parse the identical JSON string in GLB root property `manufactures`. S35–S43 are visitable on foot and carry `coh.inspect.S35` through `coh.inspect.S43` interactions. The fair map uses S35. Open a stop directly by appending its ID, for example `index.html#S37` for Russia. The nine compositions also appear in `siteCameras`. The Blender importer transfers their source IDs and notes to camera properties. Study 10 adds the first interior photo comparison.
 
 ### Navigation in local feet
 
@@ -135,7 +135,7 @@ The center of the clock crossing is [65, 1138.5]. Each rectangle is [west, south
 | decks, fingers, supports, rails, benches | Scenic construction data. Use the narrower movement surfaces for collision. The projecting strips count both long sides and ends. |
 | lights | [east, north, height, color, power]. The browser reuses six point lights across both exhibition buildings. Blender creates a separate, editable light at every position. Treat intensity as a starting value for each renderer. |
 
-Run the same three tests described in Study 08. They exercise walking in both directions, compare the matching GLB and Game data, and cast against the exported mesh on every staircase and projecting strip. The scene still needs production collision, mesh simplification, occlusion and performance testing on the target platform. The browser's point walker leaves gaps between mapped areas and does not model crowds or headroom dynamically. The decorative archways, chime and exhibits have no gameplay logic or animation.
+Run the same three tests described in Study 08. They exercise walking in both directions, compare the matching GLB and Game data, and cast against the exported mesh on every staircase and projecting strip. The scene still needs production collision, mesh simplification, occlusion and performance testing on the target platform. The browser's point walker leaves gaps between mapped areas and does not model crowds or headroom dynamically. The Study 09 decorative archways, chime and exhibits have no gameplay logic or animation.
 
 ## Mobile exploration · Study 09
 
@@ -156,3 +156,23 @@ Touch starts on Balanced, with animation paused and multisampling off. Graphics 
 ### Verification
 
 Serve the project over HTTP and run `python check_touch.py http://127.0.0.1:8000/` with Python Playwright and Chromium available. The optional `CHROMIUM` environment variable selects a browser executable. The test starts at S35 and drives real touch events through Chromium emulation. It checks movement and release, heading, map access, flight, vertical movement, landscape layout and the Low preset. Keep the route, export and Blender checks as well. Emulation exercises the interface. Measure loading, frame rate, memory and thermal behavior on target phones before promising device support.
+
+## Study 10 · Exhibition details
+
+Schema 1, spatial revision 10. All previous stop, action and entity IDs remain. Rebuild collision for the exhibit floor before resuming a revision 9 save. Centerline positions can now intersect chairs or elevator shafts. Validate the saved position against the new exclusions and admissions, then use the nearest valid location on the same level if needed.
+
+| Stop | Interaction target | Source cues and traversal |
+|---|---|---|
+| S44 · French Republic Room | `coh.Exhibit_france` | Open the central lane into the room. The path ends before the sculpture. See D1-117, D1-118 and P2-010. |
+| S45 · Century Clock | `coh.Exhibit_horology` | A 20 ft clock with a central approach and two side corridors. The eight local pivots are children of `Century_Mechanism`. D1-341 gives the advertised size and figure count. |
+| S46 · Otis roof elevators | `coh.Roof_Elevators` | Four stationary shafts just north of Austria. Keep the perimeter blocked. No transport interaction. See ML-GROUND and D1-238. |
+
+The new `navigation.manufactures.lifts` array gives four [east, north, grade] centers in feet. The ground network branches around both the centerline chairs and the shafts. Routes 0 and 2 run on opposite sides of Columbia Avenue, 11 ft from center, and reconnect at each end. Route 1 traverses the perpendicular avenue. Use intermediate segment joins. The preexisting approaches from the park still connect to all four portals. Check the new side admissions as well as the routes to each camera. The nearby action radius remains independent of the walking collision.
+
+**Clock playback.** GLB captures a single pose and exports four train nodes with 25 figures each. The importer constructs eight editable rotation drivers at the scene frame rate. Set an absolute time using the [clock equations](SOURCES.md#replaying-the-clock) to reproduce the same frame in an engine. The hands, pendulum and trains are an animation study. There is no reward or puzzle tied to their state.
+
+**Shot continuity.** The GLB root now carries 42 `siteCameras` records including C1–C6. C4, C5 and C6 in `detailViews` are flight compositions with source IDs and no walk interaction. Select them under Film views or open `#C4`, `#C5` or `#C6`. The Norwegian archival camera is distinct from the S36 walking viewpoint. Preserve `interiorMatch.shiftY` when reprojecting P2-011. The principal point in pixels from top left is [width/2, height × (0.5 + shiftY)]. Blender uses vertical sensor fit and the same positive shift. The raw glTF perspective camera has no lens-shift field. Use the Scout extras or saved camera JSON to restore the offset. Run `python fit_camera.py` with NumPy and SciPy to reproduce all four fits.
+
+**Rendering.** The complete export contains approximately 1.94 million triangles. Exclude the semitransparent `floorShade` contact layer from physical collision and remove it if using baked lighting. Surface textures and the inscription sheets travel in the GLB. Sculpture, façade reliefs, wheels and casework still need level-of-detail meshes for a shipped game. The browser shifts illumination among nearby fixtures, and its Low and Balanced presets omit distant interior groups during rendering. They preserve the full scene in exports.
+
+Run `node check_route.mjs`, `python check_game.py coh.json Court-of-Honor.glb` and the Blender import and floor checks from Study 08. The floor checks now distinguish the hanging fabric from the high roof above it. The touch test also visits the three additions, opens Norway's archive comparison and switches to the barge camera. It uses emulated input in Chromium.

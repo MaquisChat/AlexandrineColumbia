@@ -87,15 +87,19 @@ const m=FAIR.navigation.manufactures
 assert.equal(m.stairs.length,30)
 assert.equal(m.fingers.length,86)
 function onAxis([e,n,z]){
- return z===0&&m.routes.slice(0,2).some(path=>{
-  const [x,y]=path[0],[u,v]=path.at(-1)
+ return z===0&&m.routes.slice(0,2).some(path=>path.slice(1).some(([u,v],i)=>{
+  const [x,y]=path[i]
   return (e-x)*(e-u)<=0&&(n-y)*(n-v)<=0&&(x===u||y===v)
- })
+ }))
 }
 for(const [i,route] of m.routes.entries()){
  if(i>=2)assert(onAxis(route[0]),'Detached route '+i)
  follow(route)
  follow([...route].reverse())
+}
+for(const [x,y] of [...m.lifts,...m.benches]){
+ assert(!walkable(x,y))
+ for(const a of [-11,11])assert(walkable(x+a,y))
 }
 for(const [direction,x,y] of m.fingers){
  const dx=direction==='side'?Math.sign(x-m.center[0])*91:0

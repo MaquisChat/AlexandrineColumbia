@@ -32,8 +32,14 @@ function planManufactures(fair){
  front('norway',1,-602,64,64,'P2-011',[0])
  front('russia',1,-498,120,64,'P2-007',[0])
  front('belgium',1,-356,140,4500/140,'P2-010')
- front('france',1,-125,120,62,'P2-010')
+ front('france',1,-125,120,62,'P2-010',[0])
  front('jewelry',1,123,120,64,'P2-006',[-14,14])
+ front('horology',1,258,111,78,'D1-341')
+ admissions.push(rect(21,242,71,274))
+ for(const s of sides)admissions.push(rect(21,258+s*15,90,258+s*20))
+ // ML-GROUND shows four adjacent shaft marks on Columbia Avenue.
+ const lifts=[-12,-4,4,12].map(a=>point(0,400+a))
+ block(0,400,10,33)
  front('germany',-1,123,120,64,'P2-008')
  front('austria',-1,351,120,64,'P2-009',[0])
  for(const s of sides){
@@ -74,11 +80,12 @@ function planManufactures(fair){
    post(a,s*667)
   }
   for(const a of [-260,-180,-100,98,242])flight(a,s*713,a,s*757)
-  // Islands of chairs leave a straight line through both pairs of doors.
-  for(const v of [68,192,262,434,547,659,742]){
-   const a=(v%3===0?-7:7)*s
-   benches.push([x+a,y+s*v]);block(a,s*v,5,16)
+  // Six paired chairs per island as in P2-010. Keep broad lanes either side.
+  for(const v of [61,163,221,292,380,464,558,643,738]){
+   if(v===380&&s===1)continue
+   benches.push([x,y+s*v]);block(0,s*v,4.4,11.2)
   }
+  for(const v of [-576,-288,288,576])block(s*97,v,2.2,2.2)
  }
  // Smaller installations. Stands face Columbia Avenue. Their casework and
  // positions within each section are scenic interpretations.
@@ -91,7 +98,7 @@ function planManufactures(fair){
   [237,81,'DEUTSCHLAND',1],[485,92,'JAPAN',4],[579,66,'FURS',1],
   [682,66,'GLASS',0],[754,54,'CERAMICS',2]])stand(-1,v,name,25,62,w,k)
  for(const [v,w,name,k] of [[-712,111,'MUSICAL INSTRUMENTS',1],[-236,73,'FRANCE',0],
-  [258,111,'HOROLOGY',3],[370,82,'SILKS',2],[499,128,'WOOLENS',1],
+  [370,82,'SILKS',2],[499,128,'WOOLENS',1],
   [606,55,'TEXTILES',2],[695,75,'PERFUMERY',0],[765,42,'WEIGHTS',3]])stand(1,v,name,25,62,w,k)
  for(const s of sides){
   const inner=s>0?['LIBERAL ARTS','RUSSIA','BELGIQUE','FRANCE','SILVER','COTTON','WOOLENS','DECORATION']:
@@ -133,23 +140,30 @@ function planManufactures(fair){
   stops.push(id)
  }
  view('Manufactures',-7,-204,0,6,-98,34,'Columbia_Avenue',['ML-AVENUE','D1-228'],'Columbia Avenue · The Directory gives this aisle a width of 50 feet. Walk north to the chime or turn right toward France.')
- view('Norway',-14,-617,0,25,-602,14,'Exhibit_norway',['P2-011','D1-228'],'Section K · The photograph shows the Norwegian arch framing a line of cases. Enter through the center.')
+ view('Norway',-14,-617,0,25,-602,14,'Exhibit_norway',['P2-011','P2-011-XL','D1-329','D1-330','D1-228'],'Section K · The carved arch frames a raised display of wheels and costumes. Open Archive to compare the photograph.')
  view('Russia',-15,-529,0,26,-494,24,'Exhibit_russia',['P2-007','D1-228'],'Section K · The Russian exhibit included carved furniture, silks and metalwork. Its tower height is estimated.')
- view('Belgium & France',-14,-409,0,23,-342,21,'Exhibit_belgium',['P2-010','D1-228'],'Section L · Belgium occupied 140 feet of frontage. France continued north toward the central clock.')
- view('Clock tower',6,-123,0,0,0,53,'Meneely_Chime',['ML-TOWER','ML-GROUND'],'The Meneely chime stood at the intersection of the two avenues. The tower is inferred from a period illustration.')
- view('Germany',14,93,0,-28,125,18,'Exhibit_germany',['P2-008','ML-GERMAN','D1-229'],'Section E · The German gates and fountain group occupied the northwest corner. Their precise positions remain uncertain.')
+ view('Belgium & France',-14,-409,0,23,-342,21,'Exhibit_belgium',['P2-010','D1-107','D1-267','D1-228'],'Section L · Belgium occupied 140 feet of frontage. France continued north toward the central clock.')
+ view('Clock tower',6,-123,0,0,0,53,'Meneely_Chime',['ML-TOWER','D1-386','ML-GROUND'],'The Meneely chime stood at the intersection of the two avenues. The tower is inferred from a period illustration.')
+ view('Germany',14,93,0,-28,125,18,'Exhibit_germany',['P2-008','D1-121','ML-GERMAN','D1-229'],'Section E · The German gates and fountain group occupied the northwest corner. Their precise positions remain uncertain.')
  view('Tiffany & Gorham',-14,143,0,28,122,15,'Exhibit_jewelry',['P2-006','D1-229'],'Section N · Tiffany and Gorham exhibited among the gold, silver and plated wares. Approach either arch to inspect the cases.')
  view('Austria',14,317,0,-28,349,18,'Exhibit_austria',['P2-009','D1-229'],'Section F · Austria occupied the next section north of Germany. The photograph records its elaborate central entrance.')
  view('Upper gallery',-208,-24,level,0,9,65,'Manufactures_Galleries',['D1-230','ML-GALLERY','ML-ASSEMBLY'],'Above the west aisle · The gallery plan places education toward the south. This deck elevation and flight arrangement are inferred.')
+ view('French Republic Room',43,-125,0,75,-125,7,'Exhibit_france',['D1-117','P2-010','D1-118','D1-228'],'France · The red plush room is reconstructed from a written account. The dimensions and display arrangement are estimates.')
+ view('Century Clock',50,258,0,80,258,10,'Exhibit_horology',['D1-341','D1-245','D1-229'],'Waterbury Watch Co. · Its advertisement describes a 20-foot clock with 100 moving figures. This version interprets their motion. Use Play to animate it.')
+ view('Otis roof elevators',-12,365,0,0,402,23,'Roof_Elevators',['ML-GROUND','D1-238','D1-224'],'Four electric lifts carried visitors to the roof. The plan locates the shafts here. The framing and stationary cars are conjectural.')
+ const through=a=>[[65,270,0],point(0,-798),point(a,-798),point(a,0),point(a,801),point(0,801),[65,2048,0]]
  const routes=[
-  [[65,270,0],point(0,-617),point(0,-529),point(0,-409),point(0,-204),point(0,-123),point(0,0),point(0,93),point(0,143),point(0,317),point(0,351),[65,2048,0]],
-  [[-375,y,0],point(-201,0),point(0,0),[530,y,0]],
-  [point(0,351),point(-64,351)],
+  through(-11),
+  [[-375,y,0],point(-201,0),point(-11,0),point(0,0),point(11,0),[530,y,0]],
+  through(11),
+  [point(-11,351),point(-64,351)],
   [point(-201,0),point(-201,-108),point(-263,-108),point(-307,-108,level),point(-319,-108,level),point(-319,-132,level),point(-208,-132,level),point(-208,-24,level)]
  ]
- for(const [,,e,n,h] of fair.stops.slice(-stops.length))if(e!==x&&h===5.5)routes.push([[x,n,0],[e,n,0]])
- for(const n of [-602,-498,109,137])routes.push([point(0,n),point(n===-498?96:64,n)])
+ for(const [,,e,n,h] of fair.stops.slice(-stops.length))if(e!==x-11&&h===5.5)routes.push([[x-11,n,0],[e,n,0]])
+ for(const n of [-602,-498,-125,109,137,258])routes.push([point(-11,n),point(n===-498?96:n===258?71:64,n)])
+ for(const s of sides)routes.push([point(-11,258+s*17),point(90,258+s*17)])
  const lights=[-682,-490,-342,-143,0,139,345,551,718].map(v=>[x,y+v,v===0?23:36,'#ffdfaf',v===0?310:1250])
- return {center:[x,y],lights,level,ground,obstacles,admissions,stairs,decks,gallery,upperBlocks,fingers,supports,rails,benches,fronts,stands,stops,routes}
+ lights.push([x+48,y-602,21,'#ffedcf',420],[x+69,y-602,19,'#ffdaac',166],[x+65,y+258,18,'#ffe5bb',220],[x+58,y-125,16,'#ffd998',190],[x,y+402,26,'#ffe6b6',465])
+ return {center:[x,y],lights,lifts,level,ground,obstacles,admissions,stairs,decks,gallery,upperBlocks,fingers,supports,rails,benches,fronts,stands,stops,routes}
 }
 FAIR.navigation.manufactures=planManufactures(FAIR)

@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 9,
+  "revision": 10,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -81,7 +81,7 @@ const FAIR = {
       -680,
       0,
       19,
-      "P2-024 · MacMonnies Fountain. Look for the oars and winged Victory at the prow."
+      "P2-024 · Look for Time at the helm, the four pairs of oars and Columbia’s torch. The sculptural details are interpretive."
     ],
     [
       "S7",
@@ -679,7 +679,14 @@ const FAIR = {
       "id": "coh.inspect.S1",
       "stop": "S1",
       "target": "coh.Columbian_Fountain",
-      "radius": 12
+      "radius": 12,
+      "records": [
+        "P2-024-L",
+        "P2-024-XL",
+        "P2-115-L",
+        "P2-115-XL",
+        "D1-198"
+      ]
     },
     {
       "id": "coh.inspect.S2",
@@ -709,7 +716,14 @@ const FAIR = {
       "id": "coh.inspect.S6",
       "stop": "S6",
       "target": "coh.Columbian_Fountain",
-      "radius": 12
+      "radius": 12,
+      "records": [
+        "P2-024-L",
+        "P2-024-XL",
+        "P2-115-L",
+        "P2-115-XL",
+        "D1-198"
+      ]
     },
     {
       "id": "coh.inspect.S7",
@@ -1309,6 +1323,182 @@ const FAIR = {
       "sha256": "5aef0a5fff3d3b9c55bb4d51bfc9332e37d98d52ccf6524ac3c034861cc26795",
       "credit": "Scientific American, September 1893 · Chicagology",
       "record": "https://chicagology.com/columbiaexpo/fair010/"
+    },
+    {
+      "id": "D1-107",
+      "title": "Belgium · display area and arcade",
+      "url": "https://archive.org/download/officialdirector00worl/page/107.jpg",
+      "sha256": "f033987d25b533302c7bcef1dce85493d93f89b61d00a112f3c50d4f06a922ef",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/107/mode/1up"
+    },
+    {
+      "id": "D1-117",
+      "title": "France · entrance and Republic Room",
+      "url": "https://archive.org/download/officialdirector00worl/page/117.jpg",
+      "sha256": "f642a5724e180b34de6f0252eabe10cc4d241aef85610d46498240461a1444a9",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/117/mode/1up"
+    },
+    {
+      "id": "D1-118",
+      "title": "France · display rooms",
+      "url": "https://archive.org/download/officialdirector00worl/page/118.jpg",
+      "sha256": "36ac0dd8f46513724b0a2f5749b5bb565992c4f1da3bf3902feaaa0218d84484",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/118/mode/1up"
+    },
+    {
+      "id": "D1-121",
+      "title": "Germany · entrance and fountains",
+      "url": "https://archive.org/download/officialdirector00worl/page/121.jpg",
+      "sha256": "66e839756f09c3b768ea4e9523ff9788a4540f05165df6d4250443f7c8e1b2f5",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/121/mode/1up"
+    },
+    {
+      "id": "D1-224",
+      "title": "Manufactures · building dimensions and lighting",
+      "url": "https://archive.org/download/officialdirector00worl/page/224.jpg",
+      "sha256": "c44206e2e2addeb8dc8c0937aac2805e09002d972339d31d46e58116091079fc",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/224/mode/1up"
+    },
+    {
+      "id": "D1-238",
+      "title": "Otis Brothers · four electric roof elevators",
+      "url": "https://archive.org/download/officialdirector00worl/page/238.jpg",
+      "sha256": "f978773247b97678cde0772f5a8888f6b3b29c5b05ae65493c3c979ac05d0722",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/238/mode/1up"
+    },
+    {
+      "id": "D1-267",
+      "title": "Belgium · Boch Frères, Group 91",
+      "url": "https://archive.org/download/officialdirector00worl/page/267.jpg",
+      "sha256": "f091b19b7cc286931fb49e70d30094d15a7333124dacc3a9ffdac2d8747455fc",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/267/mode/1up"
+    },
+    {
+      "id": "D1-386",
+      "title": "Liberal Arts · Meneely chime",
+      "url": "https://archive.org/download/officialdirector00worl/page/386.jpg",
+      "sha256": "18c0be3a8d1737b627ccef39713419a69dd70fe886b63e4cd08bb69982ccd47b",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/386/mode/1up"
+    },
+    {
+      "id": "D1-245",
+      "title": "Manufactures · Group 99, Horology",
+      "url": "https://archive.org/download/officialdirector00worl/page/245.jpg",
+      "sha256": "cc324cab447d0f8dd9f3c870864f704967d1f97f615d6cc9c6ae416198c05b13",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/245/mode/1up"
+    },
+    {
+      "id": "D1-341",
+      "title": "Waterbury Watch Co. · The Century Clock advertisement",
+      "url": "https://archive.org/download/officialdirector00worl/page/341.jpg",
+      "sha256": "aa5d7138ff6318cad185c6f032cb2541c8b9d02abfe3b9f48c65c17d64205634",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/341/mode/1up"
+    },
+    {
+      "id": "W1-1",
+      "title": "Wheel · Ground view",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian2/ferriswheelgroundview.jpg",
+      "sha256": "0791ce24cba46b0e02b30579fb0a7012f6cbeb327ad4d3d8e09c7f8ab1912f9e",
+      "credit": "Chicagology · Ferris Wheel archive",
+      "record": "https://chicagology.com/columbiaexpo/fair007/"
+    },
+    {
+      "id": "W1-2",
+      "title": "Wheel · Car and platform detail",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/ferriswheelcar.jpg",
+      "sha256": "d26f6ae837236416d29da39f173d336da3429e71f69d1611d35baa447a75dc58",
+      "credit": "Chicagology · Ferris Wheel archive",
+      "record": "https://chicagology.com/columbiaexpo/fair007/"
+    },
+    {
+      "id": "W1-3",
+      "title": "Wheel · The Ferris Wheel, Picturesque World’s Fair, 1894",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/picturesquechicagoferriswheel.jpg",
+      "sha256": "c58d781386a584923cb5c3d590a7ebd12f7a5f2d7ba1e4ff88e719404ae1b735",
+      "credit": "Chicagology · Ferris Wheel archive",
+      "record": "https://chicagology.com/columbiaexpo/fair007/"
+    },
+    {
+      "id": "W1-4",
+      "title": "Wheel · A View Through the Ferris Wheel, 1894",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/picturesquechicagoferriswheelspokes.jpg",
+      "sha256": "7a9ce85d68052f1aac8ff512dbf51f5f0d8d7d9fd592fd132b2c9fb07c4057c9",
+      "credit": "Chicagology · Ferris Wheel archive",
+      "record": "https://chicagology.com/columbiaexpo/fair007/"
+    },
+    {
+      "id": "W1-5",
+      "title": "Wheel · The Ferris Wheel by Night, 1894",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/picturesquechicagoferriswheelnight.jpg",
+      "sha256": "58b69ff9df1f363f5ca7ce72ad8a9bfb62101279a97ace44198217154ac07cfb",
+      "credit": "Chicagology · Ferris Wheel archive",
+      "record": "https://chicagology.com/columbiaexpo/fair007/"
+    },
+    {
+      "id": "W1-6",
+      "title": "Wheel · Ferris Wheel, Harley Dewitt Nichols",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/nicholsferriswheel.jpg",
+      "sha256": "5470742eddc85028f31466eb5778220df7359b650a62a23c59d5c7508f492d34",
+      "credit": "Chicagology · Ferris Wheel archive",
+      "record": "https://chicagology.com/columbiaexpo/fair007/"
+    },
+    {
+      "id": "D1-198",
+      "title": "Fountains · sculpture and electric water effects",
+      "url": "https://archive.org/download/officialdirector00worl/page/198.jpg",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/198/mode/1up",
+      "sha256": "2b5da26ce53d54f01c49500df9fa2a25fc3f070d43922664e3ecf08510dc6d15"
+    },
+    {
+      "id": "D1-329",
+      "title": "Norway · woodwork and metalwork",
+      "url": "https://archive.org/download/officialdirector00worl/page/329.jpg",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/329/mode/1up",
+      "sha256": "525fb64ec9348dd686a2a6ad3050f243013de8b4f63c8fa0065f676653e78310"
+    },
+    {
+      "id": "D1-330",
+      "title": "Norway · textiles and costumes",
+      "url": "https://archive.org/download/officialdirector00worl/page/330.jpg",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/330/mode/1up",
+      "sha256": "e10e104799a38e69bfff4e1bc150c086ed57740d132ab6cc2f7e71c9e9246f35"
+    },
+    {
+      "id": "P2-011-XL",
+      "title": "Norwegian exhibit · full scan",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/011.jpg",
+      "sha256": "ca881e4a83b4e0562fe0681d5ff12c8c329f90c7237b34cb388f13f4a4a64b69",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_11"
+    },
+    {
+      "id": "P2-024-XL",
+      "title": "The Columbian Fountain · full scan",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/024.jpg",
+      "sha256": "481a953d6afe064806960e45b34c971976bd9baee6d8bf27c22990230e482326",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_24"
+    },
+    {
+      "id": "P2-115-XL",
+      "title": "Court of Honor from Administration · full scan",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/115.jpg",
+      "sha256": "360480e350735feb4fdd6dee695b776f7fc4aa532d001b8a78193b851c860b12",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_115"
     }
   ],
   "match": {
@@ -1864,5 +2054,167 @@ const FAIR = {
     ],
     "vfov": 56,
     "description": "Jackson Park and the Midway · Press M for the fair map. The routes and footprints are approximate."
-  }
+  },
+  "interiorMatch": {
+    "id": "ML-P2-011",
+    "photo": "P2-011",
+    "size": [
+      1108,
+      766
+    ],
+    "eye": [
+      63.425088951,
+      536.623960128,
+      7.492455422
+    ],
+    "yaw": 1.568107963,
+    "pitch": 0,
+    "focalPx": 883.686643146,
+    "shiftY": 0.170154133,
+    "controls": [
+      [
+        "Left front post at grade",
+        89.975,
+        548.74,
+        0,
+        154,
+        765
+      ],
+      [
+        "Right front post at grade",
+        89.975,
+        524.26,
+        0,
+        970,
+        765
+      ],
+      [
+        "Left front post at upper band",
+        89.77,
+        548.74,
+        21.295,
+        154,
+        50
+      ],
+      [
+        "Right front post at upper band",
+        89.77,
+        524.26,
+        21.295,
+        967,
+        50
+      ],
+      [
+        "Left rear column at grade",
+        95.14,
+        547.26,
+        0,
+        261,
+        722
+      ],
+      [
+        "Front arch crown",
+        90.1,
+        536.5,
+        19.79,
+        559,
+        102
+      ]
+    ],
+    "checks": [
+      [
+        "Left lozenge",
+        90.12,
+        546.38,
+        18.95,
+        255,
+        138
+      ],
+      [
+        "Right lozenge",
+        90.12,
+        526.62,
+        18.95,
+        868,
+        138
+      ],
+      [
+        "Inside arch crown",
+        95.92,
+        536.5,
+        19.79,
+        554,
+        165
+      ]
+    ],
+    "status": "Provisional fit · Norway entrance, shifted lens"
+  },
+  "detailViews": [
+    {
+      "id": "C4",
+      "label": "Columbia’s barge",
+      "eye": [
+        -598,
+        -88,
+        28
+      ],
+      "target": [
+        -680,
+        0,
+        19
+      ],
+      "vfov": 35,
+      "records": [
+        "P2-024-L",
+        "P2-024-XL",
+        "P2-115-XL",
+        "D1-198"
+      ],
+      "description": "MacMonnies Fountain · Victory leads the barge. Columbia sits above eight rowers. The positions and poses are estimates."
+    },
+    {
+      "id": "C5",
+      "label": "South entrance",
+      "eye": [
+        -65,
+        53,
+        27
+      ],
+      "target": [
+        65,
+        298,
+        61
+      ],
+      "vfov": 40,
+      "records": [
+        "P2-001",
+        "P2-003",
+        "P2-005",
+        "D1-224"
+      ],
+      "description": "Manufactures · The main arch is 40 feet wide and 80 feet tall. The portal sculpture and colors are interpretive."
+    },
+    {
+      "id": "C6",
+      "label": "Above the avenue",
+      "eye": [
+        65,
+        519.5,
+        42
+      ],
+      "target": [
+        65,
+        1138.5,
+        54
+      ],
+      "vfov": 58,
+      "records": [
+        "ML-AVENUE",
+        "ML-TOWER",
+        "P2-010",
+        "D1-224"
+      ],
+      "description": "Columbia Avenue · An elevated look at the centerline seating, suspended lamps and striped swags, inspired by the color plate."
+    }
+  ]
 }

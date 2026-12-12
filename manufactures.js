@@ -39,7 +39,7 @@ function buildManufactures(kit,m){
  map.colorSpace=T.SRGBColorSpace
  map.anisotropy=8
  mats.inscriptions=new T.MeshStandardMaterial({name:'inscriptions',map,roughness:.64})
- start('Columbia_Avenue',['D1','D1-228','D1-229','ML-GROUND','ML-AVENUE','P2-009'])
+ start('Columbia_Avenue',['D1','D1-224','P2-010','P2-007','D1-228','D1-229','ML-GROUND','ML-AVENUE','P2-009'])
  // A soft occlusion pass holds the large hall together without relying
  // on a single hard sun shadow through eleven acres of roof glazing.
  const boards=new T.PlaneGeometry(787,1687,132,284).rotateX(-Math.PI/2)
@@ -72,72 +72,10 @@ function buildManufactures(kit,m){
  }
  box(x,2015,-.56,34,66,.5,'walk')
  box(511,y,-.56,40,34,.5,'walk')
- // Back-to-back bentwood benches with shielded arc lamps, after ML-AVENUE.
- for(const [e,n] of m.benches){
-  for(const s of sides){
-   box(e+1.28*s,n,1.37,1.67,15,.28,'oak')
-   box(e+.42*s,n,1.67,.21,15,.57,'umber')
-   for(let i=0;i<8;i++){
-    const v=n+(i-3.5)*1.85
-    for(const j of sides)box(e+.42*s,v+j*.78,1.75,.15,.14,1.48,'oak')
-    put(new T.TorusGeometry(.78,.088,4,9,pi),e+.42*s,v,3.2,'oak',pi/2)
-    box(e+.42*s,v,2.1,.16,.19,1.61,'oak')
-    if(i%2===0)for(const j of sides)box(e+s*(1.2+j*.74),v,0,.21,.25,1.4,'iron')
-   }
-  }
-  for(const [a,r,h,t,k] of [[0,.76,.71,.76,'iron'],[.71,.55,3,.34,'bronze'],[3.71,.32,12,.19,'iron'],[15.71,.42,.65,.61,'gold'],[16.36,.55,1.87,.99,'bulb'],[18.23,1.45,.83,.28,'iron']])
-   drum(e,n,a,r,h,k,t,10)
-  oval(e,n,19.4,.32,.32,.51,'gilt')
- }
- // The striped festoons and 44-star banners are a reading of ML-AVENUE.
- // Tessellate the hanging fabric for a shallow sag and a folded silhouette.
- const flag=document.createElement('canvas')
- flag.width=704;flag.height=416
- const ctx=flag.getContext('2d')
- for(let i=0;i<13;i++){ctx.fillStyle=i%2?'#fff0d4':'#a22d32';ctx.fillRect(0,i*32,704,32)}
- ctx.fillStyle='#253759';ctx.fillRect(0,0,306,224)
- ctx.fillStyle='#fff8de'
- for(let r=0;r<6;r++){
-  const count=r===0||r===5?8:7
-  for(let j=0;j<count;j++){
-   ctx.beginPath()
-   for(let k=0;k<10;k++){
-    const a=pi*k/5,radius=k%2?4.3:10
-    ctx.lineTo((j+.5)*306/count+Math.sin(a)*radius,(r+.5)*224/6-Math.cos(a)*radius)
-   }
-   ctx.fill()
-  }
- }
- const colors=new T.CanvasTexture(flag)
- colors.colorSpace=T.SRGBColorSpace
- mats.union=new T.MeshStandardMaterial({name:'union',map:colors,side:T.DoubleSide,roughness:.86})
- for(const s of sides)for(let i=0;i<4;i++){
-  const v=y+s*(144+i*144)
-  const g=new T.PlaneGeometry(25,42,26,8),p=g.attributes.position,uv=g.attributes.uv
-  for(let j=0;j<p.count;j++){
-   const u=uv.getX(j),f=uv.getY(j)
-   p.setZ(j,Math.sin(u*8*pi+f)*(.56+1.1*(1-f)))
-   uv.setXY(j,1-f,1-u)
-  }
-  g.computeVertexNormals()
-  put(g,x,v,105,'union')
-  box(x,v,126,29,.6,.57,'gold')
-  for(const a of sides)box(x+12.5*a,v,126,.09,.09,79,'iron')
-  // Narrow striped swags leave the top glazing and radial ironwork visible.
-  for(const a of sides){
-   const ribbon=new T.PlaneGeometry(139,9,24,2)
-   const rp=ribbon.attributes.position,rt=ribbon.attributes.uv
-   for(let j=0;j<rp.count;j++){
-    const u=rt.getX(j)
-    rp.setX(j,a*(15+139*u))
-    rp.setY(j,rp.getY(j)-11*Math.sin(3*pi*u)**2-13*u)
-    rt.setXY(j,.45+.53*u,rt.getY(j))
-   }
-   ribbon.computeVertexNormals()
-   put(ribbon,x,v,130,'union')
-  }
- }
- start('Meneely_Chime',['D1','ML-TOWER','ML-GROUND','ML-AVENUE'])
+ buildAvenue(kit,m)
+ start('Roof_Elevators',['ML-GROUND','D1-238','D1-224'])
+ buildLifts(kit,m,lettering)
+ start('Meneely_Chime',['D1','D1-386','ML-TOWER','ML-GROUND','ML-AVENUE'])
  buildChime(kit,x,y)
 
  start('Manufactures_Galleries',['D1','D1-230','ML-GALLERY','ML-ASSEMBLY'])
@@ -172,13 +110,18 @@ function buildManufactures(kit,m){
  }
  for(const {kind,position:[e,n],angle,ref} of m.fronts){
   const records=[ref,n<y?'D1-228':'D1-229','D1']
-  if(kind==='germany')records.push('ML-GERMAN')
+  if(kind==='norway')records.push('D1-329','D1-330','P2-011-XL')
+  if(kind==='belgium')records.push('D1-267','D1-107')
+  if(kind==='france')records.push('D1-117','D1-118')
+  if(kind==='horology')records.push('D1-245')
+  if(kind==='germany')records.push('ML-GERMAN','D1-121')
   start('Exhibit_'+kind,records)
   const {place}=facade(e,n,angle),sign=lettering(place,angle)
-  const builder={russia:buildRussianFront,france:buildCourtFront,belgium:buildCourtFront,
+  const builder={horology:buildHorology,russia:buildRussianFront,france:buildCourtFront,belgium:buildCourtFront,
    jewelry:buildJewelryFront,norway:buildJewelryFront,germany:buildGermanFront,austria:buildGermanFront}[kind]
   builder(kit,e,n,angle,kind)
   if(kind==='belgium'){
+   sign('BOCH FRÈRES · LA LOUVIÈRE',0,12.07,18.93,14.1,1.63)
    sign('BELGIQUE',0,-.54,33.8,16,2.6,true)
    sign('HABILLEMENT · CÉRAMIQUE · BRONZES',0,-.54,28.6,35,2.1,true)
   }

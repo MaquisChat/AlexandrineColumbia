@@ -17,7 +17,15 @@ function makeFinishes(T, mats) {
   })
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
    const i=(y*size+x)*4
-   const v=239+(rnd()-.5)*grain+variation*(layers[0](x,y)+layers[1](x,y)*.65+layers[2](x,y)*.4)
+   let v=239+(rnd()-.5)*grain+variation*(layers[0](x,y)+layers[1](x,y)*.65+layers[2](x,y)*.4)
+   const tau=2*Math.PI/size
+   if(name==='joinery'){
+    const curl=x+6*layers[0](x,y)+1.2*Math.sin(tau*(2*y+x))
+    const fibre=layers[1](x*4,y)+layers[2](x*2,y)
+    v+=10*Math.sin(11*tau*curl)+7*Math.sin(39*tau*curl)+18*fibre
+   }
+   if(name==='plush')v+=7*Math.cos(x*Math.PI)+8*Math.sin(2*tau*x)*Math.sin(tau*4*y)+5*Math.cos(y*Math.PI)
+   if(name==='agedMetal')v+=14*Math.sin(4*tau*x+Math.sin(tau*y))+11*layers[2](x*2,y)
    pixels.data.set([v,v,v,255],i)
   }
   ctx.putImageData(pixels,0,0)
@@ -51,14 +59,17 @@ function makeFinishes(T, mats) {
  }
  const cast=pattern('cast_staff',15,13), path=pattern('promenade',35,22), grass=pattern('grass',58,36)
  const finishes={planks:[pattern('floorboards',14,7),4.5,.005],parquet:[pattern('floorboards',9,6),3.9,.004],staff:[cast,3,.012],trim:[cast,3,.008],stone:[cast,2,.015],paving:[path,3.25,.022],lawn:[grass,4,.035]}
+ // Shared maps keep distant exhibition trim inexpensive on phones.
+ const oak=pattern('joinery',14,16),cloth=pattern('plush',28,24),metal=pattern('agedMetal',22,26)
+ Object.assign(finishes,{oak:[oak,1.86],umber:[oak,2.14],wine:[cloth,1.08],velvet:[cloth,.86],
+  bronze:[metal,2.1],gilt:[metal,1.52],gold:[metal,2.52]})
  for(const [key,[texture,scale,bump]] of Object.entries(finishes)){
   const mat=mats[key]
   mat.map=texture
-  mat.bumpMap=texture
-  mat.bumpScale=bump
-  mat.userData={repeatMeters:scale,interpretation:'Study 05',surface:texture.name}
+  if(bump){mat.bumpMap=texture;mat.bumpScale=bump}
+  mat.userData={repeatMeters:scale,interpretation:bump?'Study 05':'Study 10',surface:texture.name}
  }
- for(const [name,r,m] of [['gold',.26,.54],['water',.17,.05],['bronze',.4,.48],['glass',.22,.2],['patina',.58,.22],['lawn',1,0]]){
+ for(const [name,r,m] of [['oak',.47,.04],['gilt',.33,.32],['gold',.26,.54],['water',.17,.05],['bronze',.4,.48],['glass',.22,.2],['patina',.58,.22],['lawn',1,0]]){
   Object.assign(mats[name],{roughness:r,metalness:m})
  }
  return function project(key,geometry){
