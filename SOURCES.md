@@ -668,3 +668,111 @@ The night setting represents an evening with special illuminations. Source IDs f
 * M1, P2-083, P2-097 and P2-098 guide the layout of walks, the pier and Midway. Specific light locations, the treatment of other façades, pole designs, spacing, colors, relative intensities, bridge rails and pools of light along selected walks remain artistic estimates.
 
 The exterior pass contributes 6,973 sampled lights including 1,250 wheel halos and 635 bright arc effects. The 433 new standards are in two mesh batches under Avenues. The ground glow uses a separate shader pass outside the exported model. The browser glow has no photometric calibration.
+
+
+## Study 15 · Midway bur oak
+
+**S82 · OAK-649** · [Patricia Morse, “The Bur Oak on the Midway,” Hyde Park Trish’s Blog, November 28, 2020](https://trishmorse.blogspot.com/2020/11/the-bur-oak-on-midway.html). [Tour stop](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#S82) · [Illustrated note](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak).
+
+Morse compares the post-fair planting grid with the early photographs and plans. She places a possible pre-fair bur oak behind Sitting Bull’s Cabin, tentatively in the Ostrich Farm. Richard Bumstead associated it with the Native American exhibit. The concessions changed during the season. M1 labels Sitting Bull’s Camp, the farm and the captive balloon. It does not plot an individual tree. The article is a retrospective interpretation. A contemporary textual account that identifies this particular tree in 1893 remains to be verified.
+
+The model places a bur oak (*Quercus macrocarpa*) about 867 ft along the Midway and 247 ft toward 59th Street, using the farm’s rear corner beside the balloon. The modern aerial estimate near 41.78755° N, 87.60282° W is approximate. There is no surveyed correspondence. A later Hyde Park Herald map reportedly calls it “Treaty Oak.” The name’s origin, the planting date, a transplant and a direct association with Sitting Bull are unconfirmed. Showing it through the timeline is interpretive.
+
+The botany photograph attributed to Land, volume II, p. 649, fig. 956, identifies a Chicago bur oak in winter. Morse’s identification of the individual tree informed the low fork and spreading form. The caption gives no street location. DC-N72 and PW-N225 document the farm setting. The two November 1938 aerials provide landscape context only.
+
+* [Patricia L. Morse · Hyde Park Stories, Bur Oaks · Hyde Park Herald, 2025](https://www.hpherald.com/evening_digest/hyde-park-stories-bur-oaks/article_e7d80b04-2032-4d3b-832a-fddec6fc547f.html)
+* [Evergreen · “Treaty oak” · The University of Chicago Magazine](https://mag.uchicago.edu/university-news/evergreen)
+* [Heinze souvenir map · Library of Congress, 1892](https://www.loc.gov/item/2010587004/)
+* [Land · A Textbook of Botany, vol. II, fig. 956 · p. 649](https://archive.org/details/textbookofbotany02coul/page/649/mode/1up)
+* [Illinois State Geological Survey · 29 November 1938 · BWQ-9-4](https://chf.isgs.illinois.edu/webdocs/ilhap/county/data/cook/flight14/0bwq09004.jpg)
+* [Illinois State Geological Survey · 29 November 1938 · BWQ-9-3](https://chf.isgs.illinois.edu/webdocs/ilhap/county/data/cook/flight14/0bwq09003.jpg)
+* [Esri Wayback · 2014 imagery release](https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/19/195040/134563)
+* [Esri World Imagery · modern crown](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/195040/134563)
+* [Modern location · approximate pin on OpenStreetMap](https://www.openstreetmap.org/?mlat=41.78755&mlon=-87.60282#map=19/41.78755/-87.60282)
+
+### The capture of the Deadwood mail coach
+
+The six-horse crossing you see here is one part of Act 13. The Chicago programme advertised a staged attack and capture by Native riders, followed by a rescue by William F. Cody and his cowboys.
+
+**What the audience saw** · On May 8 the Chicago Daily Tribune reported the capture at the previous afternoon’s performance. The writer dwelt on the Duke of Veragua’s reaction. The programme supplies the rescue. Neither source identifies all the riders or records their movements in sequence. The animation ends with the mail team’s passage.
+
+**Who told the story?** · Cody’s producers cast Native performers as anonymous attackers and made him the hero. That stereotype obscured the performers’ own histories. The riding skills were real. Some members of the touring company had firsthand experience of conflict on the Plains. Black Elk, for example, described both the Battle of the Little Bighorn and his later work in the show.
+
+Staged action could draw on experience. The surviving descriptions do not tell us which riders used tactics they had personally employed, or whether this act reproduced a particular encounter. Black Elk’s recollections concern an earlier tour.
+
+Archive IDs · WW-PROGRAM, WW-MAY, WW-COACH, WW-TEAM.
+
+* [1893 programme · running order, No. 13 · Newberry Library, GR 784](https://archive.org/details/GR_784/page/n3/mode/1up)
+* [Chicago Daily Tribune · May 8, 1893, p. 2](https://archive.org/details/per_chicago-daily-tribune_the-chicago-daily-tribun_1893-05-08_52_128/page/n1/mode/1up)
+* [A. Hoen · promotional stagecoach print, circa 1893 · Cody Archive](https://codyarchive.org/item/wfc.img.pst.1.69.107c)
+* [Black Elk · National Park Service biography](https://www.nps.gov/people/black-elk.htm)
+* [Black Elk Speaks · University of Nebraska Press](https://www.nebraskapress.unl.edu/bison-books/9780803283916/black-elk-speaks/)
+
+### Names behind the programme
+
+Reporters met a party from Pine Ridge arriving to join Cody’s company in April. They named several Lakota performers. Their accounts differ on the party’s size and affiliations, so a Lakota majority among the Native cast remains unconfirmed.
+
+**The Chicago arrivals** · Rocky Bear (Inyan Mato), Oglala Lakota, and No Neck (Tahu Wanica), Lakota, appear in both reports. The Times describes them as leaders of the party. The Cody Archive identifies No Neck as Hunkpapa. The 1893 programme portrait calls him “Ogallala Sioux.”
+
+The Chicago Record also names Jack Red Cloud, Standing Bear and White Cloud. The Times lists Red Cloud Jr., White Cow Chief, Flat Iron, Charge-at-the-Enemy, American Horse Jr., Afraid-of-His-Horse and Standing Bear. It names Ben Janise as interpreter. These are the newspapers’ spellings. Some names may overlap. We cannot identify this Standing Bear as the later author Luther Standing Bear.
+
+**Company records** · Cody Archive biographies give service spanning 1893 for Iron Tail (Siŋté Máza), Joe Black Fox and William Black Heart (Cante Sapa), all Oglala Lakota. Their biographies do not establish which Chicago performances they took part in. We have left the reconstructed riders anonymous.
+
+An advertisement lists “Sioux, Comanche, Pawnee, Blackfeet.” A Tribune reporter describes an unnamed rider in the horse race as Choctaw. Billing, reporting and personal affiliation are different kinds of evidence. The Midway’s Sitting Bull’s Cabin had a separate company.
+
+**On the bill** · Wm. Sweeny led the Cowboy Band. The programme names Annie Oakley in No. 2, Johnny Baker in No. 8 and William F. “Buffalo Bill” Cody in the rescue in No. 13. Frank M. Hammitt led the cowboys in 1893. Riders from Guria in Georgia appeared under the billing “Cossacks.”
+
+Archive IDs · WW-ARRIVAL1, WW-ARRIVAL2, WW-NONECK, WW-PROGRAM, WW-MAY.
+
+* [“From Wounded Knee” and “Sioux Chiefs Arrive” · April 20, 1893 · McCracken MS6.3779, scans 9 and 10](https://library.centerofthewest.org/digital/collection/p17097coll75/id/0)
+* [1893 programme · No Neck portrait, printed p. 41](https://archive.org/details/GR_784/page/n42/mode/1up)
+* [Cody Archive · Rocky Bear](https://codyarchive.org/item/wfc.person#rockybear)
+* [Cody Archive · No Neck](https://codyarchive.org/item/wfc.person#noneck)
+* [Cody Archive · Iron Tail](https://codyarchive.org/item/wfc.person#iron.tail)
+* [Cody Archive · Joe Black Fox](https://codyarchive.org/item/wfc.person#blackfox.j)
+* [Cody Archive · William Black Heart](https://codyarchive.org/item/wfc.person#blackheart.w)
+* [Cody Archive · Frank M. Hammitt](https://codyarchive.org/item/wfc.person#hammitt.f)
+* [Chicago advertisement · McCracken MS327.01.11.002.01](https://library.centerofthewest.org/digital/collection/p17097coll6/id/173)
+* [Chicago company photograph · Vincent Mercaldo Collection, P.71.1563](https://library.centerofthewest.org/digital/collection/WHC/id/577)
+* [Georgian horsemen · Buffalo Bill Center of the West](https://centerofthewest.org/2021/06/18/points-west-georgian-horsemen-wild-west/)
+* [Festival Hall concert · September 25 · separate Midway company](https://library.centerofthewest.org/digital/collection/p17097coll6/id/832)
+
+### Three Lakota perspectives
+
+An interview, a narrated life and an autobiography give us three ways to hear from performers. Each describes a different tour. None supplies the cast or choreography of the Chicago coach scene.
+
+**Sitting Bull · Hunkpapa Lakota · 1885** · “Have much pleasure and much fatigue.” The Buffalo Courier reported this answer through an interpreter. Sitting Bull also spoke of going to Washington to seek justice and a safe home for his people. The show reprinted the interview in its programme. The reporter described it as the substance of the conversation. It survives as reported speech.
+
+In Philadelphia he spoke to journalists about treaty protections in the Black Hills. He toured with Cody for one season and died in 1890, three years before the Chicago fair.
+
+**Black Elk · Oglala Lakota · 1886–89** · In chapters 19 and 20 of Black Elk Speaks, Black Elk recalls joining to understand white society and help his people. He enjoyed the part his own group performed and disliked other parts. He remembered dancing before Queen Victoria in London, his separation from the company and his eventual return home. John G. Neihardt shaped the published text from interviews.
+
+**Luther Standing Bear · Oglala Lakota · 1902–03** · In My People the Sioux, the interpreter recalls a London performance in which “we were supposed to represent four different tribes, each tribe to ride animals of one color.” He describes the entire group in that scene as Sioux. He also recalls enjoying a cowboy role himself. His account shows how readily stage identities could change.
+
+Archive IDs · WW-SB1885.
+
+* [“An Interview with Sitting Bull” · 1885 programme · Cody Archive](https://codyarchive.org/item/wfc.mem00016)
+* [“Sitting Bull Talks” · Philadelphia Inquirer, July 3, 1885](https://codyarchive.org/item/wfc.nsp00550)
+* [Sitting Bull · National Park Service](https://www.nps.gov/libi/learn/historyculture/sitting-bull.htm)
+* [Black Elk · National Park Service](https://www.nps.gov/people/black-elk.htm)
+* [Black Elk Speaks · ch. 19, Across the Big Water](https://archive.org/details/johngneihardtblackelkspeaks2008/John-G-Neihardt-Black-Elk-Speaks-2008/page/n170/mode/1up)
+* [Black Elk Speaks · ch. 20, The Spirit Journey](https://archive.org/details/johngneihardtblackelkspeaks2008/John-G-Neihardt-Black-Elk-Speaks-2008/page/n179/mode/1up)
+* [The Sixth Grandfather · interviews edited by Raymond J. DeMallie](https://www.nebraskapress.unl.edu/bison-books/9780803265646/the-sixth-grandfather/)
+* [Luther Standing Bear · My People the Sioux, ch. XXIV, pp. 252–54](https://archive.org/details/mypeoplesioux00stan_0/page/252/mode/1up)
+* [My People the Sioux · cowboy role, pp. 263–64](https://archive.org/details/mypeoplesioux00stan_0/page/263/mode/1up)
+
+### Study 15 · Midway reconstructions
+
+The [plate register](exhibits/plates.js) preserves the title, source institution, host record, image URL and SHA-256 of each additional image. The [stop register](exhibits/plan.js) connects each camera to its references. The [Midway gallery](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/midway-photos/) preserves the album scans. M1 controls lot order and D1 informs the descriptions of admission, attractions and products. Costs and signage represent selected points in the season. The photographs come from different dates.
+
+| Stops | Evidence | Reconstruction limits |
+| --- | --- | --- |
+| S68–69 | PW-N198, SH-521, DC-N54, BF-866 | Gateway towers and temple display. The connection between rooms is inferred. |
+| S70–71 | DC-N174, PW-N197, RM-N137 | Exterior and written account of the panorama. The inner composition is an interpretation. |
+| S72–73 | DC-N173, PW-N222, SH-517, BF-867 | Theatre, lettering, café and fountain. The arrangement of the court is approximate. |
+| S74–75 | BC-104, DC-N94, PW-N204, RM-N179, BF-847, DC-N93 | Javanese structures, theatre and orchestra. The instruments and seating combine distinct views. |
+| S76–77 | BC-113 | Japanese Bazaar frontage and ceramics. The tea garden approach follows signage. |
+| S78–79 | PW-N201, RM-N201, BF-841 | Libbey façade, glass loom and finishing stations. The working floor is schematic. |
+| S80–81 | DC-N179, PW-N201 | The diving exhibition stood opposite Libbey. The cutaway interprets a caption and the tank capacity advertised outside. |
+
+Use the archive records to trace the Chicago clippings back to the McCracken Research Library scrapbook MS6.3779. WW-ARRIVAL1 and WW-ARRIVAL2 are page renderings of scans 9 and 10. WW-SB1885 is the [Cody Archive’s programme leaf 034](https://cdrhmedia.unl.edu/iiif/2/cody-archive%2Fwfc.mem00016.034.jpg/full/!1600,1600/0/default.jpg). The viewer mirrors these three files for checksum-stable access.

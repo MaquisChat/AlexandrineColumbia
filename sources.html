@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sources · Alexandrine Columbia</title>
+<link rel="stylesheet" href="exhibits/notes.css">
+<body class="fieldPage">
+<div id="readNav"><a id="visitScene" href="index.html#S82">Visit the oak in 3D</a><a href="https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/midway-photos/">Midway photographs</a></div>
+<main class="fieldNotes">
+ <div class="readerBar"><nav aria-label="Historical notes" class="topics"></nav></div>
+ <article aria-live="polite"></article>
+</main>
+<noscript><p>Read <a href="https://trishmorse.blogspot.com/2020/11/the-bur-oak-on-midway.html">The Bur Oak on the Midway by Patricia Morse</a>. Enable JavaScript to browse all the notes and sources.</p></noscript>
+<script src="exhibits/sources.js"></script>
+<script>
+function readTopic(){
+ const id=location.hash.slice(1)
+ const key=Object.hasOwn(fairNotes,id)?id:'oak'
+ renderFairNotes(document.querySelector('main'),key)
+ document.title=fairNotes[key].title+' · Alexandrine Columbia'
+ const scene=document.querySelector('#visitScene')
+ scene.href=key==='oak'?'index.html#S82':key==='coach'?'index.html?act=13#C9':'index.html#C9'
+ scene.textContent=key==='oak'?'Visit the oak in 3D':key==='coach'?'Watch Act 13 in 3D':'Watch the Wild West in 3D'
+ window.scrollTo(0,0)
+}
+addEventListener('hashchange',readTopic)
+readTopic()
+</script>
+</body>
+</html>

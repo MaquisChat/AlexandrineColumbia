@@ -184,7 +184,8 @@ FAIR.grounds=makeGrounds(FAIR,MIDWAY_LOTS)
 // The same centerlines and rounded joins build the physical roads and the
 // point-walking region. The inset keeps visitors clear of railings.
 function onFairPath(x,y,plan){
- for(const {points,width} of plan.routes){
+ for(const {points,width,midwayExhibit} of plan.routes){
+  if(midwayExhibit)continue // Individual lots supply floors and walk bounds.
   const r=width/2-plan.clearance
   for(let j=1;j<points.length;j++){
    const [a,b]=points[j-1],[u,v]=points[j]

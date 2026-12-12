@@ -33,7 +33,8 @@ function buildFairSite(kit,plan){
   for(let i=0;i<edge.length;i++)slab(edge[i],edge[(i+1)%edge.length],4,-8.4,8.15,'shade')
  }
  start('Avenues',['M1','D1','P2-063','P2-097'])
- for(const {width,points,interior} of routes){
+ for(const {width,points,interior,midwayExhibit} of routes){
+  if(midwayExhibit)continue // Individual lots supply floors and walk bounds.
   const surface=interior?'hallDeck':'walk'
   for(let j=0;j<points.length;j++){
    const p=points[j]
@@ -142,12 +143,17 @@ function buildFairSite(kit,plan){
  box(...along(2310),-.42,4620,110,.3,'paving',a)
  buildMidway(kit,midway)
  buildMidwayDetail(kit,plan)
+ const midGroup=kit.current()
+ midGroup.userData.refs=[...new Set(midGroup.userData.refs.concat(midway.exhibits.flatMap(e=>e.records)))]
+ midGroup.userData.stops=midway.pavilionStops
+ midGroup.userData.details='Photo-based concession elevations and interpretive exhibit interiors, summer 1893.'
  // Approximate the street edges at 59th and 60th, just outside the lots.
  // These are scenic margins. Chicago outside the fair is left unbuilt.
  for(const t of sides){
   box(...along(2310,330*t),-.85,4620,42,.33,'shade',a)
   for(let j=0;j<112;j++){
    const u=34+j*41
+   if(t===1&&Math.abs(u-midway.oak.position[0])<35)continue
    if([2308,3465,4100].some(v=>Math.abs(u-v)<44))continue
    const loc=along(u,t*(286+3*Math.sin(j*1.7)))
    const h=28+6*Math.sin(j*3.45+t)
@@ -184,6 +190,7 @@ function buildFairSite(kit,plan){
  for(let u=68;u<4590;u+=83){
   if(u>=1550&&u<=2130)continue
   for(const t of sides){
+   if(!midwayLampClear(midway,u,t))continue
    const p=along(u,t*42)
    drum(...p,-.4,1.5,2.2,'iron',1.1,8)
    drum(...p,1.8,.56,15,'bronze',.28,6)
@@ -192,6 +199,11 @@ function buildFairSite(kit,plan){
    drum(...p,19.3,1.85,1.36,'iron',.12,8)
   }
  }
+ // The side path is inferred. Keep the tree separate for era changes and GLB.
+ box(...along(885,145),-.56,9,180,.36,'paving',a)
+ start('Midway_Oak',midway.oak.records)
+ Object.assign(kit.current().userData,midway.oak,{details:'Bur oak, interpretive crown and dimensions'})
+ buildBurOak(kit,...midway.oak.origin)
  start('Ferris_Wheel',['D1','M1','W1','W1-1','W1-2','W1-3','W1-4','W1-5','W1-6','P2-091','P2-097','P2-098','P2-105'])
  buildFairWheel(kit,...midway.wheel,a)
  start('Park_Trees',['M1','D1','P2-043','P2-063'])

@@ -17,7 +17,7 @@ function planProgramme(fair){
  act(7,14,'Cossack parade','The reporter saw a dozen Cossacks in red on yellow ponies and heard them singing. The tune is uncertain.')
  act(10,14,'Women’s race','The programme lists a race for women. These lanes, riding habits and finishing order are illustrative.',printing)
  act(12,12,'Cavalry drill','The May report describes a mounted company riding up to a box. These ranks and turns interpret the printed cavalry exercises.')
- act(13,15,'Deadwood mail','The programme describes a six-horse coach. This passage follows the mail team and leaves out the staged capture.',['WW-COACH','WW-TEAM',...eyewitness])
+ act(13,15,'Deadwood mail','Native performers staged a capture before Cody’s rescue. This reconstruction follows the six-horse team only. Open the Act 13 note for the history.',['WW-COACH','WW-TEAM',...eyewitness,'WW-ARRIVAL1','WW-ARRIVAL2','WW-NONECK'])
  act(19,12,'Salute','The printed close is a salute. This approach to the boxes borrows from the salute reported during the cavalry drill on May 7.')
  // Keep the complete order for interpretation even where there is no animation.
  programme.archiveOnly=[

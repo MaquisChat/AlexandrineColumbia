@@ -201,6 +201,7 @@ function addFairLamps({T,point,ring,model,ft,mats,power,scene=model.parent}){
  for(let u=68;u<4590;u+=83){
   if(u>=1550&&u<=2130)continue
   for(const s of pair){
+   if(!midwayLampClear(midway,u,s))continue
    const c=cos(midway.angle),b=sin(midway.angle)
    const x=midway.origin[0]+c*u-b*s*42,y=midway.origin[1]+b*u+c*s*42
    point(x,y,18,2.95)
@@ -213,6 +214,11 @@ function addFairLamps({T,point,ring,model,ft,mats,power,scene=model.parent}){
   const half=(hi-lo)/2,side=Math.sign(front)
   const p=(u,v,z,w)=>street(lo+half+u,front+side*v,z,w)
   const band=(u,v,z,b,pitch=6)=>row(p,[u-b/2,v,z],[u+b/2,v,z],pitch,.96)
+  const exhibit=midway.exhibits.find(e=>e.station===lo+half)
+  if(exhibit){
+   for(const [u,v,z,w,spacing] of exhibit.lights)band(u*side,v,z,w,spacing)
+   continue
+  }
   if(['concert','theater','factory','bath'].includes(kind)){
    for(const s of pair)band(s*(half+12)/2,5.68,31.12,half-26)
    band(0,2.61,38.6,33,4)

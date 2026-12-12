@@ -37,6 +37,7 @@ const MIDWAY_LOTS = [
  ['South Seas exhibit',3250,3328,-56,-258,'gabled'],
  ['Samoan exhibit',3336,3430,-56,-258,'round'],
  ['Hagenbeck’s arena',3500,3667,-52,-265,'arena'],
+ ['United States Submarine Diving Exhibit',3740,3812,-55,-185,'diving'],
  ['New England log cabin',3835,4016,-55,-236,'cabin'],
  ['Nursery exhibit',4150,4310,-62,-243,'nursery'],
  ['Workingman’s home',4330,4500,-55,-241,'cabin']
@@ -148,15 +149,20 @@ function buildMidway({T,box,drum,rod,oval,put,pillar,dome,facade,pennant},midway
   // Perimeter fencing and short rear sheds give the exhibits depth in a
   // high shot. P2-098 shows closely packed roofs behind the entrance screens.
   block(0,depth-1,0,width-2,1,9,'umber')
-  for(const side of pair)block(side*(half-1),depth/2,0,.8,depth-2,8,'oak')
+  for(const edge of pair){
+   // Leave a view into the farm's back corner from the path to the oak.
+   const fence=kind==='farm'&&edge>0?111:depth
+   block(edge*(half-1),fence/2,0,.8,fence-2,8,'oak')
+  }
   if(['timber','vienna','gabled','arcade','castle','farm','theater','cabin','concert','model'].includes(kind)&&depth>185){
-   const n=Math.max(1,Math.floor(width/94)),w=width/n
+   const n=Math.max(1,Math.floor(width/94)),w=(kind==='farm'?width-52:width)/n
    for(let i=0;i<n;i++){
     const u=-half+(i+.5)*w,z=14+6*(i%2)
     block(u,depth-20,0,w-7,32,z,'ivory')
     gable(u,depth-20,z,w-5,34,10,i%2?'clay':'roof')
    }
   }
+  if(midway.exhibits.some(e=>e.station===mid))continue
   // D1 20876–78 records ascents. This static balloon is shown partway up.
   if(kind==='balloon'){
    const v=depth*.48
@@ -194,7 +200,8 @@ function buildMidway({T,box,drum,rod,oval,put,pillar,dome,facade,pennant},midway
     }
    }else{
     booth(0,17,29,'wine')
-    screen(0,depth-38,width*.7,12,'oak',5)
+    if(kind==='farm')screen(-24,depth-38,width*.54,12,'oak',4)
+    else screen(0,depth-38,width*.7,12,'oak',5)
    }
   }else if(kind==='concert'||kind==='theater'||kind==='factory'||kind==='bath'){
    const w=width-14, d=depth*.50, roof=kind==='factory'||kind==='bath'?'glaze':'patina'
@@ -325,4 +332,9 @@ function buildMidway({T,box,drum,rod,oval,put,pillar,dome,facade,pennant},midway
    post(0,54,126,.5,9,'gilt')
   }
  }
+}
+
+// Omit standard lamp bases and light pools over the new approach paths.
+function midwayLampClear(m,u,side){
+ return !m.exhibits.some(e=>Math.sign(e.front)===side&&Math.abs(u-e.station-e.axis*side)<8)
 }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
-const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','roofWalk','history']
+const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','roofWalk','history','exhibits/sources','exhibits/plates','exhibits/plan']
 let previous=-1
 for(const script of scripts){
  const position=html.indexOf('src="'+script+'.js"')
@@ -250,3 +250,16 @@ assert(FAIR.history.phases.some(p=>p.id===FAIR.history.default))
 assert.equal(new Set(FAIR.history.phases.map(p=>p.id)).size,9)
 for(const a of FAIR.interactions)assert(a.records.every(id=>records.has(id)),a.stop)
 console.log(filmIDs.size,'film records, C10, album references and nine dated views checked')
+
+// The Midway graph must meet the same connectivity rules as the exhibition halls.
+const midway=net.midway,exhibitRoutes=net.routes.filter(r=>r.midwayExhibit)
+assert.equal(exhibitRoutes.length,midway.exhibits.length+1)
+assert.equal(midway.pavilionStops.length,15)
+for(const r of exhibitRoutes)follow([...r.points].reverse().map(([x,y])=>[x,y,0]))
+for(const id of midway.pavilionStops){
+ const [,,x,y]=stops.find(row=>row[0]===id)
+ assert(exhibitRoutes.some(r=>r.points.some(([a,b])=>x===a&&y===b)),id)
+}
+assert(midway.oak.history.sources.some(([,url])=>url.includes('trishmorse.blogspot.com/2020/11/the-bur-oak-on-midway.html')))
+for(const topic of [midway.oak.history,...Object.values(show.programme.notes)])assert(topic.plates.every(p=>records.has(p)))
+console.log(midway.pavilionStops.length,'Midway exhibit stops, return routes and historical notes verified')

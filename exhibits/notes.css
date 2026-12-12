@@ -1,0 +1,39 @@
+.fieldPage{background:#112d35;color:#fff2d3;margin:0;padding:0 min(4vw,30px) 3rem}
+#readNav{display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(100%,740px);padding:22px 0;font:600 15px system-ui;gap:12px}
+#readNav a{color:inherit;text-underline-offset:4px}
+.fieldNotes{--ink:#193f42;--copper:#8a4024;--paper:#fff6e3;background:var(--paper);font:16px/1.56 system-ui;color:var(--ink);margin:auto;padding:0;width:min(100%,740px);border:4px double #93603d;box-sizing:border-box}
+dialog.fieldNotes{max-width:96vw;max-height:91vh;max-height:91dvh;overflow:hidden;overscroll-behavior:contain}
+dialog.fieldNotes[open]{display:flex;flex-direction:column}
+.fieldNotes::backdrop{background:#071f29b8}
+.fieldNotes .readerBar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px clamp(10px,3vw,28px);background:#f4e7cd;border-bottom:1px solid #b38a60}
+.fieldNotes .topics,.fieldNotes .scanRow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.fieldNotes .scanRow{gap:8px;margin:1em 0 1.5em}
+.fieldNotes form{margin:0}
+.fieldNotes a{color:#15595a;text-underline-offset:3px}
+.fieldNotes button,.fieldNotes .topics a,.fieldNotes .scanRow a{background:none;color:var(--ink);min-height:38px;font:600 14px/1.3 system-ui;padding:6px 9px;cursor:pointer;border:0;border-radius:4px;text-decoration:none;display:flex;align-items:center;box-sizing:border-box}
+.fieldNotes .scanRow>*{border:1px solid #527475}
+.fieldNotes .topics>*[aria-current=true],.fieldNotes form button,.fieldNotes button:hover,.fieldNotes .scanRow a:hover,.fieldNotes .topics a:hover{background:var(--ink);color:#fff4d5}
+.fieldNotes :focus-visible{outline:3px solid #cb6a31;outline-offset:2px}
+.fieldNotes article{padding:clamp(16px,4vw,34px);overscroll-behavior:contain;overflow:auto;touch-action:pan-y}
+.fieldNotes article:focus{outline-offset:-3px}
+.fieldNotes h2{font:normal clamp(28px,4vw,40px)/1.09 Georgia,serif;letter-spacing:-.02em;margin:6px 0 18px;color:#173839}
+.fieldNotes small{font:700 11px system-ui;color:var(--copper);text-transform:uppercase;letter-spacing:1.6px}
+.fieldNotes h3{margin:1.3em 0 .25em;font:normal 23px/1.2 Georgia,serif;color:var(--copper)}
+.fieldNotes p{margin:.6em 0;text-shadow:none;line-height:1.55;font-size:16px}
+.fieldNotes p.intro{font:normal 19px/1.46 Georgia,serif;border-left:3px solid #a86636;padding-left:14px}
+.fieldNotes ul{padding-inline-start:18px;font-size:15px}
+.fieldNotes li{margin:.6em 0}
+@media(max-width:580px){
+ .fieldNotes .readerBar{padding:5px;gap:3px}
+ .fieldNotes .topics{display:grid;grid-template-columns:auto auto;flex:1;gap:2px}
+ .fieldNotes .topics>*{justify-content:center}
+ .fieldNotes .scanRow>*{min-height:43px}
+ .fieldNotes .topics button,.fieldNotes .topics a{font-size:13px;padding:4px}
+ .fieldNotes form button{min-height:44px}
+}
+.fieldNotes .oakPlate{float:right;width:min(38%,245px);margin:0 0 18px 22px;line-height:1.35;font-size:14px}
+.fieldNotes .oakPlate a:first-child{display:block;aspect-ratio:1;overflow:hidden;position:relative;border:1px solid #88693e;background:#ded0ae}
+.fieldNotes .oakPlate img{width:128%;position:absolute;top:-40%;left:-12%;height:auto}
+.fieldNotes .oakPlate figcaption{margin:7px 0;font:italic 15px/1.4 Georgia,serif;color:#61442e}
+.fieldNotes .oakPlate a:last-child{font-weight:600}
+@media(max-width:550px){.fieldNotes .oakPlate{float:none;display:grid;align-items:start;gap:4px 12px;grid-template-columns:39% auto;margin:0 0 14px;width:100%}.fieldNotes .oakPlate a:first-child{grid-row:span 2}.fieldNotes .oakPlate figcaption{margin:0}}

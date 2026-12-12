@@ -240,3 +240,14 @@ Schema 1, revision 14. Preserve S0–S63, C1–C10 and V001–V143. Load `roofWa
 - **Camera.** S64 faces the Basin, S65 the northwest searchlight, S66 the bridge exit and S67 the northern grounds. Each composition has its own reference list. Walking uses a 0.28 m near plane even on the roof. The level action cancels held input, ends automatic tracking and zeros pitch and roll without moving the camera or changing the lens.
 - **Lighting.** The summer 1893 night export has 9,648 sampled positions in `lampRows`. Coordinates are Three.js meters in east, up, south order. Each weight controls apparent size. Values at or above 1.85 use the cool arc tint. Use these as emissive instances with local lights for close shots. The browser and Blender enable the festive display at dusk and night only during the operating fair. Blender builds an editable lamp mesh with separate filament and opal materials and four roof spotlights. The WebGL haze, light pools and planar reflections stay in the viewer.
 - **Validation.** Run `node check_route.mjs` and `python check_touch.py http://localhost:8000/` with the viewer running. Download Game data and Export GLB without changing the date or the people selection. Run the paired export and Blender checks described above with the full fair and people visible. The roof checks cover walking in both directions and clearance above the deck.
+
+
+## Study 15 · Midway routes
+
+The runtime revision is 15. Load the scripts in the order in `index.html`. The added plates, notes and Midway plan follow the older routes and preserve S0–S67. Run `node check_route.mjs` for the graph and bidirectional traversal tests.
+
+* `grounds.midway.pavilionStops` adds S68–S82. Each interaction links an existing group and its archive plates. The last stop points to `coh.Midway_Oak`, a separate mesh group retained through all timeline phases. Survival across phases is conjectural.
+* `grounds.routes` adds eight connectors marked `midwayExhibit`. Their points are east and north feet at ground grade. Use these for path following. Render floors and enforce clearances using the walk rectangles. The connectors overlap existing pavement at the junctions.
+* `grounds.midway.exhibits` supplies the origin, heading and local bounds. Local x is right and d is forward from the street. For angle a, apply (x cos a − d sin a, x sin a + d cos a) to the origin. The oak’s bounds use the main Midway frame.
+* GLB extras retain the route network and midwayExhibits as JSON strings. The tree’s history travels with the Midway_Oak node. The Wild West programme carries the coach, performer and testimony notes. No historical identity is assigned to an animated rider.
+* The speed setting is local to each browser and does not change exported animation timings or walk speed.

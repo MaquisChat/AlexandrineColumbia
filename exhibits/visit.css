@@ -1,0 +1,24 @@
+body:not(.compare) #travelRow{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}
+#flightControl{display:grid;grid-template-columns:auto minmax(90px,164px) 8ch auto;align-items:center;gap:9px;max-width:100%;pointer-events:auto;color:#fff6e1;border-radius:9px;padding:3px 7px 3px 12px;background:#102d39ed;border:1px solid #ffe2a84f;font-size:14px}
+#flightControl label,#speedValue{white-space:nowrap}
+#speedValue{color:#ffe0a0;text-align:right;font-variant-numeric:tabular-nums}
+#flightSpeed{width:100%;min-width:0;max-width:none;height:32px;margin:0;cursor:pointer;accent-color:#ffe0a0;touch-action:pan-y}
+#flightSpeed:focus-visible{outline:2px solid #ffe0a0;outline-offset:2px;border-radius:4px}
+#resetSpeed{font-size:14px;padding:5px 9px}
+#exploreMenu #flightControl{margin-top:14px;background:#0c2630;font-size:15px;padding:10px 12px 6px}
+#exploreMenu #resetSpeed{padding:8px 12px}
+#exploreMenu #flightControl{grid-template-columns:1fr auto auto;gap:0 10px}
+#exploreMenu #flightSpeed{grid-area:2 / 1 / 3 / -1;height:44px}
+@media(max-width:470px){
+ #travelRow #flightControl{grid-template-columns:1fr auto auto;width:100%;gap:1px 8px}
+ #travelRow #flightSpeed{grid-area:2 / 1 / 3 / -1}
+}
+#oakHistory{position:fixed;bottom:clamp(194px,24vh,270px);left:50%;transform:translateX(-50%);z-index:3;border:1px solid #ffedcbab;box-shadow:0 3px 10px #10212c55;border-radius:24px;min-height:44px;white-space:nowrap;font-weight:650;color:#163645;background:#ffe0a0;touch-action:manipulation}
+.touch #oakHistory{bottom:auto;top:calc(var(--top) + 67px)}
+.compare #oakHistory,body:has(header[hidden],#touchHud[hidden],#historyPanel:not([hidden])) #oakHistory{display:none}
+#programme .billRow{align-items:center;gap:4px 10px;justify-content:space-between}
+#programme .billRow button{display:inline-block;min-height:35px;text-decoration:underline;text-underline-offset:3px;color:#ffe0a0;background:none;border:0;padding:4px 6px;font-size:13px;margin:0;height:auto;white-space:nowrap}
+#programme .billRow #contextNote.highlight,#programme .billRow button:hover{background:#ffdf9f;color:#152f38;text-decoration:none}
+#programme #timeline{width:calc(100% - 105px);margin-top:0}
+.notesLink{color:#ffdf9f;text-align:center;padding:10px 8px;display:block;pointer-events:auto}
+@media(max-width:359px){#programme .billRow{gap:2px}#programme .billRow button{font-size:12px;padding:4px}}

@@ -62,6 +62,8 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   if(current==='salvage')keep.add('Republic')
   if(['closed','january','july','salvage'].includes(current))keep.add('Ground')
   if(current==='museum')for(const key of ['German_Building','La_Rabida'])keep.delete(key)
+  // Retain the proposed survivor through the park timeline.
+  keep.add('Midway_Oak')
   for(const g of original)g.visible=open()||keep.has(g.name)
   if(audience)audience.visible=$('#allPeople').checked
   model.getObjectByName('Wild_West_Review').visible=open()&&$('#allPeople').checked

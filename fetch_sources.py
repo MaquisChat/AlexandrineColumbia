@@ -78,6 +78,8 @@ def main():
     args = parser.parse_args()
     if args.films is None:
         world = json.loads((base / "world.js").read_text(encoding="utf8").split("=", 1)[1])
+        extra = json.loads((base / 'exhibits' / 'plates.js').read_text(encoding='utf8').split('=', 1)[1])
+        world['photos'].extend(extra)
         sources = documents + [(p["id"] + ".jpg", p["url"], p["sha256"])
                                for p in world["photos"] if p["id"] != "M1"]
     else:

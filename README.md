@@ -2,9 +2,30 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 14 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**[Play Study 15 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
+
+## Study 15 · The Midway and performers’ accounts
+
+Open **Exhibits & film → Midway exhibits** on desktop or tap the current place on mobile. Each new stop joins the pedestrian network. The façades follow album plates. The interiors, side paths and lighting are partial interpretations.
+
+| Stops | Walk |
+| --- | --- |
+| S68–69 | Chinese Theatre to the temple display |
+| S70–71 | Kīlauea panorama to the central viewing rock |
+| S72–73 | Algerian Theatre and café court |
+| S74–75 | Javanese Village to the theatre |
+| S76–77 | Japanese Bazaar to the tea garden approach |
+| S78–79 | Libbey Glass Works to the workshop |
+| S80–81 | Submarine Diving Exhibit to the viewing tank |
+| S82 | [Midway bur oak](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#S82) near the captive balloon. Open **Oak history & sources** to read Patricia Morse’s account and compare the proposed site with the historical map. |
+
+**Watch Wild West → Programme** includes the Chicago cast evidence and first-person accounts from other seasons. [Act 13](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?act=13#C9) follows the coach. The on-screen note describes the staged capture and rescue and explains the limits of the performance record.
+
+**Flight speed** ranges from 1 to 100 m/s in the desktop footer and mobile menu. Reset restores 22 m/s. The browser remembers changes when storage is available. Shift or Fast still multiplies speed by five.
+
+Keep the `exhibits` directory next to `index.html`. The [field notes](sources.html) can be opened separately. Run `python fetch_sources.py` to cache the new plates with the rest of the archive and open `sources.html?archive=local#oak` for local plate links. The viewer still loads Three.js from the CDN. See [the evidence ledger](SOURCES.md#study-15--midway-bur-oak) and [game data](GAME.md#study-15--midway-routes).
 
 ## Study 14 · Above the fair
 

@@ -45,11 +45,13 @@ input{vertical-align:middle;max-width:120px}
 </style>
 <link rel="stylesheet" href="touch.css?v=13.1">
 <link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="exhibits/notes.css">
+<link rel="stylesheet" href="exhibits/visit.css">
 <script src="touch.js?v=13.1"></script>
 <script src="graphics.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 14</small>
+<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 15</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="showFilms" aria-haspopup="dialog">Films</button><button id="historyToggle" aria-controls="historyPanel" aria-expanded="false">Timeline &amp; people</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -61,12 +63,23 @@ input{vertical-align:middle;max-width:120px}
 </div>
 <p id="note">Loading the model… Internet access and WebGL 2 required.</p></header>
 <button id="roofLift" hidden></button>
+<button id="oakHistory" aria-haspopup="dialog" hidden>Oak history &amp; sources</button>
+<dialog id="fieldGuide" class="fieldNotes" aria-labelledby="fieldTitle">
+ <div class="readerBar">
+  <div class="topics" role="group" aria-label="Historical notes"></div>
+  <form method="dialog"><button autofocus aria-label="Close historical notes">Close</button></form>
+ </div>
+ <article tabindex="0" aria-live="polite"></article>
+</dialog>
 <section id="programme" aria-label="Wild West programme" hidden>
  <div><button id="cuePlay">Play</button><button id="previousAct" aria-label="Previous act">‹</button>
  <select id="actPicker" aria-label="Choose an act"></select>
  <button id="nextAct" aria-label="Next act">›</button><button id="sound" aria-pressed="false">Sound</button></div>
+ <div class="billRow">
  <button id="bill" aria-haspopup="dialog">Programme</button>
+ <button id="contextNote" aria-haspopup="dialog">Cast &amp; notes</button>
  <button id="cueFilms" aria-haspopup="dialog">Films</button>
+ </div>
  <input id="timeline" type="range" min="0" step="1" aria-label="Programme time">
  <output id="actClock"></output>
 </section>
@@ -75,8 +88,12 @@ input{vertical-align:middle;max-width:120px}
  <small>CHICAGO &nbsp; · &nbsp; 1893</small>
  <h2 id="billTitle">Buffalo Bill’s Wild West</h2>
  <h3>Congress of Rough Riders of the World</h3>
- <p>Three surviving programmes and two Chicago newspaper reports inform this reconstruction. Choose a timed scene to watch. Other numbers appear here in summary.</p>
- <div id="billSources"></div>
+ <p>Surviving programmes, photographs and Chicago newspaper reports inform this reconstruction. Choose a timed scene to watch. Other numbers appear here in summary.</p>
+ <div id="billSources">
+  <button data-topic="coach">Act 13 note</button>
+  <button data-topic="cast">Performers</button>
+  <button data-topic="accounts">In their words</button>
+ </div>
  <ol></ol>
  <p>The show used racial stereotypes and staged violence to sell a story of western expansion. Its billing reflects the producers’ views. The mounted scenes use anonymous performers, with original timing, choreography and sound.</p>
 </dialog>
@@ -88,7 +105,18 @@ input{vertical-align:middle;max-width:120px}
 <div id="adjust"><label>Photo <input type="range" id="fade"></label>
 <label>Vertical FOV <input type="range" min="15" max="100" step=".1" id="lens"></label>
 <label><input type="checkbox" id="points"> Points</label><span id="score"></span><button id="reset">Reset fit</button></div>
-</section><nav></nav><p id="readout"></p><p>Drag to look &nbsp; / &nbsp; Home to level &nbsp; / &nbsp; WASD to move &nbsp; / &nbsp; Shift speed &nbsp; / &nbsp; Q E down and up in flight &nbsp; / &nbsp; T light &nbsp; / &nbsp; R reflections &nbsp; / &nbsp; H hides controls</p></footer>
+</section><nav></nav>
+<p id="travelRow">
+ <span id="flightControl">
+  <label for="flightSpeed">Flight speed</label>
+  <input id="flightSpeed" type="range" min="1" max="100" step="1" value="22">
+  <output for="flightSpeed" id="speedValue">22 m/s</output>
+  <button id="resetSpeed" type="button" aria-label="Reset flight speed to 22 metres per second">Reset</button>
+ </span>
+ <a href="sources.html" target="_blank" rel="noopener" class="notesLink">Sources ↗</a>
+ <span id="readout"></span>
+</p>
+<p>Drag to look &nbsp; / &nbsp; Home to level &nbsp; / &nbsp; WASD to move &nbsp; / &nbsp; Shift for 5× speed &nbsp; / &nbsp; Q E down and up in flight &nbsp; / &nbsp; T light &nbsp; / &nbsp; R reflections &nbsp; / &nbsp; H hides controls</p></footer>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
@@ -138,6 +166,17 @@ input{vertical-align:middle;max-width:120px}
 <script src="clearance.js"></script>
 <script src="parkRestoration.js"></script>
 <script src="history.js"></script>
+<script src="exhibits/chinese.js"></script>
+<script src="exhibits/kilauea.js"></script>
+<script src="exhibits/algeria.js"></script>
+<script src="exhibits/java.js"></script>
+<script src="exhibits/japanese.js"></script>
+<script src="exhibits/libbey.js"></script>
+<script src="exhibits/diving.js"></script>
+<script src="exhibits/oak.js"></script>
+<script src="exhibits/sources.js"></script>
+<script src="exhibits/plates.js"></script>
+<script src="exhibits/plan.js"></script>
 <script src="filmArchive.js"></script>
 <script src="fairLamps.js"></script>
 <script src="atmosphere.js"></script>
@@ -456,6 +495,7 @@ finish()
 model.userData.filmArchive=JSON.stringify(FAIR.filmArchive)
 model.userData.history=JSON.stringify(FAIR.history)
 model.userData.wildWest=JSON.stringify(wildWest)
+model.userData.midwayExhibits=JSON.stringify(FAIR.grounds.midway.exhibits)
 model.userData.routeNetwork=JSON.stringify(FAIR.grounds.routes)
 // Blender converts nested glTF arrays to display strings. Keep a lossless
 // copy of the compositions for the importer, including the two aerials.
@@ -620,6 +660,21 @@ let comparing=false,match=FAIR.match,tracking=false,inShow=false
 const programme=wildWest.programme,sound=makeShowSound(),player=$('#programme'),actPicker=$('#actPicker')
 const bill=makePlaybill(programme,display=>{selectAct(display);play(true)},id=>openArchive(id),n=>showFilms(n))
 const cueNow=()=>review.cueAt(frame()/fps)
+const fieldGuide=$('#fieldGuide')
+function openNotes(topic){
+ if(bill.open)$('#playbill').close()
+ controls.reset()
+ renderFairNotes(fieldGuide,topic,openNotes,id=>{
+  fieldGuide.close()
+  openArchive(id)
+ })
+ if(!fieldGuide.open)fieldGuide.showModal()
+}
+fieldGuide.onkeydown=e=>e.stopPropagation()
+fieldGuide.onclose=()=>{controls.reset();clock.getDelta()}
+$('#contextNote').onclick=()=>openNotes(cueNow().number===13?'coach':'cast')
+$('#oakHistory').onclick=()=>openNotes('oak')
+for(const b of document.querySelectorAll('#billSources [data-topic]'))b.onclick=()=>openNotes(b.dataset.topic)
 const displayTime=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 let lastCue
 for(const cue of programme.cues)actPicker.add(new Option((cue.number?cue.number+' · ':'')+cue.title,cue.number))
@@ -666,6 +721,8 @@ function syncProgramme(){
  const t=frame()/fps%programme.duration,cue=cueNow()
  if(!comparing&&cue!==lastCue){
   actPicker.value=String(cue.number)
+  $('#contextNote').textContent=cue.number===13?'Act 13 note':'Cast & notes'
+  $('#contextNote').classList.toggle('highlight',cue.number===13)
   $('#note').textContent=cue.note
   lastCue=cue
  }
@@ -713,12 +770,13 @@ const firstShow=stops.findIndex(s=>s[0]===wildWest.stops[0])
 const firstPublic=stops.findIndex(s=>s[0]===publicHalls.stops[0])
 const roof=FAIR.navigation.manufactures.roof
 const firstRoof=stops.findIndex(s=>s[0]===roof.stops[0])
+const firstPavilion=stops.findIndex(s=>s[0]===FAIR.grounds.midway.pavilionStops[0])
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
-exhibits.setAttribute('aria-label','Exhibition interiors, Wild West and film viewpoints')
-exhibits.add(new Option('Interiors & film',''))
+exhibits.setAttribute('aria-label','Midway exhibits, interiors, Wild West and film viewpoints')
+exhibits.add(new Option('Exhibits & film',''))
 exhibits.options[0].disabled=true
-for(const [title,rows] of [['Manufactures · Roof',stops.slice(firstRoof)],['Exhibition interiors',stops.slice(firstPublic,firstRoof)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
+for(const [title,rows] of [['Midway exhibits',stops.slice(firstPavilion)],['Manufactures · Roof',stops.slice(firstRoof,firstPavilion)],['Exhibition interiors',stops.slice(firstPublic,firstRoof)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
  const section=document.createElement('optgroup')
  section.label=title
  for(const [id,label] of rows)section.append(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
@@ -738,6 +796,29 @@ exhibits.onchange=()=>{
  goToId(dest)
 }
 let flying,index=0
+const speedSlider=$('#flightSpeed')
+const speedKey='alexandrine.flightSpeed'
+let flightSpeed=Number(speedSlider.defaultValue)
+function updateFlightSpeed(){
+ flightSpeed=speedSlider.valueAsNumber
+ $('#speedValue').textContent=flightSpeed+' m/s'
+ speedSlider.setAttribute('aria-valuetext',flightSpeed+(flightSpeed===1?' metre per second':' metres per second'))
+}
+function saveFlightSpeed(){
+ try{localStorage.setItem(speedKey,String(flightSpeed))}catch{}
+}
+try{
+ const stored=Number(localStorage.getItem(speedKey))
+ if(Number.isInteger(stored)&&stored>=Number(speedSlider.min)&&stored<=Number(speedSlider.max))speedSlider.value=stored
+}catch{}
+updateFlightSpeed()
+speedSlider.oninput=updateFlightSpeed
+speedSlider.onchange=saveFlightSpeed
+$('#resetSpeed').onclick=()=>{
+ speedSlider.value=speedSlider.defaultValue
+ updateFlightSpeed()
+ saveFlightSpeed()
+}
 const point=(x,y,h)=>new T.Vector3(x*ft,h*ft,-y*ft)
 function mode(f){
  flying=f
@@ -852,7 +933,7 @@ function walkGrade(x,y,previous=0){
     !hall.obstacles.some(b=>inside(x,y,b))&&!hall.circles.some(([e,n,r])=>Math.hypot(x-e,y-n)<r))return 0
  }
  if(previous>maxRise)return NaN
- if(onFairPath(x,y,FAIR.grounds))return 0
+ if(inMidwayExhibit(x,y,FAIR.grounds.midway)||onFairPath(x,y,FAIR.grounds))return 0
  const room=n.rotunda
  if(Math.hypot(x-room.center[0],y-room.center[1])<=room.radius||inside(x,y,room.passage))return 0
  if(!inside(x,y,n.bounds)||n.boxes.some(b=>inside(x,y,b))||
@@ -878,7 +959,10 @@ const keys=new Set()
 onkeydown=e=>{
  if(e.key==='Escape'&&historyView.open){historyView.present(false);return}
  if(e.key==='Escape'&&comparing){closeStudy();return}
- if(e.target.matches('input,select'))return
+ if(e.target===speedSlider){
+  if(e.key==='Enter'||e.key==='Escape'){speedSlider.blur();return}
+  if(e.key==='Home'||e.key==='End'||e.key.startsWith('Arrow')||e.key.startsWith('Page'))return
+ }else if(e.target.matches('input,select'))return
  if(e.key==='Home'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&!e.target.closest('dialog')&&!comparing){
   e.preventDefault()
   if(!e.repeat)levelView()
@@ -973,6 +1057,8 @@ historyView=makeHistory({T,model,mats,ft,visitors,camera,canvas,invalidate,refra
 const liftButton=$('#roofLift')
 const lift=roof.elevator
 function showLift(p){
+ const [east,north]=FAIR.grounds.midway.oak.origin
+ $('#oakHistory').hidden=inShow||Math.hypot(p.x/ft-east,-p.z/ft-north,p.y/ft-12)>112
  const up=Math.abs(p.y/ft-5.5-roof.level)<1
  const near=Math.hypot(p.x/ft-lift.center[0],-p.z/ft-lift.center[1])<=lift.radius
  liftButton.hidden=flying||!historyView.fair||!near||(!up&&Math.abs(p.y/ft-5.5)>1)
@@ -1006,7 +1092,7 @@ function turn(yaw,pitch){
 const clock=new T.Clock()
 function draw(){
  const elapsed=clock.getDelta(),dt=Math.min(elapsed,.08)
- if(bill.open||filmRoom.open||$('#atlas').open){sound.update(0,null,false);requestAnimationFrame(draw);return}
+ if(fieldGuide.open||bill.open||filmRoom.open||$('#atlas').open){sound.update(0,null,false);requestAnimationFrame(draw);return}
  if(running&&!document.hidden&&!explorer?.menu.open)seconds+=elapsed
  if(inShow)syncProgramme()
  controls.checkCapture()
@@ -1022,7 +1108,7 @@ function draw(){
  // Preserve light joystick deflections and cap combined input at the same
  // speed as keyboard movement so stair and collision limits still hold.
  delta.clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),camera.rotation.y)
- delta.multiplyScalar(dt*(flying?22:1.55)*(keys.has('ShiftLeft')||keys.has('ShiftRight')||gesture?.fast?5:1))
+ delta.multiplyScalar(dt*(flying?flightSpeed:1.55)*(keys.has('ShiftLeft')||keys.has('ShiftRight')||gesture?.fast?5:1))
  const p=camera.position
  if(delta.lengthSq())releaseTracking()
  if(tracking&&!comparing)review.update(frame()/fps,camera)
@@ -1074,7 +1160,9 @@ function listPlates(records=[]){
   picker.append(group)
  }
  section('At this stop',[...nearby])
- const available=[...catalog.keys()].filter(id=>!nearby.has(id))
+ const others=[...catalog.keys()].filter(id=>!nearby.has(id))
+ section('Midway · exhibits',others.filter(id=>catalog.get(id).midway))
+ const available=others.filter(id=>!catalog.get(id).midway)
  section('Official Views · Library of Congress',available.filter(id=>id.startsWith('OV-')))
  section('Official Views · Boston College',available.filter(id=>id.startsWith('BC-')))
  section('Manufactures · Roof and lighting',available.filter(id=>/^(BF-14|WI-|RA-|RM-|SH-|FG-)/.test(id)))
@@ -1239,7 +1327,8 @@ if(touchMode){
  const entries=(from,to)=>stops.slice(from,to).map(([,label],i)=>[from+i,label])
  const groups=[
   ['Court of Honor',entries(0,11)],
-  ['Manufactures · Roof',entries(firstRoof)],
+  ['Midway exhibits',entries(firstPavilion)],
+  ['Manufactures · Roof',entries(firstRoof,firstPavilion)],
   ['Exhibition interiors',entries(firstPublic,firstRoof)],
   ['Manufactures and Liberal Arts',entries(firstHall,firstShow)],
   ['Jackson Park',entries(11,28)],
@@ -1253,10 +1342,15 @@ if(touchMode){
   go:i=>i<0?overview(i):visit(i)
  })
 }
+if(touchMode)$('#exploreMenu .qualityRow').before($('#flightControl'))
 const query=new URLSearchParams(location.search)
 if(Object.hasOwn(FAIR.lighting,query.get('light')))setLight(query.get('light'))
 if(query.has('period'))historyView.restore(query.get('period'))
 if(query.get('people')==='off'&&historyView.fair)$('#allPeople').click()
+if(requested==='C9'&&inShow&&query.get('act')==='13'){
+ selectAct(programme.cues.find(c=>c.number===13))
+ play(true)
+}
 if(FAIR.filmArchive.records.some(r=>r.id===requested))showFilms(undefined,requested)
 draw()
 $('#touchLoad').remove()

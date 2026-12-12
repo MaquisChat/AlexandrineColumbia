@@ -1,13 +1,13 @@
 // Study 10 · Street fronts from the Official Views. These are scenic
 // elevations on the existing Midway envelopes, in feet. See SOURCES.md.
-function buildMidwayDetail({T,box,drum,put},plan){
+function buildMidwayDetail({T,box,drum,put,rod},plan){
  const {origin:[east,north],angle,lots}=plan.midway
  const c=Math.cos(angle),s=Math.sin(angle),both=[-1,1],pi=Math.PI
  // Local x is right when facing the concession. Depth increases into
  // its lot on BOTH sides of the avenue. No geometry on the road.
  let X,Y,heading,cos,sin,sheets
  function front(kind,draw){
-  const lot=lots.find(row=>row[5]===kind)
+  const lot=Array.isArray(kind)?kind:lots.find(row=>row[5]===kind)
   if(!lot)return
   const [,lo,hi,offset]=lot,station=(lo+hi)*.5
   X=east+c*station-s*offset
@@ -83,6 +83,11 @@ function buildMidwayDetail({T,box,drum,put},plan){
  // Stroked capitals keep the titles legible offline and in a mesh export.
  // Wording is drawn from the photographs or the directory, lettering inferred.
  const letters={
+  F:'00 06 46|03 33',J:'06 46|36 31 20 10 01',P:'00 06 36 45 44 33 03',Q:'01 05 16 36 45 41 30 10 01|22 40',
+  U:'06 01 10 30 41 46',W:'06 10 23 30 46',X:'00 46|06 40',Z:'06 46 00 40',
+  0:'01 05 16 36 45 41 30 10 01',1:'15 26 20|00 40',2:'05 16 36 45 44 00 40',3:'06 46 23 43 41 30 00',
+  4:'30 36 02 42',5:'46 06 03 33 42 41 30 00',6:'46 16 05 01 10 30 41 42 33 03',7:'06 46 10',
+  8:'13 04 05 16 36 45 44 33 13 02 01 10 30 41 42 33',9:'03 05 16 36 45 41 30 00|03 43',
   A:'00 26 40|12 32',B:'00 06 36 45 44 33 03|33 42 41 30 00',
   C:'45 36 16 05 01 10 30 41',D:'00 06 26 44 42 20 00',
   E:'46 06 00 40|03 33',G:'45 36 16 05 01 10 30 41 43 23',
@@ -106,6 +111,36 @@ function buildMidwayDetail({T,box,drum,put},plan){
     }
    }
   }
+ }
+ // Reuse the plaque lettering and local frame, including the south side reversal.
+ function beam(x,d,z,u,v,h,r,key='oak'){rod(...at(x,d),z,...at(u,v),h,r,r,key)}
+ function cap(x,d,z,r,h,key='patina'){
+  put(new T.SphereGeometry(1,20,7,0,2*pi,0,pi/2).scale(r,h,r),...at(x,d),z,key,heading)
+ }
+ function hip(x,d,z,w,depth,h,key='umber'){
+  const g=new T.CylinderGeometry(.025,Math.SQRT1_2,h,4).rotateY(pi/4).scale(w,1,depth)
+  put(g,...at(x,d),z+h/2,key,heading)
+ }
+ function gable(x,d,z,w,dep,h,key='umber'){
+  const slope=Math.atan2(h,dep/2),len=Math.hypot(h,dep/2)
+  for(const side of both){
+   const panel=new T.BoxGeometry(w,1,len+.4).rotateX(-side*slope)
+   put(panel,...at(x,d+side*dep/4),z+h/2,key,heading)
+   const b=x+side*(w/2-.2)
+   face(d,key,[b,z,d+side*dep/2],[b,z,d-side*dep/2],[b,z+h,d])
+  }
+ }
+ const builders={chinese:chineseExhibit,kilauea:kilaueaExhibit,java:javaExhibit,japanese:japaneseExhibit,
+  algeria:algeriaExhibit,libbey:libbeyExhibit,diving:divingExhibit}
+ for(const e of plan.midway.exhibits){
+  front(lots[e.lot],()=>{
+   const [,lo,hi,first,last]=lots[e.lot]
+   block(0,Math.abs(last-first)/2,-.36,hi-lo-1,Math.abs(last-first),.29,'walk')
+   // Start the level approach on the existing road surface and stop at the gate.
+   const distance=Math.abs(first)-e.street
+   block(e.axis,-distance/2,-.33,15,distance,.25,'walk')
+   builders[e.id]({T,put,at,heading,block,post,face,rect,line,disk,arch,windowPane,gate,title,both,pi,beam,cap,hip,gable})
+  })
  }
  front('cairo',()=>{
   // P2-103 · stepped parapets, paired apertures with round lights above,

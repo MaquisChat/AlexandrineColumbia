@@ -186,6 +186,7 @@ function buildRestoredPark({T,ft,mats},plan){
   crowns.push([x,y,r])
  }
  for(const k of [-1,1])for(const v of [65,148,243])for(let i=66;i<length-40;i+=60){
+  if(k===1&&Math.hypot(i-plan.midway.oak.position[0],v-plan.midway.oak.position[1])<43)continue
   if([1395,2305,3215,4395].every(u=>Math.abs(i-u)>35))
    tree(...mid(i,k*v),21+12*random())
  }
