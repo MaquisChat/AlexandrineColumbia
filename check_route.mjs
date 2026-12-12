@@ -22,4 +22,4 @@ for(let i=1;i<path.length;i++){
  for(let j=0;j<length;j++)assert(walkable(x+j*dx/length,y+j*dy/length),String(i))
  distance+=length*.3048
 }
-console.log('Four stops and',distance.toFixed(1),'meters of connected route pass')
+console.log(stops.length-1,'stops and',distance.toFixed(1),'meters of connected route pass')

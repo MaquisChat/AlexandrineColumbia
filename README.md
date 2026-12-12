@@ -2,17 +2,17 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 03 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 04 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
 
 ## Compare photographs and export a game scene
 
-Keep `world.js` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Five other plates are catalog views. Press Escape to return.
+Keep `world.js` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 12 scans of 10 distinct views. Press Escape to return.
 
 Use **Game data** and **Export GLB** together for an engine-independent handoff. See the [game specification](GAME.md) for navigation, interactions, save design and a first playable scenario. The [research ledger](SOURCES.md) documents the provisional camera and unresolved bridge discrepancy.
 
 ## Explore the blockout
 
-Start in flight. Press **2** for the western approach. Drag to look, use **WASD** to move and hold **Shift** to speed up. Turn south before the fountain, go around the outer side of the electric fountain, cross the canal bridge eastward and return to the water's edge beyond the bridge. Keys **1–5** jump to the five study views. **F** toggles flight, **Q/E** descend and ascend, and **H** hides controls. Landing outside the walking zone returns you to the approach.
+Start in flight. Press **2** for the western approach. Drag to look, use **WASD** to move and hold **Shift** to speed up. Turn south before the fountain, go around the outer side of the electric fountain, cross the canal bridge eastward and return to the water's edge beyond the bridge. Use **6** for the Peristyle approach, **7** for the fountain terrace and **1–5** for the original views. Press **R** to toggle basin reflections. **F** toggles flight, **Q/E** descend and ascend, and **H** hides controls. Landing outside the walking zone returns you to the approach.
 
 **Save camera** downloads a JSON record. **Export GLB** writes a meter-scale scene with the current camera, named landmark groups, source IDs and stop coordinates. Import it in Blender or run the following from the repository with Blender 4.3 on your PATH, adjusting the file location as needed.
 
@@ -20,7 +20,7 @@ Start in flight. Press **2** for the western approach. Drag to look, use **WASD*
 blender -b --factory-startup --python-exit-code 1 -P import_scene.py -- Court-of-Honor.glb
 ```
 
-Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies four landmark heights. Select **COH-P1** (700 × 560) or **COH-P2-017** (552 × 387) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. Browser lighting and fog are separate from the geometry. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
+Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies four landmark heights. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387) or **COH-P2-115** (1100 × 761, provisional) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. Browser reflections, lighting and fog are separate from the geometry. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
 
 [Read the evidence and tour ledger](SOURCES.md) before treating a measurement as historical. The scene combines period dimensions with estimated placements, proxy sculpture, an estimated water level and simplified walking boundaries. The viewer is a browser prototype. Unreal integration, additional photo alignment, final materials, detailed architecture and film rendering remain future work.
 

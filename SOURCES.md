@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 3. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 4. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,7 +8,7 @@ Revision 3. The scene is a spatial hypothesis. No stop has been cleared for hist
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and seven photographs. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and twelve image files. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
@@ -54,7 +54,7 @@ No archival images are embedded in the model. Confirm item-specific rights and c
 
 ## Study 02 · photographic registration
 
-The Archive picker indexes P1 and six P2 plates (001, 015, 017, 023, 024, 115). The original record link, image URL, credit and SHA-256 are retained in [world.js](world.js). P2 IDs correspond to the plate numbers, using the small scans. Plate 017 is a reverse view and 115 is an elevated view from Administration. Plate 017 is now fitted below. Plate 115 remains a candidate for independent alignment. Do not treat these photographs as simultaneous or infer a precise capture date from publication.
+The Archive picker indexes P1 and six P2 plates (001, 015, 017, 023, 024, 115). The original record link, image URL, credit and SHA-256 are retained in [world.js](world.js). P2 IDs correspond to the plate numbers, using the small scans. Plate 017 is a reverse view and 115 is an elevated view from Administration. Plate 017 is now fitted below. Study 04 adds a tentative fit for the larger Plate 115 scan. Do not treat these photographs as simultaneous or infer a precise capture date from publication.
 
 **COH-P1** looks northeast across the basin toward Manufactures from near the south side. This replaces the earlier S4 research suggestion for P1. The photograph does not show the return toward Administration. The 700 × 560 scan includes its border. Use the identical crop for comparisons. The camera is an estimate in blockout coordinates only.
 
@@ -96,3 +96,35 @@ Use the same projection conventions as P1. Six fit points cover Administration's
 | Median of three checks | 5.09 |
 
 P1 remains at 6.09 px median across three checks. The 20.64 px bridge discrepancy remains open. P2-115 is a useful next test because it looks back in the opposite direction. Check the pedestal and bridge against independent measured drawings before adjusting the plan.
+
+## Study 04 · Grand Basin, MacMonnies Fountain and Peristyle
+
+The plan remains M1. The two lawn strips on each side, their central break, the fountain circle, the east–west barge axis and the line of the Peristyle are interpreted against the map and photographs. The canal alignment and the D1 main building dimensions are unchanged. Earlier descriptions above preserve the history of the studies.
+
+### Photographic additions
+
+The P2 volume is C. D. Arnold and H. D. Higinbotham, *Official Views of the World's Columbian Exposition*. Use the plate links for context. The Archive and fetch_sources.py use the 25% scans with hashes in world.js. The 12 files represent 10 distinct views. The two larger scans have their own IDs to preserve old pixel references.
+
+| Record | Use and limitations |
+|---|---|
+| [P2-012 · The Peristyle](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_12) | Overall roofline, colonnade pattern and lawn. D1 lines 21576–21586 give 600 × 60 × 60 ft and 48 columns. The distribution into two rows and two wings is a modeling choice. |
+| [P2-013 · Peristyle and Quadriga](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_13) | Portal, projecting cornices, vault ribs, paired columns, rooftop sculpture and four-horse group. Treat 60 ft as the main order. The balustrade and statues extend above it. The assumed top of the group is now 100 ft, superseding the 86 ft placeholder. The passage spans about 40 ft. No inscriptions have been invented. |
+| [P2-016 · A view near the Peristyle](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_16) | Horse and handler, landing and basin edge context. The separate landing sculpture and launch are not reconstructed. |
+| [P2-024-L · The Columbian Fountain](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_24) | Stepped perimeter, terrace, sculptural scale and position relative to the water. The current tier count, heights and pool radius are provisional. |
+| [P2-115-L · Court of Honor from Administration](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_115) | Ship, oars, paired columns, western balustrade, lawns, lamp and roof flag context. Lamp spacing, benches, fabrics, colors and planting remain illustrative. |
+
+D1 lines 21134–21166 identify Columbia, Time, winged Victory, eight rowers and eight mounted sea horses. The model uses rough figures to establish these masses and sightlines. Do not read the standing rider proxies, accessories, poses, relative sizes or facial details as sculptural evidence. The flanking electrical pools retain the provisional 60 ft outer diameter. Nozzle markers are symbolic and do not reproduce the recorded 304 jets or their operation.
+
+### COH-P2-115 · eastward comparison requires review
+
+Use the 1100 × 761 image P2-115-L. The bounded solution reaches E −950 ft, the western limit used to keep the camera outside the Administration colonnade. Its other coordinates are N −33.84 ft and U 87.29 ft. The four apparent fountain rim points and two Republic points are manual approximations. Perspective, occlusion and the assumed pool geometry make the rim especially ambiguous. All three Peristyle points were withheld from fitting. The top of the quadriga is a silhouette estimate.
+
+| Native image measurement | Distance |
+|---|---:|
+| Six fit points, median | 17.76 px |
+| Portal crown | 33.99 px |
+| North wing | 28.10 px |
+| South wing | 29.19 px |
+| Three checks, median | 29.19 px (2.65%) |
+
+The check exceeds the project target of 22 px. The Blender import tests that the camera reproduces this known residual. It leaves the two earlier camera thresholds intact. Do not use this view to certify placement. The next survey should isolate fountain diameter, camera station and the extent of the eastern wings with independent dimensions before moving the landmarks.

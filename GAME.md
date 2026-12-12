@@ -36,3 +36,13 @@ The 12 entity IDs, four interaction anchors, route and coordinate conventions re
 After importing the revision 3 GLB with import_scene.py, run `blender -b Court-of-Honor.blend --python-exit-code 1 -P check_floor.py`. The test casts vertical rays from 2 m at intervals of at most one foot along the route centerline. It checks the landing surface, normal and grade at interval midpoints. It does not test capsule width, edge transitions or the whole walkable region. Keep native engine movement tests in the production plan.
 
 The game JSON retains match for P1 and adds westMatch for P2-017. Treat both as optional camera metadata. They are elevated archival viewpoints, unsuitable as player spawn locations.
+
+## Revision 4 · Basin walk and film layers
+
+The existing four observation IDs and all 12 entity IDs remain valid. Two optional notebook entries extend the route. Use S1 → S6 → S2 → S4 → S3 → S5, about 613 m. S6 looks at the barge from outside its railing and S5 looks toward the Peristyle from the eastern approach. The two fountain observations deliberately share the same target. Key rewards by interaction ID. The portal itself is beyond the walking boundary, accessible for flight scouting only.
+
+Use the current GLB and world.js together. The route centerline has 2,012 floor checks. The seating stays inside the reserved lawn strips and the lamp and post rows are on the water side of the walking boundary. The simplified floor and collision rules still need capsule testing in the target engine.
+
+The reflective plane is a browser preview layer. R toggles it. Its second camera pass costs extra rendering time. The GLB exports the underlying static water mesh for a film or game material. Keep moving water, reflections, spray, flag motion and animated lighting as separate production effects. The static flags use the fabric material. The figures are suitable for distance and blocking. Budget separate detailed sculpture for close shots.
+
+The optional eastMatch camera is a research view tagged for review. Blender preserves it alongside both earlier cameras. Use the plate aspect ratio for framing checks. The game should never use these cameras as spawn points.

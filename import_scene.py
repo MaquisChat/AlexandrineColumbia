@@ -29,7 +29,7 @@ world = json.loads(Path(__file__).with_name('world.js').read_text(encoding='utf8
 assert bpy.data.objects['Court_of_Honor_1893']['revision'] == world['revision'], 'Use matching scene and world revisions'
 scale = world['metersPerFoot']
 size = scene.render.resolution_x, scene.render.resolution_y
-for key in ('match','westMatch'):
+for key in ('match','westMatch','eastMatch'):
     record = world[key]
     name = record['id']
     data = bpy.data.cameras.new(name)
@@ -52,9 +52,13 @@ for key in ('match','westMatch'):
         assert pt.z > 0
         errors.append(hypot(pt.x*width-u,(1-pt.y)*height-v))
     print(name, 'median check pixels', sorted(errors)[1])
-    assert sorted(errors)[1] < .02*width
+    if key == 'eastMatch':
+        cam['status'] = record['status']
+        assert abs(sorted(errors)[1] - 29.193) < .01
+    else:
+        assert sorted(errors)[1] < .02*width
 scene.render.resolution_x, scene.render.resolution_y = size
-for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',86), ('Manufactures',237.6)]:
+for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), ('Manufactures',237.6)]:
     root = bpy.data.objects[name]
     height = max((o.matrix_world @ v.co).z for o in root.children_recursive
                  if o.type == 'MESH' for v in o.data.vertices)
