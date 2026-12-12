@@ -1,0 +1,143 @@
+/* Keep the sky, central sightline and most of the floor clear. */
+.touch {
+ --top: max(10px,env(safe-area-inset-top));
+ --left: max(14px,env(safe-area-inset-left));
+ --right: max(14px,env(safe-area-inset-right));
+ --bottom: max(14px,env(safe-area-inset-bottom));
+ --pad: clamp(96px,28vmin,132px);
+ --sea: #102e38ec;
+ --gold: #ffdf9f;
+ --line: 1px solid #ffedcb61;
+ overflow: hidden;
+ overscroll-behavior: none;
+ background: #102631;
+}
+.touch body{overflow:hidden;-webkit-text-size-adjust:100%}
+.touch header,.touch footer,.touch #closeArchive{display:none}
+.touch body>canvas{touch-action:none;user-select:none;-webkit-touch-callout:none}
+#touchLoad{display:none}
+.touch #touchLoad{display:grid;place-content:center;position:fixed;inset:0;text-align:center;background:#112d36;z-index:5;padding:24px;gap:12px;font:22px Georgia,serif}
+.touch #touchLoad p{font:14px system-ui;margin:0;color:#fff4de}
+.touch :is(#touchHud,#exploreMenu,#restoreHud,#closeArchive){
+ -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent
+}
+.touch :is(#touchHud,#exploreMenu) button,.touch #restoreHud,.touch #closeArchive{
+ border-radius:11px;min-height:44px;min-width:44px;align-items:center;justify-content:center;
+ font:600 14px system-ui;padding:9px 11px;gap:7px;color:#fff6e1;background:var(--sea);
+ border:var(--line);touch-action:manipulation
+}
+.touch :is(#touchHud,#exploreMenu) button,.touch #restoreHud:not([hidden]){display:flex}
+.touch :is(#touchHud,#exploreMenu,#restoreHud,#closeArchive) svg{
+ display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0
+}
+.touch :is(#touchHud,#exploreMenu) button:is(:active,[aria-pressed=true],.held),.touch #touchHud #touchMap{
+ color:#142d36;background:var(--gold);border-color:#ffe7bf
+}
+#touchHud{pointer-events:none;position:fixed;inset:0;z-index:3}
+.touchBar{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+ padding:var(--top) var(--right) 36px var(--left);
+ background:linear-gradient(#061923c9,transparent);
+}
+#touchMap{justify-self:start}
+#touchMenu{justify-self:end}
+#where{
+ pointer-events:auto;display:grid;place-content:center;gap:1px;height:52px;
+ width:clamp(134px,calc(100vw - var(--left) - var(--right) - 158px),300px);
+ position:relative;text-align:center;text-shadow:0 1px 4px #07171dea,0 1px 10px #0b1725;
+}
+#where>span:first-child{font:700 10px system-ui;letter-spacing:2px;color:#ffe2a6}
+#where .destination{display:flex;justify-content:center;align-items:center;gap:4px;min-width:0}
+#where b{font:normal 21px/1 Georgia,serif;text-wrap:balance}
+#where b.longName{font-size:17px}
+#where .destination svg{width:16px;height:16px;filter:drop-shadow(0 1px 2px #10232d)}
+#places{opacity:0;position:absolute;inset:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+#where:focus-within{outline:2px solid #ffeac1;border-radius:9px}
+#thumbs{
+ position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;
+ padding:60px var(--right) var(--bottom) var(--left);background:linear-gradient(transparent,#061d28a1)
+}
+.pad,.rightPad{position:relative}
+.pad{display:grid;justify-items:center;gap:8px}
+.stick{
+ pointer-events:auto;touch-action:none;display:grid;place-items:center;width:var(--pad);height:var(--pad);
+ background:radial-gradient(circle,#14313a69 0 47%,#10253299 49% 62%,#0b25357a 63%);
+ border:1.5px solid #fff1d1bd;border-radius:50%;box-shadow:0 2px 9px #04131e33,inset 0 0 10px #06192338
+}
+.stick span{
+ display:grid;place-items:center;background:#112e3be6;width:44%;aspect-ratio:1;
+ color:var(--gold);border:1px solid #ffe2a3eb;box-shadow:0 2px 4px #0a1a22a3;border-radius:50%;
+ pointer-events:none
+}
+.stick.held{background:#132a3985;border-color:var(--gold)}
+.stick.held span{background:var(--gold);color:#102832}
+#thumbs .stick svg{width:54%;height:54%;stroke-width:1.6}
+.padLabel{color:#fff9e8;font:700 10px system-ui;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 4px #01151d,0 0 10px #01151d}
+.travel{display:grid;gap:6px;margin-bottom:18px}
+#touchHud .travel button{font-size:13px;padding:8px 10px;min-width:82px;border-radius:30px}
+#touchHud .travel svg{width:18px;height:18px}
+#altitude:not([hidden]){display:flex;gap:6px;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 12px)}
+#touchHud #altitude button{padding:9px;touch-action:none;border-radius:50%}
+#restoreHud,#closeArchive{position:fixed;right:var(--right);top:var(--top);z-index:4}
+#touchMessage:not(:empty){
+ position:fixed;bottom:calc(22px + var(--bottom));left:50%;transform:translateX(-50%);
+ width:max-content;max-width:85%;text-align:center;background:var(--sea);border:var(--line);
+ border-radius:12px;padding:11px 15px;color:white;font:14px system-ui;z-index:5;pointer-events:none
+}
+/* The native dialog handles focus, Escape and inert background controls. */
+#exploreMenu{
+ position:fixed;margin:auto;padding:0;width:min(408px,calc(100vw - var(--left) - var(--right)));
+ max-width:none;max-height:calc(100% - 2 * max(var(--top),var(--bottom)));
+ max-height:calc(100dvh - 2 * max(var(--top),var(--bottom)));overflow:auto;
+ border-radius:19px;border:1px solid #d6bf948c;color:#fff5e4;background:#122f39;
+ overscroll-behavior:contain;box-shadow:0 15px 60px #00151c4d;
+}
+#exploreMenu::backdrop{background:#03131766}
+.menuHead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:#122f39;z-index:1;padding:10px 14px 9px 20px;border-bottom:1px solid #e5dbc438}
+.menuHead h2{margin:0;font:normal 25px Georgia,serif}
+#exploreMenu #closeMenu{padding:7px;background:transparent;border:none}
+.menuBody{padding:15px 18px 18px}
+#exploreMenu .menuBody button{padding:10px 6px;font-size:14px;background:#20424b}
+#exploreMenu .menuBody button:is(:active,[aria-pressed=true]){background:var(--gold)}
+.twoAcross,#sunOptions{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sunOptions{grid-template-columns:repeat(3,minmax(0,1fr))}
+#exploreMenu .sectionLabel{color:var(--gold);margin:18px 0 8px;font:650 11px system-ui;letter-spacing:2px;text-transform:uppercase}
+.qualityRow{margin:12px 0;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+#quality{min-height:44px;font:16px system-ui;min-width:130px;border:var(--line);border-radius:9px;color:#fff7e9;background:#20424b;padding-left:12px}
+.placeDetails{margin:18px 0 12px;border-top:1px solid #efddbb47;padding-top:16px}
+.placeDetails h3{font:normal 22px Georgia,serif;margin:0;color:var(--gold)}
+#exploreMenu p{font:14px/1.48 system-ui;color:#f2efe5;margin:7px 0 14px;text-shadow:none}
+#exploreMenu summary{cursor:pointer;line-height:44px;color:var(--gold);font-weight:600}
+.touch .compare :is(#touchHud,#restoreHud){display:none}
+.touch .compare #closeArchive{display:flex}
+.touch .compare footer{display:block;padding:0 var(--right) var(--bottom) var(--left);background:none}
+.touch .compare #archive{
+ margin:auto;max-height:35vh;max-height:35dvh;overflow-y:auto;overscroll-behavior:contain;font:14px system-ui;border-radius:12px
+}
+.touch #archive select{width:100%;font-size:16px;min-height:44px;margin-bottom:5px}
+.touch #archive :is(label,a){display:inline-flex;align-items:center;min-height:42px;gap:5px;flex-wrap:wrap}
+.touch #archive input{margin:0;max-width:min(48vw,180px)}
+.touch #archive a{margin-right:10px}
+.touch #archive [type=range]{height:30px}
+.touch #archive :is(#score,#error){display:block;padding:0}
+@media(max-width:359px){
+ .touch{--pad:88px;--left:max(9px,env(safe-area-inset-left));--right:max(9px,env(safe-area-inset-right))}
+ #where b{font-size:17px}
+ #where b.longName{font-size:15px}
+ #touchHud #touchMap{padding:8px;font-size:12px;gap:3px}
+ #exploreMenu .menuBody button{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .touch{--pad:clamp(80px,26vmin,116px);--bottom:max(8px,env(safe-area-inset-bottom));--top:max(4px,env(safe-area-inset-top))}
+ .touchBar{padding-bottom:14px}
+ #touchHud .travel{display:flex;gap:8px;margin-bottom:0}
+ #touchHud #altitude{bottom:21px;left:-34px;transform:translateX(-100%);flex-direction:column-reverse}
+ #thumbs{padding-top:26px}
+ .touch .compare #archive{max-height:29dvh;padding:6px 12px}
+ .touch .compare #archive select{min-height:38px}
+}
+
+@media(orientation:landscape) and (max-width:650px){
+ #touchHud .travel{flex-direction:column}
+ #touchHud #altitude{bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);flex-direction:row}
+}

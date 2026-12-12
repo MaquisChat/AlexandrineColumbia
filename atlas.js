@@ -69,9 +69,9 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
 #atlas .directory button.lit,#atlas .directory button:hover{background:#f4e5c7}
 #atlas .credit{padding:10px 17px;border-top:1px solid #e2cfac;font:italic 13px Georgia,serif;color:#5d574a}
 @media(max-width:760px) and (orientation:portrait){
- #atlas .paper{grid-template-columns:1fr;grid-template-rows:55% 45%}
+ #atlas .paper{grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}
  #atlas .guide{border:0;border-top:1px solid #b4996e}
- #atlas .directory{display:grid;grid-template-columns:1fr 1fr;column-gap:5px}
+ #atlas .directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5px}
  #atlas .directory h4{grid-column:1 / -1;margin:11px 5px 4px}
  #atlas .directory button{font-size:13px;padding:7px 4px;gap:6px}
  #atlas .guide h3{padding:10px 14px 1px;font-size:18px}
@@ -79,19 +79,42 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
  #atlas .credit{font-size:12px;padding:6px 14px}
 }
 @media(max-width:720px),(max-height:500px){
- #atlas{width:100vw;height:100dvh;border:none;border-radius:0}
- #atlas .mast{gap:5px;padding:9px 8px 9px 12px}
+ #atlas{width:100vw;height:100vh;height:100dvh;border:none;border-radius:0;overscroll-behavior:none}
+ #atlas .mast{gap:5px;padding:calc(4px + env(safe-area-inset-top)) calc(5px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left))}
+ #atlas .paper{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
  #atlas .mast>svg{display:none}
  #atlas h2{font-size:18px}
  #atlas h2 b{font-size:9px}
- #atlas .mast button{font-size:12px;padding:8px}
+ #atlas .mast button{font-size:12px;padding:6px;white-space:nowrap}
  #atlas .mast .dismiss{padding:5px 8px}
  #atlas .pins button{font-size:10px}
+ #atlas .rose{transform:translate(24px,32px) scale(.65)}
  #atlas .tools{left:9px;bottom:9px}
  #atlas .tools button{height:32px;width:32px}
- #atlas .key{bottom:51px;left:12px;font-size:11px;gap:4px}
+ #atlas .key{bottom:62px;left:12px;font-size:11px;gap:4px}
  #atlas .key .measure{display:none}
  #atlas .sheet .regions{font-size:12px;letter-spacing:.5px}
+}
+@media(max-width:360px){
+ #atlas .mast{gap:3px}
+ #atlas h2{font-size:16px}
+ #atlas .directory{padding:0 4px 12px;column-gap:0}
+ #atlas .directory button{font-size:12px;gap:4px}
+ #atlas .guide h3{display:none}
+ #atlas .guide .hint{padding:8px 10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #atlas .paper{grid-template-columns:minmax(0,1fr) clamp(165px,34%,244px)}
+ #atlas .directory{padding:0 6px 12px}
+ #atlas .directory button{font-size:13px;gap:6px;padding:5px}
+ #atlas .directory h4{margin:10px 5px 4px}
+}
+@media(pointer:coarse){
+ #atlas .mast button,#atlas .directory button,#atlas .tools button{min-height:44px;touch-action:manipulation}
+ #atlas .mast .dismiss,#atlas .tools button{min-width:44px}
+ #atlas .directory{touch-action:pan-y}
+ #atlas .pins button{font-size:11px}
+ #atlas .sheet{-webkit-user-select:none;user-select:none}
 }
 @media(max-height:430px){#atlas .guide h3,#atlas .key,#atlas .credit{display:none}#atlas .guide .hint{padding:10px}}
 </style>
@@ -119,7 +142,7 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
     <circle r="13" fill="#cf4723" opacity=".2"/><circle r="6" stroke="#fff9ea" stroke-width="2" fill="#cc4021"/>
     <path d="M0 -20L-6 -10 0 -12 6 -10Z" fill="#cc4021" stroke="#fff9ea" stroke-width="1.2"/>
    </g>
-   <g transform="translate(38,50)" fill="#204349" stroke="#204349" stroke-width=".8" opacity=".92">
+   <g class="rose" transform="translate(38,50)" fill="#204349" stroke="#204349" stroke-width=".8" opacity=".92">
     <circle r="15" fill="#f6ebd1"/><path d="M0 -24L6 -2 0 -6 -6 -2Z M0 19L5 2 0 6 -5 2Z"/>
     <path d="M-19 0L-1 -4 0 0 -1 4Z M19 0L1 -4 0 0 1 4Z" fill="#f6ebd1"/>
     <text y="-28" text-anchor="middle" stroke="none" font-family="Georgia,serif" font-size="14">N</text>
@@ -143,6 +166,7 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
  document.body.append(dlg)
  const $=sel=>dlg.querySelector(sel)
  const sheet=$('.sheet'), directory=$('.directory'), tip=$('.tip')
+ const touch=matchMedia('(pointer: coarse)')
  const path=pts=>'M'+pts.map(p=>project(p).map(v=>Math.round(v)).join(',')).join('L')
  const shape=(pts,fill,edge,w=8)=>'<path d="'+path(pts)+'Z" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'"/>'
  const mid=(u,v)=>along(midway.origin,midway.angle,u,v)
@@ -265,7 +289,14 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   $('.measure').textContent=distance+' ft'
   $('.measure').style.width=distance*scale+'px'
   locate()
-  const size=Math.min(w,h)<490?20:24
+  // At Fit the symbols share a small sheet. Zoom in for larger buttons,
+  // or use the full-height tap rows in the directory at any scale.
+  const short=Math.min(w,h)
+  const size=touch.matches
+   ?Math.min(36,Math.round((short<310?24:28)+5*(zoom-1)))
+   :short<490?20:24
+  const controls=$('.tools')
+  const rightEdge=controls.offsetLeft+controls.offsetWidth+size/2,topEdge=controls.offsetTop-size/2
   const labels=[],occupied=[[ox+pos[0]*scale,oy+pos[1]*scale]]
   for(const p of places){
    const x=ox+scale*p.x,y=oy+scale*p.y
@@ -274,7 +305,8 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
    // Offset overlapping symbols and connect them to the model coordinates.
    let sx=x,sy=y
    for(let k=0;k<128;k++){
-    if(sx>size/2&&sy>size/2&&sx<w-size/2&&sy<h-size/2&&!occupied.some(([a,b])=>Math.hypot(a-sx,b-sy)<size+3))break
+    const covered=(sx<rightEdge&&sy>topEdge)||(touch.matches&&sx<42+size/2&&sy<50+size/2)
+    if(!covered&&sx>size/2&&sy>size/2&&sx<w-size/2&&sy<h-size/2&&!occupied.some(([a,b])=>Math.hypot(a-sx,b-sy)<size+3))break
     const r=(1+Math.floor(k/16))*(size+4)
     sx=x+r*Math.sin(k*Math.PI/8)
     sy=y-r*Math.cos(k*Math.PI/8)
@@ -299,30 +331,56 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   }
   $('.regions').innerHTML=names.map(([title,u,v,dy])=>{
    const x=ox+u*scale,y=oy+v*scale+dy,r=title.length*(w<520?3.6:4.4)
-   if(x<r||x>w-r||y<12||y>h-12||occupied.some(([a,b])=>Math.abs(a-x)<r+12&&Math.abs(b-y)<22))return ''
+   if(x<r||x>w-r||y<12||y>h-12||(x<r+45&&y<58)||occupied.some(([a,b])=>Math.abs(a-x)<r+12&&Math.abs(b-y)<22))return ''
    return '<text x="'+x+'" y="'+y+'">'+title+'</text>'
   }).join('')
   highlight(focus)
  }
- function magnify(factor,x=0,y=0){
+ function magnify(factor,x=0,y=0,dx=0,dy=0){
   const next=Math.max(1,Math.min(6,zoom*factor))
-  panX=x+(panX-x)*next/zoom
-  panY=y+(panY-y)*next/zoom
+  panX=x+dx+(panX-x)*next/zoom
+  panY=y+dy+(panY-y)*next/zoom
   zoom=next
   draw()
  }
- let drag=null
+ // Keep the original pin as capture target so a stationary tap still
+ // activates it. Once a pan or pinch begins, discard its synthetic click.
+ const contacts=new Map()
+ let moved=false
  sheet.onpointerdown=e=>{
-  if(e.target.closest('button'))return
-  drag=[e.clientX-panX,e.clientY-panY]
-  sheet.setPointerCapture(e.pointerId)
+  if(e.target.closest('.tools')||e.button!==0)return
+  const pin=e.target.closest('.pins button')
+  if(!contacts.size)moved=false
+  if(pin&&e.pointerType==='mouse')return
+  contacts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(contacts.size>1){moved=true;highlight(null)}
+  const target=pin||sheet
+  target.setPointerCapture(e.pointerId)
  }
  sheet.onpointermove=e=>{
-  if(!drag||!sheet.hasPointerCapture(e.pointerId))return
-  panX=e.clientX-drag[0];panY=e.clientY-drag[1]
-  draw()
+  const p=contacts.get(e.pointerId)
+  if(!p)return
+  const dx=e.clientX-p.x,dy=e.clientY-p.y
+  if(!moved&&e.pointerType!=='mouse'&&Math.hypot(dx,dy)<8)return
+  if(!moved)highlight(null)
+  moved=true
+  const other=Array.from(contacts.values()).find(q=>q!==p)
+  if(other){
+   const r=sheet.getBoundingClientRect()
+   const span=(x,y)=>Math.max(12,Math.hypot(x-other.x,y-other.y))
+   const ratio=span(e.clientX,e.clientY)/span(p.x,p.y)
+   magnify(ratio,(p.x+other.x-r.width)/2-r.left,(p.y+other.y-r.height)/2-r.top,dx/2,dy/2)
+  }else magnify(1,0,0,dx,dy)
+  p.x=e.clientX;p.y=e.clientY
  }
- sheet.onlostpointercapture=()=>{drag=null}
+ sheet.onpointerup=sheet.onpointercancel=sheet.onlostpointercapture=e=>{contacts.delete(e.pointerId)}
+ sheet.addEventListener('click',e=>{
+  if(moved&&e.detail&&e.target.closest('.pins button')){
+   e.preventDefault()
+   e.stopPropagation()
+  }
+ },true)
+ dlg.addEventListener('close',()=>contacts.clear())
  sheet.onwheel=e=>{
   e.preventDefault()
   const r=sheet.getBoundingClientRect()

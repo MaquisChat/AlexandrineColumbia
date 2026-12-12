@@ -136,3 +136,23 @@ The center of the clock crossing is [65, 1138.5]. Each rectangle is [west, south
 | lights | [east, north, height, color, power]. The browser reuses six point lights across both exhibition buildings. Blender creates a separate, editable light at every position. Treat intensity as a starting value for each renderer. |
 
 Run the same three tests described in Study 08. They exercise walking in both directions, compare the matching GLB and Game data, and cast against the exported mesh on every staircase and projecting strip. The scene still needs production collision, mesh simplification, occlusion and performance testing on the target platform. The browser's point walker leaves gaps between mapped areas and does not model crowds or headroom dynamically. The decorative archways, chime and exhibits have no gameplay logic or animation.
+
+## Mobile exploration · Study 09
+
+The mobile viewer shares the desktop model, camera IDs, feet-to-meters conversion and navigation data. The schema and spatial revision stay unchanged. `touch.js` chooses the compact layout on primary coarse pointers and touch-capable screens up to 1,100 CSS pixels wide. Use `?touch=1` to force it or `?touch=0` to force desktop controls. Put the query before any camera fragment.
+
+`createTouchExplorer` assigns one pointer to each joystick, altitude button or swipe. The left stick supplies analog movement in camera yaw space. The right stick supplies sustained yaw and pitch. Dragging the canvas changes orientation directly. Holding both sticks works simultaneously. A radial dead zone suppresses small deflections. Combined keyboard and touch motion is limited to the same unit vector used by the keyboard. Ground movement uses the existing walkGrade function, including level transitions on stairs. The Fast toggle uses the Shift speed multiplier. Pointer cancellation, loss of capture, switching viewpoints, opening overlays, a resize and losing focus all release active gestures.
+
+### Display budget
+
+| Preset | Pixel ratio cap | Drawing buffer limit | Sun shadow | Nearest hall lights | Indoor visibility margin |
+|---|---|---|---|---|---|
+| Low | 0.78 | 1.1 MP | Off | 2 | 180 ft |
+| Balanced | 1.1 | 1.8 MP | 1,024 px | 4 | 420 ft |
+| High | 1.6 | Device limits | Up to 4,096 px | 6 | Always visible |
+
+Touch starts on Balanced, with animation paused and multisampling off. Graphics preferences are stored locally where available. Desktop starts on High. Only High initially activates the basin reflector. Users can override reflections between preset changes. `graphics.js` hides distant interiors temporarily during a render, retaining exterior shells. It restores visibility in a finally block. The full scene is still assembled in memory. Exporting on a phone can exceed device memory. The GLB and game files retain all 51 model groups regardless of display settings. Stills use the current drawing buffer resolution.
+
+### Verification
+
+Serve the project over HTTP and run `python check_touch.py http://127.0.0.1:8000/` with Python Playwright and Chromium available. The optional `CHROMIUM` environment variable selects a browser executable. The test starts at S35 and drives real touch events through Chromium emulation. It checks movement and release, heading, map access, flight, vertical movement, landscape layout and the Low preset. Keep the route, export and Blender checks as well. Emulation exercises the interface. Measure loading, frame rate, memory and thermal behavior on target phones before promising device support.

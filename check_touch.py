@@ -1,0 +1,100 @@
+"""Run python check_touch.py http://localhost:3000/ with optional CHROMIUM executable."""
+import argparse
+import os
+import shutil
+from urllib.parse import urldefrag
+
+from playwright.sync_api import sync_playwright
+
+
+def check(browser, url):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,
+                            has_touch=True, device_scale_factor=1, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.set_default_timeout(150_000)
+    page.goto(urldefrag(url).url + "#S35", wait_until="domcontentloaded")
+    page.wait_for_function("""() => {
+        const text = document.querySelector('#readout')?.textContent
+        return text?.startsWith('Walk') && text.includes('Columbia Avenue')
+    }""")
+    page.locator("#touchHud").wait_for(state="visible")
+    cdp = page.context.new_cdp_session(page)
+    pose = r"""() => document.querySelector('#readout').textContent
+        .match(/-?\d+\.\d+/g).slice(0,3).map(Number)"""
+    frames = """() => new Promise(done =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done(true))))"""
+
+    def dispatch(event, points):
+        cdp.send("Input.dispatchTouchEvent", {"type": event, "touchPoints": points})
+
+    def hold(selector, predicate=None, dx=0, dy=0):
+        el = page.locator(selector)
+        el.wait_for(state="visible")
+        rect = el.bounding_box()
+        x, y = (rect[k] + rect[l] / 2 for k, l in (("x", "width"), ("y", "height")))
+        radius = min(rect["width"], rect["height"]) / 2
+        initial = page.evaluate(pose)
+        dispatch("touchStart", [{"x": x, "y": y}])
+        try:
+            if dx or dy:
+                for fraction in (.42, .85):
+                    dispatch("touchMove", [{"x": x + dx * radius * fraction,
+                                            "y": y + dy * radius * fraction}])
+            if predicate:
+                page.wait_for_function(f"old => {{const p = ({pose})(); return {predicate}}}", arg=initial)
+            else:
+                page.evaluate(frames)  # The heading is only displayed on the map.
+        finally:
+            dispatch("touchEnd", [])
+        page.evaluate(frames)
+        released = page.evaluate(pose)
+        page.evaluate(frames)
+        assert page.evaluate(pose) == released, f"Motion persisted after releasing {selector}"
+
+    def heading():
+        page.locator("#touchMap").tap()
+        page.locator("#atlas").wait_for(state="visible")
+        marker = page.locator("#atlas .here")
+        page.wait_for_function("() => document.querySelector('#atlas .here').hasAttribute('transform')")
+        bearing = marker.get_attribute("transform").split("rotate(")[-1]
+        page.locator("#atlas .dismiss").tap()
+        page.locator("#atlas").wait_for(state="hidden")
+        return bearing
+
+    hold("#moveStick", "Math.hypot(p[0]-old[0],p[1]-old[1]) > .15", dy=-1)
+    before = heading()
+    hold("#lookStick", dx=1)
+    assert heading() != before, "Look stick did not change the map heading"
+    page.locator("#touchFly").tap()
+    page.wait_for_function("() => document.querySelector('#readout').textContent.startsWith('Flight')")
+    hold("#ascend", "p[2] > old[2] + .5")
+    hold("#descend", "p[2] < old[2] - .3")
+
+    page.set_viewport_size({"width": 844, "height": 390})
+    page.locator("#touchMenu").tap()
+    menu = page.locator("#exploreMenu")
+    menu.wait_for(state="visible")
+    assert menu.evaluate("""el => {
+        const b = el.getBoundingClientRect()
+        return b.left >= -1 && b.top >= -1 && b.right <= innerWidth+1 && b.bottom <= innerHeight+1
+    }"""), "Landscape menu extends beyond the viewport"
+    quality = page.locator("#quality")
+    assert set(quality.locator("option").evaluate_all("opts => opts.map(o => o.value)")) >= {
+        "low", "balanced", "high"}
+    quality.select_option("low")
+    assert quality.input_value() == "low"
+    page.locator("#closeMenu").tap()
+    menu.wait_for(state="hidden")
+    assert not errors, errors
+    print("Touch movement, heading, map, flight, release and landscape controls passed")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url")
+    url = parser.parse_args().url
+    with sync_playwright() as pw:
+        chromium = os.environ.get("CHROMIUM") or shutil.which("chromium")
+        with pw.chromium.launch(executable_path=chromium, args=["--enable-unsafe-swiftshader"]) as browser:
+            check(browser, url)

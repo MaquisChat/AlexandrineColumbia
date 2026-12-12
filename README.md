@@ -4,6 +4,19 @@
 
 **Study 09 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
 
+## Explore on a phone or tablet
+
+Open the hosted viewer in a WebGL 2 browser. The compact interface appears automatically on phones and most tablets. For manual selection, use `index.html?touch=1#S35` to start on Columbia Avenue or `index.html?touch=0` to keep desktop controls.
+
+![Flight controls next to the Ferris wheel](previews/mobile-flight.jpg)
+
+- **Move** with the left stick. **Look** with the right stick or drag the scene. Use both thumbs to turn while walking. Tap **Fast** for longer journeys.
+- Tap **Fly** and hold the arrows to rise or descend. Tap **Walk** to land. If you’re outside the walking routes, Walk returns you to the Court approach.
+- Tap the **place name** at the top for all viewpoints, including the interiors. Tap **Map** to pan, pinch to zoom and select a marked destination.
+- Open **☰** for full screen, lighting, graphics, the historical archive, saved stills and export controls. When fullscreen is unavailable, the viewer hides its controls. Tap the corner icon to restore them.
+
+Phones start on **Balanced** with animated effects paused. Choose **Low** if movement feels slow. **High** enables sharper shadows and reflections. The graphics preference is saved locally when available. The full scene still needs memory, especially when exporting a GLB. See the [portrait walking view](previews/mobile-walk.jpg) and [touch test guide](GAME.md#mobile-exploration--study-09).
+
 ## Walk through Manufactures and Liberal Arts
 
 ![Columbia Avenue and the central chime, seen from the exhibition floor](previews/manufactures.jpg)
@@ -60,7 +73,7 @@ Press **8** for a panorama across the basin toward Administration. **T** cycles 
 
 ## Compare photographs and export a game scene
 
-Keep all the JavaScript files beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 70 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
+Keep all the JavaScript files and `touch.css` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 70 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
 
 Use **Game data** and **Export GLB** together for an engine-independent handoff. See the [game specification](GAME.md) for navigation, interactions, save design and a first playable scenario. The [research ledger](SOURCES.md) documents the provisional camera and unresolved bridge discrepancy.
 

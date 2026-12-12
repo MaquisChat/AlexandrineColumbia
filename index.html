@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>World’s Columbian Exposition · Alexandrine Columbia</title>
 <style>
 *{box-sizing:border-box}
@@ -42,6 +42,11 @@ input{vertical-align:middle;max-width:120px}
 @media(max-width:1260px){#look{position:static;margin-top:10px}#note{max-width:90vw}}
 @media(max-width:720px){#look button{font-size:11px;padding:5px}header,footer{padding:10px 2vw}#note{display:none}}
 </style>
+<link rel="stylesheet" href="touch.css">
+<script src="touch.js"></script>
+<script src="graphics.js"></script>
+<div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
+ World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
 <header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 09</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
@@ -561,8 +566,14 @@ model.userData.siteCameras=JSON.stringify([
  {...FAIR.fairView,label:'Fair aerial'},{...FAIR.midwayView,label:'Midway panorama'}
 ])
 
-const renderer=new T.WebGLRenderer({antialias:true})
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
+let renderer
+try{
+ renderer=new T.WebGLRenderer({antialias:!touchMode})
+}catch(error){
+ const label=touchMode?'#touchLoad p':'#note'
+ $(label).textContent='Unable to start WebGL 2. Try a current browser with hardware acceleration.'
+ throw error
+}
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 renderer.shadowMap.autoUpdate=false
@@ -570,7 +581,7 @@ renderer.shadowMap.needsUpdate=true
 document.body.append(renderer.domElement)
 // Browser-only planar reflection. Retain the underlying GLB water for film lighting.
 const reflection=new Reflector(new T.PlaneGeometry(1398*ft,302*ft),{
- textureWidth:768,textureHeight:384,color:0xa9c8cc,clipBias:.001
+ textureWidth:768,textureHeight:384,multisample:touchMode?0:4,color:0xa9c8cc,clipBias:.001
 })
 reflection.rotation.x=-Math.PI/2
 reflection.position.set(-10*ft,-7.78*ft,0)
@@ -632,11 +643,27 @@ function daylightAt(p){
  sun.position.add(sun.target.position)
  renderer.shadowMap.needsUpdate=true
 }
-let previousView=""
+let previousView="",explorer=null
+const graphics=makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch:touchMode})
+let quality=graphics.initial
+if(touchMode){
+ try{
+  const saved=localStorage.getItem('alexandrine.mobileQuality')
+  if(['low','balanced','high'].includes(saved))quality=saved
+ }catch{} // Storage may be unavailable in private or file previews.
+}
+graphics.apply(quality)
+function setQuality(name){
+ graphics.apply(name)
+ quality=name
+ try{localStorage.setItem('alexandrine.mobileQuality',name)}catch{}
+ resize()
+}
+function toggleReflection(){reflection.visible=!reflection.visible}
 const atmosphere=createAtmosphere({T,renderer,scene,sun,skyLight,reflection,model,mats,ft})
 const fountains=createFountains(T,scene,ft)
 const fps=FAIR.effects.fps
-let lighting='day',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,seconds=0,showSpray=true
+let lighting='day',running=!touchMode&&!matchMedia('(prefers-reduced-motion: reduce)').matches,seconds=0,showSpray=true
 const frame=()=>Math.floor(seconds*fps)
 const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray,reflections:reflection.visible})
 function setLight(name){
@@ -689,6 +716,7 @@ function resize(){
   layer.style.height=height+'px'
  }
  $('#marks').setAttribute('viewBox','0 0 '+match.size.join(' '))
+ graphics.resize(w,height)
  renderer.setSize(w,height)
  camera.aspect=w/height
  camera.updateProjectionMatrix()
@@ -717,6 +745,8 @@ let flying,index=0
 const point=(x,y,h)=>new T.Vector3(x*ft,h*ft,-y*ft)
 function mode(f){
  flying=f
+ explorer?.reset()
+ explorer?.sync()
  $('#fly').textContent=f?'Walk · F':'Fly · F'
 }
 function visit(i){
@@ -773,6 +803,7 @@ function overview(view,id){
 const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(FAIR.fairView,-2),onArchive:()=>openArchive('M1')})
 $('#map').onclick=()=>{
  if(comparing)closeStudy()
+ explorer?.reset()
  keys.clear()
  atlas.update(camera.position.x/ft,-camera.position.z/ft,camera.rotation.y)
  atlas.open()
@@ -839,29 +870,45 @@ onkeydown=e=>{
  if(e.code==='KeyP')midwayCam.click()
  if(e.code==='KeyM')$('#map').click()
  if(e.code==='KeyT')setLight(({day:'dusk',dusk:'night',night:'day'})[lighting])
- if(e.code==='KeyR')reflection.visible=!reflection.visible
+ if(e.code==='KeyR')toggleReflection()
  if(e.code==='KeyF')$('#fly').click()
- if(e.code==='KeyH')for(const el of document.querySelectorAll('header,footer'))el.hidden=!el.hidden
+ if(e.code==='KeyH'){
+  if(explorer)explorer.focusView(!$('#touchHud').hidden)
+  else for(const el of document.querySelectorAll('header,footer'))el.hidden=!el.hidden
+ }
 }
 onkeyup=e=>keys.delete(e.code)
 onblur=()=>keys.clear()
 const canvas=renderer.domElement
-canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
-canvas.onpointermove=e=>{
- if(!canvas.hasPointerCapture(e.pointerId))return
- camera.rotation.y-=e.movementX*.004
- camera.rotation.x=T.MathUtils.clamp(camera.rotation.x-e.movementY*.004,-1.55,1.55)
+function turn(yaw,pitch){
+ camera.rotation.y-=yaw
+ camera.rotation.x=T.MathUtils.clamp(camera.rotation.x-pitch,-1.55,1.55)
+}
+if(!touchMode){
+ canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+ canvas.onpointermove=e=>{
+  if(canvas.hasPointerCapture(e.pointerId))turn(e.movementX*.004,e.movementY*.004)
+ }
 }
 // Reuse a still frame while reading the archive, including its planar reflection.
 const clock=new T.Clock()
 function draw(){
  const elapsed=clock.getDelta(),dt=Math.min(elapsed,.08)
  if($('#atlas').open){requestAnimationFrame(draw);return}
- if(running&&!document.hidden)seconds+=elapsed
+ if(running&&!document.hidden&&!explorer?.menu.open)seconds+=elapsed
+ const gesture=explorer?.input
+ if(gesture&&(gesture.lookX||gesture.lookY))turn(gesture.lookX*dt*1.82,gesture.lookY*dt*1.42)
  const axis=(a,b)=>Number(keys.has('Key'+a))-Number(keys.has('Key'+b))
  const delta=new T.Vector3(axis('D','A'),flying?axis('E','Q'):0,axis('S','W'))
- delta.normalize().applyAxisAngle(new T.Vector3(0,1,0),camera.rotation.y)
- delta.multiplyScalar(dt*(flying?22:1.55)*(keys.has('ShiftLeft')||keys.has('ShiftRight')?5:1))
+ if(gesture){
+  delta.x+=gesture.x
+  delta.z+=gesture.y
+  if(flying)delta.y+=gesture.up-gesture.down
+ }
+ // Preserve light joystick deflections and cap combined input at the same
+ // speed as keyboard movement so stair and collision limits still hold.
+ delta.clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),camera.rotation.y)
+ delta.multiplyScalar(dt*(flying?22:1.55)*(keys.has('ShiftLeft')||keys.has('ShiftRight')||gesture?.fast?5:1))
  const p=camera.position
  if(flying){
   p.add(delta)
@@ -887,11 +934,7 @@ function draw(){
   daylightAt(p)
   atmosphere.advance(t)
   fountains.update(t,lighting,showSpray)
-  // The basin reflector is hidden by the shell deep in the hall.
-  const reflect=reflection.visible
-  if(Math.abs(p.x/ft-65)<371&&Math.abs(-p.z/ft-1138.5)<740&&p.y<62*ft)reflection.visible=false
-  renderer.render(scene,camera)
-  reflection.visible=reflect
+  graphics.render(scene,camera)
   previousView=view
  }
  requestAnimationFrame(draw)
@@ -986,7 +1029,6 @@ function updateStudy(){
  if($('#points').checked)svg.innerHTML=marks.join('')
 }
 
-draw()
 function download(name,data){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}))
@@ -999,9 +1041,10 @@ $('#still').onclick=()=>{
  const name='Court-'+lighting+'-'+frame()+'.png'
  atmosphere.advance(frame()/fps)
  fountains.update(frame()/fps,lighting,showSpray)
- renderer.render(scene,camera)
+ graphics.render(scene,camera)
  canvas.toBlob(blob=>{
   if(blob)download(name,blob)
+  else if(explorer)explorer.message('Unable to encode this frame.')
   else $('#note').textContent='Unable to encode this frame.'
  },'image/png')
 }
@@ -1021,7 +1064,29 @@ $('#export').onclick=async()=>{
   model.add(shot)
   const data=await new GLTFExporter().parseAsync(model,{binary:true})
   download('Court-of-Honor.glb',data)
- }catch(e){$('#note').textContent=e.message}
+ }catch(e){if(explorer)explorer.message(e.message);else $('#note').textContent=e.message}
  finally{model.children.filter(o=>o.isCamera).forEach(o=>model.remove(o))}
 }
+if(touchMode){
+ const entries=(from,to)=>stops.slice(from,to).map(([,label],i)=>[from+i,label])
+ const groups=[
+  ['Court of Honor',entries(0,11)],
+  ['Manufactures and Liberal Arts',entries(firstHall)],
+  ['Jackson Park',entries(11,28)],
+  ['Midway Plaisance',entries(28,firstHall)],
+  ['Panoramas',[[-1,'Grand Basin'],[-2,'Fair aerial'],[-3,'Midway panorama']]]
+ ]
+ explorer=createTouchExplorer({
+  canvas,groups,turn,resetKeys:()=>keys.clear(),setQuality,toggleReflection,
+  state:()=>({index,flying,lighting,quality,reflections:reflection.visible,running}),
+  go:i=>{
+   if(i===-1)panorama.click()
+   else if(i===-2)overview(FAIR.fairView,-2)
+   else if(i===-3)midwayCam.click()
+   else visit(i)
+  }
+ })
+}
+draw()
+$('#touchLoad').remove()
 </script></html>
