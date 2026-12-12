@@ -5,7 +5,7 @@ import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
 const {stops,walkable,walkGrade,FAIR}=vm.runInNewContext(
-  ['world','midway','grounds','manufacturesPlan'].map(file=>readFileSync(file+'.js','utf8')).join('\n')+';const stops=FAIR.stops;'+
+  ['world','midway','grounds','manufacturesPlan','showPlan'].map(file=>readFileSync(file+'.js','utf8')).join('\n')+';const stops=FAIR.stops;'+
   section('function inside',"$('"+'#fly'+"').onclick")+';({stops,walkable,walkGrade,FAIR})')
 for(const [id,,x,y,z] of stops.slice(1)) assert(walkable(x,y,z-5.5),id)
 for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,60],[-957,12],[800,0]])assert(!walkable(x,y))
@@ -129,3 +129,14 @@ assert(!walkable(65,664,m.level))
 assert.equal(walkGrade(-143,1006.5,0),0)
 assert.equal(walkGrade(-143,1006.5,m.level),m.level)
 console.log(m.stops.length,'Manufactures stops,',m.routes.length,'route segments and all 30 flights verified')
+
+// The separately ticketed attraction remains outside the park. Walk
+// both ends of the promenade, but never cross the rail or horse track.
+const show=net.wildWest
+const local=(x,y)=>[show.center[0]+Math.cos(show.angle)*x-Math.sin(show.angle)*y,
+ show.center[1]+Math.sin(show.angle)*x+Math.cos(show.angle)*y]
+assert.deepEqual([...show.stops],['S47','S48','S49','S50'])
+for(const p of [[234,322],[-234,322],[0,-394],[340,0],[-368,412]])assert(walkable(...local(...p)))
+for(const p of [[0,0],[207,0],[224,0],[-221,0],[0,-381],[340,25]])assert(!walkable(...local(...p)))
+assert(net.routes.find(r=>r.name==='Stony Island Avenue').points[0].every((v,i)=>v===stops[28][2+i]))
+console.log('Wild West gate, rail, camp and Midway connection verified')

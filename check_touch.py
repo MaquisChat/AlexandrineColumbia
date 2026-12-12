@@ -88,10 +88,21 @@ def check(browser, url):
     menu.wait_for(state="hidden")
     # Walk-in rooms and archived photographs must be reachable without
     # the desktop hotkeys. Inspect the registration even offline.
-    for sid,label in [('44','French Republic Room'), ('45','Century Clock'), ('46','Otis roof elevators'), ('36','Norway')]:
+    for sid,label in [('44','French Republic Room'), ('45','Century Clock'), ('46','Otis roof elevators'),
+                      ('47','63rd Street gate'), ('48','Wild West · Grand Review'),
+                      ('49','West grandstand'), ('50','Wild West camp'), ('36','Norway')]:
         page.select_option('#places',sid)
         page.wait_for_function("label => document.querySelector('#where b').textContent === label",arg=label)
         page.wait_for_function("document.querySelector('#readout').textContent.startsWith('Walk')")
+    assert page.locator('#watchReview').is_hidden()
+    page.select_option('#places','48')
+    page.locator('#watchReview').tap()
+    page.wait_for_function("document.querySelector('#places').value==='-8' && +document.querySelector('#frame').textContent>0")
+    assert page.inner_text('#where b') == 'Grand Review · tracking shot'
+    page.locator('#touchMenu').tap()
+    page.locator('#effects').tap()
+    page.locator('#closeMenu').tap()
+    page.select_option('#places','36')
     page.locator('#touchMenu').tap()
     page.locator('#touchArchive').tap()
     page.locator('#archive').wait_for(state='visible')
@@ -104,7 +115,7 @@ def check(browser, url):
     page.wait_for_function("document.querySelector('#readout').textContent.startsWith('Flight')")
     assert page.inner_text('#where b') == 'Columbia’s barge'
     assert not errors, errors
-    print("Touch controls, map, flight, release, landscape, exhibit views and photo comparison passed")
+    print("Touch controls, map, flight, release, landscape, Grand Review, exhibit views and photo comparison passed")
 
 
 if __name__ == "__main__":

@@ -17,6 +17,8 @@ for name, url, checksum in sources:
     path = folder / name
     if path.exists():
         data = path.read_bytes()
+    elif url.startswith("previews/"):
+        data = (folder.parent / url).read_bytes()
     else:
         with urlopen(Request(url, headers={"User-Agent": "AlexandrineColumbia/1.0 (https://github.com/MaquisChat/AlexandrineColumbia)"}), timeout=90) as response:
             data = response.read()

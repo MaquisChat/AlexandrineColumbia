@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 10. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 11. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,7 +8,7 @@ Revision 10. The scene is a spatial hypothesis. No stop has been cleared for his
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1 and 54 catalog images including M1 and two installation plans. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of D1 and 99 catalog images including M1 and two installation plans. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
@@ -410,3 +410,48 @@ The following figures are retained within W1. Checksums identify the particular 
 ### Additional film views
 
 C4 looks toward the prow and the rowers from above the water. Compare the barge with P2-024-XL and P2-115-XL, and read D1-198 for the allegorical program. C5 frames the main south arch for a comparison with D1-224 and exterior plates P2-001, P2-003 and P2-005. C6 looks north toward the chime from above the chairs in ML-AVENUE. All three are freely composed views. For a reproducible interior photo alignment, use P2-011 at S36.
+
+## Study 11 · Buffalo Bill’s Wild West
+
+**Tour context.** Buffalo Bill’s Wild West and Congress of Rough Riders of the World operated outside the Columbian Exposition. [James Wilson Pierce, 1893, p. 299](https://archive.org/details/photographichist00pier/page/299/mode/1up) explicitly separates them. The [Buffalo Bill Center of the West’s discussion of the show’s advertising](https://centerofthewest.org/2024/05/17/advertising-the-frontier-myth-poster-art-of-buffalo-bills-wild-west/) describes the independent gate, Sunday performances and a 15-acre lease. Visitors in the model can walk through without a ticket transaction.
+
+The programme and posters sold a particular story of the American West. They are evidence of what the producers advertised. Their stereotypes and the contemporary press’s terminology require context. Native people were working performers. The opening report mentions Arapaho, Cheyenne and Sioux participants, alongside riders from many countries. The small, anonymous animated ensemble cannot represent the entire company. Avoid inferring an individual’s identity or affiliation from a costume, a programme label or the model. A narrated tour should also draw on performers’ own accounts and relevant tribal histories.
+
+### Where the show stood
+
+**M1 and WW-MAP.** Rand McNally’s map, the [Union News map](https://commons.wikimedia.org/wiki/File:1893_Worlds_Columbian_Exposition_map_by_Union_News.jpg) and the [Tribune’s April 30 souvenir map](https://archive.org/details/per_chicago-daily-tribune_1893-04-30_52_120/page/n47/mode/1up) print the name between Hope and Grace avenues, south of 62nd and north of 63rd. They share very similar cartography. The name establishes a vicinity. That block alone measures under five acres at the study’s working scale. The [show’s locator](https://chicagology.com/wp-content/themes/revolution-20/goldenage/1893wildwestshowmap.jpg) suggests a larger tract toward the railroad, an arena of roughly 7½ acres, a curved bank of seating, camp and scenery. The [Library of Congress souvenir map](https://www.loc.gov/resource/g4104c.ct002834/) shows the elevated on 63rd and the Illinois Central to the west. The model includes a short elevated section as a landmark. Street widths, closures and the extent of the lease are unresolved.
+
+**WW-OPEN.** The [Chicago Daily Tribune opening notice, April 26, p. 12](https://archive.org/details/per_chicago-daily-tribune_1893-04-26_52_116/page/n11/mode/1up) and [first-performance account, April 27, p. 2](https://archive.org/details/per_chicago-daily-tribune_1893-04-27_52_117/page/n1/mode/1up) put the opening on April 26. The review describes three sides of stands with tin roofs near Woodlawn Station. It says “At the east end is well-executed scenery representing the mountains of the West.” The locator suggests a northern backdrop and a camp to the south. The model rotates its U-shaped arrangement to favor the opening report, shifting the camp to the outer north and west sides. The painted ridges, curtains, rail and structural details are original interpretations. There is no verified survey or photograph of the backdrop in this study. The Archive uses a [small clipping](previews/tribune-opening.jpg) to avoid loading a 15,237 × 20,016 px page on mobile. The source rectangle is approximately (10355,12484) to (12320,17325) on the full scan.
+
+The model’s local origin is 520 ft west and 1,858 ft south of the Midway entrance on the city grid. The fence encloses approximately 15.7 acres. The straight ring measures 450 × 550 ft with a 225 ft radius semicircle at the west, approximately 7.51 acres overall. These are modeling choices. The nearby [June 18 Tribune account](https://archive.org/details/per_chicago-daily-tribune_the-chicago-sunday-tribu_1893-06-18_52_169/page/n26/mode/1up) refers to 63rd and Stony Island, while the April 27 account mentions 63rd and Madison. The [May 14 report](https://archive.org/details/per_chicago-daily-tribune_the-chicago-sunday-tribu_1893-05-14_52_134/page/n9/mode/1up) describes the elevated at the gates and a restaurant inside the camp. Individual gate positions and the alignment of the promenade remain provisional.
+
+### What to look for
+
+| View | Evidence and interpretation |
+|---|---|
+| S47 · 63rd Street | WW-GATE, the [Chicago Inter Ocean advertisement, May 21, p. 22](https://worldsfairchicago1893.com/wp-content/uploads/2020/02/18930521-Chicago-Inter-Ocean-p22-Buffalo-Bill-advert.jpg), gives this entrance, admission of 50 cents, 25 cents under ten and performances at 3 and 8:30 p.m. The [April 30 Tribune ad, p. 39](https://archive.org/details/per_chicago-daily-tribune_1893-04-30_52_120/page/n38/mode/1up) gives the same prices and an 8 p.m. evening show. Signs use the May advertisement. WW-COVER informed the decorative lettering. The facade, lamps, ticket windows and tunnel are invented. |
+| S48 · Grand Review | WW-PROGRAM, [Newberry Library, Graff 784, Chicago title page](https://archive.org/details/GR_784/page/n2/mode/1up) and [programme, scan n3](https://archive.org/details/GR_784/page/n3/mode/1up), lists a Cowboy Band overture followed by the Grand Review. The [May 8 Tribune report via Chicagology](https://chicagology.com/columbiaexpo/fair025/) also describes the review. The model stages a short mounted interpretation of number 1. Music, later acts and specific historical individuals are outside this scene. |
+| S49 · West grandstand | WW-STAND, a [photograph reproduced by Chicagology](https://chicagology.com/wp-content/themes/revolution-20/goldenage/wildwestshow1893.jpg), shows performers in front of timber posts, shaded tiers, high openings and curved chair backs. Chicago 1893 is the supplied caption. The photographic accession remains unverified. The model’s 19 bench rows, boxes, 46.2 ft ridge, bunting and 2,342 spectator cutouts are illustrative. The opening report’s estimate of 10,000 in the stands and the May ad’s claim of 18,000 seats are different measures. |
+| S50 · Camp | WW-MAP marks camp and tents. WW-PROGRAM number 5 describes an emigrant wagon train. The arrangement of 45 canvas shelters, seven wagons, 15 stationary horses, pickets and stores is speculative. |
+| C7 and C8 · Film | The grounds overview and moving camera are new compositions. The four groups of six horses, formation, costumes, markings, gait, pace and path are staging choices. No archival camera fit is claimed. |
+
+### Source images and provenance
+
+The seven records WW-GUIDE, WW-MAP, WW-OPEN, WW-GATE, WW-COVER, WW-PROGRAM and WW-STAND have links and SHA-256 digests in [world.js](world.js). The [illustrated cover](https://chicagology.com/wp-content/themes/revolution-20/goldenage/wildwestshow.jpg), locator and group portrait share the [Chicagology record](https://chicagology.com/columbiaexpo/fair025/). The following supplemental checksums preserve the full scans and independent cross-checks. Image labels are research identifiers. Only the WW-OPEN detail ships in the repository.
+
+| Record | Original image | SHA-256 |
+|---|---|---|
+| Union News map | [mp2.jpg](https://upload.wikimedia.org/wikipedia/commons/2/2e/1893_Worlds_Columbian_Exposition_map_by_Union_News.jpg) | `64cd826b2e1725576a88a58ed36ed3fb8d7c824f78cc568a5c7b426ea90ef227` |
+| Souvenir map | [mp21.jpg](https://upload.wikimedia.org/wikipedia/commons/4/40/Worlds_Columbian_Exposition_Souvenier_Map%2C_1893.jpg) | `3aaa61fd12c774958f61fc574b564a97306fc0b388f637a00bb6c76486fdffe0` |
+| Tribune map | [n47.jpg](https://archive.org/download/per_chicago-daily-tribune_1893-04-30_52_120/page/n47.jpg) | `d8ae8c5b77038d76dcd6d8ee6b617e1c4b2f0adc7e6d630024efcb29679d14ae` |
+| Tribune opening notice | [apr26.jpg](https://archive.org/download/per_chicago-daily-tribune_1893-04-26_52_116/page/n11.jpg) | `4785c82782afce5c79e134bb0dfcf833d99e27afcccae62167cb842c9ade3393` |
+| Tribune first performance | [apr27.jpg](https://archive.org/download/per_chicago-daily-tribune_1893-04-27_52_117/page/n1.jpg) | `2c4f392c388931f76142d0ec027e939b81f6d730b48cdedaab64cbd17d1c7cd6` |
+| Tribune April 30 ad | [aprmap.jpg](https://archive.org/download/per_chicago-daily-tribune_1893-04-30_52_120/page/n38.jpg) | `61d91910f4e1bcc2c8c3bb855e2011f5b1a0d44df1ffe16c1e77d32e44ee8a22` |
+| Tribune transit notice | [may14.jpg](https://archive.org/download/per_chicago-daily-tribune_the-chicago-sunday-tribu_1893-05-14_52_134/page/n9.jpg) | `1dee2b0db95077836d38184055198c01c90321ba555367db756a2e83686af377` |
+| Inter Ocean May 21 ad | [advert.jpg](https://worldsfairchicago1893.com/wp-content/uploads/2020/02/18930521-Chicago-Inter-Ocean-p22-Buffalo-Bill-advert.jpg) | `29bfb796e3e6d70d3f41a833da4014a72aabcf4f335bd1a0f0820156e26a821f` |
+| Tribune June 18 review | [june18real.jpg](https://archive.org/download/per_chicago-daily-tribune_the-chicago-sunday-tribu_1893-06-18_52_169/page/n26.jpg) | `cded1238e9c65c2e9a100ac5b38bcb030729fa9bc2e5465d7be78695cbadd453` |
+| Tribune April 27 full issue | [04-27.pdf](https://archive.org/download/per_chicago-daily-tribune_1893-04-27_52_117/per_chicago-daily-tribune_1893-04-27_52_117.pdf) | `e6fc155d6dd684cc6f602aa13fb43b86a6ca040242bf4c32067dc227e5df6b84` |
+| Chicago title page, Graff 784 | [prog2.jpg](https://archive.org/download/GR_784/page/n2.jpg) | `8643197f7d68c7cbd209e93a1b7608d954ad1d8cfab3e693826f2f489edf535b` |
+| Museum itinerary | [codytour.pdf](https://buffalobill.org/wp-content/uploads/2026/02/Did-He-Visit-Your-Town-2025_9_18-2.pdf) | `8d7a0bcf965b660c048c9b713c1e4f3d9dd4d74ad7aa0d6977ffc195447ec95d` |
+
+The museum’s itinerary lists the Chicago engagement from April 3. Use April 26 for the first public show, on the evidence of the two contemporaneous newspaper accounts. Retain both dates for follow-up.

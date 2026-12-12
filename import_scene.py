@@ -117,7 +117,9 @@ scene['reference_frame'] = scene.camera['frame']
 scene['effects_note'] = 'Browser spray and planar ripple shaders are not baked into this GLB.'
 scene.render.fps = world['effects']['fps']
 scene.frame_start = 0
-scene.frame_end = max(287, scene['reference_frame'])
+review = json.loads(root['wildWest'])['review']
+scene.frame_end = scene['reference_frame'] + review['takeSeconds'] * scene.render.fps
+scene.timeline_markers.new('Grand Review', frame=scene['reference_frame'])
 scene.frame_set(scene['reference_frame'])
 
 # Rebuild the browser's procedural clock from the GLB capture. Local

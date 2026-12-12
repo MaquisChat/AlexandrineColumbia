@@ -176,3 +176,24 @@ The new `navigation.manufactures.lifts` array gives four [east, north, grade] ce
 **Rendering.** The complete export contains approximately 1.94 million triangles. Exclude the semitransparent `floorShade` contact layer from physical collision and remove it if using baked lighting. Surface textures and the inscription sheets travel in the GLB. Sculpture, façade reliefs, wheels and casework still need level-of-detail meshes for a shipped game. The browser shifts illumination among nearby fixtures, and its Low and Balanced presets omit distant interior groups during rendering. They preserve the full scene in exports.
 
 Run `node check_route.mjs`, `python check_game.py coh.json Court-of-Honor.glb` and the Blender import and floor checks from Study 08. The floor checks now distinguish the hanging fabric from the high roof above it. The touch test also visits the three additions, opens Norway's archive comparison and switches to the barge camera. It uses emulated input in Chromium.
+
+## Study 11 · Wild West showgrounds
+
+Spatial revision 11 retains schema 1 and every earlier interaction ID. Load `showPlan.js` after `manufacturesPlan.js`. The resulting **Game data** file contains 59 entity groups and 50 walking interactions. Its `grounds.wildWest` object also travels as JSON in the GLB root’s `wildWest` property. The [historical ledger](SOURCES.md#study-11--buffalo-bills-wild-west) explains the disputed orientation and admission. This is a separate attraction. No ticket purchase, quest or inventory state is required to enter the model.
+
+| Stop | Destination | Game target |
+|---|---|---|
+| S47 | 63rd Street admission and tunnel | `coh.Wild_West_Gate` |
+| S48 | Grand Review at the rail | `coh.Wild_West_Review` |
+| S49 | West stand looking toward the scenery | `coh.Wild_West_Grandstand` |
+| S50 | Camp lane | `coh.Wild_West_Camp` |
+
+**Space.** The remaining groups are `coh.Wild_West_Grounds` and `coh.Wild_West_Arena`. In the show plan, x points toward 63rd Street and y toward the eastern scenery. Rotate each local pair by `angle` radians and add `center` to get Court east and north in feet. The GLB already applies this transform. Static scenery is baked in model coordinates. The `Grand_Review` parent supplies translation, orientation and the 0.3048 conversion for the moving models, whose children are in local feet. Keep this parent when extracting the take.
+
+**Walking.** At the east end of the Midway (S28), follow Stony Island south. Turn west at 63rd and pass through the ticket arch to reach the promenade. The 62nd Street branch leads to the camp. The four paths are included in the connected 35-path network. The visitor can follow the U around the seating at grade. The rail excludes the arena. The benches, railway and tents are scenery. Rebuild collision from the paths and structural surfaces, excluding crowd cards, contact shadows and animation rigs.
+
+**Performance.** For live playback use `showReview.js` and `showRider.js`. Four companies of six ride in two files around straight lengths of 305 ft joined by half circles at radii 207 and 193 ft. The mean speed is 10.24 ft/s. Each file adjusts its speed to complete a lap in the same time. Stride phase uses distance divided by 5.12 ft plus a per-rider phase offset. Time is absolute, so resetting, stepping and re-entering the visible district are deterministic. Low and Balanced omit distant rider updates and draws. The full export is about 126 MB with 2.26 million rendered triangles including repeated meshes. Bake lower detail variants for distant rendering before shipping a game.
+
+**Film.** C7 is the overview. C8 follows the first horse from inside the track. The `siteCameras` collection gives the frame-zero composition. The moving camera widens its lens in portrait mode. Watch Wild West starts playback at frame zero, including other timed effects. Move or turn to detach. **Export GLB** samples 12 seconds of the Grand Review at 24 fps, including the two endpoints. It writes absolute glTF times beginning at the Scout frame. Each of the 24 mounts has an independent 16-joint skin. A tracking take also keys the Scout camera. The importer marks the first frame on the Blender timeline and leaves Scout active. Scrub the 288 frames following that marker. For a longer take, re-evaluate the procedural circuit. A short clip will jump if looped.
+
+**Verification.** `node check_route.mjs` checks the park connection, camp, tunnel, rail and excluded interior. `python check_game.py coh.json Court-of-Honor.glb` checks the skins, source IDs, channel durations and optional camera movement. `check_floor.py` evaluates the lead mesh at four times in Blender, checks ground contact and travel, and tests camera distance during tracking. `check_touch.py` reaches all four stops and starts the moving view. Test on physical devices before choosing mobile memory and frame-rate budgets.

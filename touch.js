@@ -8,7 +8,7 @@ const touchMode=(()=>{
  return enabled
 })()
 
-function createTouchExplorer({canvas,groups,go,resetKeys,turn,state,setQuality,toggleReflection}){
+function createTouchExplorer({canvas,groups,go,watchReview,resetKeys,turn,state,setQuality,toggleReflection}){
  const $=s=>document.querySelector(s)
  const paths={
   map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16',
@@ -39,6 +39,7 @@ function createTouchExplorer({canvas,groups,go,resetKeys,turn,state,setQuality,t
    </label>
    <button id="touchMenu" aria-label="Explore menu" aria-haspopup="dialog">${icon('menu')}</button>
   </div>
+  <button id="watchReview" hidden>Watch Wild West</button>
   <div id="thumbs">
    ${pad('moveStick','move','Move')}
    <div class="travel">
@@ -85,7 +86,7 @@ function createTouchExplorer({canvas,groups,go,resetKeys,turn,state,setQuality,t
     <div class="twoAcross">
      <button id="touchSave">Save camera</button><button id="touchGame">Game data</button>
     </div>
-    <p>The complete 3D model is about 85 MB. Exporting it needs extra memory and may close the tab on smaller devices.</p>
+    <p>The complete 3D model is about 126 MB. Exporting it needs extra memory and may close the tab on smaller devices.</p>
     <button id="touchExport">Export GLB</button>
    </details>
    <details><summary>Touch guide</summary>
@@ -168,6 +169,7 @@ function createTouchExplorer({canvas,groups,go,resetKeys,turn,state,setQuality,t
  places.onchange=()=>{places.blur();go(Number(places.value))}
  function sync(){
   const {index,flying}=state()
+  $('#watchReview').hidden=!state().atShow
   places.value=String(index)
   const label=places.selectedOptions[0]?.textContent||'Fairgrounds'
   $('#where b').textContent=label
@@ -231,6 +233,7 @@ function createTouchExplorer({canvas,groups,go,resetKeys,turn,state,setQuality,t
   b.onclick=()=>{$('[data-light="'+b.textContent.toLowerCase()+'"]').click();refresh()}
  }
  $('#quality').onchange=e=>{setQuality(e.target.value);refresh()}
+ $('#watchReview').onclick=watchReview
  $('#effects').onclick=()=>{$('#play').click();refresh()}
  $('#mirror').onclick=()=>{toggleReflection();refresh()}
  $('#touchArchive').onclick=()=>{menu.close();$('#study').click()}

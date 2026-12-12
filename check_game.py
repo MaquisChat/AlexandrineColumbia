@@ -8,7 +8,8 @@ world = json.loads(Path(sys.argv[1]).read_text(encoding='utf8'))
 with open(sys.argv[2], 'rb') as stream:
     magic, version, length, size, kind = struct.unpack('<4sIII4s',stream.read(20))
     assert (magic, version, kind) == (b'glTF', 2, b'JSON')
-    nodes = json.loads(stream.read(size))['nodes']
+    gltf = json.loads(stream.read(size))
+    nodes = gltf['nodes']
 assert world['schema'] == 1 and world['units'] == 'ft'
 entities = {item['id']:item for item in world['entities']}
 assert len(entities) == len(world['entities']) > 0
@@ -92,3 +93,40 @@ if world['revision'] >= 10:
     mechanisms = [n for n in nodes if n.get('name','').startswith('Century_Train_') and 'figures' in n.get('extras',{})]
     assert len(mechanisms) == 4 and sum(n['extras']['figures'] for n in mechanisms) == 100
     print('Verified roof elevators, Waterbury trains and Norway reference')
+
+if world['revision'] >= 11:
+    show = plan['wildWest']
+    assert json.loads(root['wildWest']) == show
+    assert set(show['records']) <= catalog and len(show['stops']) == 4
+    for name in ('Grounds','Arena','Gate','Grandstand','Camp','Review'):
+        item = entities['coh.Wild_West_' + name]
+        assert set(item['refs']) <= set(show['records'])
+    for sid in show['stops']:
+        link = next(a for a in world['interactions'] if a['stop']==sid)
+        assert link['target'].startswith('coh.Wild_West_')
+        assert link['records'] == views[sid]['records']
+    take = show['review']
+    clip = next(a for a in gltf['animations'] if a['name'] == 'Grand Review')
+    tracks = set()
+    fps = shot['fps']
+    for channel in clip['channels']:
+        target = channel['target']
+        tracks.add((nodes[target['node']]['name'],target['path']))
+        sampler = clip['samplers'][channel['sampler']]
+        timeline = gltf['accessors'][sampler['input']]
+        assert timeline['count'] == take['takeSeconds']*fps+1
+        assert gltf['accessors'][sampler['output']]['count'] == timeline['count']
+        assert abs(timeline['min'][0] - shot['frame']/fps) < .002
+        assert abs(timeline['max'][0] - shot['frame']/fps - take['takeSeconds']) < .002
+    count = take['teams'] * take['files'] * take['ranks']
+    rigs = set()
+    for i in range(1,count+1):
+        name = f'Review_{i:02}'
+        mount = next(n for n in nodes if n.get('name')==name+'_mount')
+        rigs.add(mount['skin'])
+        assert len(gltf['skins'][mount['skin']]['joints']) == 16
+        assert {(name,'translation'),(name+'_rider','rotation'),
+                (name+'_foreLHoof','rotation'),(name+'_hindRHoof','rotation')} <= tracks
+    assert len(rigs) == count
+    assert (('Scout','translation') in tracks) == shot['tracking']
+    print(count,'independent mounts,',len(tracks),'animation channels, tracking',shot['tracking'])

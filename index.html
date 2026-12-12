@@ -48,7 +48,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="graphics.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 10</small>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 11</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -74,6 +74,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="midwayDetail.js"></script>
 <script src="grounds.js"></script>
 <script src="manufacturesPlan.js"></script>
+<script src="showPlan.js"></script>
 <script src="greatRoof.js"></script>
 <script src="wings.js"></script>
 <script src="chime.js"></script>
@@ -101,6 +102,12 @@ input{vertical-align:middle;max-width:120px}
 <script src="atmosphere.js"></script>
 <script src="fountains.js"></script>
 <script src="barge.js"></script>
+<script src="showGate.js"></script>
+<script src="showStand.js"></script>
+<script src="showCamp.js"></script>
+<script src="showRider.js"></script>
+<script src="showReview.js"></script>
+<script src="wildWest.js"></script>
 <script type="module">
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -480,7 +487,10 @@ for(const s of sides){
  }
 }
 buildFairSite({T,mats,box,drum,rod,oval,put,pillar,dome,facade,start,pennant,figure},FAIR.grounds)
+const wildWest=FAIR.grounds.wildWest
+const review=buildWildWest(hallKit,wildWest)
 finish()
+model.userData.wildWest=JSON.stringify(wildWest)
 model.userData.routeNetwork=JSON.stringify(FAIR.grounds.routes)
 // Blender converts nested glTF arrays to display strings. Keep a lossless
 // copy of the compositions for the importer, including the two aerials.
@@ -572,7 +582,7 @@ function daylightAt(p){
  renderer.shadowMap.needsUpdate=true
 }
 let previousView="",explorer=null
-const graphics=makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch:touchMode})
+const graphics=makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,touch:touchMode})
 let quality=graphics.initial
 if(touchMode){
  try{
@@ -633,7 +643,13 @@ $('#spray').onclick=()=>{
 setLight(lighting)
 play(running)
 
-let comparing=false,match=FAIR.match
+let comparing=false,match=FAIR.match,tracking=false
+// Preserve a useful horizontal field for the lead pair on a narrow screen.
+function reviewFov(){
+ const radians=T.MathUtils.degToRad(wildWest.review.tracking.vfov)
+ const width=Math.max(.43,Math.min(1,camera.aspect))
+ return T.MathUtils.radToDeg(2*Math.atan(Math.tan(radians/2)/width))
+}
 function resize(){
  previousView=''
  const ratio=match.size[0]/match.size[1]
@@ -647,6 +663,7 @@ function resize(){
  graphics.resize(w,height)
  renderer.setSize(w,height)
  camera.aspect=w/height
+ if(tracking&&!comparing)camera.fov=reviewFov()
  camera.updateProjectionMatrix()
 }
 onresize=resize
@@ -658,12 +675,17 @@ model.userData.stopsFeet=stops
 const stopKeys=['1','2','3','4','5','6','7','9','0','B','G']
 const hallStops=FAIR.navigation.manufactures.stops
 const firstHall=stops.findIndex(s=>s[0]===hallStops[0])
+const firstShow=stops.findIndex(s=>s[0]===wildWest.stops[0])
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
-exhibits.setAttribute('aria-label','Manufactures and film viewpoints')
+exhibits.setAttribute('aria-label','Manufactures, Wild West and film viewpoints')
 exhibits.add(new Option('L  Manufactures & film',''))
 exhibits.options[0].disabled=true
 for(const [id,label] of stops.slice(firstHall))if(hallStops.includes(id))exhibits.add(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
+const showGroup=document.createElement('optgroup')
+showGroup.label='Buffalo Bill’s Wild West'
+for(const [id,label] of stops.slice(firstShow))showGroup.append(new Option(label,id))
+exhibits.append(showGroup)
 const films=document.createElement('optgroup')
 films.label='Film views'
 for(const view of flightViews)films.append(new Option(view.label,view.id))
@@ -684,7 +706,9 @@ function mode(f){
 function visit(i){
  if(comparing) closeStudy()
  index=i
- exhibits.value=hallStops.includes(stops[i][0])?stops[i][0]:''
+ exhibits.value=i>=firstHall?stops[i][0]:''
+ tracking=false
+ if(i===firstShow+1&&running)seconds=0
  camera.fov=65
  camera.updateProjectionMatrix()
  const [id,label,x,y,h,a,b,c,note]=stops[i]
@@ -707,19 +731,29 @@ $('nav').insertBefore(panorama,$('nav').children[7])
 const midwayCam=document.createElement('button')
 midwayCam.textContent='P  Midway panorama'
 midwayCam.onclick=()=>overview(-3)
-$('nav').append(midwayCam,exhibits)
+const reviewCam=document.createElement('button')
+reviewCam.textContent='V  Watch Wild West'
+reviewCam.title='Restart at frame zero and follow the riders'
+function watchReview(){
+ seek(0)
+ goToId('C8')
+ play(true)
+}
+reviewCam.onclick=watchReview
+$('nav').append(midwayCam,reviewCam,exhibits)
 function overview(id){
  const view=flightViews[-id-1]
  if(comparing)closeStudy()
  exhibits.value=view.id
+ tracking=view.id==='C8'
  index=id
  mode(true)
  camera.position.copy(point(...view.eye))
  camera.lookAt(point(...view.target))
- camera.fov=view.vfov
+ camera.fov=tracking?reviewFov():view.vfov
  camera.updateProjectionMatrix()
  $('#note').textContent=view.description
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',(id===-3&&b===midwayCam)||(id===-1&&b===panorama)))
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',(tracking&&b===reviewCam)||(id===-3&&b===midwayCam)||(id===-1&&b===panorama)))
 }
 const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(-2),onArchive:()=>openArchive('M1')})
 $('#map').onclick=()=>{
@@ -792,6 +826,7 @@ onkeydown=e=>{
  if(i>=0)visit(i)
  if(e.key==='8')panorama.click()
  if(e.code==='KeyL')visit(firstHall)
+ if(e.code==='KeyV')watchReview()
  if(e.code==='KeyP')midwayCam.click()
  if(e.code==='KeyM')$('#map').click()
  if(e.code==='KeyT')setLight(({day:'dusk',dusk:'night',night:'day'})[lighting])
@@ -805,7 +840,14 @@ onkeydown=e=>{
 onkeyup=e=>keys.delete(e.code)
 onblur=()=>keys.clear()
 const canvas=renderer.domElement
+function releaseTracking(){
+ if(!tracking||comparing)return
+ tracking=false
+ reviewCam.classList.remove('active')
+ $('#note').textContent='Free camera · Select Watch Wild West to follow the riders again.'
+}
 function turn(yaw,pitch){
+ if(yaw||pitch)releaseTracking()
  camera.rotation.y-=yaw
  camera.rotation.x=T.MathUtils.clamp(camera.rotation.x-pitch,-1.55,1.55)
 }
@@ -835,6 +877,8 @@ function draw(){
  delta.clampLength(0,1).applyAxisAngle(new T.Vector3(0,1,0),camera.rotation.y)
  delta.multiplyScalar(dt*(flying?22:1.55)*(keys.has('ShiftLeft')||keys.has('ShiftRight')||gesture?.fast?5:1))
  const p=camera.position
+ if(delta.lengthSq())releaseTracking()
+ if(tracking&&!comparing)review.update(frame()/fps,camera)
  if(flying){
   p.add(delta)
   p.y=Math.max(1,p.y)
@@ -860,6 +904,7 @@ function draw(){
   atmosphere.advance(t)
   fountains.update(t,lighting,showSpray)
   buildHorology.update(t)
+  if((!tracking||comparing)&&graphics.reviewVisible(p))review.update(t)
   graphics.render(scene,camera)
   previousView=view
  }
@@ -996,6 +1041,7 @@ $('#still').onclick=()=>{
  atmosphere.advance(frame()/fps)
  fountains.update(frame()/fps,lighting,showSpray)
  buildHorology.update(frame()/fps)
+ review.update(frame()/fps,tracking&&!comparing?camera:null)
  graphics.render(scene,camera)
  canvas.toBlob(blob=>{
   if(blob)download(name,blob)
@@ -1006,35 +1052,44 @@ $('#still').onclick=()=>{
 $('#save').onclick=()=>{
  camera.updateMatrixWorld()
  const p=camera.position
- download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),lastStop:index<0?flightViews[-index-1].id:stops[index][0],reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
+ download('scout.json',JSON.stringify({revision:FAIR.revision,look:shotState(),tracking:tracking&&!comparing,lastStop:index<0?flightViews[-index-1].id:stops[index][0],reference:comparing&&selected().id===match.photo?match.id:null,eastNorthUpMeters:[p.x,-p.z,p.y],
   cameraWorldMatrixThreeColumnMajor:camera.matrixWorld.toArray(),verticalFovDegrees:camera.fov,aspect:camera.aspect,shiftY:comparing?match.shiftY??0:0},null,2))
 }
 $('#export').onclick=async()=>{
+ const resume=running
+ play(false)
+ $('#export').disabled=true
  try{
   buildHorology.update(frame()/fps)
   model.userData.lampPositions=atmosphere.lamps.positionsMetersThree
   model.userData.lampWeights=atmosphere.lamps.weights
   const shot=camera.clone()
   shot.name='Scout'
-  shot.userData={...shotState(),aspect:camera.aspect,vfov:camera.fov,shiftY:comparing?match.shiftY??0:0,reference:comparing&&selected().id===match.photo?match.id:null}
+  const follow=tracking&&!comparing
+  shot.userData={...shotState(),tracking:follow,aspect:camera.aspect,vfov:camera.fov,shiftY:comparing?match.shiftY??0:0,reference:comparing&&selected().id===match.photo?match.id:null}
   model.add(shot)
-  const data=await new GLTFExporter().parseAsync(model,{binary:true})
+  const data=await new GLTFExporter().parseAsync(model,{binary:true,animations:[review.clip(frame(),fps,follow?shot:null)]})
   download('Court-of-Honor.glb',data)
  }catch(e){if(explorer)explorer.message(e.message);else $('#note').textContent=e.message}
- finally{model.children.filter(o=>o.isCamera).forEach(o=>model.remove(o))}
+ finally{
+  model.children.filter(o=>o.isCamera).forEach(o=>model.remove(o))
+  $('#export').disabled=false
+  if(resume)play(true)
+ }
 }
 if(touchMode){
  const entries=(from,to)=>stops.slice(from,to).map(([,label],i)=>[from+i,label])
  const groups=[
   ['Court of Honor',entries(0,11)],
-  ['Manufactures and Liberal Arts',entries(firstHall)],
+  ['Manufactures and Liberal Arts',entries(firstHall,firstShow)],
   ['Jackson Park',entries(11,28)],
   ['Midway Plaisance',entries(28,firstHall)],
+  ['Buffalo Bill’s Wild West',entries(firstShow)],
   ['Film views',flightViews.map(({label},i)=>[-i-1,label])]
  ]
  explorer=createTouchExplorer({
-  canvas,groups,turn,resetKeys:()=>keys.clear(),setQuality,toggleReflection,
-  state:()=>({index,flying,lighting,quality,reflections:reflection.visible,running}),
+  canvas,groups,turn,watchReview,resetKeys:()=>keys.clear(),setQuality,toggleReflection,
+  state:()=>({index,atShow:index>=firstShow||['C7','C8'].includes(flightViews[-index-1]?.id),flying,lighting,quality,reflections:reflection.visible,running}),
   go:i=>i<0?overview(i):visit(i)
  })
 }

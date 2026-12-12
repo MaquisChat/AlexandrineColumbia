@@ -179,3 +179,28 @@ for offset in (-245,245):
     hit,point,_,_,obj,_ = scene.ray_cast(graph,(cx*scale,(cy+offset)*scale,point.z+.02),(0,0,1))
     assert hit and obj.name.startswith('Manufactures_') and point.z > 195*scale, (offset,obj,point.z/scale)
 print('Verified 86 projecting gallery strips and high central roof')
+
+# Verify the exported mounted take in the evaluated Blender scene, including
+# the actual skin deformation, ground contact and optional camera motion.
+first = scene['reference_frame']
+lead = bpy.data.objects['Review_01']
+rig = bpy.data.objects['Review_01_mount']
+assert rig.type == 'ARMATURE' and len(rig.data.bones) == 16
+body = next(obj for obj in rig.children_recursive if obj.type=='MESH')
+try:
+    samples = []
+    for frame in (first, first+5, first+scene.render.fps, scene.frame_end):
+        scene.frame_set(frame)
+        graph = bpy.context.evaluated_depsgraph_get()
+        mesh = body.evaluated_get(graph)
+        floor = min((mesh.matrix_world @ v.co).z for v in mesh.data.vertices)
+        assert abs(floor) < .025, (frame,floor)
+        samples.append((lead.matrix_world.translation.copy(),scene.camera.matrix_world.translation.copy()))
+    distance = (samples[2][0] - samples[0][0]).length
+    assert 2.96 < distance < 3.27, distance
+    if scene.camera.get('tracking'):
+        for horse, camera in samples[1:]:
+            assert abs((horse-camera).length - (samples[0][0]-samples[0][1]).length) < .01
+    print('Verified mounted Grand Review, hooves at grade and Scout camera')
+finally:
+    scene.frame_set(first)

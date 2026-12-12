@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 10,
+  "revision": 11,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -1499,6 +1499,62 @@ const FAIR = {
       "sha256": "360480e350735feb4fdd6dee695b776f7fc4aa532d001b8a78193b851c860b12",
       "credit": "Arnold & Higinbotham · Project Gutenberg",
       "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_115"
+    },
+    {
+      "id": "WW-MAP",
+      "title": "Wild West · location advertisement",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/goldenage/1893wildwestshowmap.jpg",
+      "sha256": "46e1ca7ae558945943609035869a2f7c89da306cf28a088f9e622dacdc474733",
+      "credit": "Chicago · 1893 · via Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair025/"
+    },
+    {
+      "id": "WW-GATE",
+      "title": "63rd Street entrance · admission & hours",
+      "url": "https://worldsfairchicago1893.com/wp-content/uploads/2020/02/18930521-Chicago-Inter-Ocean-p22-Buffalo-Bill-advert.jpg",
+      "sha256": "29bfb796e3e6d70d3f41a833da4014a72aabcf4f335bd1a0f0820156e26a821f",
+      "credit": "Chicago Inter Ocean · May 21, 1893 · p. 22",
+      "record": "https://worldsfairchicago1893.com/wp-content/uploads/2020/02/18930521-Chicago-Inter-Ocean-p22-Buffalo-Bill-advert.jpg"
+    },
+    {
+      "id": "WW-PROGRAM",
+      "title": "Wild West · Grand Review and programme",
+      "url": "https://archive.org/download/GR_784/page/n3.jpg",
+      "sha256": "f9bcb752780bf8f94a80eb425f0e202095f344c77b4d98dad53ad15c0a8fb931",
+      "credit": "Newberry Library · Graff 784",
+      "record": "https://archive.org/details/GR_784/page/n3/mode/1up"
+    },
+    {
+      "id": "WW-STAND",
+      "title": "Wild West · performers and grandstand",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/goldenage/wildwestshow1893.jpg",
+      "sha256": "6188dd0e2c903776f9c45863941651480a193ea6f3de7c15ce3a3740607abe84",
+      "credit": "Chicago, attributed to 1893 · via Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair025/"
+    },
+    {
+      "id": "WW-OPEN",
+      "title": "Wild West · report of the opening",
+      "url": "previews/tribune-opening.jpg",
+      "sha256": "d9bd8d901ac9e40034b2c989ab39c1d6e3a212f5afb4d5cb50bd6f1324c14286",
+      "credit": "Chicago Daily Tribune · April 27, 1893 · p. 2 · detail",
+      "record": "https://archive.org/details/per_chicago-daily-tribune_1893-04-27_52_117/page/n1/mode/1up"
+    },
+    {
+      "id": "WW-COVER",
+      "title": "Wild West · illustrated programme cover",
+      "url": "https://chicagology.com/wp-content/themes/revolution-20/goldenage/wildwestshow.jpg",
+      "sha256": "ce1a2b95f3d70c25c07755f7f0d808beb8bd3dc696c9b7b9444e7bee10b2a5cb",
+      "credit": "Programme cover · via Chicagology",
+      "record": "https://chicagology.com/columbiaexpo/fair025/"
+    },
+    {
+      "id": "WW-GUIDE",
+      "title": "Wild West · independent status",
+      "url": "https://archive.org/download/photographichist00pier/page/299.jpg",
+      "sha256": "26e1a6d6bed1d0039b6668d77a36e08131a6e1f0ded6356806598ea7e71a7ebb",
+      "credit": "James Wilson Pierce · 1893 · p. 299",
+      "record": "https://archive.org/details/photographichist00pier/page/299/mode/1up"
     }
   ],
   "match": {

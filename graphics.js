@@ -1,6 +1,6 @@
 // Display-only quality levels. Movement, authored materials, source records
 // and the model exported for Blender are independent of the active preset.
-function makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch}){
+function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,touch}){
  const initial=touch?'balanced':'high'
  const levels={
   low:      {ratio:.78,pixels:1100000,shadow:0,   lamps:2,margin:180},
@@ -10,7 +10,10 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch}){
  let level=levels[initial]
  // Measure from the outside of each shell, in feet. Leave a generous
  // approach visible through the doors. Never hide the building exteriors.
+ const [east,north]=wildWest.center
+ const riders={e:east,n:north,w:794,d:794,h:550,groups:['Wild_West_Review']}
  const rooms=[
+  riders,
   {e:65,n:1138.5,w:393.5,d:843.5,h:237.6,
    groups:['Columbia_Avenue','Roof_Elevators','Meneely_Chime','Manufactures_Galleries','Manufactures_Stands']},
   {e:-832,n:645,w:172.5,d:350,h:169,
@@ -19,7 +22,7 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch}){
  ]
  for(const room of rooms){
   room.nodes=model.children.filter(g=>room.groups.includes(g.name)||
-    (room===rooms[0]&&g.name.startsWith('Exhibit_')))
+    (room.groups.includes('Columbia_Avenue')&&g.name.startsWith('Exhibit_')))
   room.culled=false
  }
 
@@ -50,14 +53,17 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch}){
   renderer.shadowMap.needsUpdate=size>0
  }
 
+ function visibleAt(room,e,n,h){
+  return Math.max(Math.abs(e-room.e)-room.w,Math.abs(n-room.n)-room.d,h-room.h)<=level.margin
+ }
+ function reviewVisible(p){return visibleAt(riders,p.x/ft,-p.z/ft,p.y/ft)}
  function render(scene,camera){
   const p=camera.position,e=p.x/ft,n=-p.z/ft,h=p.y/ft
   const reflect=reflection.visible,hidden=[]
   try{
    if(Math.abs(e-65)<371&&Math.abs(n-1138.5)<740&&h<62)reflection.visible=false
    for(const room of rooms){
-    const outside=Math.max(Math.abs(e-room.e)-room.w,Math.abs(n-room.n)-room.d,h-room.h)
-    const cull=outside>level.margin
+    const cull=!visibleAt(room,e,n,h)
     if(cull!==room.culled){
      if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true
      room.culled=cull
@@ -75,5 +81,5 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,touch}){
    for(const g of hidden)g.visible=true
   }
  }
- return {initial,apply,resize,render}
+ return {initial,apply,resize,render,reviewVisible}
 }

@@ -184,19 +184,26 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
  const shore=east.map(p=>p.join(',')).join('L')
  const sea='<path d="M'+shore+' L'+(east.at(-1)[0]+4300)+' '+(bottom+6500)+' H'+(right+10000)+' V'+(top-6500)+' H'+(east[0][0]-1900)+'Z" fill="url(#map-sea)"/>'
  const houses=[...lots.map(([,e,n,w,d,a])=>rectangle(e,n,w,d,a)),...midLots]
+ const show=showFrame(fair.grounds.wildWest),{at,curve,arena}=show
+ const [n,w,south,e]=show.bounds
+ const bank=r=>[at(r,330),...curve(r),at(-r,330)]
+ const grounds=shape([at(n,w),at(south,w),at(south,e),at(n,e)],'#e9d4a6','#99603a')+
+  shape([...bank(arena.stand[1]),...bank(arena.stand[0]).reverse()],'#bf7644','#77442d',6)+
+  shape(bank(arena.radius),'#f6e6bf','#bb8448',6)+
+  shape(rectangle(...at(340,0),36,160,show.angle),'#ac4632','#77442d',5)
  const roads=[...routes,{points:fair.route,width:35}]
  const ways=roads.map(({points})=>path(points)).join(' ')
  $('.plate').innerHTML=sea+shape(land,'#e7e8c1','#547b69',12)+
   water.map(poly=>shape(poly,'url(#map-sea)','#7b9f8e')).join('')+
   islands.map(poly=>shape(poly,'#bfce9d','#668974')).join('')+
-  shape(rectangle(...pier),'#fff6de','#96714c')+
+  shape(rectangle(...pier),'#fff6de','#96714c')+grounds+
   houses.map(poly=>shape(poly,'#e6bc83','#936d45',7)).join('')+
   shape(rectangle(...midway.wheel,252,32,midway.angle),'#e2a766','#835732',6)+
   shape(rectangle(...midway.wheel,50,110,midway.angle),'#a2693b','#835732',6)+
   '<path d="'+ways+'" fill="none" stroke="#fff9df" stroke-width="47" stroke-linejoin="round"/>'+
   '<path d="'+ways+'" fill="none" stroke="#b48139" stroke-width="17" stroke-linejoin="round"/>'
  const places=[]
- const groups=['Midway Plaisance','Court of Honor','North grounds','Lagoon & island','Lakefront & pier','South grounds']
+ const groups=['Midway Plaisance','Court of Honor','North grounds','Lagoon & island','Lakefront & pier','South grounds','Wild West · outside the fair']
  for(const [i,[id,title,e,n]] of fair.stops.entries()){
   const hall=fair.navigation.manufactures.stops
   if(hall.includes(id)&&id!==hall[0])continue
@@ -204,7 +211,8 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   const [x,y]=project([e,n])
   const [mx,my]=project(midway.origin)
   let zone=5
-  if(x<mx+midway.length+5&&Math.abs(y-my)<330)zone=0
+  if(show.stops.includes(id))zone=6
+  else if(x<mx+midway.length+5&&Math.abs(y-my)<330)zone=0
   else if(i<11||id===hall[0]||['Terminal Station','Golden Door'].includes(title))zone=1
   else if(['Lakefront','Great Pier','La Rabida'].includes(title))zone=4
   else if(y<my-320)zone=2

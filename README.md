@@ -2,11 +2,35 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 10 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 11 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+
+## Buffalo Bill’s Wild West
+
+![The Grand Review passing the covered grandstand](previews/review.jpg)
+
+**Press V or choose Watch Wild West** to follow the riders in the opening Grand Review. On a phone, open `#S48` or choose **Wild West · Grand Review** from the place menu, then tap **Watch Wild West**. Drag or move to detach the camera. The Watch button restarts the scene clock. For a fixed ringside view, use `#S48` with **Play** or **☰ → Play effects**.
+
+| [63rd Street ticket gate](previews/show-gate.jpg) | [Showgrounds beside Jackson Park](previews/showgrounds.jpg) |
+|---|---|
+| ![The separate ticket offices and public entrance](previews/show-gate.jpg) | ![Aerial view of the arena, stands, railway approach and camp](previews/showgrounds.jpg) |
+
+From the east end of the Midway, walk south on Stony Island and turn west at 63rd Street. The show was a separate attraction. The map places all four stops in **Wild West · outside the fair**.
+
+| Link | View |
+|---|---|
+| `#S47` | Enter through the ticket arch. The May 21 advertisement supplies the prices and schedule. |
+| `#S48` | Stand by the rail. Open **Archive** to read the Chicago programme. |
+| `#S49` | Look east from the curved grandstand toward the painted mountains. |
+| `#S50` | Walk between tent rows, wagons and tethered horses. |
+| `#C7` and `#C8` | Fly over the site or track the lead riders. **Export GLB** captures a 12-second take from the selected frame. |
+
+The 24 anonymous mounted performers interpret the first number in the 1893 programme. Other acts and the music are outside this study. The [source ledger](SOURCES.md#study-11--buffalo-bills-wild-west) documents the conflicting site evidence, inferred architecture and original choreography.
+
+## Study 10 · Manufactures and the Court
 
 ![Columbia Avenue at the Belgian and French displays](previews/belgium.jpg)
 
-**Start with Study 10.** Choose a view from the place menu on mobile or **Manufactures & film** on desktop. Add the code to the viewer URL to open there directly.
+Choose a view from the place menu on mobile or **Manufactures & film** on desktop. Add the code to the viewer URL to open there directly.
 
 | View | What to look for |
 |---|---|
@@ -65,7 +89,7 @@ Press **M** to open the fair map. Click a numbered marker or a name in the direc
 
 **Try a continuous walk.** Start at **2**, turn left and head toward the western side of the Electricity Building. Follow the avenue north between Electricity and Mines. Cross to Wooded Island, turn west toward Horticulture, then head north to the Woman’s Building. The Midway runs west from the park. Walk past the German Village, take either path around the Ferris wheel and continue toward Old Vienna and the west gate. **WASD** moves, dragging turns the camera, and **Shift** increases speed. Press **M** to find your position.
 
-The map has 28 destinations including Manufactures. The paths also connect to the Palace of Fine Arts, state and foreign pavilions, Government and Fisheries, Great Pier, South Pond district, Forestry and the stock grounds. A network of marked walks covers about 13.7 km in aggregate. Use **F** to fly beyond it.
+The map has 32 destinations including Manufactures and the Wild West. The paths also connect to the Palace of Fine Arts, state and foreign pavilions, Government and Fisheries, Great Pier, South Pond district, Forestry and the stock grounds. A network of marked walks covers about 15.4 km in aggregate. Use **F** to fly beyond it.
 
 This is a full-site exterior blockout. Major halls have distinct forms. Repeated buildings indicate the scale and arrangement of smaller sites. The [historical ledger](SOURCES.md#study-08--jackson-park-and-the-midway) separates period dimensions from estimated placements, paths, materials and silhouettes. The wheel, balloon and moving sidewalk are static. Many smaller concessions and service buildings still need individual research. The three walkable interiors open onto the Court.
 
@@ -93,7 +117,7 @@ Press **8** for a panorama across the basin toward Administration. **T** cycles 
 
 ## Compare photographs and export a game scene
 
-Keep all the JavaScript files and `touch.css` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. P2-011 adds a fourth comparison inside the Norwegian exhibit. The archive contains 92 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
+Keep all the JavaScript files and `touch.css` beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. P2-011 adds a fourth comparison inside the Norwegian exhibit. The archive contains 99 records, including the 1893 guide map, installation plans for Electricity and Manufactures, two Jackson night images and a Graham watercolor. Archive opens a relevant source at the new stops. Press Escape to return.
 
 To keep the photographs and plans locally, run `python fetch_sources.py` from the extracted repository. The script verifies the image checksums and the directory transcript. Open `index.html?archive=local#S36` to read the cached images first. Missing images fall back to their original URLs. The normal viewer still uses the web for Three.js.
 
@@ -109,7 +133,7 @@ Start in flight. Press **2** for the western approach. Drag to look, use **WASD*
 blender -b --factory-startup --python-exit-code 1 -P import_scene.py -- Court-of-Honor.glb
 ```
 
-Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies eight landmark heights. The **Fairground views** collection includes 24 exterior stops, 12 Manufactures viewpoints and six flight compositions. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the Electricity Building views at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387), **COH-P2-115** (1100 × 761, provisional) or **ML-P2-011** (1108 × 766, shifted lens) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset and restores the Century Clock animation. The raw GLB holds a single pose. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
+Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies eight landmark heights. The **Fairground views** collection includes 28 exterior stops, 12 Manufactures viewpoints and eight flight compositions. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the Electricity Building views at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387), **COH-P2-115** (1100 × 761, provisional) or **ML-P2-011** (1108 × 766, shifted lens) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset and restores the Century Clock animation. The raw GLB holds a single clock pose and an animated Grand Review. Set the active camera to Scout to use the moving shot captured from C8. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
 
 [Read the evidence and tour ledger](SOURCES.md) before treating a measurement as historical. The scene combines period dimensions with estimated placements, proxy sculpture, an estimated water level and simplified walking boundaries. The viewer is a browser prototype. Unreal integration, additional photo alignment, final materials, detailed architecture and film rendering remain future work.
 
