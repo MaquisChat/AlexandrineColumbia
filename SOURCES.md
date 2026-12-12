@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 6. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 7. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,7 +8,7 @@ Revision 6. The scene is a spatial hypothesis. No stop has been cleared for hist
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and nineteen image files. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and 25 archive images including two floor plans. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
@@ -30,7 +30,7 @@ All dimensions in feet. E and N denote local center positions relative to nomina
 | Casino and Music_Hall | D1 21008–21010 says both 140 × 260. Specific Music Hall entry 21342–21344 gives 140 × 246 and about 65 high | Adopt 246 north, 260 south. Use 65 for both pending plans. |
 | Manufactures | M1 width 787 clarifies corrupted D1 OCR. D1 23045–23050, p. 224, length 1687, wall 66, pavilions 97 and 122, central roof 237.6, span 382 | Vault profile, setbacks and bays approximate |
 | Machinery | D1 60510–60556, split OCR columns, 850 × 500 and three spans about 125 each | M1 label differs. Verify scan and annex boundary. Roof heights provisional. |
-| Electricity | D1 99934–99945, 345 × 700, flat roof 62, nave 115 wide and 114 high | Adopt D1 over M1. Pitched roof represented by rectangular mass. |
+| Electricity | D1 99934–99945, 345 × 700, flat roof 62, nave 115 wide and 114 high | Adopt D1 over M1. Study 07 replaces the earlier rectangular roof proxy with pitched, glazed arms, a south arch and corner towers. See the plans and exhibit evidence below. |
 | Mines and Agriculture | M1 footprint labels 350 × 700 and 800 × 500 respectively | Heights, domes and portals are placeholders |
 
 ## Tour research queue
@@ -42,6 +42,12 @@ All dimensions in feet. E and N denote local center positions relative to nomina
 | S2 | South Canal crossing · M1, D1 Liberal Arts opening | Check the approach direction, railings, boat traffic and steps |
 | S3 | Republic and Peristyle · D1 pp. 201–202 and statue entry | Identify pedestal dimensions and which attributes were visible from the south |
 | S4 | Return toward Administration · D1 Administration, P1 | Find a matching reverse angle and document lens uncertainty |
+| S5 | Peristyle and quadriga · D1, P2-013 | Verify placement and scale of the sculpture |
+| S6 | Columbian Fountain · D1, P2-024 | Check the barge, oars and spray against the intended month |
+| S7 | Administration rotunda · D1, A1 | Verify the east doors and painted dome against an interior view |
+| S8 | Electric Tower · D1-649, P2-030, P2-031 | Verify tower height, individual exhibit credits and lamps |
+| S9 | Bell Telephone · D1-649, D1 entry 386, P2-032 | Check G-1 subdivisions, the portico orientation and individual devices |
+| S10 | Electricity gallery · D1-650, P2-030 | Locate both bridges and establish the gallery height |
 
 ## Additional records retained for review
 
@@ -165,3 +171,24 @@ The [Official Directory, D1](https://archive.org/details/officialdirector00worl)
 #### Study 06 · Administration rotunda
 
 Only the central floor and east connector are open for walking. The modeled screen has an 18 ft central doorway between side panels, with a reserved 14 ft clear walking strip. Both widths are practical estimates. D1's 50 ft width describes the vault. The inner shell reaches a 50 ft diameter opening at 200 ft, with a luminous cap representing transmitted light. The dome ribs, drum radius, apparent windows, panel spacing, balustrade, colors and floor inlay are speculative. Empty fields stand in for unverified painting and sculpture. The other three entries are closed. No offices, stairs, elevators, exhibits or upper circulation have been reconstructed. The portal photograph illustrates period treatment and does not prove the chosen door arrangement or identify this as the photographed entrance.
+
+## Study 07 · Electricity Building
+
+The installation plans in the 1893 *Official Directory* are useful for placing exhibits. They describe assigned floor space. Verify precise aisle edges, booth sizes and the final installation against dated photographs. The P2 records below use the 25% scans from C. D. Arnold and H. D. Higinbotham, *Official Views of the World's Columbian Exposition*.
+
+| Record | Evidence and interpretation |
+|---|---|
+| [D1-649 · Ground floor](https://archive.org/details/officialdirector00worl/page/649/mode/1up) | Orient the plan with the recessed southern entrance at the bottom. The first central island is G-1. The round I-1 stand occupies the crossing between C-1 and N-1. Longitudinal exhibit islands leave parallel circulation aisles. The installation key distinguishes ground-floor and gallery sections. |
+| [D1-650 · Gallery](https://archive.org/details/officialdirector00worl/page/650/mode/1up) | Cross-shaped opening over the nave and transept, perimeter galleries, stair symbols, office spaces at the south and rounded cafés at the north. D1 lines 99934–99945 describe a 345 × 700 ft building, a 115 ft wide, 114 ft high nave and matching transept, skylights, clerestory windows, two gallery bridges and four grand staircases. The prose does not locate every stair or bridge. |
+| [P2-028 · South front and fountain](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_28) and [P2-029 · Lagoon side](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_29) | The Court side has a deep central arch beneath a triangular pediment, repeated side openings and corner towers. D1 lines 99946–99962 describe 68 ft 6 in walls, 169 ft corner towers, an open Ionic screen along the southern portico, colored scagliola and bronze-effect capitals. D1 lines 21764–21765 place Carl Rohl-Smith's Benjamin Franklin statue in the south hemicycle. The distant dome in the lagoon view should not be attributed to the hall without a sightline check. |
+| [P2-030 · Interior](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_30) and [P2-031 · Base of Electric Tower](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_31) | Note the open trusses, circular stepped base, Ionic columns, hanging globes and pointed shades around a stocked central display. [D1 p. 662, entry 305](https://archive.org/details/officialdirector00worl/page/662/mode/1up) assigns Phoenix Glass Co. to I-1. Its [advertisement on p. 677](https://archive.org/details/officialdirector00worl/page/677/mode/1up) explicitly places its exhibit in the center of the Electrical Building. This supports locating the glassware display at the crossing. The attribution of the whole tower, its height, lamp count and color program remain separate questions. |
+| [P2-032 · Bell Telephone exhibit](https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_32) | The American Bell Telephone Company name spans the Ionic portico of a domed pavilion with flanking wings. [D1 p. 664, entry 386](https://archive.org/details/officialdirector00worl/page/664/mode/1up) assigns the history and development of telephony display to G-1. Other exhibitors also list G-1. Avoid assigning the full island, foreground machinery or Westinghouse backdrop exclusively to Bell. |
+
+
+### Interpretation and limits
+
+The model keeps the previous court center of E −832, N 645 ft for the building. Its rectangular envelope runs from N 295 to 995. Four corner lanterns reach the Directory's 169 ft. The nave and transept meet at 114 ft, with a flat side roof at 62 ft. The pitch, south arch profile, straight north wall, bay rhythm, lantern forms, Franklin figure and decorative work are approximate. The rounded café extensions, most offices, reliefs and individual wall treatments still need study.
+
+The gallery deck at 26 ft, two 16 ft wide bridges and four flights of 42 steps are working dimensions for navigation. The model leaves more room for walking than the crowded installations in the plates. It does not reproduce the Directory's exact 118,546 square feet of gallery space. G-1 and I-1 guide the exhibit positions. The Bell front is compressed and its lettering abbreviated. The tower's 42 ft base diameter, 104 ft height, twelve columns and diamond pattern are estimates. The Directory's 169 ft figure applies to the exterior towers only.
+
+The glassware cases, demonstration tables, lamps and machines represent types of display. Their repetition, wood grain, banners, coatings, light colors, brightness and placements are interpretive. D1 entry 386 supports a history of telephony exhibit. It does not identify every device. The three new scout cameras are modern compositions. No interior lens or viewpoint has been calibrated against a plate.

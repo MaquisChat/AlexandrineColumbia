@@ -2,11 +2,21 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**Study 06 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**Study 07 is playable.** [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+
+## Explore the Electricity Building
+
+![View of the Electric Tower and galleries from the nave at dusk](previews/electricity.jpg)
+
+Press **0** to stand in the nave facing the Electric Tower. Press **B** for the Bell Telephone pavilion or **G** for a gallery view across the hall. Choose **Archive** at each stop to see the corresponding period photograph or plan. Press **T** to change the lighting.
+
+To walk in from the Court, press **2** and turn left toward the tall arch between Administration and the fountain. Pass Franklin on the left and continue along the west side of Bell's pavilion. At the crossing, turn left into the transept. The staircase on your left leads up to the southwest gallery. Continue south to cross the nave on the upper bridge. The opposite stairs lead back down to the exhibition floor.
+
+The [evidence ledger](SOURCES.md#study-07--electricity-building) ties the hall to the 1893 Directory, its two installation plans and five photographic plates. The architecture, displays and lights are a scale study. Tower height, colors, stair dimensions and much of the exhibit layout remain provisional.
 
 ## Walk inside Administration
 
-Press **9** for the rotunda. Drag upward to examine the paneled dome and its central opening. Lower the view and hold **W** to exit through the east doors to the Grand Basin. Press **2** and hold **S** to walk back inside. The public ground floor and east passage are the first interior study. Upper levels, offices and other buildings remain closed. See [the interior records](SOURCES.md#interiors-and-entrance-records) for documented dimensions, inferred treatments and reference photographs for later halls.
+Press **9** for the rotunda. Drag upward to examine the paneled dome and its central opening. Lower the view and hold **W** to exit through the east doors to the Grand Basin. Press **2** and hold **S** to walk back inside. The public ground floor and east passage are the first interior study. The upper levels and offices in Administration remain closed. The two walkable interiors are Administration and Electricity. See [the interior records](SOURCES.md#interiors-and-entrance-records) for documented dimensions, inferred treatments and reference photographs for later halls.
 
 ## Set the lighting and scout a shot
 
@@ -18,7 +28,7 @@ Press **8** for a panorama across the basin toward Administration. **T** cycles 
 
 ## Compare photographs and export a game scene
 
-Keep all the JavaScript files beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 19 records covering 17 distinct views, including two Jackson night images and a Graham watercolor. Press Escape to return.
+Keep all the JavaScript files beside `index.html`. Choose **Archive** to compare *Across the Grand Basin* with the blockout. Fade the photo, toggle **Points** and adjust the lens. Rings mark observations and dots mark projections. Cyan shows fit points and amber shows withheld checks. **Reset fit** restores the study camera. **Save camera** records your adjustments. Select **P2-017 · Looking west from Peristyle** for a second comparison across the Republic toward Administration. Choose **P2-115-L** for the eastward camera over the fountain. Its 2.65% check error exceeds the 2% target, so the viewer marks it for review. The archive contains 25 records, including two installation plans, two Jackson night images and a Graham watercolor. Press Escape to return.
 
 Use **Game data** and **Export GLB** together for an engine-independent handoff. See the [game specification](GAME.md) for navigation, interactions, save design and a first playable scenario. The [research ledger](SOURCES.md) documents the provisional camera and unresolved bridge discrepancy.
 
@@ -32,11 +42,13 @@ Start in flight. Press **2** for the western approach. Drag to look, use **WASD*
 blender -b --factory-startup --python-exit-code 1 -P import_scene.py -- Court-of-Honor.glb
 ```
 
-Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies four landmark heights. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387) or **COH-P2-115** (1100 × 761, provisional) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
+Keep the import script alongside the matching world.js. This creates a sibling .blend with Scout active and verifies five landmark heights. **Scout Electricity**, **Scout Bell Telephone** and **Scout Gallery** reproduce the new browser compositions at the same aspect ratio. Select **COH-P1** (700 × 560), **COH-P2-017** (552 × 387) or **COH-P2-115** (1100 × 761, provisional) in Blender and use Ctrl + Numpad 0 to set the active camera. Set the output to the indicated aspect ratio at any proportional resolution. The importer checks each camera at its plate dimensions before restoring the Scout output size. Use material preview for inspection. The importer creates a lighting rig for the saved preset. Spray animation, sky, ripple shaders and fog remain browser effects. See [game and film notes](GAME.md) for the engine handoff. The GLB uses X east, Y up, Z south. Blender import yields X east, Y north, Z up. Run `node check_route.mjs` to check the walking corridor.
 
 [Read the evidence and tour ledger](SOURCES.md) before treating a measurement as historical. The scene combines period dimensions with estimated placements, proxy sculpture, an estimated water level and simplified walking boundaries. The viewer is a browser prototype. Unreal integration, additional photo alignment, final materials, detailed architecture and film rendering remain future work.
 
 ## Original production plan
+
+The following proposal records the initial scope. The playable studies above have since expanded to include two interiors and three lighting presets.
 
 The working target is a desktop visitor experience set on a clear summer day in 1893. The exact date, hardware and production budget remain open.
 

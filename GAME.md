@@ -70,3 +70,21 @@ For handoff, validate the exported pair using check_game.py and check the Blende
 S7 (key 9) starts on the floor of the Administration rotunda facing east. Keeping forward motion leads through the open screen to S1, while reversing from S1 leads inside. The route now covers roughly 672 m including this segment. The room adds coh.Administration_Rotunda and coh.inspect.S7. Preserve the original exterior ID. The surrounding walls and roof openings belong to the updated exterior, so import both groups from the same revision.
 
 For the player, union the original walkable region with the circle and passage defined by navigation.rotunda in feet. The corridor is intentionally narrower than the visible doorway. Use a flat collider at grade for the inlay. The upper gallery, offices and other exits are outside the visitor path. Keep these closed when baking navigation. The floor test checks three east doorway rays and samples the clearance between dome shells. It does not replace a full collision bake. The Blender importer adds two editable interior fill lights.
+
+## Revision 7 · Electricity Building
+
+The branch starts at S1 on the existing walk. `electricityRoute` lists [east, north, floor elevation] triples in feet. It passes the Franklin statue, S9 at Bell Telephone, S8 at the tower and S10 in the southwest gallery. It then crosses the south bridge, descends the opposite staircase and loops around the exhibit. The route covers about 576 m including its shared approach and return segments. Both directions are tested. The ground route through Administration and the Court is unchanged.
+
+| Stop | Key | Target group | First archive record |
+|---|---|---|---|
+| S8 | 0 | coh.Electric_Tower | P2-030, hall interior |
+| S9 | B | coh.Bell_Telephone | P2-032, Bell's pavilion |
+| S10 | G | coh.Electricity_Interior | D1-650, gallery plan |
+
+The exterior retains `coh.Electricity`. The remaining demonstration kiosks are in `coh.Electrical_Exhibits`. Keep these five groups together when streaming the building. The new interactions include ordered `records` keys into the photo catalog. They link to historical evidence for the tour. Check proximity in three dimensions using the stop eye to avoid activating an upper stop from beneath it.
+
+- `navigation.electricity.ground` and `gallery` are separate unions of rectangles. Apply `obstacles` and `circles` to the ground only. Assign the upper rectangles the height in `level`. Preserve both levels where a bridge spans the nave. The `bridges` list gives northings. The `exhibits` entries give [east, north, side, type] for display construction.
+- `stairs` contains [east, north at foot, north at head, usable half-width]. Interpolate from 0 to `level` along each flight. Walk on a ramp in the game and keep the individual treads in the film mesh. Preserve the current elevation across horizontal moves. The browser limits a single elevation change to 1.4 ft and checks each axis separately. Descend through a stair link to return to the nave.
+- `hallLighting.points` holds [east, north, height, color, intensity] for the six interior fills. Positions are in feet. Rebalance the artistic intensities per renderer. The Blender importer adds these lights and the three named scout cameras. Keep the photographs and floor plans separate from the render layers.
+
+Run `node check_route.mjs` and validate matching JSON and GLB exports using `check_game.py`. Run the Blender import followed by `check_floor.py` to sample the walking surface and 2 m head clearance. The latter checks all 42 treads in three lanes on each of the four stairs. The browser uses conservative walking strips. Additional work includes capsule clearance, detailed exhibit collision, crowd navigation, and a target-device performance pass.

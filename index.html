@@ -9,7 +9,8 @@ canvas{display:block;touch-action:none;cursor:grab}
 header,footer{position:fixed;left:0;right:0;padding:24px 3vw;pointer-events:none}
 header{top:0;background:linear-gradient(#132532cf,transparent);padding-bottom:80px}
 footer{bottom:0;background:linear-gradient(transparent,#10242df2);padding-top:80px}
-nav{display:flex;gap:6px;flex-wrap:wrap}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav button{padding:8px 9px;font-size:13px}
 button{pointer-events:auto;border:1px solid #ffffff52;border-radius:4px;background:#152d38dc;color:inherit;font:inherit;padding:9px 13px;cursor:pointer}
 button:hover,button.active{background:#fff3d5;color:#19343c}
 h1{margin:4px 0;font:normal clamp(25px,4vw,46px) Georgia}
@@ -40,7 +41,7 @@ input{vertical-align:middle;max-width:120px}
 @media(max-width:1120px){#look{position:static;margin-top:10px}#note{max-width:90vw}}
 @media(max-width:720px){#look button{font-size:11px;padding:5px}header,footer{padding:10px 2vw}#note{display:none}}
 </style>
-<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 06</small>
+<header><small>CHICAGO &nbsp; / &nbsp; 1893 &nbsp; · &nbsp; STUDY 07</small>
 <h1>Court of Honor</h1><aside><button id="study">Archive</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -52,7 +53,7 @@ input{vertical-align:middle;max-width:120px}
 <p id="note">Loading the model… Internet access and WebGL 2 required.</p></header>
 <img id="plate" alt=""><svg id="marks" viewBox="0 0 700 560"></svg>
 <footer><section id="archive">
-<select id="picker" aria-label="Historical photograph"></select> <a id="credit" target="_blank" rel="noopener"></a>
+<select id="picker" aria-label="Historical photograph or plan"></select> <a id="credit" target="_blank" rel="noopener"></a>
 <label>Local copy <input id="local" type="file" accept="image/*"></label> <span id="error"></span>
 <div id="adjust"><label>Photo <input type="range" id="fade"></label>
 <label>Vertical FOV <input type="range" min="15" max="100" step=".1" id="lens"></label>
@@ -64,6 +65,10 @@ input{vertical-align:middle;max-width:120px}
 <script src="world.js"></script>
 <script src="finishes.js"></script>
 <script src="rotunda.js"></script>
+<script src="electricFacade.js"></script>
+<script src="electricDisplays.js"></script>
+<script src="electricTower.js"></script>
+<script src="electricity.js"></script>
 <script src="dressing.js"></script>
 <script src="atmosphere.js"></script>
 <script src="fountains.js"></script>
@@ -78,17 +83,19 @@ const ft=FAIR.metersPerFoot, scene=new T.Scene(), model=new T.Group(), $=s=>docu
 scene.add(model)
 model.name='Court_of_Honor_1893'
 model.userData={revision:FAIR.revision,units:'meters',axes:'east up south',origin:'nominal basin center at promenade grade'}
-const palette={gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
+const palette={iron:0x394548,parquet:0xc49b6e,soffit:0x897663,dayGlass:0xabc6d3,bulb:0xffeda1,rubyLamp:0xcb4134,aquaLamp:0x5cc9ca,gilt:0xc49c51,wine:0x83453a,ivory:0xd7c9aa,oak:0x50301b,vault:0x667e88,skylight:0xe9f8ff,glaze:0x90b5bf,umber:0x614c3c,fabric:0xc57550,staff:0xf8f5ec,trim:0xfffdf6,stone:0xdbd2c2,lantern:0xfff9e3,leaf:0x375535,frond:0x739246,clay:0xa16645,patina:0x566b62,shade:0x827f73,glass:0x455660,
  roof:0x899da0,gold:0xdba64b,water:0x306c78,paving:0xe4d3b6,lawn:0x809a55,bronze:0x425753}
 const mats={}
 for(const [name,color] of Object.entries(palette)){
  mats[name]=new T.MeshStandardMaterial({name,color,roughness:name==='gold'?.34:.87,metalness:name==='gold'?.38:0})
 }
-for(const k of ['fabric','vault','trim','wine','umber','stone','staff'])mats[k].side=T.DoubleSide
+for(const k of ['dayGlass','soffit','fabric','vault','trim','wine','umber','stone','staff'])mats[k].side=T.DoubleSide
 mats.skylight.emissive.set(0xfff5df)
 mats.glaze.emissive.set(0x557784)
 mats.vault.emissive.set(0x24363c)
 mats.gilt.metalness=.28
+Object.assign(mats.iron,{roughness:.48,metalness:.3})
+Object.assign(mats.parquet,{roughness:.57,vertexColors:true})
 const projectSurface=makeFinishes(T,mats)
 let group, parts={}
 function start(name,refs){
@@ -104,6 +111,7 @@ function finish(){
   const mesh=new T.Mesh(mergeGeometries(list),mats[key])
   mesh.name=group.name+'_'+key
   projectSurface(key,mesh.geometry)
+  if(key==='parquet')shadeHallFloor(T,mesh.geometry,FAIR.navigation.electricity,ft)
   mesh.castShadow=mesh.receiveShadow=true
   group.add(mesh)
   list.forEach(g=>g.dispose())
@@ -348,9 +356,7 @@ for(const x of [-292,432]) dome(x,-332,77,32,23,'roof')
 hall('Machinery',-1050,-565,850,500,62,1,['M1','D1'])
 for(const y of [-430,-565,-700])
  put(new T.CylinderGeometry(1,1,795,32).scale(62.5,1,36).rotateZ(Math.PI/2),-1050,y,62,'roof')
-hall('Electricity',-832,645,345,700,62,-1,['M1','D1'])
-box(-832,645,62,115,635,52,'roof')
-box(-832,645,62,345,115,52,'roof')
+buildElectricity({T,box,drum,rod,oval,put,pillar,dome,facade,start,pennant,figure},FAIR.navigation.electricity)
 hall('Mines',-1300,645,350,700,65,-1,['M1'])
 for(const s of sides){
  const len=s===1?246:260
@@ -557,6 +563,12 @@ scene.add(highFill)
 const domeFill=new T.PointLight(0xffe7c0,410,36,2)
 domeFill.position.set(ax*ft,142*ft,0)
 scene.add(domeFill)
+const hallLights=FAIR.hallLighting.points.map(([e,n,h,color,power])=>{
+ const lamp=new T.PointLight(color,power,38,2)
+ lamp.position.set(e*ft,h*ft,-n*ft)
+ scene.add(lamp)
+ return lamp
+})
 const skyLight=new T.HemisphereLight(0xfffaff,0xdac7ad,1.62)
 scene.add(skyLight)
 const sun=new T.DirectionalLight(0xffedd2,2.15)
@@ -577,6 +589,12 @@ const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray,reflecti
 function setLight(name){
  lighting=name
  atmosphere.apply(name)
+ const power=FAIR.lighting[name].electric
+ mats.dayGlass.emissive.set(0xd6f1ff).multiplyScalar(.83*(1-power)+.012)
+ for(const [i,lamp] of hallLights.entries())lamp.intensity=FAIR.hallLighting.points[i][4]*(.32+.58*power)
+ for(const [material,color] of [['bulb',0xffb958],['rubyLamp',0xf62c14],['aquaLamp',0x31dbff]]){
+  mats[material].emissive.set(color).multiplyScalar(.7+1.6*power)
+ }
  highFill.intensity=name==='night'?180:470
  domeFill.intensity=name==='night'?165:430
  for(const b of document.querySelectorAll('[data-light]')){
@@ -628,6 +646,7 @@ resize()
 // Stop ID, label, east, north, eye height, target east/north/height (ft), evidence.
 const stops=FAIR.stops
 model.userData.stopsFeet=stops
+const stopKeys=['1','2','3','4','5','6','7','9','0','B','G']
 let flying,index=0
 const point=(x,y,h)=>new T.Vector3(x*ft,h*ft,-y*ft)
 function mode(f){
@@ -644,11 +663,11 @@ function visit(i){
  camera.lookAt(point(a,b,c))
  mode(i===0)
  $('#note').textContent=note
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent.startsWith((i===7?9:i+1)+' ')))
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent.startsWith(stopKeys[i]+' ')))
 }
 stops.forEach((s,i)=>{
  const button=document.createElement('button')
- button.textContent=(i===7?9:i+1)+'  '+s[1]
+ button.textContent=stopKeys[i]+'  '+s[1]
  button.onclick=()=>visit(i)
  $('nav').append(button)
 })
@@ -666,22 +685,40 @@ panorama.onclick=()=>{
  $('#note').textContent=c.description
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b===panorama))
 }
-$('nav').insertBefore(panorama,$('nav').lastChild)
+$('nav').insertBefore(panorama,$('nav').children[7])
 visit(0)
 function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
-function walkable(x,y){
- const n=FAIR.navigation
+// Track the current level where the two gallery bridges overlap the nave.
+// maxRise allows one full frame of sprinting up a flight, never a jump.
+function walkGrade(x,y,previous=0){
+ const n=FAIR.navigation, hall=n.electricity, maxRise=1.4
+ if(y>=270&&x>=-1005&&x<=-659){
+  for(const [e,from,to,half] of hall.stairs){
+   const t=(y-from)/(to-from)
+   if(Math.abs(x-e)<=half&&t>=0&&t<=1&&Math.abs(t*hall.level-previous)<=maxRise)return t*hall.level
+  }
+  if(Math.abs(previous-hall.level)<=maxRise&&hall.gallery.some(b=>inside(x,y,b)))return hall.level
+  if(previous<=maxRise&&hall.ground.some(b=>inside(x,y,b))&&
+    !hall.obstacles.some(b=>inside(x,y,b))&&!hall.circles.some(([e,n,r])=>Math.hypot(x-e,y-n)<r))return 0
+ }
+ if(previous>maxRise)return NaN
  const room=n.rotunda
- if(Math.hypot(x-room.center[0],y-room.center[1])<=room.radius||inside(x,y,room.passage))return true
- return inside(x,y,n.bounds)&&!n.boxes.some(b=>inside(x,y,b))&&
-  !n.circles.some(([a,b,r])=>Math.hypot(x-a,y-b)<r)
+ if(Math.hypot(x-room.center[0],y-room.center[1])<=room.radius||inside(x,y,room.passage))return 0
+ if(!inside(x,y,n.bounds)||n.boxes.some(b=>inside(x,y,b))||
+    n.circles.some(([a,b,r])=>Math.hypot(x-a,y-b)<r))return NaN
+ return n.bridgeDecks.some(b=>inside(x,y,b))?n.deckRise:0
 }
+function walkable(x,y,grade=0){return Number.isFinite(walkGrade(x,y,grade))}
 $('#fly').onclick=()=>{
  if(!flying)mode(true)
- else if(walkable(camera.position.x/ft,-camera.position.z/ft)){
+ else{
+  const p=camera.position,x=p.x/ft,y=-p.z/ft
+  const choices=[p.y/ft-5.5,FAIR.navigation.electricity.level,0]
+  const grade=choices.map(h=>walkGrade(x,y,h)).find(Number.isFinite)
+  if(grade===undefined)return visit(1)
   mode(false)
-  camera.position.y=5.5*ft
- }else visit(1)
+  p.y=(5.5+grade)*ft
+ }
 }
 const keys=new Set()
 onkeydown=e=>{
@@ -689,9 +726,9 @@ onkeydown=e=>{
  if(e.target.matches('input,select'))return
  keys.add(e.code)
  if(e.repeat)return
- if(e.key>='1'&&e.key<='7')visit(+e.key-1)
+ const i=stopKeys.indexOf(e.key.toUpperCase())
+ if(i>=0)visit(i)
  if(e.key==='8')panorama.click()
- if(e.key==='9')visit(7)
  if(e.code==='KeyT')setLight(({day:'dusk',dusk:'night',night:'day'})[lighting])
  if(e.code==='KeyR')reflection.visible=!reflection.visible
  if(e.code==='KeyF')$('#fly').click()
@@ -716,10 +753,15 @@ function draw(){
  delta.normalize().applyAxisAngle(new T.Vector3(0,1,0),camera.rotation.y)
  delta.multiplyScalar(dt*(flying?22:1.55)*(keys.has('ShiftLeft')||keys.has('ShiftRight')?5:1))
  const p=camera.position
- if(flying||walkable((p.x+delta.x)/ft,-p.z/ft))p.x+=delta.x
- if(flying||walkable(p.x/ft,-(p.z+delta.z)/ft))p.z+=delta.z
- if(flying)p.y=Math.max(1,p.y+delta.y)
- else p.y=5.5*ft+(FAIR.navigation.bridgeDecks.some(b=>inside(p.x/ft,-p.z/ft,b))?FAIR.navigation.deckRise*ft:0)
+ if(flying){
+  p.add(delta)
+  p.y=Math.max(1,p.y)
+ }else{
+  const gx=walkGrade((p.x+delta.x)/ft,-p.z/ft,p.y/ft-5.5)
+  if(Number.isFinite(gx)){p.x+=delta.x;p.y=(5.5+gx)*ft}
+  const gz=walkGrade(p.x/ft,-(p.z+delta.z)/ft,p.y/ft-5.5)
+  if(Number.isFinite(gz)){p.z+=delta.z;p.y=(5.5+gz)*ft}
+ }
  $('#readout').textContent=(flying?'Flight':'Walk')+'   ·   East '+p.x.toFixed(1)+' m   /   North '+(-p.z).toFixed(1)+' m   /   Height '+p.y.toFixed(2)+' m'
  updateStudy()
  const view=[p.x,p.y,p.z,camera.rotation.x,camera.rotation.y,camera.fov,camera.aspect,canvas.width,canvas.height,reflection.visible,frame(),showSpray].join('/')
@@ -768,6 +810,8 @@ $('#local').onchange=e=>{
 }
 $('#study').onclick=()=>{
  if(comparing)return closeStudy()
+ const records=FAIR.interactions.find(a=>a.stop===stops[index]?.[0])?.records
+ picker.value=records?.[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
  play(false)
  comparing=true
@@ -793,7 +837,7 @@ function updateStudy(){
   const p=camera.position
   const near=!flying&&FAIR.interactions.find(a=>{
    const s=stops.find(t=>t[0]===a.stop)
-   return Math.hypot(p.x/ft-s[2],-p.z/ft-s[3])<=a.radius
+   return Math.hypot(p.x/ft-s[2],-p.z/ft-s[3],p.y/ft-s[4])<=a.radius
   })
   if(near)$('#readout').textContent+='   ·   '+near.target.slice(4).replaceAll('_',' ')
   return

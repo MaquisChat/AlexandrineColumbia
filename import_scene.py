@@ -58,12 +58,28 @@ for key in ('match','westMatch','eastMatch'):
     else:
         assert sorted(errors)[1] < .02*width
 scene.render.resolution_x, scene.render.resolution_y = size
-for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), ('Manufactures',237.6)]:
+for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), ('Manufactures',237.6), ('Electricity',169)]:
     root = bpy.data.objects[name]
     height = max((o.matrix_world @ v.co).z for o in root.children_recursive
                  if o.type == 'MESH' for v in o.data.vertices)
     print(name, height, 'm')
     assert abs(height - feet * .3048) < .001
+
+# Additional scout compositions. They have no archival camera fit.
+for stop, label, e, n, z, u, v, h, note in world['stops']:
+    if stop not in ('S8', 'S9', 'S10'):
+        continue
+    data = bpy.data.cameras.new('Scout '+label)
+    cam = bpy.data.objects.new(data.name, data)
+    scene.collection.objects.link(cam)
+    cam.location = Vector((e,n,z)) * scale
+    cam.rotation_euler = (Vector((u,v,h))*scale - cam.location).to_track_quat('-Z','Y').to_euler()
+    data.sensor_fit = 'VERTICAL'
+    data.clip_end = 4000
+    data.lens = data.sensor_height / (2*tan(radians(65)/2))
+    cam['stop'] = stop
+    cam['status'] = 'Interpretive scout view'
+    cam['note'] = note
 
 # Editable lighting reference for the selected browser preset.
 from mathutils import Color
@@ -100,6 +116,10 @@ def light(label, kind, position, target, color, power):
 for elevation, strength in [(54,1200),(142,1000)]:
     fill=light('Rotunda bounce '+str(elevation),'POINT',(-1050,0,elevation),(-1050,5,0),'#ffe0ae',strength*(.38 if preset=='night' else 1))
     fill.shadow_soft_size=4
+for i, (e,n,h,color,weight) in enumerate(world['hallLighting']['points']):
+    power = weight * (1.4 + 1.15*settings['electric'])
+    fill = light('Electricity bounce '+str(i+1),'POINT',(e,n,h),(e,n,0),color,power)
+    fill.shadow_soft_size = 3
 key = light('Sky key', 'SUN', settings['sunENU'], (0,0,0), settings['sunColor'], settings['sunStrength'])
 key.angle = radians(2)
 power = settings['electric']

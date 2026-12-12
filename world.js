@@ -1,6 +1,6 @@
 const FAIR = {
   "schema": 1,
-  "revision": 6,
+  "revision": 7,
   "district": "coh",
   "axes": "east north up",
   "units": "ft",
@@ -93,6 +93,39 @@ const FAIR = {
       0,
       61,
       "D1 · Administration interior study. Look up at the 50 ft opening or walk straight east through the doors."
+    ],
+    [
+      "S8",
+      "Electricity",
+      -841,
+      553,
+      5.5,
+      -832,
+      645,
+      46,
+      "P2-030 / P2-031 · Electric Tower and glassware display. Walk around the steps or press G for a view from the gallery."
+    ],
+    [
+      "S9",
+      "Bell Telephone",
+      -860,
+      385,
+      5.5,
+      -832,
+      385,
+      10,
+      "D1-649 / P2-032 · Bell showed the history of telephony here in section G-1. Turn north toward the tower."
+    ],
+    [
+      "S10",
+      "Gallery",
+      -895,
+      560,
+      31.5,
+      -832,
+      645,
+      46,
+      "D1-650 · The gallery overlooks the nave. Two bridges cross the hall. Stair locations and heights are estimates."
     ]
   ],
   "route": [
@@ -240,6 +273,405 @@ const FAIR = {
         -905,
         7
       ]
+    },
+    "electricity": {
+      "center": [
+        -832,
+        645
+      ],
+      "level": 26,
+      "ground": [
+        [
+          -856,
+          270,
+          -808,
+          344
+        ],
+        [
+          -885,
+          338,
+          -779,
+          954
+        ],
+        [
+          -975,
+          592,
+          -689,
+          698
+        ],
+        [
+          -946.5,
+          567,
+          -933.5,
+          595
+        ],
+        [
+          -946.5,
+          695,
+          -933.5,
+          723
+        ],
+        [
+          -730.5,
+          567,
+          -717.5,
+          595
+        ],
+        [
+          -730.5,
+          695,
+          -717.5,
+          723
+        ]
+      ],
+      "gallery": [
+        [
+          -927,
+          333,
+          -894,
+          583
+        ],
+        [
+          -976,
+          333,
+          -894,
+          522
+        ],
+        [
+          -946.5,
+          521,
+          -933.5,
+          525
+        ],
+        [
+          -927,
+          707,
+          -894,
+          957
+        ],
+        [
+          -976,
+          768,
+          -894,
+          957
+        ],
+        [
+          -946.5,
+          765,
+          -933.5,
+          769
+        ],
+        [
+          -770,
+          333,
+          -737,
+          583
+        ],
+        [
+          -770,
+          333,
+          -688,
+          522
+        ],
+        [
+          -730.5,
+          521,
+          -717.5,
+          525
+        ],
+        [
+          -770,
+          707,
+          -737,
+          957
+        ],
+        [
+          -770,
+          768,
+          -688,
+          957
+        ],
+        [
+          -730.5,
+          765,
+          -717.5,
+          769
+        ],
+        [
+          -902,
+          336,
+          -762,
+          348
+        ],
+        [
+          -902,
+          942,
+          -762,
+          954
+        ]
+      ],
+      "stairs": [
+        [
+          -940,
+          567,
+          525,
+          6.5
+        ],
+        [
+          -940,
+          723,
+          765,
+          6.5
+        ],
+        [
+          -724,
+          567,
+          525,
+          6.5
+        ],
+        [
+          -724,
+          723,
+          765,
+          6.5
+        ]
+      ],
+      "bridges": [
+        342,
+        948
+      ],
+      "obstacles": [
+        [
+          -844,
+          359,
+          -820,
+          411
+        ],
+        [
+          -844,
+          444,
+          -820,
+          496
+        ],
+        [
+          -844,
+          729,
+          -820,
+          781
+        ],
+        [
+          -844,
+          834,
+          -820,
+          886
+        ],
+        [
+          -926,
+          619,
+          -902,
+          671
+        ],
+        [
+          -885,
+          517,
+          -861,
+          569
+        ],
+        [
+          -885,
+          435,
+          -861,
+          487
+        ],
+        [
+          -885,
+          364,
+          -861,
+          416
+        ],
+        [
+          -885,
+          721,
+          -861,
+          773
+        ],
+        [
+          -885,
+          803,
+          -861,
+          855
+        ],
+        [
+          -885,
+          874,
+          -861,
+          926
+        ],
+        [
+          -762,
+          619,
+          -738,
+          671
+        ],
+        [
+          -803,
+          517,
+          -779,
+          569
+        ],
+        [
+          -803,
+          435,
+          -779,
+          487
+        ],
+        [
+          -803,
+          364,
+          -779,
+          416
+        ],
+        [
+          -803,
+          721,
+          -779,
+          773
+        ],
+        [
+          -803,
+          803,
+          -779,
+          855
+        ],
+        [
+          -803,
+          874,
+          -779,
+          926
+        ]
+      ],
+      "circles": [
+        [
+          -832,
+          310,
+          8
+        ],
+        [
+          -832,
+          645,
+          24
+        ]
+      ],
+      "exhibits": [
+        [
+          -832,
+          385,
+          1,
+          "bell"
+        ],
+        [
+          -832,
+          470,
+          1,
+          "apparatus"
+        ],
+        [
+          -832,
+          755,
+          -1,
+          "lamps"
+        ],
+        [
+          -832,
+          860,
+          -1,
+          "apparatus"
+        ],
+        [
+          -914,
+          645,
+          -1,
+          "apparatus"
+        ],
+        [
+          -873,
+          543,
+          -1,
+          "lamps"
+        ],
+        [
+          -873,
+          461,
+          -1,
+          "apparatus"
+        ],
+        [
+          -873,
+          390,
+          -1,
+          "lamps"
+        ],
+        [
+          -873,
+          747,
+          -1,
+          "apparatus"
+        ],
+        [
+          -873,
+          829,
+          -1,
+          "lamps"
+        ],
+        [
+          -873,
+          900,
+          -1,
+          "apparatus"
+        ],
+        [
+          -750,
+          645,
+          1,
+          "apparatus"
+        ],
+        [
+          -791,
+          543,
+          1,
+          "apparatus"
+        ],
+        [
+          -791,
+          461,
+          1,
+          "lamps"
+        ],
+        [
+          -791,
+          390,
+          1,
+          "apparatus"
+        ],
+        [
+          -791,
+          747,
+          1,
+          "lamps"
+        ],
+        [
+          -791,
+          829,
+          1,
+          "apparatus"
+        ],
+        [
+          -791,
+          900,
+          1,
+          "lamps"
+        ]
+      ]
     }
   },
   "interactions": [
@@ -284,6 +716,37 @@ const FAIR = {
       "stop": "S7",
       "target": "coh.Administration_Rotunda",
       "radius": 12
+    },
+    {
+      "id": "coh.inspect.S8",
+      "stop": "S8",
+      "target": "coh.Electric_Tower",
+      "radius": 12,
+      "records": [
+        "P2-030",
+        "P2-031",
+        "D1-649"
+      ]
+    },
+    {
+      "id": "coh.inspect.S9",
+      "stop": "S9",
+      "target": "coh.Bell_Telephone",
+      "radius": 12,
+      "records": [
+        "P2-032",
+        "D1-649"
+      ]
+    },
+    {
+      "id": "coh.inspect.S10",
+      "stop": "S10",
+      "target": "coh.Electricity_Interior",
+      "radius": 12,
+      "records": [
+        "D1-650",
+        "P2-030"
+      ]
     }
   ],
   "photos": [
@@ -438,6 +901,54 @@ const FAIR = {
       "sha256": "39638301e261b820efd740a43848f07e45c6d17dda8b037c1c9a515b9c7e3655",
       "credit": "Arnold & Higinbotham · Project Gutenberg",
       "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_30"
+    },
+    {
+      "id": "P2-028",
+      "title": "Electricity Building and Columbian Fountain",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/028_25.jpg",
+      "sha256": "414e5a39c05683d23ee6e932b473f9019b1e6f081a222dfc7ec201ce3ac0e4af",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_28"
+    },
+    {
+      "id": "P2-029",
+      "title": "Electricity Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/029_25.jpg",
+      "sha256": "966103ea1f60ac9d7eb704f71ba18ad94fb3ffbf8514cc93bb7b431c0285ba8e",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_29"
+    },
+    {
+      "id": "P2-031",
+      "title": "Base of Electric Tower, Electricity Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/031_25.jpg",
+      "sha256": "75718ab1ba9ea8465161b28fa378d8cd77e3f3f63072c077bcf823ee98ee7bf5",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_31"
+    },
+    {
+      "id": "P2-032",
+      "title": "Bell Telephone Exhibit, Electricity Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/032_25.jpg",
+      "sha256": "1556de6db69195072aa85b42e00f3ac1c35b18865c7f498b3a9e387c4f130105",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_32"
+    },
+    {
+      "id": "D1-649",
+      "title": "Electricity Building · Ground floor plan",
+      "url": "https://archive.org/download/officialdirector00worl/page/649.jpg",
+      "sha256": "69038d61efd24e60a6eb0aa5a404b2c9e69487ac4454408fb86571da923f4ccc",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/649/mode/1up"
+    },
+    {
+      "id": "D1-650",
+      "title": "Electricity Building · Gallery plan",
+      "url": "https://archive.org/download/officialdirector00worl/page/650.jpg",
+      "sha256": "c0d1f8ffd8ab976ec2e0a0fcfd494757930a304e9b8a4c3de293a3b5f662cb50",
+      "credit": "W. B. Conkey Co. · Official Directory, 1893",
+      "record": "https://archive.org/details/officialdirector00worl/page/650/mode/1up"
     }
   ],
   "match": {
@@ -809,5 +1320,174 @@ const FAIR = {
     ],
     "vfov": 32,
     "description": "Basin panorama · Modern scouting view inspired by N3"
+  },
+  "electricityRoute": [
+    [
+      -883,
+      0,
+      0
+    ],
+    [
+      -849,
+      270,
+      0
+    ],
+    [
+      -849,
+      345,
+      0
+    ],
+    [
+      -860,
+      385,
+      0
+    ],
+    [
+      -852,
+      495,
+      0
+    ],
+    [
+      -841,
+      553,
+      0
+    ],
+    [
+      -841,
+      604,
+      0
+    ],
+    [
+      -940,
+      604,
+      0
+    ],
+    [
+      -940,
+      567,
+      0
+    ],
+    [
+      -940,
+      525,
+      26
+    ],
+    [
+      -940,
+      513,
+      26
+    ],
+    [
+      -895,
+      513,
+      26
+    ],
+    [
+      -895,
+      560,
+      26
+    ],
+    [
+      -895,
+      342,
+      26
+    ],
+    [
+      -724,
+      342,
+      26
+    ],
+    [
+      -724,
+      525,
+      26
+    ],
+    [
+      -724,
+      567,
+      0
+    ],
+    [
+      -724,
+      604,
+      0
+    ],
+    [
+      -796,
+      604,
+      0
+    ],
+    [
+      -796,
+      686,
+      0
+    ],
+    [
+      -867,
+      686,
+      0
+    ],
+    [
+      -867,
+      604,
+      0
+    ],
+    [
+      -841,
+      604,
+      0
+    ]
+  ],
+  "hallLighting": {
+    "sources": [
+      "P2-030",
+      "P2-031",
+      "P2-032"
+    ],
+    "status": "Interpretive colors, positions and intensities",
+    "points": [
+      [
+        -832,
+        396,
+        37,
+        "#ffdba0",
+        800
+      ],
+      [
+        -832,
+        532,
+        38,
+        "#ffda97",
+        810
+      ],
+      [
+        -832,
+        611,
+        46,
+        "#ffce7b",
+        1250
+      ],
+      [
+        -832,
+        679,
+        46,
+        "#ffddad",
+        1050
+      ],
+      [
+        -832,
+        765,
+        38,
+        "#ffdc99",
+        810
+      ],
+      [
+        -832,
+        890,
+        38,
+        "#ffda98",
+        760
+      ]
+    ]
   }
 }

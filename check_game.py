@@ -35,3 +35,17 @@ if world['revision'] >= 5:
     assert shot['preset'] in world['lighting'] and shot['frame'] >= 0
     assert {p['id'] for p in world['photos']} >= {'N1','N2','N3'}
     print(len(root['lampWeights']), 'lamp locations and Scout preset', shot['preset'])
+
+if world['revision'] >= 7:
+    assert {'coh.Electricity','coh.Electricity_Interior','coh.Electric_Tower',
+            'coh.Bell_Telephone','coh.Electrical_Exhibits'} <= set(entities)
+    assert {'D1-649','D1-650',*[f'P2-{i:03}' for i in range(28,33)]} <= {
+        p['id'] for p in world['photos'] if len(p['sha256']) == 64}
+    assert len({p['id'] for p in world['photos']}) == len(world['photos'])
+    assert len(world['navigation']['electricity']['stairs']) == 4
+    assert len(world['navigation']['electricity']['bridges']) == 2
+    assert root['stopsFeet'] == world['stops']
+    print(len(world['photos']), 'archive records and Electricity groups verified')
+    catalog = {p['id'] for p in world['photos']}
+    for action in world['interactions']:
+        assert set(action.get('records', [])) <= catalog, action

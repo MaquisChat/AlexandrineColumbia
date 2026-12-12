@@ -28,6 +28,20 @@ function makeFinishes(T, mats) {
     ctx.fillRect(rnd()*size,rnd()*size,1+rnd()*1.1,1)
    }
   }
+  if(name==='floorboards'){
+   for(let i=0;i<16;i++){
+    const x=i*16
+    ctx.fillStyle='rgba(74,46,25,'+(.04+rnd()*.18)+')'
+    ctx.fillRect(x,0,16,size)
+    ctx.fillStyle='#33201877'
+    ctx.fillRect(x,0,1,size)
+    ctx.fillRect(x,Math.floor(size*rnd()),16,1)
+    for(let j=0;j<18;j++){
+     ctx.fillStyle='#51332013'
+     ctx.fillRect(x+1+14*rnd(),rnd()*size,.72,90*rnd())
+    }
+   }
+  }
   const map=new T.CanvasTexture(canvas)
   map.name=name
   map.colorSpace=T.SRGBColorSpace
@@ -36,7 +50,7 @@ function makeFinishes(T, mats) {
   return map
  }
  const cast=pattern('cast_staff',15,13), path=pattern('promenade',35,22), grass=pattern('grass',58,36)
- const finishes={staff:[cast,3,.012],trim:[cast,3,.008],stone:[cast,2,.015],paving:[path,3.25,.022],lawn:[grass,4,.035]}
+ const finishes={parquet:[pattern('floorboards',9,6),3.9,.004],staff:[cast,3,.012],trim:[cast,3,.008],stone:[cast,2,.015],paving:[path,3.25,.022],lawn:[grass,4,.035]}
  for(const [key,[texture,scale,bump]] of Object.entries(finishes)){
   const mat=mats[key]
   mat.map=texture
