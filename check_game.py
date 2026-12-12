@@ -1,0 +1,22 @@
+"""Verify the exported GLB and Game data together without an engine."""
+import json
+from pathlib import Path
+import struct
+import sys
+
+world = json.loads(Path(sys.argv[1]).read_text(encoding='utf8'))
+with open(sys.argv[2], 'rb') as stream:
+    magic, version, length, size, kind = struct.unpack('<4sIII4s',stream.read(20))
+    assert (magic, version, kind) == (b'glTF', 2, b'JSON')
+    nodes = json.loads(stream.read(size))['nodes']
+assert world['schema'] == 1 and world['units'] == 'ft'
+entities = {item['id']:item for item in world['entities']}
+assert len(entities) == len(world['entities']) > 0
+for key, item in entities.items():
+    candidates = [n for n in nodes if n.get('extras',{}).get('id') == key]
+    assert len(candidates)==1 and candidates[0]['name']==item['node'],key
+    assert candidates[0]['extras']['refs']==item['refs']
+assert any(n.get('extras',{}).get('revision')==world['revision'] for n in nodes)
+for action in world['interactions']:
+    assert action['target'] in entities and action['stop'] in [s[0] for s in world['stops'][1:]]
+print(len(entities),'linked entities,',len(world['interactions']),'interaction anchors')

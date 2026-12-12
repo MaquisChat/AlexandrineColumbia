@@ -4,12 +4,17 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
-const {stops,walkable}=vm.runInNewContext(
-  section('const stops=','model.userData.stopsFeet')+
-  section('function walkable',"$('"+'#fly'+"').onclick")+';({stops,walkable})')
+const {stops,walkable,FAIR}=vm.runInNewContext(
+  readFileSync('world.js','utf8')+';const stops=FAIR.stops;'+
+  section('function inside',"$('"+'#fly'+"').onclick")+';({stops,walkable,FAIR})')
 for(const [id,,x,y] of stops.slice(1)) assert(walkable(x,y),id)
 for(const [x,y] of [[0,0],[-680,0],[-490,175],[530,0],[-1050,0],[800,0]])assert(!walkable(x,y))
-const path=[[-883,0],[-883,-262],[-523,-262],[-380,-262],[-380,-174],[-260,-174],[338,-179]]
+const path=FAIR.route
+for(const a of FAIR.interactions){
+ const stop=stops.find(s=>s[0]===a.stop)
+ assert(path.some(([x,y])=>x===stop[2]&&y===stop[3]))
+ assert(a.radius>0)
+}
 let distance=0
 for(let i=1;i<path.length;i++){
  const [x,y]=path[i-1],dx=path[i][0]-x,dy=path[i][1]-y

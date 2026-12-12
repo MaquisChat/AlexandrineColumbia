@@ -1,6 +1,6 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 1. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 2. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
 ## Primary records used
 
@@ -8,7 +8,7 @@ Revision 1. The scene is a spatial hypothesis. No stop has been cleared for hist
 
 **M1** · [Rand McNally & Co., New indexed miniature guide map, 1893](https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg) · Newberry Library, NBY 1799, call number map1F G4104.C6:2W6 1893 .R3a. 3600 × 2667 px. Commons lists this map as public domain. Credit the Newberry and check its terms when reproducing images.
 
-Run `python fetch_sources.py` for checksum-verified local copies of D1 and M1. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
+Run `python fetch_sources.py` for checksum-verified local copies of D1, M1 and seven photographs. The repository retains URLs, checksums, readings and the following crop recipe. Keep high-resolution source files outside version control.
 
 ```sh
 convert references/map.jpg -crop 1150x1000+1950+1330 +repage -rotate 22 references/court.png
@@ -45,9 +45,27 @@ All dimensions in feet. E and N denote local center positions relative to nomina
 
 ## Additional records retained for review
 
-- **P1** · [Across the Grand Basin](https://commons.wikimedia.org/wiki/File:Across_the_Grand_Basin_(3573567196).jpg), *Columbian Gallery*, Werner Company, 1893. [Field Museum Library record](https://www.flickr.com/photos/35310696@N04/3573567196). No camera match yet.
+- **P1** · [Across the Grand Basin](https://commons.wikimedia.org/wiki/File:Across_the_Grand_Basin_(3573567196).jpg), *Columbian Gallery*, Werner Company, 1893. [Field Museum Library record](https://www.flickr.com/photos/35310696@N04/3573567196). Provisional camera COH-P1 below.
 - **R1** · [Report of Division of Works, November 1, 1893](https://commons.wikimedia.org/wiki/Category:Report_of_Division_of_Works_of_Columbian_Exposition). Compare final conditions to a dated summer photograph.
 - **P2** · [Official Views of the World's Columbian Exposition](https://www.gutenberg.org/ebooks/22847), C. D. Arnold and H. D. Higinbotham, Gutenberg 22847. Review plates and captions together.
 - **C1** · [Commons exposition collection](https://commons.wikimedia.org/wiki/Category:World%27s_Columbian_Exposition) and [overview bibliography](https://en.wikipedia.org/wiki/World%27s_Columbian_Exposition). Discovery aids only.
 
 No archival images are embedded in the model. Confirm item-specific rights and credits before using scans, quotations or photographs in tours or films. The Directory records the organizers' account. Corroborate visitor experiences with contemporary independent accounts, including perspectives excluded by the organizers.
+
+## Study 02 · photographic registration
+
+The Archive picker indexes P1 and six P2 plates (001, 015, 017, 023, 024, 115). The original record link, image URL, credit and SHA-256 are retained in [world.js](world.js). P2 IDs correspond to the plate numbers, using the small scans. Plate 017 is a reverse view and 115 is an elevated view from Administration. Both remain candidates for independent alignment. Do not treat these photographs as simultaneous or infer a precise capture date from publication.
+
+**COH-P1** looks northeast across the basin toward Manufactures from near the south side. This replaces the earlier S4 research suggestion for P1. The photograph does not show the return toward Administration. The 700 × 560 scan includes its border. Use the identical crop for comparisons. The camera is an estimate in blockout coordinates only.
+
+Run `python fit_camera.py` with NumPy and SciPy to reproduce the bounded least-squares fit. The match object records [label, E,N,U feet, pixel x,y] with top-left image origin, yaw clockwise from local north and upward pitch in radians. Assume centered principal point, square pixels, no lens distortion or roll. Fit position, yaw, pitch and focal length against six hand-picked points at the southwest and southeast corners and west entrance. Compare three withheld points from the same scan. Points are nominal architectural references, including an inferred west portal absent from the simplified mesh. They are not a survey or an independent test on a second photograph.
+
+| Measurement | Error at original resolution |
+|---|---:|
+| Median of six fitted controls | 1.94 px |
+| South portal base | 6.09 px |
+| South portal top | 2.47 px |
+| Approximate north bridge center | 20.64 px |
+| Median of three checks | 6.09 px |
+
+The bridge exceeds 2% of the image width (14 px). The roof profile, foreground fountain and missing west facade also differ visibly. Do not move the bridge based on one ambiguous point. Check the crossing against another view and a dimensioned plan. Record the image hash, point definitions, revision and residuals with each subsequent fit.

@@ -1,0 +1,347 @@
+const FAIR = {
+  "schema": 1,
+  "revision": 2,
+  "district": "coh",
+  "axes": "east north up",
+  "units": "ft",
+  "metersPerFoot": 0.3048,
+  "stops": [
+    [
+      "S0",
+      "Overview",
+      -1230,
+      -1010,
+      730,
+      -225,
+      0,
+      0,
+      "M1 · Approximate layout from Rand McNally. Select a stop to walk."
+    ],
+    [
+      "S1",
+      "Approach",
+      -883,
+      0,
+      5.5,
+      0,
+      0,
+      50,
+      "D1 · The fountain marks the head of the basin. Sculpture is schematic."
+    ],
+    [
+      "S2",
+      "South bridge",
+      -523,
+      -262,
+      5.5,
+      100,
+      -60,
+      55,
+      "M1 · South Canal crossing. Bridge width and grade are provisional."
+    ],
+    [
+      "S3",
+      "Republic",
+      338,
+      -179,
+      5.5,
+      548,
+      0,
+      52,
+      "D1 · The Directory describes a 65 ft figure. Pedestal height is estimated."
+    ],
+    [
+      "S4",
+      "Return view",
+      -260,
+      -174,
+      5.5,
+      -1050,
+      0,
+      92,
+      "D1 · Administration rises to 220 ft. Dome profile is inferred."
+    ]
+  ],
+  "route": [
+    [
+      -883,
+      0
+    ],
+    [
+      -883,
+      -262
+    ],
+    [
+      -523,
+      -262
+    ],
+    [
+      -380,
+      -262
+    ],
+    [
+      -380,
+      -174
+    ],
+    [
+      -260,
+      -174
+    ],
+    [
+      338,
+      -179
+    ]
+  ],
+  "navigation": {
+    "bounds": [
+      -907,
+      -278,
+      660,
+      278
+    ],
+    "circles": [
+      [
+        -680,
+        0,
+        87
+      ],
+      [
+        -625,
+        210,
+        33
+      ],
+      [
+        -625,
+        -210,
+        33
+      ],
+      [
+        -550,
+        0,
+        161
+      ],
+      [
+        530,
+        0,
+        161
+      ]
+    ],
+    "boxes": [
+      [
+        -550,
+        -161,
+        530,
+        161
+      ],
+      [
+        -564,
+        -193,
+        -416,
+        193
+      ],
+      [
+        -342,
+        185,
+        492,
+        251
+      ],
+      [
+        -342,
+        -251,
+        492,
+        -185
+      ]
+    ],
+    "bridgeDecks": [
+      [
+        -580,
+        187,
+        -400,
+        291
+      ],
+      [
+        -580,
+        -291,
+        -400,
+        -187
+      ]
+    ],
+    "deckRise": 0.36
+  },
+  "interactions": [
+    {
+      "id": "coh.inspect.S1",
+      "stop": "S1",
+      "target": "coh.Columbian_Fountain",
+      "radius": 12
+    },
+    {
+      "id": "coh.inspect.S2",
+      "stop": "S2",
+      "target": "coh.Ground",
+      "radius": 12
+    },
+    {
+      "id": "coh.inspect.S3",
+      "stop": "S3",
+      "target": "coh.Republic",
+      "radius": 12
+    },
+    {
+      "id": "coh.inspect.S4",
+      "stop": "S4",
+      "target": "coh.Administration",
+      "radius": 12
+    }
+  ],
+  "photos": [
+    {
+      "id": "P1",
+      "title": "Across the Grand Basin",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Across_the_Grand_Basin_%283573567196%29.jpg",
+      "sha256": "d0bbea9ebc8aa45bec9b0139164ea7b87c5a97d4067993fe96dc31180717e6b8",
+      "credit": "Werner Company · Field Museum Library",
+      "record": "https://commons.wikimedia.org/wiki/File:Across_the_Grand_Basin_(3573567196).jpg"
+    },
+    {
+      "id": "P2-001",
+      "title": "Manufactures and Liberal Arts Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/001_12.jpg",
+      "sha256": "01ad40f35701a2d18a267cf64178d3b85b2167135428d8724f0fcd020c72c6b7",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_1"
+    },
+    {
+      "id": "P2-015",
+      "title": "The Court of Honor",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/015_12.jpg",
+      "sha256": "1e3452a3a3230c5958fafe67b86ee107d523186f34ef0a22f83a1ff80026a9d4",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_15"
+    },
+    {
+      "id": "P2-017",
+      "title": "Looking west from Peristyle",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/017_12.jpg",
+      "sha256": "bb2fdd3045c0258b0064b125e581dec67310ce826db1c8de9028cbc459abacc2",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_17"
+    },
+    {
+      "id": "P2-023",
+      "title": "Administration Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/023_12.jpg",
+      "sha256": "a52bb32aec66788b273d55d67c2cd184852581c4818705b9dd71dd8cc4bccde6",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_23"
+    },
+    {
+      "id": "P2-024",
+      "title": "The Columbian Fountain",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/024_12.jpg",
+      "sha256": "a2b91dba29743043473db1f420e50e67123b8c138e61c08a378349634d836276",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_24"
+    },
+    {
+      "id": "P2-115",
+      "title": "Court of Honor from Administration Building",
+      "url": "https://www.gutenberg.org/files/22847/22847-h/images/115_12.jpg",
+      "sha256": "9c98ae9415b6a25e7a61cb009d29c899caa6e4bc417d6de5f836cf68293273b5",
+      "credit": "Arnold & Higinbotham · Project Gutenberg",
+      "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_115"
+    }
+  ],
+  "match": {
+    "id": "COH-P1",
+    "photo": "P1",
+    "size": [
+      700,
+      560
+    ],
+    "eye": [
+      -654.344739,
+      -260.482518,
+      34.6117892
+    ],
+    "yaw": 0.622181331,
+    "pitch": -0.00652988801,
+    "focalPx": 521.558195,
+    "controls": [
+      [
+        "SW base",
+        -328.5,
+        295,
+        0,
+        302,
+        304
+      ],
+      [
+        "SW cornice",
+        -328.5,
+        295,
+        97,
+        302,
+        225
+      ],
+      [
+        "SE base",
+        458.5,
+        295,
+        0,
+        625,
+        299
+      ],
+      [
+        "SE cornice",
+        458.5,
+        295,
+        97,
+        625,
+        249
+      ],
+      [
+        "West portal top",
+        -328.5,
+        1138.5,
+        122,
+        134,
+        234
+      ],
+      [
+        "West portal base",
+        -328.5,
+        1138.5,
+        0,
+        134,
+        292
+      ]
+    ],
+    "checks": [
+      [
+        "South portal base",
+        65,
+        295,
+        0,
+        504,
+        303
+      ],
+      [
+        "South portal top",
+        65,
+        295,
+        122,
+        504,
+        225
+      ],
+      [
+        "North bridge",
+        -490,
+        239,
+        0,
+        204,
+        302
+      ]
+    ]
+  }
+}

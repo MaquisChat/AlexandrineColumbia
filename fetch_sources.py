@@ -1,5 +1,5 @@
-"""Cache the two geometric sources locally. Never overwrite a changed record."""
-import hashlib
+"""Cache the map, directory and photo catalog locally. Never overwrite a changed record."""
+import hashlib, json
 from pathlib import Path
 from urllib.request import urlopen, Request
 
@@ -10,6 +10,8 @@ sources = [
      "14c67bc9d11467557108782ef4f07fbae152ba29e4b2d559a3d551094a871791")
 ]
 folder = Path(__file__).resolve().parent / "references"
+world = json.loads((folder.parent / "world.js").read_text(encoding="utf8").split("=",1)[1])
+sources.extend((p["id"]+".jpg", p["url"], p["sha256"]) for p in world["photos"])
 folder.mkdir(exist_ok=True)
 for name, url, checksum in sources:
     path = folder / name
