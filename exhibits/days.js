@@ -54,7 +54,7 @@ function buildFairDays(kit,visitors){
  }
  function guests(name,ids,rows){
   for(const row of rows)if(row.pose!=='sit'){row.distant=true;row.pose='look'}
-  visitors.add('Occasion_'+ids[0]+'_visitors',name,[...new Set(ids.flatMap(d=>info(d).records))],rows)
+  visitors.add('Occasion_'+ids.join('_')+'_visitors',name,[...new Set(ids.flatMap(d=>info(d).records))],rows)
   const g=current()
   g.userData.fairDays=ids
   g.visible=false

@@ -32,7 +32,7 @@ function planProgramme(fair){
   [18,'Two printed finales','The Newberry and Allen County copies advertise a cabin attack. The Library of Congress copy has Little Bighorn.']
  ]
  show.programme=programme
- show.records.push('WW-LOC','WW-BLAKELEY','WW-MAY','WW-COACH','WW-TEAM')
+ show.records.push('WW-LOC','WW-BLAKELEY','WW-MAY','WW-COACH','WW-TEAM','WW-NONECK','WW-ARRIVAL1','WW-ARRIVAL2')
  fair.interactions.find(a=>a.stop===show.stops[1]).records.push('WW-MAY','WW-LOC','WW-BLAKELEY')
  const at=showFrame(show).at
  fair.detailViews.push({id:'C9',label:'Wild West · 1893 programme',eye:[...at(47,14),29],target:[...at(0,144),4.8],

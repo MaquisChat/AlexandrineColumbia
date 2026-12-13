@@ -27,12 +27,24 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 world = json.loads(Path(__file__).with_name('world.js').read_text(encoding='utf8').split('=',1)[1])
-assert bpy.data.objects['Court_of_Honor_1893']['revision'] == world['revision'], 'Use matching scene and world revisions'
+root = bpy.data.objects['Court_of_Honor_1893']
+# world.js is the calibrated base. Study 16 adds the Midway, photo stops
+# and event dates at runtime, so it writes revision 16 over a revision 14 base.
+# Accept that specific pair and the original unextended base only.
+revision = root['revision']
+if (world['schema'], world['revision'], revision) not in {(1, 14, 14), (1, 14, 16)}:
+    raise ValueError(f"Unsupported world revision {world['revision']} and GLB revision {revision}")
+if ('photoTour' in root) != (revision == 16):
+    raise ValueError('Photo tour metadata does not match the GLB revision')
 scale = world['metersPerFoot']
-selection = json.loads(bpy.data.objects['Court_of_Honor_1893'].get('selection', '{}'))
-period = selection.get('period','fair')
+selection = json.loads(root.get('selection', '{}'))
+history = json.loads(root['history'])
+period = selection.get('period', history['default'])
+phases = {phase['id']: phase for phase in history['phases']}
+phase = phases[period]
 scene['period'] = period
-fair_open = period == 'fair'
+scene['date'] = phase['date']
+fair_open = period == history['default'] or phase.get('special', False)
 cast = fair_open and selection.get('people',True)
 scene['people'] = cast
 size = scene.render.resolution_x, scene.render.resolution_y
@@ -67,17 +79,20 @@ for key in ('match','westMatch','eastMatch','interiorMatch'):
         assert sorted(errors)[1] < .02*width
 scene.render.resolution_x, scene.render.resolution_y = size
 for name, feet in [('Administration',220), ('Republic',99), ('Peristyle',100), ('Manufactures',237.6), ('Electricity',169), ('Ferris_Wheel',265), ('Illinois',235), ('Transportation',165)]:
+    if period == 'opening-day' and name == 'Ferris_Wheel':
+        assert name not in bpy.data.objects, 'The completed wheel should be absent on Opening Day'
+        continue
     if not fair_open and name not in bpy.data.objects:
         continue
-    root = bpy.data.objects[name]
-    height = max((o.matrix_world @ v.co).z for o in root.children_recursive
+    landmark = bpy.data.objects[name]
+    height = max((o.matrix_world @ v.co).z for o in landmark.children_recursive
                  if o.type == 'MESH' for v in o.data.vertices)
     print(name, height, 'm')
     assert abs(height - feet * .3048) < .001
 
 # Additional scout compositions. They have no archival camera fit.
 for stop, label, e, n, z, u, v, h, note in world['stops']:
-    if stop not in ('S8', 'S9', 'S10'):
+    if stop not in ('S4', 'S7', 'S8', 'S9', 'S10'):
         continue
     data = bpy.data.cameras.new('Scout '+label)
     cam = bpy.data.objects.new(data.name, data)
@@ -94,10 +109,10 @@ for stop, label, e, n, z, u, v, h, note in world['stops']:
 # Move the site views together in their own collection. Scout stays active.
 scouts = bpy.data.collections.new('Fairground views')
 scene.collection.children.link(scouts)
-root = bpy.data.objects['Court_of_Honor_1893']
 manufactures = json.loads(root['manufactures'])
 public_halls = json.loads(root['publicHalls'])
 hall_stops = {r['stop']: r for r in public_halls['rooms']}
+photos = {p['stop']: p for p in json.loads(root.get('photoTour', '[]'))}
 assert len(hall_stops) == 13 and set(hall_stops) == set(public_halls['stops'])
 for record in json.loads(root['siteCameras']):
     data = bpy.data.cameras.new('Scout '+record['label'])
@@ -115,6 +130,19 @@ for record in json.loads(root['siteCameras']):
         room = hall_stops[record['id']]
         cam['building'] = room['name']
         cam['interior'] = room['interior']
+    if record['id'] in photos:
+        photo = photos[record['id']]
+        assert record['records'][0] == photo['photo']
+        cam['building'] = photo['hall']
+        cam['plate'] = photo['photo']
+        cam['original'] = photo['original']
+        cam['sourceImage'] = photo['sourceImage']
+    if 'day' in record:
+        day = phases[record['day']]
+        assert day['camera'] == record['id']
+        cam['period'] = day['id']
+        cam['date'] = day['date']
+        cam['source'] = day['url']
     cam['note'] = record.get('note',record.get('description',''))
     cam['records'] = ', '.join(record.get('records',[]))
     cam['status'] = 'Interpretive scout view'
@@ -227,7 +255,6 @@ if power:
     light('Electricity to Republic','SPOT',(-790,275,110),(530,0,60),'#ffe0ae',2300000*power).spot_size = .076
 
     # Pack the reference bulb locations into one emissive mesh. Exclude from the walk surface.
-    root = bpy.data.objects['Court_of_Honor_1893']
     xyz, weights = root['lampPositions'], root['lampWeights']
     assert len(xyz) == 3*len(weights)
     vertices, faces = [], []

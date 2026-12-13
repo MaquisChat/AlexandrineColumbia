@@ -2,6 +2,12 @@
 
 Revision 16. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
+## Administration Building · Blender study 01
+
+The [building notes](blender/administration/Research.md) compare published heights, identify the east entrance and distinguish photographed details from estimates. [31 records](blender/administration/sources.json) include archive and scan links, dimensions in pixels, credits and SHA-256 checksums. Run `python fetch_sources.py --administration` to verify only those files. The map is stored as `map.jpg`. Every other scan uses the record ID as its filename.
+
+The [Official Directory, p. 193](https://archive.org/details/officialdirector00worl/page/193/mode/1up) supplies the working 220 ft apex. [PW-N116](https://archive.org/details/photographicworl00unse/page/n116/mode/1up) records the Treasury exhibit under the dome, with a railing, paired columns and patterned glazing. The exhibit’s dimensions, the mural fields, sculptural details and finish colors remain open to revision. The [Blender study](blender/administration/README.md) keeps the exhibit and east monument separate for tour planning. Its object-level references supplement the Study 16 browser records.
+
 ## Primary records used
 
 **D1** · [The Official Directory of the World's Columbian Exposition, 1893](https://archive.org/details/officialdirector00worl) · Internet Archive identifier officialdirector00worl. [OCR text](https://archive.org/download/officialdirector00worl/officialdirector00worl_djvu.txt). Line numbers below use this exact download, counting from 1. The OCR has errors. Check the page images before quoting it. Search by the printed headings as editions and scans vary.

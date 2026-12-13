@@ -1,0 +1,374 @@
+[
+  {
+    "id": "M1",
+    "title": "New indexed miniature guide map, 1893",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
+    "sha256": "14c67bc9d11467557108782ef4f07fbae152ba29e4b2d559a3d551094a871791",
+    "credit": "Rand McNally & Co. · Newberry Library, NBY 1799",
+    "record": "https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
+    "pixels": [
+      3600,
+      2667
+    ]
+  },
+  {
+    "id": "P2-023",
+    "title": "Administration Building",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/023_12.jpg",
+    "sha256": "a52bb32aec66788b273d55d67c2cd184852581c4818705b9dd71dd8cc4bccde6",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_23",
+    "pixels": [
+      554,
+      383
+    ]
+  },
+  {
+    "id": "A1",
+    "title": "Columbian Statue in the Administration Portal",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Columbian_Statue_in_the_Administration_Portal_-_Chicago_World%27s_Fair_1893.jpg",
+    "sha256": "51920df5f21a7fc903fab977ca72d13600d436ee281cb5ef65501aaefaa38945",
+    "credit": "J. W. Buel · The Magic City (1894)",
+    "record": "https://commons.wikimedia.org/wiki/File:Columbian_Statue_in_the_Administration_Portal_-_Chicago_World%27s_Fair_1893.jpg",
+    "pixels": [
+      1763,
+      1532
+    ]
+  },
+  {
+    "id": "BC-026",
+    "title": "Administration Building from Roof of Manufactures Building",
+    "url": "https://archive.org/download/officialviewsofw1893worl/page/n106.jpg",
+    "sha256": "1bd6bbbc041eed13d7517b5427bd0223c7b4bd8c38e856136f3857b4cb2b9059",
+    "record": "https://archive.org/details/officialviewsofw1893worl/page/n106/mode/1up",
+    "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive",
+    "pixels": [
+      2644,
+      1970
+    ]
+  },
+  {
+    "id": "N1",
+    "title": "Administration Building at Night, from Electricity Building",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Administration_Building_at_Night_%283410235668%29.jpg",
+    "sha256": "7119f023119eb697740f5ea92e14a47ec5ce0e00279ad71540e6566e30eb7d82",
+    "credit": "William Henry Jackson · Field Museum Library",
+    "record": "https://commons.wikimedia.org/wiki/File:Administration_Building_at_Night_(3410235668).jpg",
+    "pixels": [
+      630,
+      800
+    ]
+  },
+  {
+    "id": "D1-193",
+    "title": "Dimensions and interior · p. 193",
+    "record": "https://archive.org/details/officialdirector00worl/page/193/mode/1up",
+    "url": "https://archive.org/download/officialdirector00worl/page/193.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Co.",
+    "sha256": "48b71211d8ebfd3c894113c385d66a3be9b296451e972787dffdb619f7652ad6",
+    "pixels": [
+      2955,
+      4757
+    ]
+  },
+  {
+    "id": "D1-197",
+    "title": "Electrical illumination · p. 197",
+    "record": "https://archive.org/details/officialdirector00worl/page/197/mode/1up",
+    "url": "https://archive.org/download/officialdirector00worl/page/197.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Co.",
+    "sha256": "5be0eccd78b31b4c5523aa40dcd43258c8a98a5b2819da0b9e4d3b917c32669c",
+    "pixels": [
+      2955,
+      4757
+    ]
+  },
+  {
+    "id": "D1-203",
+    "title": "Sculpture program · p. 203",
+    "record": "https://archive.org/details/officialdirector00worl/page/203/mode/1up",
+    "url": "https://archive.org/download/officialdirector00worl/page/203.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Co.",
+    "sha256": "aeb1ad90f60b3f2f64032e02fbd505b318039fa2ee4c99a90baa3c1d35abc410",
+    "pixels": [
+      2955,
+      4757
+    ]
+  },
+  {
+    "id": "BF-095",
+    "title": "Entrance to Administration Building",
+    "record": "https://columbus.iit.edu/bookfair/00054093.html",
+    "url": "https://columbus.iit.edu/bookfair/1500/00054093.jpg",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "sha256": "76536bd5e8ce23a0ae7bfd46892a6dbc24e2a3bc0adc9540e8594f6ecd4650e5",
+    "pixels": [
+      1000,
+      1500
+    ]
+  },
+  {
+    "id": "BF-130",
+    "title": "East front",
+    "record": "https://columbus.iit.edu/bookfair/00064032.html",
+    "url": "https://columbus.iit.edu/bookfair/1500/00064032.jpg",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "sha256": "49b0bac92ebbc1e6be5916b49cc4079c8d0fb61bde2674d9cfad74a63f0d5cea",
+    "pixels": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "id": "BF-131",
+    "title": "Octagon, colonnade and fresco",
+    "record": "https://columbus.iit.edu/bookfair/00064033.html",
+    "url": "https://columbus.iit.edu/bookfair/1500/00064033.jpg",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "sha256": "7b375794ccaee1c6c4de9682bd8dd06145074042322a87e0045f7563e2c0f1c6",
+    "pixels": [
+      1000,
+      1500
+    ]
+  },
+  {
+    "id": "OG-006",
+    "title": "Early dimensions of Administration, p. 6",
+    "url": "https://archive.org/download/officialguidetog00worl/page/n7.jpg",
+    "record": "https://archive.org/details/officialguidetog00worl/page/n7/mode/1up",
+    "credit": "Official Guide to the Grounds and Buildings during Construction, 1892 · Library of Congress via Internet Archive",
+    "sha256": "0aff814471e308ecc548f5f98fc8506de79f7c75ddab2a704d7d703ff1f26a17",
+    "pixels": [
+      2470,
+      3812
+    ]
+  },
+  {
+    "id": "SH-032",
+    "title": "Description of frieze, p. 32",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n37.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n37/mode/1up",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "sha256": "c5f8978cf9e9c00c24a918afa2054cb2af634687cdcde5b17898b9458c1dfb03",
+    "pixels": [
+      3532,
+      2750
+    ]
+  },
+  {
+    "id": "SH-033",
+    "title": "Frontal photograph, p. 33",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n38.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n38/mode/1up",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "sha256": "6c52a6a08890b740cf322254963308869131a394e3d26dec99d8587b7bc7b9ed",
+    "pixels": [
+      3532,
+      2750
+    ]
+  },
+  {
+    "id": "DC-N6",
+    "title": "The Administration Building",
+    "url": "https://archive.org/download/dreamcityportfol00worl/page/n6.jpg",
+    "record": "https://archive.org/details/dreamcityportfol00worl/page/n6/mode/1up",
+    "credit": "The Dream City, 1893–1894 · N. D. Thompson Publishing Co. · IIT, Paul V. Galvin Library via Internet Archive",
+    "sha256": "7e12d48079661f827b3b63309159ee7f8293be948452163e69afc57083e64569",
+    "pixels": [
+      2277,
+      1895
+    ]
+  },
+  {
+    "id": "DC-N87",
+    "title": "Under the Administration Dome",
+    "url": "https://archive.org/download/dreamcityportfol00worl/page/n87.jpg",
+    "record": "https://archive.org/details/dreamcityportfol00worl/page/n87/mode/1up",
+    "credit": "The Dream City, 1893–1894 · N. D. Thompson Publishing Co. · IIT, Paul V. Galvin Library via Internet Archive",
+    "sha256": "c6b933a8ee213463de90e016997fb3da9041ebe03718ad9364d08c4b307ec085",
+    "pixels": [
+      2277,
+      1895
+    ]
+  },
+  {
+    "id": "PW-N80",
+    "title": "Columbus statue, east doorway, p. 77",
+    "url": "https://archive.org/download/photographicworl00unse/page/n80.jpg",
+    "record": "https://archive.org/details/photographicworl00unse/page/n80/mode/1up",
+    "credit": "The Photographic World’s Fair and Midway Plaisance, 1894 · W. B. Conkey Co. · Library of Congress via Internet Archive",
+    "sha256": "eb2834597e0903633f672525f83346c597c4f449e6ce606cb2393d3fceeb2b27",
+    "pixels": [
+      3351,
+      2222
+    ]
+  },
+  {
+    "id": "PW-N116",
+    "title": "Souvenir coin exhibit in the rotunda, p. 113",
+    "url": "https://archive.org/download/photographicworl00unse/page/n116.jpg",
+    "record": "https://archive.org/details/photographicworl00unse/page/n116/mode/1up",
+    "credit": "The Photographic World’s Fair and Midway Plaisance, 1894 · W. B. Conkey Co. · Library of Congress via Internet Archive",
+    "sha256": "d6ac0ecf97765a2511a0e5277742a579b0f5be6702d16118f8b9112b05318365",
+    "pixels": [
+      3351,
+      2222
+    ]
+  },
+  {
+    "id": "WI-079",
+    "title": "Fire at south entrance, p. 79",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n85.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n85/mode/1up",
+    "credit": "Trumbull White & William Igleheart · The World’s Columbian Exposition, Chicago, 1893 · Smithsonian Libraries via Internet Archive",
+    "sha256": "3f92fde136e7cc9c66ea5b9d3c5d4cfb64ae0db2fc930658289de899207be6b4",
+    "pixels": [
+      2372,
+      3486
+    ]
+  },
+  {
+    "id": "WI-080",
+    "title": "Water at east entrance, p. 80",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n86.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n86/mode/1up",
+    "credit": "Trumbull White & William Igleheart · The World’s Columbian Exposition, Chicago, 1893 · Smithsonian Libraries via Internet Archive",
+    "sha256": "dd8d2081b47935745302418f0b8d2e2caf1e93f4a7a5775f903198cd51f63bb6",
+    "pixels": [
+      2373,
+      3487
+    ]
+  },
+  {
+    "id": "WI-081",
+    "title": "Architectural proportions, p. 81",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n87.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n87/mode/1up",
+    "credit": "Trumbull White & William Igleheart · The World’s Columbian Exposition, Chicago, 1893 · Smithsonian Libraries via Internet Archive",
+    "sha256": "cb125170354f4612b503b875a7a704b65721240eba6a354af3687ba446e1be0d",
+    "pixels": [
+      2373,
+      3487
+    ]
+  },
+  {
+    "id": "WI-083",
+    "title": "Frieze and octagon, p. 83",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n89.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n89/mode/1up",
+    "credit": "Trumbull White & William Igleheart · The World’s Columbian Exposition, Chicago, 1893 · Smithsonian Libraries via Internet Archive",
+    "sha256": "49427e7b36898b239eaca58c003d476e3a78779bcd5b449e712fe6f71c3b792a",
+    "pixels": [
+      2376,
+      3478
+    ]
+  },
+  {
+    "id": "WI-084",
+    "title": "Mosaic floor and seating, p. 84",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n90.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n90/mode/1up",
+    "credit": "Trumbull White & William Igleheart · The World’s Columbian Exposition, Chicago, 1893 · Smithsonian Libraries via Internet Archive",
+    "sha256": "9eef5858f2d2d8b48aae9044c14b4961af2b91b6a87623ca4c1fc632bc70e1d4",
+    "pixels": [
+      2374,
+      3470
+    ]
+  },
+  {
+    "id": "WI-087",
+    "title": "Winged groups, p. 87",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n93.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n93/mode/1up",
+    "credit": "Trumbull White & William Igleheart · The World’s Columbian Exposition, Chicago, 1893 · Smithsonian Libraries via Internet Archive",
+    "sha256": "af480664397e8bce7d6dc167e18f39c7e3b3b56d023e15ee5a88bc346a624246",
+    "pixels": [
+      2373,
+      3463
+    ]
+  },
+  {
+    "id": "WI-088",
+    "title": "Interior tablets, mural and statue, p. 88",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n94.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n94/mode/1up",
+    "credit": "Trumbull White & William Igleheart · The World’s Columbian Exposition, Chicago, 1893 · Smithsonian Libraries via Internet Archive",
+    "sha256": "5032df739943923d606009ea1843c2e4a323b2c1f47243f8f335354d3c6c28f5",
+    "pixels": [
+      2372,
+      3462
+    ]
+  },
+  {
+    "id": "AF-ADMIN",
+    "title": "Administration · after the fair",
+    "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/melanderadministrationbuilding1893.jpg",
+    "sha256": "7615cdb23c83b7b492138aaa046747e114b1efdedb34c86486d24ced9adc5196",
+    "record": "https://chicagology.com/columbiaexpo/fair015/",
+    "credit": "Attributed to Lewis Melander · reproduced by Chicagology",
+    "pixels": [
+      3642,
+      1543
+    ]
+  },
+  {
+    "id": "OV-026",
+    "title": "Band Stand at Administration Building",
+    "url": "https://archive.org/download/officialviewsofw00worl/page/n104.jpg",
+    "sha256": "ad0869aa372fcd3a4febf77c01c7f84b6093030313e72fc8244226ef482a1fdd",
+    "record": "https://archive.org/details/officialviewsofw00worl/page/n104/mode/1up",
+    "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive",
+    "pixels": [
+      2711,
+      1945
+    ]
+  },
+  {
+    "id": "OV-033",
+    "title": "Administration Building from Wooded Island",
+    "url": "https://archive.org/download/officialviewsofw00worl/page/n132.jpg",
+    "sha256": "ba1fa03f7ad30ba5aebef707eddac3f88363ad491e77481ff2e5eb47058a7835",
+    "record": "https://archive.org/details/officialviewsofw00worl/page/n132/mode/1up",
+    "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive",
+    "pixels": [
+      2687,
+      1945
+    ]
+  },
+  {
+    "id": "BC-016",
+    "title": "View from President Higinbotham’s Room · Administration Building",
+    "url": "https://archive.org/download/officialviewsofw1893worl/page/n66.jpg",
+    "sha256": "9f940fa639f06d5e3fe00ed12026ae51d44d8e2614b38ef3f6758db7035ef70d",
+    "record": "https://archive.org/details/officialviewsofw1893worl/page/n66/mode/1up",
+    "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive",
+    "pixels": [
+      2644,
+      1970
+    ]
+  },
+  {
+    "id": "P2-115-XL",
+    "title": "Court of Honor from Administration · full scan",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/115.jpg",
+    "sha256": "360480e350735feb4fdd6dee695b776f7fc4aa532d001b8a78193b851c860b12",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_115",
+    "pixels": [
+      4536,
+      3645
+    ]
+  },
+  {
+    "id": "BF-049",
+    "title": "Administration under construction · work in 1892 · p. 49",
+    "url": "https://columbus.iit.edu/bookfair/1500/00054047.jpg",
+    "sha256": "85b3689b3ab4afcf642d680989cdc24a9f279d9813d6acb2aca098fc33d52071",
+    "record": "https://columbus.iit.edu/bookfair/00054047.html",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "pixels": [
+      1000,
+      1500
+    ]
+  }
+]

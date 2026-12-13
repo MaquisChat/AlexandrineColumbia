@@ -73,10 +73,22 @@ def cache(name, url, checksum):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--films", nargs="*", type=str.upper, metavar="ID",
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--administration", action="store_true",
+                           help="Cache the 31 records used by the Blender Administration study.")
+    selection.add_argument("--films", nargs="*", type=str.upper, metavar="ID",
                         help="Cache only verified films. List IDs such as F01 F09 or omit IDs for all nine (413 MB).")
     args = parser.parse_args()
-    if args.films is None:
+    if args.administration:
+        register = base / "blender" / "administration" / "sources.json"
+        sources = []
+        for entry in json.loads(register.read_text(encoding="utf8")):
+            ref, url, digest = entry["id"], entry["url"], entry["sha256"]
+            if (not re.fullmatch(r"[A-Z0-9-]+", ref) or not url.startswith("https://")
+                    or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+                parser.error(f"Invalid Administration source {ref!r}")
+            sources.append(("map.jpg" if ref == "M1" else ref + ".jpg", url, digest))
+    elif args.films is None:
         world = json.loads((base / "world.js").read_text(encoding="utf8").split("=", 1)[1])
         extra = json.loads((base / 'exhibits' / 'plates.js').read_text(encoding='utf8').split('=', 1)[1])
         world['photos'].extend(extra)

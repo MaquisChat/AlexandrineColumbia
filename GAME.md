@@ -6,6 +6,12 @@ A visitor arrives outside Administration with a pocket guide. Find the fountain,
 
 The browser already provides movement, proximity labels, the route and archive. Journal progression, persistence, characters, dialogue and native engine collision remain production tasks.
 
+## Administration Building · Blender study 01
+
+The [editable model and reduced GLB](blender/administration/README.md) share the Study 16 anchor `coh.Administration` at (−1,050, 0, 0) ft. The reduced asset already carries its world translation. Use a local copy with the parent translation zeroed if an engine applies the placement separately. Hide both the original exterior and `coh.Administration_Rotunda` when testing the replacement. The supplied Blender placement script handles both.
+
+For the existing S7 path use `--clear-path` to hide the coin exhibit and the monument. With both visible, route around the fence and the plinth before testing collision. Use the four entrances to check scale and eye height. The GLB is a visual prototype with linked geometry. Budget separate collision, baked textures, distance levels and a mobile performance pass before streaming it into the game.
+
 ## Import contract · schema 1
 
 Use **Game data** and **Export GLB** from the same checkout. Run
