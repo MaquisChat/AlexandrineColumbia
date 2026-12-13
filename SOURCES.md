@@ -690,6 +690,14 @@ The botany photograph attributed to Land, volume II, p. 649, fig. 956, identifie
 * [Esri World Imagery · modern crown](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/195040/134563)
 * [Modern location · approximate pin on OpenStreetMap](https://www.openstreetmap.org/?mlat=41.78755&mlon=-87.60282#map=19/41.78755/-87.60282)
 
+### Sitting Bull’s cabin on the Midway
+
+[The Settler Colonial Present](https://www.e-flux.com/architecture/the-settler-colonial-present) · *e-flux Architecture* and the Settler Colonial City Project. Edited by Nick Axel, Andrew Herscher, Nikolaus Hirsch and Ana María León.
+
+Andrea Carlson and Rozalinda Borcilă, [“Sitting Bull’s Log Cabin and Settler Commons in Chicago”](https://www.e-flux.com/architecture/the-settler-colonial-present/353626/sitting-bull-s-log-cabin-and-settler-commons-in-chicago), October 2020. The authors describe how the concession charged ten cents to see the cabin and how Native visitors made it a place of mourning and remembrance. They locate the exhibit near 59th Street and Drexel Avenue and reproduce an 1893 photograph credited to Pierre S. Du Pont, courtesy of Hagley Digital Archives.
+
+**Tour use · S82** · Use the essay for context on the cabin and the people who visited it. Its location refers to the cabin. The essay does not identify the bur oak or establish where it stood in 1893.
+
 ### The capture of the Deadwood mail coach
 
 The six-horse crossing you see here is one part of Act 13. The Chicago programme advertised a staged attack and capture by Native riders, followed by a rescue by William F. Cody and his cowboys.
