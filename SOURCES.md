@@ -2,6 +2,12 @@
 
 Revision 16. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
+## Electricity Building · Blender study 02
+
+The [illustrated account by John P. Barrett, pp. 322–323](https://archive.org/details/worldscolumbian00whit/page/n328/mode/1up) gives 82 ft for the Tower of Light and 32 ft for the pavilion diameter. These supersede the 104 ft and 42 ft estimates in the earlier browser model for this Blender study. The model includes the 8 ft lamp within the 82 ft height. The [Official Directory, p. 648](https://archive.org/details/officialdirector00worl/page/648/mode/1up) gives 169 ft for the building’s corner towers. These are distinct structures.
+
+[Read the evidence and uncertainties](blender/electricity/Research.md) for the envelope, Franklin statue, gallery plans, Bell, Phoenix Glass, Western Electric and Westinghouse. The [57 source records](blender/electricity/sources.json) include the map, plans, photographs, illustrations and period accounts. Use `python fetch_sources.py --electricity` to retrieve and verify them. Each Blender mesh placement has source IDs and an archive link. The changing illumination, lighting levels and several exhibit positions remain interpretive.
+
 ## Administration Building · Blender study 01
 
 The [building notes](blender/administration/Research.md) compare published heights, identify the east entrance and distinguish photographed details from estimates. [31 records](blender/administration/sources.json) include archive and scan links, dimensions in pixels, credits and SHA-256 checksums. Run `python fetch_sources.py --administration` to verify only those files. The map is stored as `map.jpg`. Every other scan uses the record ID as its filename.

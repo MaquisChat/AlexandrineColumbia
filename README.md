@@ -6,6 +6,12 @@
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
 
+## Electricity Building · Blender study 02
+
+[Build the editable model](blender/electricity/README.md) · [Read the architectural evidence](blender/electricity/Research.md) · [Open the 57 source records](blender/electricity/sources.json)
+
+Enter beneath Franklin, pass the American Bell pavilion and climb to the gallery overlooking General Electric’s [Tower of Light](https://archive.org/details/worldscolumbian00whit/page/n328/mode/1up). Twelve cameras cover the exterior, the nave and individual exhibitions. The night version animates three lamp circuits. Both buildings can now share a Blender copy of the Study 16 fair. The live browser keeps its original models.
+
 ## Administration Building · Blender study 01
 
 [Build the editable Blender model](blender/administration/README.md) · [Read the architectural evidence](blender/administration/Research.md) · [Open the 31 source records](blender/administration/sources.json)

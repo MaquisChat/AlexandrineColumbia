@@ -6,6 +6,12 @@ A visitor arrives outside Administration with a pocket guide. Find the fountain,
 
 The browser already provides movement, proximity labels, the route and archive. Journal progression, persistence, characters, dialogue and native engine collision remain production tasks.
 
+## Electricity Building · Blender study 02
+
+The [Blender building and reduced GLB](blender/electricity/README.md) carry the Study 16 anchor `coh.Electricity` at (−832, 645, 0) ft. Apply this translation once. In a Blender import the placement tool hides the five original groups `Electricity`, `Electricity_Interior`, `Electric_Tower`, `Bell_Telephone` and `Electrical_Exhibits`. It can coexist with the Administration study.
+
+Use `navigation.electricity` and `electricityRoute` from [world.js](world.js) to locate the 26 ft deck, four stairs and two bridges. The Blender checks sample floors and walking clearance, including both levels at the bridges. Replace stair treads with sloped collision surfaces for a controller that follows the continuous rise. Test full player volumes and side clearance before enabling free exploration. The 82 ft Tower of Light and the café bows need updated bounds for visibility and lighting. Budget separate distance meshes, baked materials and collision before shipping. The three animated color circuits belong to the night Blender master. The GLB is static.
+
 ## Administration Building · Blender study 01
 
 The [editable model and reduced GLB](blender/administration/README.md) share the Study 16 anchor `coh.Administration` at (−1,050, 0, 0) ft. The reduced asset already carries its world translation. Use a local copy with the parent translation zeroed if an engine applies the placement separately. Hide both the original exterior and `coh.Administration_Rotunda` when testing the replacement. The supplied Blender placement script handles both.
