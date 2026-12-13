@@ -46,12 +46,13 @@ input{vertical-align:middle;max-width:120px}
 <link rel="stylesheet" href="touch.css?v=13.1">
 <link rel="stylesheet" href="collection.css">
 <link rel="stylesheet" href="exhibits/notes.css">
+<link rel="stylesheet" href="exhibits/season.css">
 <link rel="stylesheet" href="exhibits/visit.css">
 <script src="touch.js?v=13.1"></script>
 <script src="graphics.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 15</small>
+<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 16</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="showFilms" aria-haspopup="dialog">Films</button><button id="historyToggle" aria-controls="historyPanel" aria-expanded="false">Timeline &amp; people</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -114,9 +115,17 @@ input{vertical-align:middle;max-width:120px}
   <button id="resetSpeed" type="button" aria-label="Reset flight speed to 22 metres per second">Reset</button>
  </span>
  <a href="sources.html" target="_blank" rel="noopener" class="notesLink">Sources ↗</a>
+ <a href="interiors.html" target="_blank" rel="noopener" class="notesLink guideLink">Photo guide ↗</a>
  <span id="readout"></span>
 </p>
 <p>Drag to look &nbsp; / &nbsp; Home to level &nbsp; / &nbsp; WASD to move &nbsp; / &nbsp; Shift for 5× speed &nbsp; / &nbsp; Q E down and up in flight &nbsp; / &nbsp; T light &nbsp; / &nbsp; R reflections &nbsp; / &nbsp; H hides controls</p></footer>
+<div hidden id="photoRail" role="group" aria-label="Photographed exhibit">
+ <button id="prevPhoto" aria-label="Previous exhibit">‹</button>
+ <a id="photoNumber" href="interiors.html" target="_blank" rel="noopener" aria-label="Open photo guide"></a>
+ <button id="viewPhoto">View photo</button>
+ <a id="sourcePhoto" target="_blank" rel="noopener">Original photo ↗</a>
+ <button id="nextPhoto" aria-label="Next exhibit">›</button>
+</div>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
@@ -177,6 +186,9 @@ input{vertical-align:middle;max-width:120px}
 <script src="exhibits/sources.js"></script>
 <script src="exhibits/plates.js"></script>
 <script src="exhibits/plan.js"></script>
+<script src="exhibits/photos.js"></script>
+<script src="exhibits/rooms.js"></script>
+<script src="exhibits/days.js"></script>
 <script src="filmArchive.js"></script>
 <script src="fairLamps.js"></script>
 <script src="atmosphere.js"></script>
@@ -491,11 +503,13 @@ const review=buildWildWest(hallKit,wildWest)
 const visitors=buildCourtVisitors(hallKit)
 addWheelVisitors(visitors,FAIR.grounds.midway)
 addRoofVisitors(visitors,FAIR.navigation.manufactures)
+buildFairDays(hallKit,visitors)
 finish()
 model.userData.filmArchive=JSON.stringify(FAIR.filmArchive)
 model.userData.history=JSON.stringify(FAIR.history)
 model.userData.wildWest=JSON.stringify(wildWest)
 model.userData.midwayExhibits=JSON.stringify(FAIR.grounds.midway.exhibits)
+model.userData.photoTour=JSON.stringify(FAIR.navigation.photoTour)
 model.userData.routeNetwork=JSON.stringify(FAIR.grounds.routes)
 // Blender converts nested glTF arrays to display strings. Keep a lossless
 // copy of the compositions for the importer, including the two aerials.
@@ -611,7 +625,7 @@ const frame=()=>Math.floor(seconds*fps)
 let historyView
 function sceneSelection(){
  const view=historyView.state()
- return {...view,visitors:visitors.people,visibleLayers:model.children.filter(g=>g.visible&&!g.isCamera).map(g=>g.name)}
+ return {...view,visitors:historyView.activePeople(),visibleLayers:model.children.filter(g=>g.visible&&!g.isCamera).map(g=>g.name)}
 }
 const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray&&historyView.fair,
  reflections:reflection.visible,...historyView.state()})
@@ -747,8 +761,20 @@ function resize(){
  const w=comparing?Math.min(innerWidth,innerHeight*ratio):innerWidth
  const height=comparing?w/ratio:innerHeight
  for(const layer of [$('#plate'),$('#marks')]){
-  layer.style.width=w+'px'
-  layer.style.height=height+'px'
+  // Keep the entire leaf above the archive controls, including portrait scans.
+  const turned=layer.style.transform.startsWith('rotate(')
+  if(comparing&&layer.id==='plate'&&selected().id!==match.photo){
+   const top=touchMode?58:Math.max(80,$('aside').getBoundingClientRect().bottom+8)
+   const available=Math.max(90,$('#archive').getBoundingClientRect().top-top-6)
+   layer.style.width=(turned?available:innerWidth)+'px'
+   layer.style.height=(turned?innerWidth:available)+'px'
+   layer.style.bottom='auto'
+   layer.style.top=(top+(turned?(available-innerWidth)/2:0))+'px'
+   continue
+  }
+  layer.style.top=layer.style.bottom=''
+  layer.style.width=(turned?height:w)+'px'
+  layer.style.height=(turned?w:height)+'px'
  }
  $('#marks').setAttribute('viewBox','0 0 '+match.size.join(' '))
  graphics.resize(w,height)
@@ -771,12 +797,16 @@ const firstPublic=stops.findIndex(s=>s[0]===publicHalls.stops[0])
 const roof=FAIR.navigation.manufactures.roof
 const firstRoof=stops.findIndex(s=>s[0]===roof.stops[0])
 const firstPavilion=stops.findIndex(s=>s[0]===FAIR.grounds.midway.pavilionStops[0])
+const tour=FAIR.navigation.photoTour,firstPhoto=stops.findIndex(s=>s[0]===tour[0].stop)
+const photoGroups=[...new Set(tour.map(t=>t.hall))].map(hall=>[
+ hall+' · photos',tour.filter(t=>t.hall===hall).map(t=>stops.find(s=>s[0]===t.stop))
+])
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
 exhibits.setAttribute('aria-label','Midway exhibits, interiors, Wild West and film viewpoints')
 exhibits.add(new Option('Exhibits & film',''))
 exhibits.options[0].disabled=true
-for(const [title,rows] of [['Midway exhibits',stops.slice(firstPavilion)],['Manufactures · Roof',stops.slice(firstRoof,firstPavilion)],['Exhibition interiors',stops.slice(firstPublic,firstRoof)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
+for(const [title,rows] of [...photoGroups,['Midway exhibits',stops.slice(firstPavilion,firstPhoto)],['Manufactures · Roof',stops.slice(firstRoof,firstPavilion)],['Exhibition interiors',stops.slice(firstPublic,firstRoof)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
  const section=document.createElement('optgroup')
  section.label=title
  for(const [id,label] of rows)section.append(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
@@ -872,10 +902,13 @@ function watchReview(){
 }
 reviewCam.onclick=watchReview
 $('nav').append(midwayCam,reviewCam,exhibits)
-function overview(id){
- historyView.leave()
- if(tracking)shadowX=shadowZ=NaN
+function overview(id,fromPeriod=false){
  const view=flightViews[-id-1]
+ if(!fromPeriod){
+  if(view.day&&historyView.phase.id!==view.day)return historyView.restore(view.day,false)
+  historyView.leave()
+ }
+ if(tracking)shadowX=shadowZ=NaN
  if(comparing)closeStudy()
  exhibits.value=view.id
  setShow(view.id==='C9')
@@ -1043,6 +1076,8 @@ function showFilms(number,id){
 for(const key of ['showFilms','cueFilms','plateFilms'])$('#'+key).onclick=()=>showFilms()
 historyView=makeHistory({T,model,mats,ft,visitors,camera,canvas,invalidate,reframe,ready:readyPanel,
  change(phase,fairOpen){
+  if(phase.special)overview(-1-flightViews.findIndex(v=>v.id===phase.camera),true)
+  else if(index<0&&flightViews[-index-1]?.day)overview(-1,true)
   // Interior, gallery and tracked cameras can be left inside a missing set.
   if(!fairOpen&&(tracking||inShow||!flying||camera.position.y<3))reframe('court')
   if(inShow)setShow(false)
@@ -1147,6 +1182,35 @@ function draw(){
 }
 const photo=$('#plate'), picker=$('#picker')
 const catalog=new Map(FAIR.photos.map(item=>[item.id,item]))
+// A photograph documents a display. It does not imply a calibrated camera.
+const rail=$('#photoRail'),counter=$('#photoNumber')
+const olderPhotos={
+ S10:'P2-030',S36:'P2-011',S37:'OV-007',S38:'OV-010',S39:'ML-TOWER',S40:'P2-008',
+ S41:'P2-006',S42:'P2-009',S52:'BC-025',S56:'P2-040',S61:'BC-061',
+ S69:'DC-N54',S75:'BF-847',S79:'BF-841'
+}
+const stopById=new Map(stops.map(row=>[row[0],row]))
+let evidenceStop
+function showEvidence(stop){
+ if(!historyView.fair)stop=''
+ if(evidenceStop===stop)return
+ evidenceStop=stop
+ const i=tour.findIndex(t=>t.stop===stop)
+ const id=tour[i]?.photo??olderPhotos[stop]
+ const plate=catalog.get(id)
+ rail.hidden=!plate
+ if(!plate)return
+ counter.textContent=i<0?'Guide':(i+1)+' / '+tour.length
+ counter.title=plate.title+' · Open photo guide'
+ counter.href='interiors.html'+(i<0?'':'#'+stop)
+ $('#sourcePhoto').href=plate.record
+ $('#viewPhoto').title=plate.title
+ $('#viewPhoto').onclick=()=>openArchive(id)
+ for(const [step,key] of [[-1,'#prevPhoto'],[1,'#nextPhoto']]){
+  $(key).hidden=i<0
+  $(key).onclick=()=>goToId(tour[(i+step+tour.length)%tour.length].stop)
+ }
+}
 const cachedPlates=new URLSearchParams(location.search).get('archive')==='local'
 function selected(){return catalog.get(picker.value)}
 function listPlates(records=[]){
@@ -1162,7 +1226,9 @@ function listPlates(records=[]){
  section('At this stop',[...nearby])
  const others=[...catalog.keys()].filter(id=>!nearby.has(id))
  section('Midway · exhibits',others.filter(id=>catalog.get(id).midway))
- const available=others.filter(id=>!catalog.get(id).midway)
+ section('Interior exhibits',others.filter(id=>catalog.get(id).exhibition))
+ section('Special days · 1893',others.filter(id=>id.startsWith('DAY-')))
+ const available=others.filter(id=>!catalog.get(id).midway&&!catalog.get(id).exhibition&&!id.startsWith('DAY-'))
  section('Official Views · Library of Congress',available.filter(id=>id.startsWith('OV-')))
  section('Official Views · Boston College',available.filter(id=>id.startsWith('BC-')))
  section('Manufactures · Roof and lighting',available.filter(id=>/^(BF-14|WI-|RA-|RM-|SH-|FG-)/.test(id)))
@@ -1179,6 +1245,7 @@ function openPlate(){
  // Match the checksum-verified filenames written by fetch_sources.py.
  photo.src=cachedPlates?'references/'+(item.id==='M1'?'map':item.id)+'.jpg':item.url
  photo.alt=item.title
+ photo.style.transform=item.rotate?'rotate('+item.rotate+'deg)':''
  $('#credit').href=item.record
  $('#credit').textContent=item.credit+' ↗'
  camera.position.copy(point(...match.eye))
@@ -1218,7 +1285,7 @@ function openArchive(id){
  if(comparing)return closeStudy()
  const periodPhotos=(!id&&historyView.open)||!historyView.fair
  historyView.present(false)
- const records=periodPhotos?historyView.phase.records:inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===stops[index][0])?.records
+ const records=periodPhotos?historyView.phase.records:inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===(evidenceStop||stops[index][0]))?.records
  listPlates(records)
  picker.value=id??records?.[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
@@ -1244,10 +1311,13 @@ $('#world').onclick=()=>download('coh.json',JSON.stringify({...FAIR,look:shotSta
 function updateStudy(){
  if(!comparing){
   const p=camera.position
-  const near=!flying&&FAIR.interactions.find(a=>{
-   const s=stops.find(t=>t[0]===a.stop)
-   return Math.hypot(p.x/ft-s[2],-p.z/ft-s[3],p.y/ft-s[4])<=a.radius
-  })
+  let near,distance=Infinity
+  if(!flying)for(const a of FAIR.interactions){
+   const s=stopById.get(a.stop)
+   const d=Math.hypot(p.x/ft-s[2],-p.z/ft-s[3],p.y/ft-s[4])
+   if(d<=a.radius&&d<distance){near=a;distance=d}
+  }
+  showEvidence(near?.stop??'')
   if(near)$('#readout').textContent+='   ·   '+near.target.slice(4).replaceAll('_',' ')
   return
  }
@@ -1327,7 +1397,8 @@ if(touchMode){
  const entries=(from,to)=>stops.slice(from,to).map(([,label],i)=>[from+i,label])
  const groups=[
   ['Court of Honor',entries(0,11)],
-  ['Midway exhibits',entries(firstPavilion)],
+  ...photoGroups.map(([title,rows])=>[title,rows.map(row=>[stops.indexOf(row),row[1]])]),
+  ['Midway exhibits',entries(firstPavilion,firstPhoto)],
   ['Manufactures · Roof',entries(firstRoof,firstPavilion)],
   ['Exhibition interiors',entries(firstPublic,firstRoof)],
   ['Manufactures and Liberal Arts',entries(firstHall,firstShow)],
@@ -1342,10 +1413,18 @@ if(touchMode){
   go:i=>i<0?overview(i):visit(i)
  })
 }
-if(touchMode)$('#exploreMenu .qualityRow').before($('#flightControl'))
+if(touchMode){
+ $('#exploreMenu .qualityRow').before($('#flightControl'))
+ $('#exploreMenu .qualityRow').after($('.guideLink').cloneNode(true))
+}
 const query=new URLSearchParams(location.search)
 if(Object.hasOwn(FAIR.lighting,query.get('light')))setLight(query.get('light'))
-if(query.has('period'))historyView.restore(query.get('period'))
+if(query.has('period')){
+ historyView.restore(query.get('period'),!FAIR.history.phases.some(p=>p.special&&p.id===query.get('period')&&p.camera===requested))
+ // A shared stop on a special day should reopen at that stop.
+ if(historyView.phase.special&&location.hash&&
+  (stops.some(s=>s[0]===requested)||flightViews.some(v=>!v.day&&v.id===requested)))goToId(requested)
+}
 if(query.get('people')==='off'&&historyView.fair)$('#allPeople').click()
 if(requested==='C9'&&inShow&&query.get('act')==='13'){
  selectAct(programme.cues.find(c=>c.number===13))

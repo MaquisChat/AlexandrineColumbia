@@ -1,0 +1,26 @@
+#historyPanel .dayPicker{display:flex;gap:6px;align-items:center;margin:6px 0 10px}
+#historyPanel #fairDays{flex:1;min-width:0;text-overflow:ellipsis;color:#ffdf9f}
+#dayFocus{flex:none}
+#photoRail{
+ position:fixed;z-index:3;bottom:clamp(185px,24vh,275px);left:50%;transform:translateX(-50%);
+ background:#102a34f7;color:#fff4de;border:1px solid #f9dfac7d;box-shadow:0 4px 20px #10212c52;
+ font:600 13px system-ui;border-radius:10px;overflow:hidden;white-space:nowrap
+}
+#photoRail:not([hidden]){display:flex;align-items:center}
+#photoRail :is(button,a){color:inherit;padding:0 11px;min-height:44px;line-height:44px;text-align:center;touch-action:manipulation}
+#photoRail a{color:#ffdf9f;text-underline-offset:3px}
+#photoRail button{background:none;border:0;border-radius:0;min-width:42px;font-size:24px}
+#photoRail #viewPhoto{background:#ffdf9f;color:#163645;font:inherit;border-radius:5px;min-height:34px}
+#photoRail :is(a,button):hover,#photoRail #viewPhoto:hover{background:#fff4de;color:#133544}
+#photoRail :focus-visible{outline-offset:-3px;outline:2px solid #5bb4e2}
+#photoRail #photoNumber{font-variant-numeric:tabular-nums;padding-left:2px}
+.touch #photoRail{bottom:auto;top:calc(var(--top) + 65px)}
+body:has(header[hidden],#touchHud[hidden],#historyPanel:not([hidden])) #photoRail,.compare #photoRail:not([hidden]){display:none}
+@media(max-width:390px){
+ #photoRail :is(a,button){padding:0 6px;font-size:12px}
+ #photoRail button{min-width:35px;font-size:22px}
+ #photoRail #viewPhoto{font-size:12px}
+}
+@media(max-width:350px){#photoRail #photoNumber{display:none}}
+#historyPanel .tickLabels span:nth-child(even){top:11px}
+#historyPanel .tickLabels{height:24px}

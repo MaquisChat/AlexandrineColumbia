@@ -298,9 +298,94 @@ function buildWestHall({T,mats,box,put,drum,oval},kind,x,y,a,w,d,h,room){
     block(u+4.5*s,k*37,3.6,.37,18,.42,'ivory')
    }
   }
+  // PH-FRENCH-WHEELS. The Shepps' frontal view shows an open arch
+  // beneath the center stack. Pair the wheels along receding axles.
+  function frenchRailwayWheels(u,v){
+   const rim=(x,y,z,r,thick,key)=>place(new T.TorusGeometry(r,thick,5,24),u+x,v+y,z,key)
+   const hub=(x,y,z,r,len,key)=>place(new T.CylinderGeometry(r,r,len,14).rotateX(pi/2),u+x,v+y,z,key)
+   function axle(x,z,r,n,key,d=0){
+    hub(x,d-2.5,z,.24,7.4,'bronze')
+    for(const y of [d,d-5]){
+     rim(x,y,z,r,.21,'iron')
+     rim(x,y+.16,z,r+.035,.063,'stone')
+     if(n===0){
+      hub(x,y,z,r-.1,.26,key)
+      for(let i=0;i<12;i++){
+       const t=2*pi*i/12
+       hub(x+(r-.39)*Math.cos(t),y+.17,z+(r-.39)*Math.sin(t),.065,.13,'iron')
+      }
+     }else for(let j=0;j<n;j++){
+      const t=j*pi/n
+      place(new T.BoxGeometry(2*r,.17,.18).rotateZ(t),u+x,v+y,z,key)
+     }
+     hub(x,y,z,.59,.62,key)
+     hub(x,y+.33,z,.42,.14,'gilt')
+    }
+   }
+   for(const k of pair){
+    for(const j of [0,-5]){
+     block(u+6*k,v+j,.01,6,1,.55,'oak')
+     block(u+11.75*k,v+j,.01,4,1,.55,'oak')
+     line(u+7.5*k,v+j-.45,2,u,v+j-.45,16,.17,'iron')
+     line(u+12*k,v+j-.45,3,u+3.8*k,v+j-.45,11,.14,'iron')
+    }
+    axle(k*6,3.88,3.15,9,'iron')
+    axle(k*11.8,3.15,2.38,5,'iron')
+    axle(k*10.72,7.4,1.77,0,'midnight')
+    axle(k*5.08,9.45,2.23,6,k===1?'iron':'stone')
+    axle(k*2.86,12.93,1.77,0,'stone')
+   }
+   for(const v0 of [v-.49,v-5.49]){
+    arch(u,v0,1,6.75,.23,'iron')
+    block(u,v0,7.55,12.5,.52,.32,'iron')
+   }
+   axle(0,3.66,2.37,10,'stone',-5.8)
+   axle(0,9.99,1.96,0,'ivory')
+   axle(0,15.19,1.64,4,'iron')
+   axle(0,17.92,1.07,3,'iron')
+   for(const i of [-1,0,1]){
+    post(u+13*i,v+4,0,.21,2.8,'bronze')
+    post(u+13*i,v+4,2.8,.31,.36,'gilt',.15)
+    if(i)for(const j of [0,1])line(u+i*j*6.5,v+4,2.55-.58*j,u+i*(j+1)*6.5,v+4,1.97+.58*j,.052,'wine')
+   }
+  }
+  frenchRailwayWheels(-98,-25)
+  // PH-SICILIAN-CART. Tall wheels with exposed hubs, two projecting
+  // shafts and a tilted, panelled box. Painted details are interpretive.
+  function sicilianCart(u,v){
+   block(u-2,v,0,14,7,.14,'planks')
+   const r=2.29,z=2.52
+   place(new T.CylinderGeometry(.17,.17,6.48,10).rotateX(pi/2),u,v,z,'iron')
+   for(const k of pair){
+    const y=v+2.71*k
+    place(new T.TorusGeometry(r,.118,5,24),u,y,z,'oak')
+    place(new T.TorusGeometry(r+.087,.05,4,24),u,y,z,'iron')
+    for(let i=0;i<6;i++)place(new T.BoxGeometry(2*r,.102,.132).rotateZ(i*pi/6),u,y,z,'wine')
+    for(const [dy,radius,len,mat] of [[0,.38,.61,'wine'],[.32,.26,.12,'gilt'],[.42,.145,.14,'iron']])
+     place(new T.CylinderGeometry(radius,radius,len,12).rotateX(pi/2),u,y+dy*k,z,mat)
+    for(const j of [-1,0,1])post(u+2.67*j,v+1.98*k,3.4+.26*j,.101,1.84,'wine',.073)
+    line(u-8.5,v+1.48*k,.25,u+3.7,v+1.48*k,3.86,.127,'oak')
+    line(u-2.8,v+2*k,3.38,u+2.8,v+2*k,3.91,.107,'wine')
+    line(u-2.8,v+2*k,4.79,u+2.8,v+2*k,5.32,.1,'gilt')
+    for(const j of pair){
+     const x=u+1.32*j,h=4.1+.13*j
+     place(new T.BoxGeometry(2.54,1.23,.135).rotateZ(.097),x,v+1.98*k,h,'patina')
+     place(new T.TorusGeometry(.48,.045,4,12).scale(1.8,1,1),x,v+2.062*k,h,'gilt')
+     for(let i=0;i<6;i++)place(new T.BoxGeometry(.72,.074,.045).rotateZ(i*pi/6),x,v+2.09*k,h,i%2?'clay':'ivory')
+     post(u+j*1.84,v+1.09*k,z,.18,1.15+j*.18,'wine')
+    }
+   }
+   place(new T.BoxGeometry(5.63,.29,4.13).rotateZ(.097),u,v,3.5,'oak')
+   block(u+2.76,v,3.89,.12,4,1.31,'patina')
+   block(u+2.8,v,5.2,.2,4,.13,'gilt')
+   block(u,v,2.66,.31,4.94,.48,'bronze')
+   for(let j=-4;j<=4;j++)place(new T.TorusGeometry(.13,.037,4,8),u+j*.39,v+1.8,3.05+j*.04,'gilt')
+  }
+  sicilianCart(306,-16)
   for(const k of pair){
-   for(const [i,u] of [-388,-240,-98,-39,54,140,224].entries())engine(u,k,i)
+   for(const [i,u] of [-388,-240,-98,-39,54,140,224].entries())if(k>0||u!==-98)engine(u,k,i)
    for(const u of [306,361,418]){
+    if(k<0&&u===306)continue
     for(const v of [17,53]){
      block(u,v*k,3.2,39,.37,.4,'gilt')
      for(const t of [-18,0,18])post(u+t,v*k,0,.27,3.5,'gilt')
@@ -457,6 +542,265 @@ function buildWestHall({T,mats,box,put,drum,oval},kind,x,y,a,w,d,h,room){
     }
    }
   }
+  // The original plates identify the hanging arrangements. These small
+  // illustrated surfaces suggest genres and patterns, with no attribution
+  // to a specific artist. Use one shared sheet for export and mobile.
+  const studies='hallPrint_woman_details'
+  if(mats)mats.gardenGlazing??=new T.MeshStandardMaterial({name:'gardenGlazing',side:T.DoubleSide,
+    color:0xacd4df,transparent:true,opacity:.5,depthWrite:false,roughness:.33,emissive:0x355264})
+  if(typeof document!=='undefined'&&mats){
+   const c=document.createElement('canvas')
+   c.width=c.height=768
+   const g=c.getContext('2d')
+   function ellipse(x,y,r,s,fill){
+    g.fillStyle=fill
+    g.beginPath()
+    g.ellipse(x,y,r,s,0,0,2*pi)
+    g.fill()
+   }
+   function ribbon(x,y,scale){
+    for(let j=0;j<11;j++){
+     const t=j*2*pi/11
+     ellipse(x+scale*Math.cos(t),y+scale*Math.sin(t),.53*scale,.53*scale,'#f5d187')
+    }
+    ellipse(x,y,.83*scale,.83*scale,'#ac4f34')
+   }
+   for(let i=0;i<9;i++){
+    g.save()
+    g.translate(i%3*256,Math.floor(i/3)*256)
+    g.fillStyle=['#322631','#b1c1be','#634142','#e5d0ab','#e5d0ab','#28534d','#ccb187','#763c28','#b9cbd1'][i]
+    g.fillRect(0,0,256,256)
+    if(!i){
+     g.fillStyle='#ffde9c';g.textAlign='center';g.font='bold 152px Georgia, serif'
+     g.fillText('SIAM.',128,186,228)
+    }else if(i===1||i===8){
+     ellipse(174,58,26,26,'#fff1be')
+     for(let j=0;j<5;j++)ellipse(160*Math.sin(j*7)+120,190+j*19,183,96,'#768876')
+     g.fillStyle='#8fa599';g.fillRect(0,155,256,101)
+     for(let j=0;j<38;j++)ellipse((j*31)%243,166+(j*79)%91,13,1,'#e2c997')
+     for(let j=0;j<19;j++){
+      const x=(j*59)%126-27
+      ellipse(x,143+.39*x,22+(j%4)*5,34+.56*x,j%2?'#2c4844':'#43553b')
+     }
+     if(i===8){g.fillStyle='#564431';g.fillRect(197,102,5,103);ellipse(201,107,23,62,'#2c4844')}
+    }else if(i===2){
+     ellipse(128,196,43,54,'#b97748')
+     ellipse(128,161,49,12,'#e2bf87')
+     for(let j=0;j<46;j++){
+      const t=2*pi*j/31,r=(j*23)%76
+      ellipse(130+r*Math.cos(t),98+r*Math.sin(t),21,15,['#a54c3d','#ede5c3','#4f613e','#ca7b45'][j%4])
+     }
+    }else if(i===3){
+     // A schematic silhouette represents the central portrait.
+     ellipse(128,111,55,67,'#493630')
+     ellipse(128,125,37,47,'#a16949')
+     ellipse(128,253,96,93,'#453b3b')
+     ribbon(128,190,10)
+    }else if(i===4){
+     for(let j=0;j<7;j++){
+      ellipse(128,30+j*14,7+7*j,12,'#744c38')
+      for(const k of pair)ellipse(128+k*(57+j*4),180-j*12,19,22,'#725336')
+     }
+     ellipse(128,141,46,53,'#b17639')
+     ribbon(128,135,24)
+    }else{
+     for(let j=0;j<5;j++)for(let k=0;k<5;k++)ribbon(26+j*51,26+k*51,11)
+     g.strokeStyle='#e9ca94';g.lineWidth=5;g.strokeRect(8,8,240,240)
+    }
+    g.restore()
+   }
+   const map=new T.CanvasTexture(c)
+   map.colorSpace=T.SRGBColorSpace
+   mats[studies]=new T.MeshStandardMaterial({name:studies,map,side:T.DoubleSide,roughness:.87})
+  }
+  function study(u,v,z,w,h,tile,angle){
+   const panel=new T.PlaneGeometry(w,h),uv=panel.attributes.uv
+   for(let j=0;j<uv.count;j++)uv.setXY(j,((tile%3)+.018+uv.getX(j)*.964)/3,(2-Math.floor(tile/3)+.018+uv.getY(j)*.964)/3)
+   place(panel,u,v,z,mats?.[studies]?studies:'ivory',angle)
+  }
+  // PH-GERMAN-GALLERY. A tall landscape at left, tiers of small works,
+  // a glazed cabinet and parallel low viewing cases with turned feet.
+  function germanGallery(u,v){
+   block(u,v,0,30,.48,18,'stone')
+   block(u,v-.33,17.1,30.5,.9,.52,'ivory')
+   block(u,v-.32,16.7,30.4,.7,.24,'gilt')
+   block(u,v-.33,0,30.3,.7,2.9,'oak')
+   const layout=[
+    [-10.55,10.86,6.8,8.74,1],[-4,14.42,5.3,3.12,8],
+    [-4,10.63,5.3,3.66,2],[-4,6.97,5.3,2.91,1],
+    [1.45,13.82,4.72,4.02,2],[1.4,9.91,4.61,3.08,6],
+    [1.42,6.62,4.68,2.52,8],[10,13.87,6.34,4.21,1],
+    [10,9.77,6.32,3.32,2],[10,6.06,6.36,3.32,8]
+   ]
+   for(let j=0;j<6;j++)layout.push([-12.9+j*2.41,4.51,2.14,1.82,j%2?2:1])
+   for(const [x,y,W,H,i] of layout){
+    block(u-x,v-.42,y-H/2,W,.4,H,'umber')
+    block(u-x,v-.66,y-H/2+.12,W-.23,.16,H-.24,'gilt')
+    study(u-x,v-.75,y,W-.62,H-.62,i,-pi/2)
+   }
+   for(const [depth,z,length,base] of [[4.6,2.8,26,0],[13.4,2.5,21,1.4]]){
+    for(const x of [-.48,-.16,.16,.48])for(const k of pair){
+     const X=u+base+x*length,Y=v-depth+k*1.45
+     post(X,Y,0,.113,z,'umber',.16)
+     post(X,Y,.15,.17,.21,'gilt')
+     post(X,Y,z,.071,.95,'bronze')
+    }
+    block(u+base,v-depth,z,length,3.14,.19,'oak')
+    block(u+base,v-depth,z+.19,length-.19,2.96,.06,'ivory')
+    for(const k of pair)block(u+base,v-depth+k*1.52,z+.91,length,.15,.16,'umber')
+    for(let i=0;i<15;i++){
+     const x=u+base+(i-7)*length/16
+     block(x,v-depth,z+.26,1,1.83,.123,i%2?'wine':'patina')
+     post(x,v-depth,z+.39,.28,.135,'gilt',.23)
+    }
+    block(u+base,v-depth,z+1,length,3.14,.068,'gardenGlazing')
+   }
+   block(u+9,v-8,2.94,6,3,4.4,'gardenGlazing')
+   for(const k of pair){
+    block(u+9,v-8,k<0?2.93:7.2,6.4,3.2,.28,'umber')
+    for(const j of pair)block(u+9+2.96*k,v-8+1.46*j,2.96,.13,.13,4.4,'bronze')
+   }
+   for(let j=-2;j<=2;j++){
+    const h=1.7+.43*Math.sin(j+2)
+    post(u+9+j,v-8,3.21,.41,h,'ivory',.18)
+    post(u+9+j,v-8,3.21+h,.2,.24,'gold')
+   }
+  }
+  germanGallery(93,26.9)
+
+  // PH-SIAM-CASE. Recessed front, flanking cases, portrait and emblems
+  // above the needlework. The scrollwork and textiles are approximations.
+  function siam(u,v){
+   block(u,v,.04,15.3,10.72,.51,'planks')
+   block(u,v-4.94,.53,14,.4,12.63,'umber')
+   for(const k of pair){
+    block(u+6.74*k,v,.53,.65,10,12.6,'wine')
+    block(u+6.74*k,v+5,.53,2.1,1.34,3.36,'umber')
+    study(u+6.74*k,v+5.69,2.22,1.76,2.64,5,pi/2)
+    for(const z of [3.86,11.83])block(u+6.74*k,v+5,z,2.26,1.53,.42,'gilt')
+    post(u+6.75*k,v+5,4.2,.53,7.72,'wine')
+    for(let j=0;j<7;j++)place(new T.TorusGeometry(.45,.053,4,12),u+6.74*k,v+5.57,4.92+j*1.03,'gold')
+    post(u+6.74*k,v+5,13.17,.337,1.19,'gilt',.04)
+    for(const y of [-2,1,4])study(u+6.36*k,v+y,5.5,2.6,5,7,k>0?0:pi)
+   }
+   for(let i=-2;i<=2;i++){
+    const x=u+i*2.51
+    block(x,v-4.04,.54,2.5,1.42,.42,'oak')
+    block(x,v-4.57,.97,2.5,.3,6.47,'midnight')
+    for(const z of [1.08,3.24,5.4,7.53])block(x,v-4,z,2.52,1.6,.14,'gilt')
+    for(let j=0;j<3;j++){
+     const h=2.22+j*2.16
+     study(x,v-4.26,h,2,1.61,5+(j+2+i)%3,pi/2)
+     if(i===-1)for(let l=0;l<9;l++)post(x+.22*(l-4),v-4.19,h-.92,.044,.31,'ivory')
+    }
+    block(x,v-3.31,1,2.46,.066,6.4,'gardenGlazing')
+    for(const k of pair)block(x+k*1.2,v-3.22,.98,.12,.2,6.58,'oak')
+    block(x,v-3.52,7.84,2.49,.35,3.3,'gilt')
+    study(x,v-3.31,9.48,2.14,2.97,i===0?3:Math.abs(i)===1?4:8,pi/2)
+   }
+   block(u,v+5.04,12.17,15,.8,1.11,'umber')
+   for(const z of [12.1,13.24])block(u,v+5.05,z,15.45,1,.16,'gilt')
+   for(let i=-2;i<=2;i++){
+    const x=u+i*2.56
+    for(const z of [12.1,12.33])place(new T.TorusGeometry(1.31,.055,4,12,pi).rotateZ(pi).scale(1,.55,1),x,v+5.6,z,'gold')
+    post(x,v+5.59,10.79,.03,.61,'gilt',.172)
+   }
+   block(u,v+5.15,12.92,9,.54,2.28,'gilt')
+   study(u,v+5.44,14.06,8.88,2.08,0,pi/2)
+   for(const k of pair){
+    line(u,v+5.17,16.32,u+4.61*k,v+5.17,15.15,.13,'gilt')
+    line(u,v+5.17,15.73,u+4.51*k,v+5.17,15.06,.16,'wine')
+    for(let i=0;i<5;i++)post(u+k*i*.94,v+5.2,15.81-i*.18,.13,.51,'gilt',.05)
+   }
+   arch(u,v+5.14,15.1,1.12,1.12,'wine')
+   place(new T.TorusGeometry(.41,.084,4,10),u,v+5.5,15.65,'gilt')
+   bench(u+3.5,v+1,.55,2.55)
+  }
+  siam(-54,-20)
+
+  // PH-CEYLON-TEA. In the southern end of the main floor, the low
+  // carved furnishings of the cordoned parlor face the restaurant.
+  function teaRoom(){
+   const inlay=(u,v,z,r)=>post(u,v,z,r,.06,'gilt',r,12)
+   const dot=(u,v,z,r,k)=>place(new T.SphereGeometry(r,7,5),u,v,z,k)
+   block(-177,0,.02,37,54,.11,'oak')
+   block(-176,-8,.13,27,21,.04,'wine')
+   for(const k of pair){
+    block(-176,-8+9.8*k,.17,26,.18,.012,'gold')
+    block(-176+12.9*k,-8,.17,.21,19.7,.012,'gold')
+   }
+   for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+    const x=-176+i*5,y=-8+j*3.8
+    post(x,y,.178,1.6,.02,'velvet',1.6,4)
+    post(x,y,.198,.85,.02,'gilt',.85,4)
+    post(x,y,.218,.68,.02,'patina',.68,4)
+   }
+   for(let j=0;j<5;j++){
+    const v=-23+j*11.5
+    study(-195.77,v,9.85,11.2,18,j%2?7:5,0)
+    for(const y of [-5.6,5.6])block(-195.55,v+y,1,.39,.32,19,'gold')
+    for(let i=-3;i<=3;i++){
+     line(-195.3,v+i*1.5,18.3,-195.3,v,13.82+.39*Math.abs(i),.52,'wine')
+     if(!j||j===4)post(-195.08,v+1.5*i,12.88+.43*Math.abs(i),.085,.92,'gilt')
+    }
+   }
+   block(-177,0,20.21,38,56,1.4,'umber')
+   for(const y of [-19,-6,7,20]){
+    block(-177,y,19.91,38,1.8,.51,'oak')
+    for(let j=0;j<9;j++)dot(-193+4*j,y,19.62,.31,'bulb')
+   }
+   function chair(x,y,k,tall){
+    const ht=tall?4.58:3.45
+    block(x,y,1.45,2,2.14,.31,'oak')
+    block(x,y,1.73,2,2.04,.24,tall?'wine':'patina')
+    for(const side of pair){
+     for(const dir of pair)post(x+side*.83,y+dir*.86,.17,.11,2.23,'umber',.085,6)
+     block(x,y+.92*side,2.33,2.11,.14,.18,'gilt')
+     post(x-k*.83,y+side*.91,2.42,.11,ht-2.42,'oak')
+     dot(x-k*.83,y+side*.91,ht,.135,'gilt')
+    }
+    block(x-k*.83,y,2.13,.16,1.8,ht-2.08,'umber')
+    study(x-k*.72,y,.5*(ht+2.22),1.54,ht-2.42,tall?6:7,k>0?0:pi)
+   }
+   function lowTable(x,y,r,ht){
+    post(x,y,ht-.26,r,.24,'oak',r,10)
+    inlay(x,y,ht,r*.98)
+    post(x,y,ht+.06,.84*r,.035,'patina',r*.84,10)
+    post(x,y,.22,r*.84,.18,'umber',r*.9,10)
+    for(let j=0;j<8;j++){
+     const t=j*pi/4,u=x+r*.77*Math.cos(t),v=y+r*.77*Math.sin(t)
+     post(u,v,.42,.08,ht-.67,'oak',.13,6)
+     dot(u,v,.72,.12,'gilt')
+    }
+   }
+   lowTable(-169,-12,1.92,2.74)
+   lowTable(-168,-5,1.46,1.93)
+   for(const [x,y,k] of [[-172,-12,1],[-172,-6,1],[-169,-16,1],[-166,-5,-1]])chair(x,y,k,false)
+   // A deep, low settee, two taller chairs and a display vase.
+   block(-179,-7,.42,2.9,7.16,1,'oak')
+   block(-179,-7,1.42,3.04,7.36,.57,'wine')
+   block(-180.3,-7,1.73,.28,7.22,1.57,'velvet')
+   study(-180.11,-7,2.67,6.8,1.18,7,0)
+   for(const k of pair)block(-179,-7+3.6*k,1.81,2.92,.37,.72,'gilt')
+   post(-169,-12,2.84,.39,.89,'ivory',.69,11)
+   post(-169,-12,3.73,.69,.58,'ivory',.29,11)
+   inlay(-169,-12,4.31,.36)
+   for(let j=0;j<3;j++){
+    lowTable(-165-j*10,12,2.57,2.86)
+    for(const k of pair)for(const t of pair){
+     chair(-165-j*10+k*3.28,12+t*1.39,-k,true)
+     post(-165-j*10+k*1.42,12+t*.83,2.97,.46,.061,'ivory')
+     post(-165-j*10+k*1.42,12+t*.83,3.03,.22,.4,'ivory',.32)
+    }
+   }
+   for(let j=0;j<4;j++){
+    const v=1-j*7
+    post(-162.5,v,.12,.16,2.78,'bronze')
+    dot(-162.5,v,3.1,.25,'gilt')
+    if(j)for(const k of pair)line(-162.5,v+3.5,2.16,-162.5,v+3.5+k*3.5,2.85,.063,'velvet')
+   }
+  }
+  teaRoom()
   // Cases of painted ceramics, embroidered hangings and applied arts.
   function cabinet(u,v,i){
    const k=Math.sign(v),yaw=-k*pi/2
@@ -480,12 +824,16 @@ function buildWestHall({T,mats,box,put,drum,oval},kind,x,y,a,w,d,h,room){
    }
   }
   for(const k of pair){
-   for(let j=0;j<4;j++)for(const t of pair)cabinet(k*(54+j*39),t*20,(j+(t+k+2)/2)%4)
+   for(let j=0;j<4;j++)for(const t of pair){
+    if((k<0&&j===3)||(k<0&&j===0&&t<0)||(k>0&&j===1&&t>0))continue
+    cabinet(k*(54+j*39),t*20,(j+(t+k+2)/2)%4)
+   }
    for(const t of pair){
     cabinet(k*24,t*55,t>0?0:1)
     column(20*k,77*t,0,28,1.58)
     if(k>0)lamp(0,56*t,19,28)
    }
+   if(k<0)continue
    block(k*197,0,4,1,38,21,'patina')
    print(k*196.3,0,14,36,18,-1,k>0?0:pi)
   }

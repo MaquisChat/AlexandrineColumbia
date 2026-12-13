@@ -22,7 +22,9 @@ with args.model.open('rb') as stream:
 assert world['schema'] == 1 and world['units'] == 'ft'
 selection = world.get('selection', {})
 active = set(selection.get('visibleLayers', []))
-fair_open = selection.get('period','fair') == 'fair'
+period = selection.get('period', 'fair')
+days = {p['id']: p for p in world.get('history', {}).get('phases', []) if p.get('special')}
+fair_open = period == 'fair' or period in days
 entities = {item['id']:item for item in world['entities']}
 assert len(entities) == len(world['entities']) > 0
 for key, item in entities.items():
@@ -105,6 +107,26 @@ if world['revision'] >= 9:
         action = next(a for a in world['interactions'] if a['stop'] == sid)
         assert views[sid]['records'] == action['records'] and views[sid]['note']
     print(len(hall['stops']), 'Manufactures views, exhibit records and navigation verified')
+
+if world['revision'] >= 16:
+    tour = world['navigation']['photoTour']
+    assert json.loads(root['photoTour']) == tour
+    plates = {p['id']: p for p in world['photos']}
+    assert [p['stop'] for p in tour] == ['S'+str(i) for i in range(83, 117)]
+    for point in tour:
+        photo = plates[point['photo']]
+        assert views[point['stop']]['records'][0] == photo['id']
+        assert (point['original'], point['sourceImage']) == (photo['record'], photo['url'])
+    for key, day in days.items():
+        assert views[day['camera']]['day'] == key
+        assert day['records'] == views[day['camera']]['records']
+    for item in entities.values():
+        if 'fairDays' in item:
+            assert set(item['fairDays']) <= days.keys()
+            assert (item['node'] in active) == (period in item['fairDays'])
+    if period == 'opening-day':
+        assert not {'Wheel_Visitors', 'Ferris_Wheel'} & active
+    print(len(tour), 'photo stops and', len(days), 'special days verified')
 
 if world['revision'] >= 13:
     assert json.loads(root['filmArchive']) == world['filmArchive']

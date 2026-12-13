@@ -54,7 +54,7 @@ function buildCourtVisitors({T,start,current,ft}){
   const shift=sit?-1.06:0,lean=sit ? .17:walk ? .08:(rnd()-.5)*.129
   const side=choose([1,-1]),stride=side*(walk ? .58:.128*rnd())
   const ivory=0xfff0d6,ink=0x2b2730,shoe=0x392823,brass=0xd6ad66
-  const skin=choose([0xd8996b,0xad6e4a,0x84503a,0xe6af89,0xcf9066,0xe1ab85,0xb87d58,0xe9ba99])
+  const skin=def.skin??choose([0xd8996b,0xad6e4a,0x84503a,0xe6af89,0xcf9066,0xe1ab85,0xb87d58,0xe9ba99])
   const face=dress?0:choose([1,1,2,3,3]),hair=face===2?0x72675c:choose([0x4b3027,0x704633,0x352925])
   const dark=choose([0x293344,0x332f36,0x3c3533,0x493f41,0x2c3539,0x574f46,0x454452])
   const accent=choose([0x863f44,0x405366,0x793449,0x4c5958,0x8a643d,0x412d3d])
@@ -109,6 +109,18 @@ function buildCourtVisitors({T,start,current,ft}){
    const m=pos.length/3
    for(const q of p)point(...q,color)
    for(let j=2;j<p.length;j++)tri.push(m,m+j-1,m+j)
+  }
+  // The long ranks on special days use simpler silhouettes than the nearest
+  // visitors. The seated launch passengers keep their full poses.
+  if(def.distant){
+   if(dress)shape(skirt,8,[[0,.09,0,.86,.83],[0,.3,0,.93,.8],[0,3.25,0,.4,.34]],'fold')
+   else for(const s of [-1,1])shape(trouser,5,[[.13,0,.266*s,.21,.36],[0,.31,.25*s,.19],[0,2.7,.25*s,.24]])
+   shape(top,7,[[0,dress?3:2.4,0,.53,.41],[0,4.34,0,.72,.39],[0,4.66,0,.25,.22]])
+   for(const s of [-1,1])shape(top,4,[[.26,2.98,.57*s,.14],[.15,3.63,.68*s,.16],[0,4.45,.6*s,.22]])
+   head=true
+   oval(skin,0,5,0,.31,.4,.26)
+   shape(hat,8,[[0,5.32,0,.58,.62],[0,5.4,0,.6,.62],[0,5.41,0,.34],[0,5.69,0,.29]])
+   return {pos:new Float32Array(pos),uv:new Float32Array(uv),rgb:new Float32Array(rgb),tri:new Uint16Array(tri)}
   }
   const leg=.282*build
   for(const s of [-1,1]){

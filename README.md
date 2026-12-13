@@ -2,9 +2,28 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**[Play Study 15 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**[Play Study 16 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
+
+## Study 16 · Inside the exhibition halls and special days
+
+Browse the [photo guide](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/interiors.html) without WebGL, or open **Exhibits & film** and choose a building marked **photos**. On mobile, tap the place name. The 34 stops S83–S116 span eleven buildings. Walk up to a stop or use the arrows to move between displays. **View photo** opens the scan in the fair. **Original photo** opens the archive at the exact album page.
+
+Try the [Minnesota wheat arches](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#S83), [French carriage wheels](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#S96), [Treasury coin cases](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#S106) or [Denmark’s entrance](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#S113). The [source ledger](SOURCES.md#study-16--photographed-exhibits-and-special-days) distinguishes visible details from estimated positions and dimensions. The album scans stay outside the 3D meshes. To cache the originals for the downloaded viewer, run `python fetch_sources.py` and open `interiors.html?archive=local`.
+
+Open **Timeline & people** and select **Special days · 1893** or move the slider. Select **Photos** to see the supporting photographs, book pages and newspaper account. The date stays selected while you explore. **Event view** returns to that day’s camera. **1893 fair** restores the ordinary summer visit.
+
+| 1893 | Scene |
+| --- | --- |
+| [May 1 · Opening Day](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=opening-day#C11) | Platform before Administration, with the completed Ferris wheel hidden |
+| [July 4 · Independence Day](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=independence-day#C12) | The two standards east of Administration |
+| [August 24 · Illinois Day](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=illinois-day#C13) | Drapery and reviewing stand at the Illinois Building |
+| [August 25 · “Colored American Day”](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=douglass-day#C14) | Morning gathering at Festival Hall on the day of Frederick Douglass’s address. The label preserves the period event name. |
+| [October 9 · Chicago Day](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=chicago-day#C15) | A striped launch and the crowded Agriculture terrace, after [Official Views, plate 18](https://archive.org/details/officialviewsofw1893worl/page/n74/mode/1up) |
+| [October 25 · Marine Day](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=marine-day#C16) | Part of the boat parade in the Grand Basin |
+
+These scenes are still compositions. The crowds are representative, and most of the grounds use the summer model. Visiting a display on a special day cannot establish that it was open on that particular date.
 
 ## Study 15 · The Midway and performers’ accounts
 
@@ -52,10 +71,10 @@ See the [roof and lighting evidence](SOURCES.md#study-14--roof-and-electric-ligh
 
 ## Study 13 · The changing fairgrounds
 
-Open **Timeline & people** or press **Y**. On a phone choose **☰ → Timeline & people**. For a matched comparison choose **Grand Basin**, then move the slider without touching the camera. Choose **Photos** for period evidence.
+Open **Timeline & people** or press **Y**. On a phone choose **☰ → Timeline & people**. For a matched comparison choose **Grand Basin** after selecting each date. Special days have their own starting cameras. Choose **Photos** for period evidence.
 
-- **Summer 1893** is the walkable fair. On the south bridge or at the Republic, open the panel and tap a visitor to hide that figure. Use the list to bring it back. **All people** controls 171 modeled visitors together with the Wild West audience and performers. Switching it on restores everyone.
-- **Other dates** are exterior flight studies. Choose **Monument site** to see the smaller Republic from 1918 onward. The park views share a later landscape and retain a simplified Fine Arts shell. Selecting a normal tour destination returns to summer 1893.
+- **Summer 1893** is the default walkable fair. The six special days also support walking. On the south bridge or at the Republic, open the panel and tap a visitor to hide that figure. Use the list to bring it back. **All people** controls the 171 ordinary summer visitors, any date-specific visitors, together with the Wild West audience and performers. Switching it on restores everyone.
+- **Construction and post-fair dates** are exterior flight studies. Choose **Monument site** to see the smaller Republic from 1918 onward. The park views share a later landscape and retain a simplified Fine Arts shell. Selecting a normal tour destination returns to summer 1893.
 - **Films** offers nine viewing copies on demand and six additional archive records or leads. The current stop or act determines which films appear first. **See the 1893 model** returns to a matching scene. None of these films has been authenticated as footage of the fair in operation.
 
 | Viewer link suffix | Starting point |

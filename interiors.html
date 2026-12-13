@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Inside the exhibition halls · Chicago 1893</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f1e5;--ink:#122f34;--gold:#f4d295;--rule:#baaf95}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:#93421e}
+header{color:#fff9e9;background:#102e37}
+header a,header a:hover{color:var(--gold)}
+.wrap{width:min(1320px,90%);margin:auto}
+nav,.bar,.links{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+nav{padding:24px 0;border-bottom:1px solid #ffe5b44d;font-size:14px}
+.kicker,small{font:700 12px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase}
+.kicker{color:var(--gold)}
+h1,h2{font:normal clamp(35px,5vw,73px)/1.07 Georgia,serif;text-wrap:balance}
+h1{margin:0;padding-top:clamp(28px,5vw,62px)}
+header p{max-width:76ch;padding:16px 0 38px;color:#e9e4d8;margin:0}
+.bar{margin:26px 0;gap:8px}
+label{display:flex;align-items:center;gap:12px;max-width:100%}
+select{min-width:0;padding:10px 12px;border:1px solid #807763;border-radius:5px;background:transparent;color:inherit;font:inherit}
+#total{color:#66593e;font-size:14px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:50px 30px;padding-bottom:60px}
+article{display:flex;flex-direction:column;border-top:1px solid var(--rule);padding-top:14px;scroll-margin:24px;min-width:0}
+article:target{outline:2px solid #a04b23;outline-offset:9px}
+article[hidden]{display:none}
+.frame{display:grid;place-items:center;overflow:hidden;aspect-ratio:1.42;background:#e1dac8;margin:12px 0 19px;position:relative}
+img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;margin:auto}
+.turned{transform:rotate(90deg);width:70.42%;height:142%}
+h2{font-size:28px;margin:0}
+small{color:#87451f;font-size:11px}
+article p{margin:12px 0 8px;font-size:15px}
+.credit{font:italic 15px/1.4 Georgia,serif;color:#625946;margin-bottom:20px}
+.links{margin-top:auto;gap:6px 12px;justify-content:start;font:600 14px system-ui}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.visit{background:var(--ink);color:#fff6df;border-radius:5px;padding:0 15px;text-decoration:none}
+.visit:hover{color:white;background:#854420}
+footer{border-top:1px solid var(--rule);padding:22px 0 50px;display:flex;justify-content:space-between;font-size:14px}
+@media(max-width:530px){nav{font-size:13px}.kicker{font-size:10px}label{width:100%}select{flex:1}header p{font-size:15px;padding-bottom:24px}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<nav><span class="kicker">Chicago &nbsp; · &nbsp; 1893</span><a href="index.html">← Return to the fair</a></nav>
+<h1>Inside the exhibition halls</h1>
+<p>Follow the photographs through the World’s Columbian Exposition. Choose an exhibit to stand beside it in 3D, or open its original album page. The images document what was on display. Colors, dimensions and positions in the halls are often estimates.</p>
+</div></header>
+<div class="wrap">
+<div class="bar"><label>Building <select id="hall"><option value="">All buildings</option></select></label>
+<output id="total" aria-live="polite"></output></div>
+<noscript>Enable JavaScript to browse the exhibition photographs.</noscript>
+<main id="gallery"></main>
+<footer><a href="#top">Back to top ↑</a><a href="sources.html">Historical sources →</a></footer>
+</div>
+<template id="card">
+<article><small></small><a class="frame" target="_blank" rel="noopener"><img loading="lazy" decoding="async"></a>
+<h2></h2><p></p><div class="credit"></div>
+<div class="links"><a class="visit">Visit in 3D →</a><a class="original" target="_blank" rel="noopener">Original photograph ↗</a></div></article>
+</template>
+<script src="exhibits/photos.js"></script>
+<script>
+const plates=exhibitionPhotos.filter(p=>p.kind),hall=document.getElementById('hall')
+const gallery=document.getElementById('gallery'),card=document.getElementById('card')
+const local=new URLSearchParams(location.search).get('archive')==='local'
+const cached=local||location.protocol==='https:'
+for(const name of [...new Set(plates.map(p=>p.hall))].sort())hall.add(new Option(name,name))
+for(const p of plates){
+ const item=card.content.firstElementChild.cloneNode(true)
+ const get=selector=>item.querySelector(selector)
+ item.id=p.stop
+ item.dataset.hall=p.hall
+ get('small').textContent=p.stop+'  ·  '+p.hall
+ get('h2').textContent=p.title
+ get('p').textContent=p.note
+ get('.credit').textContent=p.credit
+ get('.frame').href=get('.original').href=p.record
+ get('.visit').href='index.html'+(local?'?archive=local':'')+'#'+p.stop
+ const img=get('img')
+ img.alt=p.title+' · '+p.hall+', 1893'
+ if(p.rotate)img.className='turned'
+ if(cached)img.onerror=()=>{img.onerror=null;img.src=p.url}
+ img.src=cached?'references/'+p.id+'.jpg':p.url
+ gallery.append(item)
+}
+function display(){
+ let count=0
+ for(const item of gallery.children){
+  item.hidden=!!hall.value&&item.dataset.hall!==hall.value
+  if(!item.hidden)count++
+ }
+ document.getElementById('total').textContent=count+(count===1?' photograph':' photographs')
+}
+hall.onchange=display
+display()
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+</script>
+</body>
+</html>

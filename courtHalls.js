@@ -35,10 +35,10 @@ function buildCourtHall(kit,room){
   mesh(g,u,v,z,k,yaw)
  }
  const names=['MINING','BULLION BOULEVARD','MEXICO','BRAZIL','CAPE COLONY','GREAT BRITAIN',
-   'FRANCE','GERMANY','AUSTRIA','ITALY','COLORADO','MONTANA','NORTH CAROLINA','NEVADA','NEW YORK',
-   'PENNSYLVANIA','OHIO','ILLINOIS','MUSIC HALL','CASINO','RESTAURANT','BUREAU OF PUBLIC COMFORT',
+   'FRANCE','GERMANY','AUSTRIA','ITALY','COLORADO','MONTANA','IDAHO','WASHINGTON','MICHIGAN',
+   'PENNSYLVANIA','NEW YORK','ILLINOIS','MUSIC HALL','CASINO','RESTAURANT','BUREAU OF PUBLIC COMFORT',
    'BACH','BEETHOVEN','MOZART','HAYDN','HANDEL','SCHUBERT','WAGNER','MENDELSSOHN',
-   'GEMS','BUILDING STONES']
+   'NORTH CAROLINA','OHIO']
  if(!mats.courtPrint){
   const page=document.createElement('canvas')
   page.width=2048;page.height=1024
@@ -521,12 +521,200 @@ function buildCourtHall(kit,room){
    art(1,0,s*306.12,63,88,7.25,s>0?0:pi)
    for(const a of S)bar(37*a,s*307.5,67,37*a,s*307.5,90,.49,'iron')
   }
+  // The photographs establish the arrangements within these courts.
+  // Exact bay sizes and positions along Bullion Boulevard are inferred.
+  function specimen(x,y,z,r,k){
+   const g=new T.IcosahedronGeometry(r,0).scale(1,.84,1.12).rotateY(x+z)
+   g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i))
+   mesh(g,x,y,z,k)
+  }
+  // PH-MINES-SILVER, Rand McNally. Six-foot Justice, eagle, scales
+  // and round guard rail. Keep the sculpture when people are hidden.
+  function justice(y){
+   const x=24,k='montanaSilver'
+   mats[k]??=new T.MeshStandardMaterial({name:k,color:0xe1e8eb,metalness:.37,roughness:.35})
+   slab(x,y,0,5,5,.64,'oak')
+   slab(x,y,.64,4.7,4.7,.24,'gilt')
+   slab(x,y,.88,4.4,4.4,.96,'gold')
+   post(x,y,1.84,2.1,.68,k,1.4)
+   globe(x,y,2.87,1.31,k)
+   globe(x-1.34,y,2.42,.46,k)
+   globe(x-1.63,y,2.78,.24,k)
+   bar(x-1.79,y,2.79,x-2.04,y,2.68,.12,'gold')
+   for(const s of S)for(let j=0;j<4;j++)
+    bar(x-1.33,y,2.32,x-1.05,y+s*(2.61-.23*j),3.46-.37*j,.27,k)
+   post(x,y,4.06,.83,3.5,k,.49,12)
+   post(x,y,7.56,.49,1.32,k,.73)
+   post(x,y,7.54,.57,.15,'gilt')
+   post(x,y,8.88,.23,.36,k)
+   mesh(new T.SphereGeometry(.48,10,6).scale(.91,1.14,.84),x,y,9.54,k)
+   globe(x+.29,y,9.56,.39,k)
+   post(x,y,9.81,.46,.21,k,.42)
+   for(const s of S)bar(x-.36,y+s*.37,9.89,x-.39,y,10.17,.1,k)
+   bar(x-.47,y+.69,8.74,x-.66,y-.58,8.32,.16,k)
+   bar(x-.49,y+.67,8.54,x-.66,y-.53,8.13,.14,k)
+   for(let j=-2;j<=2;j++)
+    bar(x-.52+.026*j*j,y+j*.19,7.55,x-.79+.05*j*j,y+j*.28,4.1,.104,k)
+   bar(x,y+.55,8.74,x-.32,y+1.32,7,.32,k)
+   bar(x,y-.55,8.74,x,y-1.32,8.8,.31,k)
+   bar(x,y-1.32,8.8,x-.26,y-2,9.65,.26,k)
+   bar(x-.26,y-2,9.65,x-.26,y-2,9.31,.06,'bronze')
+   bar(x-.26,y-1.39,9.31,x-.26,y-2.61,9.31,.055,'bronze')
+   for(const s of S){
+    const v=y-2+s*.61
+    bar(x-.26,v,9.31,x-.26,v,8.32,.04,'bronze')
+    post(x-.26,v,8.24,.17,.12,k,.34)
+   }
+   slab(40,y,0,1,17,19.6,'midnight')
+   for(const s of S){
+    slab(38,y+s*9,0,4,2,19.6,'wine')
+    bar(38,y+s*8,17,38,y,15.5,.25,'gilt')
+   }
+   mesh(new T.TorusGeometry(3.52,.084,5,24).rotateX(pi/2),x,y,2.55,'bronze')
+   for(let j=0;j<8;j++){
+    const a=(j+.5)*pi/4
+    post(x+3.52*Math.cos(a),y+3.52*Math.sin(a),0,.075,2.55,'bronze')
+   }
+  }
+  // PH-MINES-IDAHO. Low center vitrine, wall cases, mounted elk
+  // and the ore display against the open colonnade on the right.
+  function idaho(y){
+   slab(48,y+16,0,54,1,16,'ivory')
+   slab(48,y-16,13,54,2,3,'staff')
+   slab(74,y,0,1.2,32,16,'stone')
+   art(12,73.31,y,13,16,2.9,-pi/2)
+   for(let j=0;j<6;j++){
+    const x=23+9.7*j
+    col(x,y-16,0,13,1.03)
+    slab(x,y+13,0,8,4,3.16,'oak')
+    slab(x,y+13,3.16,8,4,.17,'glaze')
+    if(j!==2)for(const z of [5,9]){
+     slab(x,y+15.21,z,6,.44,3.55,'planks')
+     slab(x,y+14.95,z+.36,5.4,.14,2.83,'shade')
+    }
+    for(let i=-1;i<=1;i++)
+     specimen(x+2.5*i,y-13,1.3,1.96-.4*i,j%2?'patina':'bronze')
+   }
+   const u=42.4
+   bar(u,y+15.4,7.9,u,y+12,9.41,1.15,'umber')
+   globe(u,y+12,9.45,1,'oak')
+   bar(u,y+12,9.45,u,y+10.32,8.87,.79,'umber')
+   for(const s of S){
+    bar(u,y+12,9.82,u+s*2.73,y+12-s*1.06,12.87,.16,'oak')
+    for(let j=1;j<=3;j++)
+     bar(u+s*.73*j,y+12-s*.28*j,9.82+.82*j,u+s*.68*j,y+11.51-s*.28*j,11.27+.82*j,.12,'oak')
+   }
+   for(const z of [0,5,10])slab(66,y,z,4.6,8,.43,'oak')
+   for(const s of S)slab(66,y+s*3.64,0,4,.54,10,'oak')
+   for(let j=-1;j<=1;j++)specimen(66,y+j*2.14,6.49,1.39,j?'stone':'patina')
+   for(const z of [0,2.83,4.7])slab(48,y,z,32,9,z===0?.68:.16,'oak')
+   for(const s of S){
+    for(const x of [32.25,48,63.75])slab(x,y+s*4.26,0,.46,.46,4.81,'oak')
+    for(let j=0;j<8;j++)specimen(34+j*4,y+s*2,1.66,1.21,j%2?'stone':'iron')
+   }
+   slab(48,y,4.86,32,9,.09,'glaze')
+   for(let j=-2;j<=2;j++)for(let i=-1;i<=1;i++)
+    specimen(26+j*1.85,y+i*1.91,1.08,1.64+.18*i,i?'shade':'stone')
+   for(let j=-1;j<=1;j++)specimen(26+j*1.67,y,2.51,1.42,'stone')
+  }
+  // PH-MINES-WASHINGTON. Dark cabinets at left, stepped specimen
+  // tables opposite, with a tall pale spire at the end of the aisle.
+  function washington(y){
+   slab(73,y,0,1,36,15,'umber')
+   slab(44.5,y+14,13.32,51,4.48,2.88,'umber')
+   art(13,44.5,y+11.69,14.76,19,2.8)
+   slab(45,y+16,0,51,1,13,'glass')
+   for(let j=0;j<=7;j++)slab(20+7*j,y+14,0,.42,4,13,'oak')
+   for(let j=0;j<3;j++){
+    const z=1.16+3.76*j
+    slab(44.5,y+14,z,50,4,.34,'oak')
+    slab(33,y-13,j*1.92,23,11-3*j,1.92,'umber')
+    for(let i=0;i<7;i++){
+     specimen(23.5+i*7,y+14,z+1.41,1.36,['gold','patina','stone'][(i+j)%3])
+     specimen(23+i*3.28,y-8.42-1.5*j,j*1.92+2.84,1.53,i%2?'iron':'shade')
+     slab(23+i*3.28,y-7.44-1.5*j,j*1.92+1.18,.93,.07,.53,'ivory')
+    }
+   }
+   slab(44.5,y+14,12.45,51,4.48,.87,'oak')
+   slab(49,y,0,16,16,1.8,'oak')
+   post(49,y,1.8,5.51,22,'stone',.47)
+   for(let j=0;j<11;j++){
+    const n=12-Math.floor(.8*j),r=5.4-.49*j
+    for(let i=0;i<n;i++){
+     const a=i*2*pi/n+j*.83
+     specimen(49+r*Math.cos(a),y+r*Math.sin(a),2.95+j*1.94,1.82-.093*j,i%3?'stone':'ivory')
+    }
+   }
+   slab(42.93,y,6.61,1.09,5.7,2.32,'ivory')
+   art(13,42.32,y,7.76,5.58,1.22,-pi/2)
+  }
+  // PH-MINES-MICHIGAN. Diagonal portal at the northeast corner of
+  // the crossing. The crowning group is a simplified silhouette.
+  function michigan(){
+   const a=-pi/4,p=(u,v=0)=>[25+(v+u)*Math.SQRT1_2,25+(v-u)*Math.SQRT1_2]
+   const block=(u,v,z,w,d,h,k)=>slab(...p(u,v),z,w,d,h,k,a)
+   arch(25,25,11,6,23,13,6,'stone',a)
+   for(const r of [6.36,7.35])arc(...p(0,-3.1),11,r,.47,'ivory',a)
+   for(let j=1;j<10;j++){
+    const t=j*pi/10
+    bar(...p(6*Math.cos(t),-3.34),11+6*Math.sin(t),...p(7.8*Math.cos(t),-3.34),11+7.8*Math.sin(t),.25,'trim')
+   }
+   block(0,0,24,24.73,7.34,1.45,'ivory')
+   art(14,...p(0,-3.12),20.89,11.7,2.41,a)
+   for(const s of S){
+    block(s*8.75,0,0,5.5,6,11,'stone')
+    for(const z of [0,4,7.51,10.61])block(s*8.75,0,z,5.9,6.33,z===0?1.82:.42,'shade')
+    for(const z of [5.09,8.66])for(const d of [-1,1])
+     block(s*8.75+d*1.08,-3.13,z,1.09,.35,1.58,'bronze')
+    mesh(new T.CylinderGeometry(1.65,1.65,.5,12).rotateX(pi/2),...p(8.14*s,-3.14),19.87,'shade',a)
+    mesh(new T.TorusGeometry(1.68,.22,4,14),...p(8.14*s,-3.41),19.87,'ivory',a)
+    specimen(...p(4*s),26.19,1.91,'shade')
+    post(...p(4*s),27.44,.97,2.39,'bronze',1.16)
+    globe(...p(4*s),30.42,.72,'bronze')
+    post(...p(4*s),30.63,1.07,.3,'bronze',.66)
+    bar(...p(4*s),27.66,...p(7*s),25.87,.83,'bronze')
+    bar(...p(4*s,-.62),29.37,...p(5.43*s,-.72),27.37,.51,'bronze')
+    bar(...p(5.43*s,-.72),27.37,...p(6.75*s,-.64),29.68,.24,'bronze')
+    bar(...p(0),32.34,...p(s*2.43),31.66,.57,'bronze')
+    bar(...p(s*2.43),31.66,...p(s*3.66),31.86,.39,'bronze')
+    const x=s>0?37:17,v=s>0?17:37
+    post(x,v,4,1.78,1.34,'ivory',1.12,4)
+    post(x,v,5.34,1.44,5.79,'stone',.17,4)
+   }
+   post(25,25,25.45,1.88,7.15,'bronze',.95)
+   globe(25,25,33.49,.91,'bronze')
+   slab(17,49,0,2,34,4,'shade')
+   slab(54,17,0,44,2,4,'shade')
+   for(const x of [41,55,69])for(const y of [32,55]){
+    slab(x,y,0,8,9,2.69,'oak')
+    specimen(x,y,4.65,3.19,x===55?'clay':'bronze')
+   }
+  }
+  // Retain the North Carolina gems and Ohio salt (D1 pp. 690, 739)
+  // as small interpretive displays beside the crossing.
+  for(const s of S){
+   slab(90,23*s,0,17,6,3.4,'oak')
+   slab(90,25.81*s,3.4,17,.42,4.6,'planks')
+   art(s<0?30:31,90,19.93*s,1.67,15.6,2.25,s<0?pi:0)
+   for(let j=-2;j<=2;j++)specimen(90+j*3.2,23*s,4.51,1.52,s>0?'opal':['glaze','gold','patina','bronze','wine'][j+2])
+   slab(90,23*s,8,17.4,6.37,.16,'glaze')
+   for(const t of S)slab(90+8.11*t,20.34*s,3.4,.25,.25,4.6,'gilt')
+  }
   // Bullion Boulevard. Foreign showcases to the west and state displays
   // to the east, with a working clearance at the central crossing.
   for(const s of S)for(let i=0;i<8;i++){
    const y=(i-3.5)*64+(i<4?-7:7)
    const tone=['patina','wine','midnight','bronze'][(i+(s>0?2:0))%4]
    const yaw=-s*pi/2
+   slab(121*s,y,-.15,14,25,3.34,'umber')
+   mesh(new T.TorusGeometry(7.2,.75,5,16),s*119,y,10,'iron',yaw)
+   for(let j=0;j<4;j++){
+    const t=pi*j/4
+    bar(s*119,y+7*Math.cos(t),10+7*Math.sin(t),s*119,y-7*Math.cos(t),10-7*Math.sin(t),.63,'bronze')
+   }
+   if(s===1&&i===2){idaho(y);continue}
+   if(s===1&&i===3){washington(y);continue}
+   if(s===1&&i===4){michigan();continue}
    slab(s*75,y,-.15,2.2,54,20.25,tone)
    slab(s*50,y,19.56,52,55,1.43,'soffit')
    slab(s*23,y,16.32,4.8,56,4.67,'ivory')
@@ -560,22 +748,13 @@ function buildCourtHall(kit,room){
     for(const l of S)slab(s*24.52,v+l*5.22,3.76,.22,.23,4.12,'gilt')
     slab(s*28,v,7.88,7.3,11.18,.18,'glaze')
    }
-   // Larger displays include the New York geology obelisk, Montana
-   // silver figure, stepped ore collections and hoisting wheels.
-   if(s===1&&i===4){
+   if(s===1&&i===6){
     for(let j=0;j<10;j++)post(38,y,j*1.68,4.37-.25*j,1.68,j%2?'stone':'bronze',4.12-.25*j,4)
     post(38,y,16.8,1.87,2,'gilt',0,4)
    }else if(s===1&&i===1){
-    post(35,y,0,4.87,3.59,'bronze')
-    kit.figure(...at(35,y),3.59,11.21)
+    justice(y)
    }else{
     for(let j=0;j<5;j++)slab(s*44,y,.04+j*2.13,16-2.3*j,16-2.3*j,2.14,j%2?tone:'stone')
-   }
-   slab(121*s,y,-.15,14,25,3.34,'umber')
-   mesh(new T.TorusGeometry(7.2,.75,5,16),s*119,y,10,'iron',yaw)
-   for(let j=0;j<4;j++){
-    const t=pi*j/4
-    bar(s*119,y+7*Math.cos(t),10+7*Math.sin(t),s*119,y-7*Math.cos(t),10-7*Math.sin(t),.63,'bronze')
    }
   }
  }

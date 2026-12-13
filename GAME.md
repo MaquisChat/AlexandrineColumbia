@@ -244,10 +244,20 @@ Schema 1, revision 14. Preserve S0–S63, C1–C10 and V001–V143. Load `roofWa
 
 ## Study 15 · Midway routes
 
-The runtime revision is 15. Load the scripts in the order in `index.html`. The added plates, notes and Midway plan follow the older routes and preserve S0–S67. Run `node check_route.mjs` for the graph and bidirectional traversal tests.
+Study 15 introduced revision 15. Load the scripts in the order in `index.html`. The added plates, notes and Midway plan follow the older routes and preserve S0–S67. Run `node check_route.mjs` for the graph and bidirectional traversal tests.
 
 * `grounds.midway.pavilionStops` adds S68–S82. Each interaction links an existing group and its archive plates. The last stop points to `coh.Midway_Oak`, a separate mesh group retained through all timeline phases. Survival across phases is conjectural.
 * `grounds.routes` adds eight connectors marked `midwayExhibit`. Their points are east and north feet at ground grade. Use these for path following. Render floors and enforce clearances using the walk rectangles. The connectors overlap existing pavement at the junctions.
 * `grounds.midway.exhibits` supplies the origin, heading and local bounds. Local x is right and d is forward from the street. For angle a, apply (x cos a − d sin a, x sin a + d cos a) to the origin. The oak’s bounds use the main Midway frame.
 * GLB extras retain the route network and midwayExhibits as JSON strings. The tree’s history travels with the Midway_Oak node. The Wild West programme carries the coach, performer and testimony notes. No historical identity is assigned to an animated rider.
 * The speed setting is local to each browser and does not change exported animation timings or walk speed.
+
+
+## Study 16 · Album stops and the calendar
+
+Schema 1, revision 16. Scripts `exhibits/photos.js`, `exhibits/rooms.js` and `exhibits/days.js` run after `exhibits/plan.js`. Stops S0–S82 and cameras C1–C10 retain their IDs. Persist a period ID, never a slider index. The slider now contains fifteen entries.
+
+- Join each `navigation.photoTour` entry to `stops` by `stop` and to `photos` by `photo`. The first interaction record gives the album page. `original` opens the archive reader, while `sourceImage` addresses the scan. Verify bytes against `photos[].sha256`. The GLB root stores the same tour as JSON text in `photoTour`. S83–S111 use public aisles and one Horticulture branch tagged `photoHall`. S112–S116 use Manufactures ground routes. Where prompts overlap, choose the nearest eye point within its interaction radius.
+- Each `history.phases[]` entry with `special` set can be walked. Its `camera` joins `siteCameras` and its `records` resolve in the photo catalog. The day-specific groups carry `fairDays` arrays of eligible IDs. Chicago Day and Illinois Day share building decorations. Opening Day omits the finished wheel. Import the exported `selection.visibleLayers` as authoritative for that snapshot.
+- `selection.visitors` and `hiddenVisitors` refer to the selected date’s population. The same ID can be shared across several dates. Use the master visitor control to capture an empty plate. Date-specific figures are anonymous and the boat parade is stationary.
+- For filming, choose the date, lighting and people, then export matching Game data and GLB files for each setup. Archive links do not establish camera calibration, exact exhibit placement or reproduction rights. See the [Study 16 ledger](SOURCES.md#study-16--photographed-exhibits-and-special-days).

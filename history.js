@@ -33,7 +33,10 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   'Stock_Grounds','Lakefront','West_Grounds','North_Grounds','Railway_Yard','Great_Pier','Avenues','Midway','Ferris_Wheel']
  const recurring=['Jackson_Park','Fine_Arts','Fine_Arts_Annexes','Park_Trees','Wooded_Island','German_Building','La_Rabida']
  let current=FAIR.history.default
- const open=()=>current===FAIR.history.default
+ const onDay=()=>phases.find(p=>p.id===current)?.special
+ const open=()=>current===FAIR.history.default||!!onDay()
+ const presentToday=p=>(!p.fairDays||p.fairDays.includes(current))&&!(current==='opening-day'&&p.area==='Ferris Wheel')
+ const activePeople=()=>visitors.people.filter(presentToday)
  function layer(build){
   if(!layers.has(build)){
    const group=build({T,model,mats,ft},FAIR.grounds)
@@ -64,7 +67,11 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   if(current==='museum')for(const key of ['German_Building','La_Rabida'])keep.delete(key)
   // Retain the proposed survivor through the park timeline.
   keep.add('Midway_Oak')
-  for(const g of original)g.visible=open()||keep.has(g.name)
+  for(const g of original){
+   const days=g.userData.fairDays
+   g.visible=days?days.includes(current):open()||keep.has(g.name)
+   if(current==='opening-day'&&['Ferris_Wheel','Wheel_Visitors'].includes(g.name))g.visible=false
+  }
   if(audience)audience.visible=$('#allPeople').checked
   model.getObjectByName('Wild_West_Review').visible=open()&&$('#allPeople').checked
   for(const g of layers.values())g.visible=false
@@ -89,6 +96,9 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
    <input type="range" id="period" aria-label="Historical period" min="0" step="1">
    <button id="later" aria-label="Later period">›</button></div>
   <div class="tickLabels" aria-hidden="true"></div>
+  <div class="dayPicker"><select id="fairDays" aria-label="Special days at the fair">
+   <option value="fair">Special days · 1893</option>
+  </select><button id="dayFocus" hidden>Event view</button></div>
   <p><span id="epochNote"></span> <a target="_blank" rel="noopener" id="periodSource">Source</a></p>
   <div class="perspectives"><select id="periodView" aria-label="Comparison viewpoint">
     <option value="">Compare views…</option><option value="court">Grand Basin</option>
@@ -110,6 +120,10 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  const panel=$('#historyPanel'),slider=$('#period'),everyone=$('#allPeople'),list=$('#visitorList')
  const badge=$('#historyBadge'),buttons=$('#historyToggle')
  $('#periodPhotos').onclick=()=>$('#study').click()
+ const calendar=$('#fairDays')
+ for(const p of phases)if(p.special)calendar.add(new Option(p.date.slice(0,-5)+' · '+p.title,p.id))
+ calendar.onchange=()=>set(phases.findIndex(p=>p.id===calendar.value))
+ $('#dayFocus').onclick=()=>change(phases[+slider.value],true)
  const normal=phases.findIndex(p=>p.id===FAIR.history.default)
  slider.max=phases.length-1
  slider.value=normal
@@ -119,7 +133,7 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  const seen=new Set()
  for(const [i,{date}] of phases.entries()){
   const year=date.slice(-4)
-  if(seen.has(year))continue
+  if(seen.has(year)||['1894','1897'].includes(year))continue
   seen.add(year)
   const label=document.createElement('span')
   label.style.left=i*100/(phases.length-1)+'%'
@@ -139,7 +153,8 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  }
  function refresh(){
   const p=visitors.people.find(v=>v.id===list.value)
-  $('#population').textContent=visitors.people.filter(v=>v.visible).length+' / '+visitors.people.length+' visitors'
+  const active=activePeople()
+  $('#population').textContent=active.filter(v=>v.visible).length+' / '+active.length+' visitors'
   $('#toggleVisitor').textContent=p.visible?'Hide':'Show'
   $('#toggleVisitor').setAttribute('aria-label',(p.visible?'Hide ':'Show ')+p.id)
   $('#individualControls').hidden=!everyone.checked
@@ -162,7 +177,7 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   if(visible){ready();panel.scrollTop=0}
   panel.hidden=!visible
   buttons.setAttribute('aria-expanded',String(visible))
-  badge.hidden=open()||visible
+  badge.hidden=current===FAIR.history.default||visible
  }
  function describe(){
   const i=+slider.value,phase=phases[i]
@@ -173,11 +188,18 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   $('#periodSource').title=phase.source
   $('#earlier').disabled=i===0
   $('#later').disabled=i===phases.length-1
-  $('#resetFair').disabled=open()
+  $('#resetFair').disabled=current===FAIR.history.default
+  calendar.value=phase.special?phase.id:'fair'
+  $('#dayFocus').hidden=!phase.special
+  for(const [area,opt] of groups){
+   opt.hidden=opt.disabled=!presentToday(visitors.people.find(v=>v.area===area))
+  }
+  if(list.selectedOptions[0]?.parentElement.disabled)list.selectedIndex=0
+  refresh()
   $('#flyNote').hidden=open()
   $('#peopleControls').hidden=!open()
-  badge.textContent=phase.date+' · Timeline'
-  badge.hidden=open()||!panel.hidden
+  badge.textContent=phase.special?phase.title+' · '+phase.date.slice(0,-5):phase.date+' · Timeline'
+  badge.hidden=current===FAIR.history.default||!panel.hidden
   for(const el of document.querySelectorAll('[data-year]'))el.textContent=open()?'1893':phase.date
   document.body.classList.toggle('past',!open())
  }
@@ -199,7 +221,7 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  $('#resetFair').onclick=()=>set(normal)
  $('#periodView').onchange=e=>{if(e.target.value)reframe(e.target.value);e.target.value=''}
  function leave(){
-  set(normal)
+  if(!open())set(normal)
   present(false)
  }
  const ray=new T.Raycaster()
@@ -212,7 +234,7 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   down=null
   const box=canvas.getBoundingClientRect()
   ray.setFromCamera({x:2*(e.clientX-box.left)/box.width-1,y:1-2*(e.clientY-box.top)/box.height},camera)
-  const hit=ray.intersectObjects(visitors.meshes.filter(m=>m.visible),false)[0]
+  const hit=ray.intersectObjects(visitors.meshes.filter(m=>m.visible&&m.parent.visible),false)[0]
   const p=visitors.pick(hit)
   if(p)togglePerson(p.id)
  })
@@ -223,9 +245,9 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  describe()
  refresh()
  function state(){
-  return {period:current,people:everyone.checked,hiddenVisitors:visitors.people.filter(p=>!p.visible).map(p=>p.id)}
+  return {period:current,people:everyone.checked,hiddenVisitors:activePeople().filter(p=>!p.visible).map(p=>p.id)}
  }
- return {state,leave,present,get phase(){return phases[+slider.value]},get open(){return !panel.hidden},get fair(){return open()},
+ return {state,leave,present,activePeople,get phase(){return phases[+slider.value]},get open(){return !panel.hidden},get fair(){return open()},
   get cast(){return open()&&everyone.checked},
-  restore(id){const i=phases.findIndex(p=>p.id===id);if(i!==-1){set(i);present(true)}}}
+  restore(id,show=true){const i=phases.findIndex(p=>p.id===id);if(i!==-1){set(i);present(show)}}}
 }

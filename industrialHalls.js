@@ -1,5 +1,6 @@
 // Agriculture and Machinery. D1 plates 436, 445, 492, 500–501 and
-// photographs P2-018, 022, 024, 025. Both allotment plans read north down.
+// photographs P2-018, 022, 024, 025 and nine Shepp plates cited below.
+// Both allotment plans read north down.
 // All distances below are feet, relative to the centre of the main lot.
 function buildIndustrialHall(kit,room){
  const {T,put,mats,pennant}=kit,{at,angle,kind,w,d}=room
@@ -494,8 +495,182 @@ function buildIndustrialHall(kit,room){
    web([x+cos(a),y+sin(a),z+4.8],[x+3.65*cos(a),y+3.65*sin(a),z+9.55+j%3],.19,wheat)
   }
  }
+ // Shepp, PH-MINNESOTA through PH-ONTARIO. Keep the plan's allotments
+ // and model the photographed fronts. Heights and unseen returns are inferred.
+ function arcBand(x,y,z,r,t,k,start=0,span=pi,n=16){
+  const p=(i,R)=>[x+R*cos(start+i*span/n),y,z+R*sin(start+i*span/n)]
+  for(let i=0;i<n;i++)face(k,p(i,r),p(i,r+t),p(i+1,r+t),p(i+1,r))
+ }
+ function rosette(x,y,z,r,k){
+  for(let j=0;j<12;j++){
+   const p=(i,s)=>[x+r*s*cos(i*pi/6),y,z+r*s*sin(i*pi/6)]
+   face(j%2?k:wheat,p(j-.5,.51),p(j,1),p(j+.5,.51),[x,y+.36,z])
+  }
+ }
+ function seedCases(x,y,w,tiers){
+  for(let i=0;i<tiers;i++){
+   const z=2.3+i*1.74,v=y-i*1.56,n=Math.floor(w/1.52)-i
+   block(x,v,i?z-1.74:.67,w,1.6,i?1.74:1.63,oak)
+   strip(x,v+.82,z-.19,w,.2,gold)
+   for(let j=0;j<n;j++){
+    const a=x+(j-(n-1)/2)*1.52,k=[corn,green,cream,red,pine][(j+i*3)%5]
+    turn(a,v,[[z,.54],[z+1,.54,k],[z+1.24,.26,light],[z+1.51,.26,stone],[z+1.6,0,white]],6)
+    strip(a,v+.51,z+.29,.43,.4,cream)
+   }
+  }
+ }
+ function minnesota(){
+  for(const s of pair){
+   block(17*s,0,.67,2,39,12,oak)
+   for(let j=-2;j<=2;j++){
+    const v=j*7.5
+    block(17*s,v,.67,3,1.5,12.4,wheat)
+    if(j<2)web([17*s,v,4],[17*s,v+7.5,12],.28,corn)
+   }
+   block(17*s,19,.67,3.7,4,12.4,oak)
+   for(const z of [1,4,10,13])block(17*s,19,z,4.36,4.57,.45,wheat)
+   strip(17*s,21.02,4.7,2.9,5,cream)
+   rosette(17*s,21.14,7.2,1.32,corn)
+   turn(7*s,19,[[.67,1.8],[1.6,1.8,oak],[2,1.28,wheat],[10,1.28,oak],[12,2.31,wheat],[12.4,2.31,corn]],10)
+   for(let j=0;j<26;j++){
+    const p=(t,d)=>[7*s+1.32*cos(t*pi/8),19+1.32*sin(t*pi/8),2+t*.25+d]
+    face(wheat,p(j,0),p(j+1,0),p(j+1,1.78),p(j,1.78))
+   }
+   sheaf(11*s,-9,1,corn)
+   seedCases(12*s,11,8,3)
+  }
+  for(const x of [-12,0,12]){
+   const r=x?4.34:6.25
+   for(let j=0;j<5;j++)arcBand(x,19+j*.24,12,r+j*.33,.34,[oak,cream,corn,wheat,oak][j])
+   for(let j=1;j<16;j++){
+    const u=x+r*cos(j*pi/16),z=12+r*sin(j*pi/16)
+    face(oak,[u-.37,19,z],[u+.37,19,z],[u,19,z-1.14])
+   }
+   rosette(x,20,14+r,1.35,corn)
+   web([x,19,13+r],[x,19,16+r],.13,oak)
+   for(const s of pair)face(bronze,[x,19,15+r],[x+s*2.12,19,16.6+r],[x,19,16+r])
+  }
+  block(0,-15,.67,30,2,13,oak)
+  sign('MINNESOTA',0,-13.9,10,18,3,true)
+  seedCases(0,-6,14,4)
+ }
+ function ohio(){
+  function column(x,y,h,r){
+   turn(x,y,[[.67,1.4*r],[2,1.4*r,oak],[2.4,r,gold],[h*.55,r,corn],[h*.6,r,cream],
+    [h-1.5,r*.86,green],[h-1,r*.86,cream],[h-.51,1.35*r,gold],[h,1.4*r,brass]],8)
+   strip(x+.28*r,y+.94*r,2.4,.14,h-3.9,light)
+  }
+  for(const s of pair){
+   for(let j=0;j<5;j++)column(s*(2+j*3.6),12,13,1)
+   for(let j=0;j<6;j++)column(s*16,7-4.75*j,13,.87)
+   for(const a of [16,20])for(const b of [14,17.5,21])column(s*a,b,7,.58)
+   block(s*18,17.5,7,6.5,9,.71,oak)
+   block(s*18,17.5,7.71,6.9,9.4,.3,gold)
+   sheaf(s*10,-7,.67,wheat)
+  }
+  block(0,0,13,35,31,1.55,oak)
+  for(const z of [13,14.55])block(0,0,z,36,32,.32,cream)
+  for(let j=-15;j<=15;j++)block(j*1.1,15.7,13.45,.54,.79,.94,gold)
+  for(const s of pair){
+   face(blue,[-18,s*15,14.8],[18,s*15,14.8],[0,s*15,20])
+   face(corn,[18*s,-16,14.8],[18*s,16,14.8],[0,16,20],[0,-16,20])
+   web([18*s,16,14.8],[0,16,20],.39,cream)
+   turn(16*s,12,[[14.8,1.2],[17,.72,wheat],[21,1.52,corn],[23,0,wheat]],7)
+  }
+  statue(0,15.42,14.74,4.5)
+  block(0,0,20,.26,.26,7,oak)
+  sign('OHIO',3.4,.15,23,7,3.6,true)
+  for(let i=0;i<4;i++){
+   const y=21-i*2,z=1.63+i
+   block(0,y,.67,28,2,z-.67,oak)
+   for(let j=-6;j<=6;j++)slab(2*j,y,z+.03,1.86,1.91,[cream,corn,wheat,green][(j+6+i)%4])
+  }
+  seedCases(0,-11,11,3)
+ }
+ function pennsylvania(){
+  block(0,18,.67,15,3,13,oak)
+  strip(0,19.56,4.6,13,8.9,blue)
+  for(const s of pair){
+   block(11.5*s,18,.67,8,2,8.4,green)
+   block(15.6*s,0,.67,1.5,40,3,oak)
+   for(const z of [3.2,8.8])rosette(11.5*s,19.3,z,2.1,corn)
+   for(let j=0;j<5;j++)rosette(7.42*s,19.74,3.9+j*1.7,.83,cream)
+   for(const t of pair)web([11.5*s,19.2,7],[11.5*s+t*3.8,19.2,1.5],.15,wheat)
+   turn(15.6*s,18,[[.67,1.2],[10,.92,corn],[11,1.6,wheat],[13,.68,green],[16,0,wheat]],8)
+   // Pale seedwork supporting the shield.
+   web([s*2.4,19.75,7.55],[s*4.7,19.75,6.7],.64,cream)
+   web([s*3.75,19.75,7.1],[s*3,19.75,9.56],.41,cream)
+   web([s*3,19.75,9.53],[s*2.36,19.75,9.24],.32,cream)
+   for(const u of [2.84,4.51])web([u*s,19.75,7.1],[(u+.7)*s,19.75,5.4],.19,cream)
+   web([0,19.6,16.4],[9*s,19.6,11.7],.41,wheat)
+   rosette(6*s,19.66,11.9,1.97,cream)
+   seedCases(s*9,-4,11,4)
+  }
+  arcBand(0,19.64,6,6,.72,wheat)
+  face(wheat,[-2,19.86,9.3],[2,19.86,9.3],[1.8,19.86,6.3],[0,19.86,5.2],[-1.8,19.86,6.3])
+  strip(0,19.91,7.15,3.7,.72,red)
+  rosette(0,19.88,10.35,1.31,cream)
+  for(let j=-2;j<=2;j++)rosette(j*2.9,19.6,2.86,1.39,corn)
+  face(corn,[-2.2,20,16.25],[2.2,20,16.25],[1.3,20,12.65],[-1.3,20,12.65])
+  rosette(0,20.1,14.4,1.24,cream)
+  block(0,18,13.66,4,3.4,2.7,oak)
+  turn(0,18,[[16.3,1],[17,2,stone],[17.83,.61,white],[19,.86,white],[19.48,0,white]],9)
+  block(0,-17,.67,29,1,14,oak)
+  sign('PENNSYLVANIA',0,-16.4,10,23,3)
+ }
+ function wisconsin(){
+  for(const s of pair){
+   block(s*15,0,11,1.48,37,3.3,oak)
+   for(const y of [-17,0,17])block(s*15,y,.67,1.26,1.29,14,wheat)
+   web([s*15,17.8,8],[s*11,17.8,11],.44,pine)
+   for(const y of [-17,0,17])web([s*15,y,8],[s*15,y>0?y-4:y+4,11],.41,pine)
+   seedCases(s*9.7,14,11,4)
+   seedCases(s*9.7,-6,11,4)
+   rosette(s*15,18.5,12.3,2.34,cream)
+  }
+  block(0,17,11,31,1.4,3.2,oak)
+  for(const z of [10.9,14.2,16.6])block(0,17,z,32,1.84,.31,wheat)
+  for(let i=-15;i<15;i++)for(const s of pair)
+   web([i+.5-s*.72,17,14.44],[i+.5+s*.72,17,16.6],.093,cream)
+  sign('WISCONSIN',0,17.82,11.41,22,2.6)
+  seedCases(0,17,7,3)
+ }
+ function ontario(){
+  for(const s of pair){
+   block(17*s,0,14,1,40,2.8,green)
+   for(const y of [-19,0,19])for(let i=0;i<3;i++){
+    const z=.67+i*4.6
+    turn(17*s,y,[[z,1.5],[z+1.8,.82,wheat],[z+2.3,.88,red],[z+4.6,1.65,corn]],8)
+   }
+   for(const y of [-11,13])seedCases(28*s,y,13,4)
+   seedCases(12*s,17,8,3)
+   sheaf(s*28,2,.67,corn)
+   flag(17*s,19,17)
+  }
+  for(const s of pair)for(const y of [-19,0,19])block(17*s,y,14.41,3.5,3.5,.46,wheat)
+  block(0,0,16.4,36,40,.9,corn)
+  for(let j=-40;j<=40;j++)web([j*.43,19,17.25],[j*.44,19,18.3+.24*(j%3)],.17,wheat)
+  block(0,19,14.8,35,2,2,green)
+  sign('ONTARIO CANADA',0,20.04,14.94,24,1.82,true)
+  arcBand(0,19,0,14.5,2.35,green,.17,pi-.34,24)
+  arcBand(0,19.1,0,14.1,.48,wheat,.17,pi-.34,24)
+  turn(0,0,[[.67,7],[2.1,7,oak],[2.55,6,wheat],[11,5,green],[12,6.1,corn],[12,0,oak]],12)
+  for(let i=0;i<12;i++){
+   const a=i*pi/6,x=4.6*cos(a),y=4.6*sin(a)
+   turn(x,y,[[12,.78],[13.7,.78,cream],[14,.38,stone],[14.4,0,white]],6)
+   web([x*1.35,y*1.35,2.2],[x*1.15,y*1.15,11.2],.27,wheat)
+  }
+  seedCases(0,8,13,2)
+ }
  function grainExhibit(name,x,y,w,d,i,reverse=false){
   const h=2/3,r=d/2-2
+  const photographed={MINNESOTA:minnesota,OHIO:ohio,PENNSYLVANIA:pennsylvania,WISCONSIN:wisconsin,CANADA:ontario}[name]
+  if(photographed){
+   frame(x,y,reverse?pi:0)
+   block(0,0,0,w,d,h,pine)
+   photographed()
+   return
+  }
   island(name,x,y,reverse?pi:0,w,d,i)
   const k=[corn,cream,wheat,pine][i%4]
   // Eight inch plinths, three foot counters and pyramidal displays.
@@ -543,9 +718,152 @@ function buildIndustrialHall(kit,room){
   }
   block(x,y,z-1.02,2.14,2.74,2.04,brass)
  }
+ // Shepp, PH-ALLIS, PH-SCHICHAU, PH-COMPOUND and PH-TRIPLE.
+ // Stationary exhibit silhouettes. Drum axes run along the aisle for
+ // the triple gas engine, across it for the two large drive wheels.
+ function drum(x,y,z,r,d,k,across=false,hole=0,spokes=0){
+  const n=spokes?spokes*3:16
+  const p=(j,R,h=0)=>{
+   const u=R*cos(2*pi*j/n),v=R*sin(2*pi*j/n)
+   return across?[x+h,y+u,z+v]:[x+u,y+h,z+v]
+  }
+  for(let j=0;j<n;j++){
+   for(const R of hole?[r,hole]:[r])
+    face(k,p(j,R,-d/2),p(j+1,R,-d/2),p(j+1,R,d/2),p(j,R,d/2))
+   for(const h of [-d/2,d/2]){
+    if(hole)face(k,p(j,r,h),p(j+1,r,h),p(j+1,hole,h),p(j,hole,h))
+    else face(k,p(j,r,h),p(j+1,r,h),p(j,0,h))
+   }
+   if(spokes&&j%3===0)web([x,y,z],p(j,hole),r*.052,k)
+  }
+ }
+ function allis(){
+  for(const y of [-8,8]){
+   block(0,y,.49,39,6,1.84,slate)
+   block(0,y,2.33,39,6.3,.36,iron)
+   block(10,y,2.69,10,5.8,5.84,iron)
+   block(10,y,8.54,10.3,6,.47,slate)
+   block(-8,y,2.69,6,5.5,7.8,iron)
+   drum(16,y,5.84,2.81,4.6,iron,true)
+   drum(18.4,y,5.84,2.42,.47,slate,true)
+   drum(2,y,5.85,.44,8,stone,true)
+   web([-8,y,10.6],[-1.9,y,5.85],.53,slate)
+   for(const x of [6,14]){
+    turn(x,y,[[8.5,.76],[10,.76,stone],[10.4,1,cream],[12,1,white]],10)
+    drum(x,y,12,.91,6.8,white)
+   }
+   drum(10,y,12,.97,10,white,true)
+   rosette(10,y+2.99,5.85,1.1,brass)
+  }
+  drum(-8,0,10.6,9.91,4,iron,false,8.76,10)
+  drum(-8,0,10.6,1.62,22.6,slate)
+  drum(-8,11.55,10.6,1.21,.67,brass)
+  for(const x of [6,14]){
+   drum(x,0,12,.91,17,white)
+   for(const y of [-5,0,5])drum(x,y,12,1.14,.48,stone)
+  }
+  // The flat belt leaves both rims tangentially.
+  const dx=(9.91-2.24)/13,dz=sqrt(1-dx*dx)
+  for(const s of pair){
+   const rim=(x,r,y)=>[x-dx*r,y,10.6+s*dz*r]
+   face(oak,rim(-8,9.91,-1.88),rim(-8,9.91,1.88),rim(-21,2.24,1.88),rim(-21,2.24,-1.88))
+  }
+  drum(-21,0,10.6,2.24,4,slate)
+  drum(-21,0,10.6,.78,8.8,brass)
+  for(const s of pair)block(-21,s*3.6,.5,2.25,1,10.4,iron)
+ }
+ function marine(){
+  block(2,0,.49,30,16,3.5,stone)
+  block(2,0,3.99,30,16.5,.77,iron)
+  block(2,0,17,28,12,6.9,slate)
+  for(const z of [17,23.9])block(2,0,z,28.6,12.6,.36,iron)
+  sign('F. SCHICHAU',1,6.09,19.22,6,2)
+  for(const x of [-7,2,11]){
+   for(const y of [-5,5]){
+    for(const s of pair)web([x+4*s,y,4.7],[x+s*1.54,y,17],.32,slate)
+    turn(x,y,[[5,.51],[13,.51,stone],[13.36,1.6,iron],[16.9,1.6,bronze],[17,2,brass]],8)
+    block(x,y+.7,5.24,5,.57,4.5,iron)
+   }
+   for(const u of [-4.5,4.5])web([x+u,6,17],[x+u,6,24],.11,shadow)
+   drum(x,6.4,11.2,.63,.44,brass)
+  }
+  for(let j=0;j<4;j++){
+   const x=7+j*1.48
+   drum(x,6.4,16,.73,.88,iron)
+   drum(x,6.89,16,.59,.15,white)
+   web([x,7,16],[x+.27,7,16.35],.055,iron)
+  }
+  for(let j=-2;j<=3;j++)web([j*5,8,4.7],[j*5,8,10.5],.12,iron)
+  for(const z of [7.45,10.4])web([-13,8,z],[17,8,z],.15,slate)
+  drum(0,0,6.5,1.14,42,slate,true)
+  drum(-17,0,6.5,5.4,4,iron,true,4.36,8)
+  for(let j=0;j<24;j++)block(-17,5.54*cos(j*pi/12),6.1+5.54*sin(j*pi/12),3.6,.87,.89,slate)
+ }
+ function compound(){
+  block(0,0,.49,35,19,2,stone)
+  block(0,0,2.49,34,18,.75,iron)
+  drum(4,-2,12.14,11.15,5,iron,false,9.83,8)
+  drum(4,0,12.14,1.73,15,slate)
+  drum(4,7.6,12.14,1.42,.7,bronze)
+  const t=Math.acos((11.24-.69)/18)
+  for(let i=-5;i<=5;i++){
+   const y=i*.42-2
+   for(const s of pair)web([4+11.24*cos(t),y,12.14+s*11.24*sin(t)],
+    [22+.69*cos(t),y,12.14+s*.69*sin(t)],.144,oak)
+   const p=j=>[4+11.24*cos(t+j*(pi-t)/8),y,12.14+11.24*sin(t+j*(pi-t)/8)]
+   for(let j=0;j<16;j++)web(p(j),p(j+1),.136,slate)
+  }
+  drum(22,-2,12.14,.6,5,brass)
+  for(const y of [-5,1])web([22,y,.49],[22,y,12.14],.54,slate)
+  for(const x of [-8,13]){
+   block(x,5,3.24,8.5,8,6.6,bronze)
+   drum(x,5,9.84,4.25,8,bronze)
+   drum(x,9.32,7.65,3.4,.8,iron)
+   drum(x,9.9,7.65,2.44,.46,slate)
+   drum(x,10.4,7.65,.85,1,brass)
+   for(let j=0;j<12;j++)block(x+2.88*cos(j*pi/6),9.9,7.43+2.88*sin(j*pi/6),.4,.32,.4,stone)
+   drum(x,10.5,12,1.15,.33,brass,false,.97,6)
+   drum(x,9.89,12,.18,1.56,slate)
+  }
+  web([-8,7.95,7.65],[4,7.95,12.14],.7,slate)
+  web([4,7.95,12.14],[13,7.95,7.65],.53,iron)
+ }
+ function triple(){
+  block(0,0,.49,19,13,1.86,iron)
+  block(0,0,2.35,19.4,13.4,.35,slate)
+  drum(0,2.32,7,1,29,slate,true)
+  for(const s of pair){
+   drum(s*11,2.32,7,6.42,1.73,iron,true,5.62,6)
+   drum(s*11,2.32,7,1.52,2.42,slate,true)
+   block(s*8.4,2.32,2.66,1.34,3,5.5,bronze)
+  }
+  for(const x of [-5.6,0,5.6]){
+   for(const s of pair){
+    web([x+2*s,3.6,3],[x+1.55*s,.5,13.36],.26,slate)
+    web([x+2*s,-4,3],[x+1.55*s,.5,13.36],.26,slate)
+    web([x+s*1.56,.5,13],[x+s*1.56,.5,18.4],.17,brass)
+   }
+   turn(x,.5,[[9,.56],[12.63,.56,stone],[13,1.56,iron],[13.49,1.9,slate],
+    [16.74,1.88,bronze],[17,2,brass],[17.67,1.35,slate],[17.74,0,iron]],10)
+   web([x,2.32,7],[x,.5,10.47],.5,stone)
+   web([x,.5,17.64],[x,-2,20.45],.36,iron)
+   drum(x,2.37,15,.6,1.3,brass)
+   drum(x,2.32,7,1.5,2.48,iron,true)
+  }
+  drum(0,-2,20.45,.45,13.5,slate,true)
+  drum(0,.5,18.4,.2,15,brass,true)
+ }
  function machine(x,y,a,type,i){
   const k=[bronze,red,iron,green][i%4]
-  island(type,x,y,a,48,37,i)
+  const photographed=y>0&&({ALLIS:allis,GERMANY:marine,'GREAT BRITAIN':x===156?compound:triple})[type]
+  island(photographed?'':type,x,y,a,48,37,i)
+  if(photographed){
+   photographed()
+   // Retain the plan labels on the low rail to keep the sightline clear.
+   block(0,17.5,.94,14,.35,1.8,oak)
+   sign(type,0,17.72,1,13.86,1.68)
+   return
+  }
   block(0,0,.55,35,18,1.4,iron)
   block(0,0,1.95,34,17,.34,brass)
   if(type==='PRINTING PRESSES'||type==='BABCOCK'||type==='GOSS'){

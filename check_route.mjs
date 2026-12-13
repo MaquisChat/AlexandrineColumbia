@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const html=readFileSync('index.html','utf8')
 const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
-const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','roofWalk','history','exhibits/sources','exhibits/plates','exhibits/plan']
+const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','roofWalk','history','exhibits/sources','exhibits/plates','exhibits/plan','exhibits/photos','exhibits/rooms','exhibits/days']
 let previous=-1
 for(const script of scripts){
  const position=html.indexOf('src="'+script+'.js"')
@@ -83,7 +83,12 @@ do{
  }
 }while(last!==seen.size)
 for(const route of net.routes)assert(route.points.every(p=>seen.has(p.join())),route.name)
-for(const [id,,x,y] of stops.slice(11).filter(row=>!FAIR.navigation.manufactures.stops.includes(row[0])))assert(seen.has([x,y].join()),id)
+// Manufactures has its own three-dimensional route graph, checked below.
+const {photoTour,manufactures:m}=FAIR.navigation
+const manufacturesPhotos=photoTour.filter(p=>p.kind==='manufactures').map(p=>p.stop)
+assert.equal(manufacturesPhotos.length,5)
+const manufacturesStops=new Set([...m.stops,...manufacturesPhotos])
+for(const [id,,x,y] of stops.slice(11))if(!manufacturesStops.has(id))assert(seen.has([x,y].join()),id)
 assert(!walkable(...net.midway.wheel))
 assert(!walkable(-4100,0))
 console.log(net.routes.length,'fair routes,',total.toFixed(1),'m of paths,',seen.size,'connected waypoints')
@@ -95,7 +100,7 @@ const halls=FAIR.navigation.publicHalls
 assert.deepEqual([...halls.stops],Array.from({length:13},(_,i)=>'S'+(51+i)))
 assert.deepEqual(Array.from(halls.rooms,r=>r.stop),[...halls.stops])
 const entrances=new Set(halls.rooms.map(r=>r.name+' · entrance'))
-const outdoor=new Set(net.routes.filter(r=>!r.interior&&!entrances.has(r.name)).flatMap(r=>r.points.map(p=>p.join())))
+const outdoor=new Set(net.routes.filter(r=>!r.interior&&!r.photoHall&&!entrances.has(r.name)).flatMap(r=>r.points.map(p=>p.join())))
 assert.equal(net.routes.filter(r=>r.interior).length,2*halls.rooms.length)
 for(const room of halls.rooms){
  const {name,stop,interior,x,y,w,d}=room,at=hallFrame(room)
@@ -112,7 +117,9 @@ for(const room of halls.rooms){
  assert.equal(links[0].target,'coh.'+interior,stop)
  assert.equal(anchor[4],5.5,stop)
  assert(aisles.some(r=>r.points.some(([e,n])=>e===anchor[2]&&n===anchor[3])),stop+' outside aisles')
- for(const route of [approach,...aisles]){
+ const branches=net.routes.filter(r=>r.photoHall===interior)
+ for(const r of branches)assert(aisles.some(a=>a.points.some(p=>p.join()===r.points[0].join())),r.name+' junction')
+ for(const route of [approach,...aisles,...branches]){
   const points=route.points.map(([e,n])=>[e,n,0])
   follow(points.reverse()) // Forward direction covered by the network check above.
   const radius=route.width/2-net.clearance
@@ -134,7 +141,6 @@ console.log(halls.rooms.length,'public halls with connected approaches, cross ai
 
 // Walk into Manufactures from all four fair paths. Verify both ways on
 // every flight, above and below the deck and through selected exhibits.
-const m=FAIR.navigation.manufactures
 assert.equal(m.stairs.length,30)
 assert.equal(m.fingers.length,86)
 function onAxis([e,n,z]){
@@ -180,6 +186,49 @@ assert(!walkable(65,664,m.level))
 assert.equal(walkGrade(-143,1006.5,0),0)
 assert.equal(walkGrade(-143,1006.5,m.level),m.level)
 console.log(m.stops.length,'Manufactures stops,',m.routes.length,'route segments and all 30 flights verified')
+
+// Verify each archive link against the image's album and leaf, even offline.
+const plates=new Map(FAIR.photos.map(p=>[p.id,p]))
+assert.equal(plates.size,FAIR.photos.length)
+function checkLeaf(id){
+ const {record,url,credit,sha256}=plates.get(id)
+ assert(credit.trim()&&/^[a-f0-9]{64}$/.test(sha256),id)
+ const leaf=url.match(/^https:\/\/archive\.org\/download\/([^/]+)\/page\/(n\d+)(?:_w\d+)?\.jpg$/)
+ if(leaf)assert.equal(record,'https://archive.org/details/'+leaf[1]+'/page/'+leaf[2]+'/mode/1up',id)
+ else{
+  const page=url.match(/^https:\/\/columbus\.iit\.edu\/bookfair\/1500\/(\d+)\.jpg$/)
+  assert(page,id)
+  assert.equal(record,'https://columbus.iit.edu/bookfair/'+page[1]+'.html',id)
+ }
+}
+assert.deepEqual(Array.from(photoTour,p=>p.stop),Array.from({length:34},(_,i)=>'S'+(83+i)))
+assert.equal(new Set(photoTour.map(p=>p.original)).size,34)
+assert.equal(FAIR.photos.filter(p=>p.exhibition).length,34)
+for(const {stop,kind,hall,photo,original,sourceImage} of photoTour){
+ const [id,title,x,y,h,u,v,z,note]=stops[Number(stop.slice(1))]
+ assert.equal(id,stop)
+ assert.equal(h,5.5,stop)
+ assert([u,v,z].every(Number.isFinite)&&Math.hypot(u-x,v-y)>0&&note.trim(),stop)
+ const plate=plates.get(photo)
+ assert(plate.exhibition&&plate.title===title&&plate.stop===stop&&plate.hall===hall,stop)
+ checkLeaf(photo)
+ assert.equal(original,plate.record,stop)
+ assert.equal(sourceImage,plate.url,stop)
+ const links=FAIR.interactions.filter(a=>a.stop===stop)
+ assert.equal(links.length,1,stop)
+ assert.equal(links[0].records[0],photo,stop)
+ if(kind==='manufactures'){
+  assert.equal(links[0].target,'coh.Manufactures_Stands',stop)
+  assert(m.routes.some(r=>r.some(([a,b,c])=>x===a&&y===b&&c===0)),stop)
+ }else{
+  const room=halls.rooms.find(r=>r.kind===kind)
+  assert(room.name===hall&&room.records.includes(photo),stop)
+  assert.equal(links[0].target,'coh.'+room.interior,stop)
+  assert(net.routes.some(r=>(r.interior===room.interior||r.photoHall===room.interior)&&
+   r.points.some(([a,b])=>x===a&&y===b)),stop)
+ }
+}
+console.log(photoTour.length,'photographed exhibits verified on public and Manufactures routes')
 
 // The lift joins two disconnected walking levels. Never allow an ordinary
 // walking step to snap to the ground or onto the surrounding glass roof.
@@ -247,9 +296,29 @@ for(const phase of FAIR.history.phases){
  assert(phase.url.startsWith('https://')&&phase.records.length&&phase.records.every(id=>records.has(id)),phase.id)
 }
 assert(FAIR.history.phases.some(p=>p.id===FAIR.history.default))
-assert.equal(new Set(FAIR.history.phases.map(p=>p.id)).size,9)
+const {phases}=FAIR.history
+assert.equal(phases.length,15)
+assert.equal(new Set(phases.map(p=>p.id)).size,15)
+assert.deepEqual(Array.from(phases.slice(0,3),p=>p.id),['works','opening-day','fair'])
+const days=phases.filter(p=>p.special)
+assert.deepEqual(Array.from(days,p=>[p.id,p.date,p.records[0]]),[
+ ['opening-day','May 1 1893','DAY-BF96'],
+ ['independence-day','July 4 1893','DAY-BF968'],
+ ['illinois-day','August 24 1893','DAY-BF808'],
+ ['douglass-day','August 25 1893','DAY-TRIB'],
+ ['chicago-day','October 9 1893','BC-018'],
+ ['marine-day','October 25 1893','DAY-BF969']
+])
+for(const day of days){
+ const view=FAIR.detailViews.find(v=>v.id===day.camera)
+ assert.equal(view.day,day.id)
+ assert.deepEqual(view.records,day.records)
+ assert([...view.eye,...view.target,view.vfov].every(Number.isFinite),day.id)
+ assert.equal(day.url,plates.get(day.records[0]).record,day.id)
+ for(const id of day.records)if(id.startsWith('DAY-')||id==='BC-018')checkLeaf(id)
+}
 for(const a of FAIR.interactions)assert(a.records.every(id=>records.has(id)),a.stop)
-console.log(filmIDs.size,'film records, C10, album references and nine dated views checked')
+console.log(filmIDs.size,'film records, album references and',phases.length,'timeline views including',days.length,'special days checked')
 
 // The Midway graph must meet the same connectivity rules as the exhibition halls.
 const midway=net.midway,exhibitRoutes=net.routes.filter(r=>r.midwayExhibit)

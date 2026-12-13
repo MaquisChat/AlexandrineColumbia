@@ -212,7 +212,7 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   const [x,y]=project([e,n])
   const [mx,my]=project(midway.origin)
   let zone=5
-  if(roof||fair.navigation.publicHalls.stops.includes(id))zone=7
+  if(roof||fair.navigation.publicHalls.stops.includes(id)||fair.navigation.photoTour.some(p=>p.stop===id))zone=7
   else if(show.stops.includes(id))zone=6
   else if(x<mx+midway.length+5&&Math.abs(y-my)<330)zone=0
   else if(i<11||id===hall[0]||['Terminal Station','Golden Door'].includes(title))zone=1

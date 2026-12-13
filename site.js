@@ -33,9 +33,9 @@ function buildFairSite(kit,plan){
   for(let i=0;i<edge.length;i++)slab(edge[i],edge[(i+1)%edge.length],4,-8.4,8.15,'shade')
  }
  start('Avenues',['M1','D1','P2-063','P2-097'])
- for(const {width,points,interior,midwayExhibit} of routes){
+ for(const {width,points,interior,photoHall,midwayExhibit} of routes){
   if(midwayExhibit)continue // Individual lots supply floors and walk bounds.
-  const surface=interior?'hallDeck':'walk'
+  const surface=(interior||photoHall)?'hallDeck':'walk'
   for(let j=0;j<points.length;j++){
    const p=points[j]
    if(j)slab(points[j-1],p,width,-2,1.96,surface)

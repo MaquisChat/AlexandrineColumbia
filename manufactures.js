@@ -191,14 +191,219 @@ function buildManufactures(kit,m){
  for(const [name,color] of [['madder',0xbd634b],['indigo',0x527283],['flax',0xe6ca84]]){
   mats[name]=new T.MeshStandardMaterial({name,map:brocade,color,roughness:.89})
  }
- start('Manufactures_Stands',['D1','D1-228','D1-229','D1-230','ML-GROUND','ML-GALLERY'])
+ start('Manufactures_Stands',['PH-072','PH-090','PH-092','PH-126','PH-128','D1','D1-228','D1-229','D1-230','ML-GROUND','ML-GALLERY'])
  for(const stand of m.stands)buildStand(...stand)
+ // Shepp's photographs establish individual objects and sightlines, not
+ // booth boundaries. Keep these sets inside the existing D1 stand lots.
+ function photographedStand(place,block,angle,sign,title,w,d){
+  const pottery=(u,v,h,q)=>{
+   const curve=[[0,0],[.32,0],[.33,.1],[.17,.17],[.16,.33],[.38,.5],[.47,.85],[.39,1.04],[.18,1.17],[.18,1.43],[.27,1.49]]
+   put(new T.LatheGeometry(curve.map(([r,t])=>new T.Vector2(q*r,q*t)),10),...place(u,v),h,'staff')
+   for(const [r,t] of [[.45,.93],[.27,1.47]])drum(...place(u,v),h+t*q,r*q,.04*q,'gilt',r*q,10)
+  }
+  const arch=(u,v,h,r,key='gilt',arc=pi,thick=.09)=>{
+   put(new T.TorusGeometry(r,thick,4,16,arc),...place(u,v),h,key,angle)
+  }
+  const line=(u,v,h,U,V,H,r,key)=>rod(...place(u,v),h,...place(U,V),H,r,r,key)
+  const plate=(u,v,h,r,key='staff')=>{
+   put(new T.CylinderGeometry(r,r,.1,16).rotateX(pi/2),...place(u,v),h,key,angle)
+   arch(u,v-.06,h,r*.82,'gilt',pi*2,.04)
+  }
+  // Swags hang from the two higher corners of the fabric.
+  function swag(u,v,h,width,drop){
+   const g=new T.PlaneGeometry(width,1,24,1),p=g.attributes.position
+   for(let i=0;i<p.count;i++){
+    const t=p.getX(i)*2/width
+    p.setY(i,(p.getY(i)-.5)*(.12+drop*(1-t*t)))
+    p.setZ(i,.09*Math.cos(34*t))
+   }
+   g.computeVertexNormals()
+   put(g,...place(u,v),h,'velvet',angle)
+   put(new T.TorusGeometry(1,.021,4,24,pi).rotateZ(pi).scale(width/2,drop,4),...place(u,v-.14),h-.08,'gilt',angle)
+  }
+  function gable(u,v,h,width,rise,key){
+   const face=new T.BufferGeometry()
+   face.setAttribute('position',new T.Float32BufferAttribute([-width/2,0,0,width/2,0,0,0,rise,0],3))
+   face.setIndex([0,1,2])
+   face.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,.5,1],2))
+   face.computeVertexNormals()
+   put(face,...place(u,v),h,key,angle)
+  }
+  const danish=title==='DANMARK',wool=title==='WOOLENS',papers=w===70
+  const span=danish?39:wool?32:papers?20:24
+  block(0,d/2,0,w,d,.2,'parquet')
+  block(0,d-.5,.2,w,1,16,'ivory')
+  // Recess the adjoining cases to preserve the photographed foreground.
+  for(const side of sides){
+   block(side*(w/2-.5),d/2,.2,1,d,16,'ivory')
+   const width=(w-span)/2,count=Math.ceil(width/11),step=width/count
+   for(let j=0;j<count;j++){
+    const u=side*(span/2+(j+.5)*step)
+    block(u,12,.2,step,4,3,'oak')
+    block(u,13.6,3.2,step,.8,8,'umber')
+    for(const t of sides)block(u+t*(step/2-.18),11.8,3.2,.32,3,8,'oak')
+    block(u,11.8,11.2,step,4,.33,'gilt')
+    put(new T.PlaneGeometry(step-.8,7.6),...place(u,13),7.2,['flax','indigo','madder'][j%3],angle)
+    if(!wool&&!papers)for(const t of sides)pottery(u+t*step*.2,11.3,3.2,1.5)
+   }
+  }
+  if(wool){
+   // PH-072. Paneled base, three fluted pilasters, paired windows.
+   block(0,3,.2,29,5,3.2,'oak')
+   block(0,5.25,3.4,29,.5,8.6,'midnight')
+   for(const h of [.2,3.2,11.6,12.4])block(0,3,h,29.6,5.5,.25,'umber')
+   for(let j=-4;j<=4;j++){
+    block(j*3.1,.45,.77,2.73,.18,1.98,'umber')
+    block(j*3.1,.33,.89,2.5,.12,1.74,'oak')
+   }
+   for(const j of [-2,-1,0,1,2]){
+    block(j*7,2.9,3.4,j%2?.24:.98,5,8.2,'oak')
+    if(j%2===0){
+     for(let i=-2;i<=2;i++)block(j*7+.17*i,.34,3.56,.08,.12,7.6,'umber')
+     block(j*7,2.9,11.1,1.34,5.4,.48,'gilt')
+    }
+   }
+   block(0,3,11.8,29,5,.8,'oak')
+   for(const s of sides){
+    line(0,.58,15.6,14.7*s,.58,12.6,.22,'oak')
+    for(let i=0;i<5;i++){
+     const h=4.05+1.23*i
+     line(7.7*s,3,h,13.4*s,3,h,.61,['velvet','ivory','patina','wine','glaze'][i])
+     for(const j of [9,12])line(j*s,3,h,(j+.34)*s,3,h,.63,'staff')
+    }
+    for(let j=0;j<3;j++){
+     const cloth=new T.PlaneGeometry(2.15,6.7-j*.7).rotateZ(s*.13)
+     put(cloth,...place(s*(1.56+j*1.84),3-j*.3),7.7+j*.36,['flax','madder','indigo'][j],angle)
+    }
+   }
+   gable(0,.66,12.6,29,3,'umber')
+   return
+  }
+  if(danish){
+   // PH-090 and PH-092. A direct view under the valance to the bowl.
+   block(0,3,16,18,4,5,'ivory')
+   block(0,3,20.8,19,5,.45,'bronze')
+   sign('DENMARK',0,.91,19.64,8,1.95)
+   for(let j=0;j<6;j++)plate((j-2.5)*2.57,.9,17.25,1.02)
+   for(const s of sides){
+    const u=s*13
+    block(u,3,.2,10.2,4,20.6,'ivory')
+    block(u,3,.2,10.4,4.3,3,'oak')
+    for(const t of sides){
+     block(u+4.84*t,1,3,.6,1,18,'stone')
+     line(u+5.1*t,.84,20.8,u,.84,27,.34,'bronze')
+     for(let i=0;i<3;i++){
+      const f=t*(i+1)
+      const tilt=-Math.atan(f/6.3),v=.86-i*.17
+      line(u,v,13.7,u+f,v,20.35,.064,'oak')
+      const cloth=(W,H,key,depth)=>put(new T.BoxGeometry(W,H,.03).rotateZ(tilt),...place(u+f*.61,v-depth),17.54,key,angle)
+      cloth(1.16,4.87,'velvet',.07)
+      cloth(.18,4.87,'trim',.11)
+      cloth(1.16,.26,'trim',.13)
+     }
+    }
+    arch(u,.76,17,4.2,'bronze',pi,.16)
+    plate(u,.19,14.8,1.11,'gilt')
+    block(u,.18,14.6,2.22,.14,1.63,'gilt')
+    for(let j=0;j<3;j++)block(u,.08,14.61+.52*j,1.52,.07,.18,'midnight')
+    gable(u,.94,20.8,10.2,6.2,'ivory')
+    plate(u,.7,22.6,1.7)
+    for(let j=0;j<12;j++){
+     const a=j*pi/6
+     block(u+1.15*Math.cos(a),.6,22.51+1.15*Math.sin(a),.11,.06,.18,'iron')
+    }
+    line(u,.55,22.6,u-.9,.55,23,.07,'iron')
+    line(u,.55,22.6,u+.45*s,.55,23.65,.07,'iron')
+    // Ship silhouettes stand in for the two painted harbor scenes.
+    block(u,.89,3.5,7.1,.32,8.6,'gilt')
+    block(u,.63,3.8,6.6,.24,8,'glaze')
+    block(u,.45,3.8,6.6,.18,2.7,'patina')
+    block(u,.32,6.5,3.16,.08,.27,'umber')
+    block(u,.31,6.77,.09,.07,3.9,'ivory')
+    gable(u-.64,.32,6.96,1.14,3.35,'trim')
+    gable(u+.74,.32,6.94,1.32,2.3,'trim')
+    swag(s*4,1.7,16,8,3.2)
+    block(7.36*s,2,1,1,1,15,'velvet')
+    block(s*10,22,.2,6,4,2.6,'oak')
+    block(s*10,23,2.8,6,.6,6,'umber')
+    for(let j=-1;j<=1;j++)for(let i=0;i<3;i++)plate(s*10+j*1.8,22.54,4+1.84*i,.8)
+    drum(...place(3*s,12),.2,.5,1.2,'clay',.8,8)
+    for(let i=-2;i<=2;i++){
+     const g=new T.SphereGeometry(1,6,4).scale(.36,1.6,.22).rotateZ(i*.5)
+     put(g,...place(3*s-i*.6,12),2.35,'leaf',angle)
+    }
+   }
+   block(0,16,.2,3,3,4.6,'stone')
+   drum(...place(0,16),4.8,1,1,'bronze',.48,12)
+   drum(...place(0,16),5.8,.58,.66,'bronze',2.6,18)
+   drum(...place(0,16),6.46,2.6,.13,'gold',2.6,18)
+   block(7,32,.2,4.4,4.4,2.7,'stone')
+   drum(...place(7,32),2.9,2,9,'staff',1.14,4)
+   drum(...place(7,32),11.9,1.14,1.5,'staff',0,4)
+   return
+  }
+  if(papers){
+   // PH-128. Shepp gives the booth footprint as ten by eighteen feet.
+   block(0,5,.2,18,10,.38,'stone')
+   block(0,5,11,18,10,.6,'ivory')
+   block(0,5,11.6,17.7,9.7,.13,'gilt')
+   for(const u of [-8.72,-3,3,8.72]){
+    block(u,.46,.58,.29,.29,10.42,'trim')
+    for(const t of sides){
+     if(Math.abs(u+t)>9)continue
+     line(u,.43,8.6,u+2*t,.43,10.9,.07,'trim')
+     arch(u+t*.49,.43,10.32,.39,'trim',2*pi,.061)
+     arch(u+t*1.44,.43,10.62,.26,'trim',2*pi,.052)
+    }
+   }
+   sign('ART WALL PAPERS',-5.85,.24,9.1,5.08,1.04,true)
+   for(const u of [-8,-6,-4,-2,2,4,6,8]){
+    block(u,9.77,.58,2,.39,10.42,'ivory')
+    for(const [h,H,key] of [[2.22,2.96,'flax'],[6.99,6.2,['madder','indigo','flax'][Math.abs(u/2)%3]]]){
+     put(new T.PlaneGeometry(1.83,H),...place(u,9.51),h,key,angle)
+    }
+   }
+   for(const u of [-7,-4,4,7]){
+    put(new T.BoxGeometry(2.2,3.24,.12).rotateX(-.24),...place(u,6),2.14,'oak',angle)
+    put(new T.PlaneGeometry(2.04,3.05).rotateX(-.24),...place(u,5.91),2.14,u%2?'indigo':'flax',angle)
+   }
+   block(0,6,3.2,3,2,.21,'ivory')
+   for(const s of sides)for(const t of sides)block(1.32*s,6+t*.8,.58,.13,.13,2.62,'ivory')
+   return
+  }
+  // PH-126. Stepped cases with two kinds of china, framed by silk.
+  block(0,10,.2,22,1,14,'ivory')
+  block(0,9,.2,22,.5,10,'velvet')
+  block(0,7.5,.2,8,3,3.2,'oak')
+  for(const s of sides){
+   swag(s*3.4,8.6,11,6.8,2.8)
+   swag(s*3.4,8.35,11,6.8,1.97)
+   const u=6*s
+   block(u,6.85,.2,4.5,.4,9.4,'oak')
+   for(const t of sides)block(u+2.14*t,5.56,.2,.23,2.56,9.4,'umber')
+   for(const h of [.2,1.7,3.2,5.33,7.44,9.6]){
+    block(u,5.57,h,4.7,2.97,.2,'oak')
+    block(u,4.08,h+.05,4.73,.09,.04,'gilt')
+    if(h===9.6){pottery(u,5.7,h+.2,1.03);continue}
+    for(let j=-1;j<=1;j++){
+     if(s<0&&h>2)plate(u+j*1.31,5.89,h+1,.63)
+     else pottery(u+j*1.25,5.59,h+.2,h>2?1.12:.78)
+    }
+   }
+   pottery(s*2.8,7,3.4,1.39)
+  }
+  pottery(0,7.2,3.4,2.38)
+  sign('ROYAL WORCESTER',0,9.38,12.45,11.5,1.61,true)
+ }
  // Lower-cost section scenery behind the principal fronts. Distinct
  // timber, stucco, lacquer, glass, and shop counter kits share a scale.
  function buildStand(e,n,angle,title,d,w,k,base){
   const {place,block:slab}=facade(e,n,angle)
   const block=(u,v,h,W,D,H,key)=>slab(u,v,h+base,W,D,H,key)
   const sign=lettering(place,angle)
+  if(d===62&&base===0&&['DANMARK','WOOLENS','GREAT BRITAIN'].includes(title)){
+   return photographedStand(place,block,angle,sign,title,w,d)
+  }
   const wall=['ivory','oak','wine','stone','velvet','umber','patina','ivory'][k]
   const trim=['trim','gilt','ivory','trim','gold','oak','gilt','bronze'][k]
   const cloth=['wine','midnight','umber','midnight','oak','wine','velvet','glass'][k]

@@ -204,8 +204,12 @@ function buildGardenHall({T,box,put,mats,pennant},room){
    // Low walls around the head of the two open courts, with central gateways.
    const front=local(0,j*113,j>0?0:pi)
    for(const s of pair){
-    front.beam(86*s,0,0,115,1.6,2.76,'stone')
-    bays(local(86*s,113*j,j>0?0:pi),114,6,2.76,17,false,1.6)
+    // Leave a passage to the fruit stands in the southwest curtain.
+    const spans=j<0&&s<0?[[-129,28,2],[-65,73,4]]:[[86*s,114,6]]
+    for(const [u,width,count] of spans){
+     block(u,113*j,0,width,1.6,2.76,'stone')
+     bays(local(u,113*j,j>0?0:pi),width,count,2.76,17,false,1.6)
+    }
    }
    gateway(front,34,24,57)
    front.beam(0,0,19.77,287,2,14.23,'ivory')
@@ -437,7 +441,215 @@ function buildGardenHall({T,box,put,mats,pennant},room){
    stone(X+1.25*a,Y-1.25*b,Z,.12*w,.21*w,.31+.36*random(),i%2?0xcee6dc:0xfdfae9,5)
   }
  }
+ // PH-DOME. Garland swags on the drum and broad leaves above the cascade.
+ function domePlanting(){
+  for(let i=0;i<20;i++){
+   const a=i*pi/10,x=89*cos(a),y=89*sin(a)
+   const P=t=>[89*cos(a+.156*t),89*sin(a+.156*t),30+3*t*t]
+   const Q=t=>[x-2*sin(a)*sin(t),y+2*cos(a)*sin(t),28+2*cos(t)]
+   for(let j=0;j<12;j++){
+    bar(P(j/6-1),P((j+1)/6-1),.31,0x355d39)
+    bar(Q(j*pi/6),Q((j+1)*pi/6),.46,0x3f713f)
+   }
+  }
+  for(const s of pair)for(let i=0;i<28;i++){
+   const a=2.4*i,z=9+i*.59,x=-42+(27-7*i/28)*cos(a),y=s*(34+17*sin(a))
+   if(x>-33&&Math.abs(34-s*y)<10)continue // leave the cascade visible
+   stone(x,y,z,4.87,3.7,3.42,choose(greens),6)
+   fan(x,y,z+1.14,5.13)
+  }
+  for(const s of pair)for(let i=0;i<36;i++){
+   const a=i*2.4,r=12+i%5,z=17+i*.43
+   fan(-42+r*cos(a),s*(34+r*sin(a)),z,5+4*random(),11)
+  }
+ }
+ // PH-NYPOOL. The long reflecting pool and planted borders.
+ function waterGarden(){
+  // Repeat the visible ribs over the long axis. The span is estimated.
+  for(let j=0;j<9;j++){
+   const v=20+j*7.5
+   const P=i=>[116+18*cos(i*pi/16),v,19+14.8*sin(i*pi/16)]
+   for(let i=0;i<16;i++)bar(P(i),P(i+1),.16,'patina')
+   for(const s of pair)post(116+18*s,v,0,.18,19.1,'patina')
+  }
+  for(const s of pair){
+   bar([116+18*s,20,19],[116+18*s,80,19],.19,'patina')
+   for(let i=0;i<10;i++){
+    const y=27+i*5.7
+    stone(116+18*s,y,4,4.53,5.43,4.88,choose(greens))
+    fan(116+18*s,y,7,8+3*random())
+   }
+  }
+  turn(116,46,[[10,0,29],[10,.75,29],[8.9,.75,28],[8.9,.1,28]],'trim',40)
+  disk(116,46,.56,9,'water',40,28)
+  for(let i=0;i<31;i++){
+   const a=i*2.4,r=.16+.65*random(),x=116+7.6*r*cos(a),y=46+27*r*sin(a)
+   disk(x,y,.58+.004*i,.42+.61*random(),choose(greens),10)
+   if(i%4===0)for(let j=0;j<7;j++){
+    const c=cos(j*.9),s=sin(j*.9)
+    quad(0xffeccd,[x,y,.71],[x+.2*c+.12*s,y+.2*s-.12*c,.85],
+     [x+.32*c,y+.32*s,1.12],[x+.2*c-.12*s,y+.2*s+.12*c,.85])
+   }
+  }
+  for(const s of pair){
+   for(let i=0;i<15;i++){
+    const x=116+s*15,y=22+4.2*i
+    fan(x,y,0,4+3*random())
+    if(i%4===1){
+     palm(x,y,0,12+7*random(),6)
+     const u=x-5*s
+     post(u,y,15,.055,19,'iron')
+     turn(u,y,[[.28,14],[1.64,15.6],[.1,15.6]],0x8d6041)
+     fan(u,y,15,3.1)
+    }
+   }
+   for(let i=0;i<4;i++){
+    const x=116+s*(2+4*i)
+    stone(x,79,5.5,6,5,6.5,choose(greens))
+    fan(x,78,9,11)
+    fan(x,75,0,8)
+   }
+  }
+ }
+ // Raised single-stroke lettering. A common grid keeps signs in geometry
+ // exports without a separate font, canvas or texture.
+ function placard(f,name,z,h){
+  // 3 by 5 grid numbered left to right from the top.
+  const glyph={A:'c14e 68',D:'c015bdc',H:'0c 2e 68',I:'02 1d ce',L:'0ce',N:'c0e2',O:'139db51',
+   S:'2137bdc',W:'0c7e2',E:'20ce 68',U:'09db2',T:'02 1d'}
+  const w=(name.length*.85+.6)*h
+  f.beam(0,0,z-.27*h,w,.18,1.54*h,'umber')
+  for(let j=0;j<name.length;j++){
+   const p=k=>f.point((j-(name.length-1)/2)*.85*h+(k%3-1)*h*.25,-.12,z+h*(1-Math.floor(k/3)/4))
+   for(const line of (glyph[name[j]]||'').split(' '))for(let t=1;t<line.length;t++){
+    bar(p(parseInt(line[t-1],16)),p(parseInt(line[t],16)),h*.045,0xffe9ae)
+   }
+  }
+ }
+ function fruitGallery(){
+  const fruit=[0xd5b54a,0xb04132,0x8d9d4b,0xe89539]
+  function jar(x,y,z,h){
+   turn(x,y,[[.44,z],[.45,z+h*.82],[.33,z+h]],pane,7)
+   post(x,y,z+h,.36,.12,'gilt')
+   disk(x,y,z+h+.12,.36,'gilt',7)
+   for(let i=0;i<3;i++)stone(x,y,z+h*(.2+i*.26),.37,.37,.14*h,choose(fruit),4)
+  }
+  // PH-ILFRUIT. Sloping trays above the paneled lower cabinet.
+  block(-119,-182,0,6,37,2.2,'ivory')
+  block(-120,-182,7.55,4,37,.41,'trim')
+  for(let i=0;i<12;i++){
+   const y=-198.5+i*3
+   block(-115.97,y,.24,.14,2.77,1.74,'trim')
+   block(-115.87,y,1.41,.2,.33,.15,'gilt')
+   const tray=(u,v)=>[-116-u,y+v,2.2+u*.46]
+   quad(0x604231,tray(0,-1.5),tray(0,1.5),tray(5,1.5),tray(5,-1.5))
+   bar(tray(0,-1.5),tray(5,-1.5),.17,'ivory')
+   if(i%3===0)post(-119,y-1.48,3.52,.19,4.03,'trim')
+   const tint=choose(fruit)
+   for(let j=0;j<5;j++)for(const s of pair)stone(-116.6-j,y+s*.62,2.77+.46*j,.42,.49,.39,tint,4)
+   jar(-120,y,7.96,1.56+random())
+  }
+  placard(local(-117.74,-182,pi/2),'ILLINOIS',8.12,1.44)
+  // PH-IDFRUIT. The jar shelves face a long table of specimens.
+  for(const s of pair){
+   const x=-108+s*9
+   block(x,-261,0,5.3,42,2.84,s>0?'ivory':'umber')
+   for(let i=0;i<21;i++){
+    const y=-241-2*i
+    if(s>0){
+     for(let j=0;j<3;j++){
+      if(!i)block(x+.9*j,-261,2.84+j*2.73,5.5-1.8*j,42,.25,'trim')
+      jar(x-1.85+j*1.78,y,3.09+j*2.73,2.3)
+     }
+    }else{
+     disk(x,y,2.89,.9,'ivory',10)
+     for(let j=0;j<4;j++)stone(x+.42*cos(j*2),y+.42*sin(j*2),3.19,.32,.33,.31,choose(fruit),4)
+    }
+    if(i%5===0){
+     post(x+s*2,y,2.84,.15,10.3,'ivory')
+     bar([x+s*2,y,13],[-108,y,16],.12,'patina')
+     for(let j=0;j<10;j++)fan(x+s*2-s*j,y,12.61+j*.28,1.16,6)
+    }
+   }
+  }
+  for(const s of pair){
+   post(-108+s*3,-251,14,.06,1.2,'iron')
+   quad(0x783c36,[-108+4.8*s,-250.8,11.1],[-108+7.5*s,-250.8,10.16],
+    [-108+6.9*s,-250.8,12],[-108+4.8*s,-250.8,12.9])
+  }
+  placard(local(-108,-251,pi),'IDAHO',11.5,2)
+ }
+ // PH-NSW. The photographed tower consists of tiers of tins, with a
+ // lantern and gallery above. Keep each row legible at visitor eye level.
+ function newSouthWales(){
+  const x=-120,y=-23
+  block(x,y,0,6.43,6.43,.4,'umber')
+  block(x,y,.4,5.6,5.6,3.39,'ivory')
+  block(x,y,3.79,7.12,7.12,.34,'umber')
+  for(let j=0;j<4;j++)for(let i=0;i<3;i++){
+   const f=local(x,y,j*pi/2)
+   for(let k=-3;k<=3;k++)post(...f.point(.81*k,2.76,.43+1.13*i),.4,1.07,0xe7dbbb,.4,6)
+  }
+  for(let j=0;j<7;j++){
+   const r=2.44-.077*j,z=4.13+1.08*j
+   for(let i=0;i<20;i++){
+    const a=i*pi/10
+    post(x+r*cos(a),y+r*sin(a),z,.32,1.02,0xf8efda,.32,6)
+   }
+   disk(x,y,z+1.025,r+.27,'trim')
+  }
+  turn(x,y,[[2.26,11.59],[3.29,11.96],[3.29,12.2],[0,12.2]],'ivory',20)
+  post(x,y,12.2,1.52,2.97,pane,1.52,12)
+  post(x,y,12.5,.58,1.91,'bulb')
+  ring(x,y,13.76,3.14,.15,.13,'trim',20)
+  for(let i=0;i<20;i++){
+   const a=i*pi/10
+   post(x+3*cos(a),y+3*sin(a),12.2,.075,1.58,'trim')
+   if(i%2===0)post(x+1.55*cos(a),y+1.55*sin(a),12.2,.086,3,'ivory')
+  }
+  turn(x,y,[[2.1,15.1],[2.1,15.35],[.22,16.63],[.1,17.4]],0x574d40,12)
+  // Glass-fronted specimen cases and a pair of mounted seals on rocks.
+  for(const s of pair){
+   const u=-128+s*22
+   for(const b of pair)for(const c of pair)post(u+3.83*b,-26+1.89*c,0,.13,8.73,'trim')
+   for(const z of [2.31,8.43])block(u,-26,z,8.37,4.2,.29,'ivory')
+   block(u,-24.1,2.6,7.62,.07,5.82,pane)
+   for(let j=-1;j<=1;j++)fish(local(u,-26,pi),1.17*j,0,5.5+j*1.61,3.82,0xc7a261,s)
+   const a=-134+2.1*s,b=-34.2,k=s<0?0x655245:0x897669,z=s<0?4.7:6
+   stone(a,b,z*.39,4.26,3.55,z*.63,0x857664)
+   bar([a+s*3,b,z],[a,b,z+.45],.5,k,1.27,8)
+   bar([a,b,z+.45],[a-.53*s,b+.42,z+2.41],1.27,k,.63,8)
+   stone(a-.59*s,b+.51,z+2.61,.73,.91,.74,k)
+   for(const c of pair){
+    bar([a+.77*c,b+.41,z+1],[a+1.65*c,b+1.56,z-.47],.33,k,.13)
+    stone(a-.59*s+.39*c,b+1.19,z+2.83,.11,.11,.11,0x211815,4)
+   }
+  }
+  const f=local(-129,-40,pi)
+  placard(f,'NEW SOUTH WALES',11.46,1.35)
+  f.beam(0,0,20,58,.21,.16,'bronze')
+  for(const s of pair){
+   post(-129+s*28,-40,0,.16,20,'bronze')
+   post(-129+s*7,-40,13,.05,7,'iron')
+  }
+  for(let j=-4;j<=4;j++){
+   const u=j*6.1,k=j%2?0x334768:0x893c3b
+   const flag=(x,z)=>f.point(u+x,.24*sin(x+z*.39),z)
+   for(let i=-2;i<2;i++)quad(k,flag(i,13.8),flag(i+1,13.8),flag(i+1,20),flag(i,20))
+   const p=(x,z,d=.32)=>f.point(u+x,-d,z)
+   for(const s of pair)bar(p(-1.76*s,18.56),p(1.76*s,19.88),.1,0xeee6d1)
+   for(const t of [.17,.09]){
+    const c=t>.1?0xfef1dc:0xbd3a33,d=t>.1?.33:.45
+    bar(p(-1.79,19.23,d),p(1.79,19.23,d),t,c)
+    bar(p(0,18.36,d),p(0,19.95,d),t,c)
+   }
+   stone(...f.point(0,-.25,16),.79,.23,.8,0xe6d5aa,7)
+  }
+ }
  function conservatory(){
+  domePlanting()
+  waterGarden()
+  fruitGallery()
   // Open centre and annular gallery carried on a ring of columns.
   ring(0,0,18.67,105,26,1.68,'stone',72)
   for(const z of [18.33,20.36,23.51])ring(0,0,z,80,2.11,.42,'trim',72)
@@ -506,7 +718,7 @@ function buildGardenHall({T,box,put,mats,pennant},room){
      stone(u+6.38*cos(a),s*(v+6.38*sin(a)),3.05+.68*random(),.78,.84,.82,choose(blossoms),4)
     }
    }
-   for(const u of [104,132])urn(u,19.4*s,4.1)
+   for(const u of s<0?[104,132]:[132])urn(u,19.4*s,4.1)
    for(const u of [22,33,44,55]){
     block(u,15.9*s,0,10.71,5.6,1.67,'trim')
     block(u,15.9*s,1.67,10.91,5.89,.46,'stone')
@@ -540,6 +752,7 @@ function buildGardenHall({T,box,put,mats,pennant},room){
    for(let j=0;j<6;j++){
     const v=s*(132+j*43)
     fan(38,v,0,12,21)
+    if(s<0&&j<4)continue
     block(-101,v,0,9,32,2.81,'oak')
     block(-101,v,2.81,9.55,32.32,.39,'ivory')
     for(let i=-4;i<=4;i++)stone(-101,v+3.2*i,3.87,1.37,.99,1,choose([0xebbf52,0x7d9145,0xb84a36]),4)
@@ -707,6 +920,7 @@ function buildGardenHall({T,box,put,mats,pennant},room){
    }
    for(const s of pair){
     for(const i of [0,1]){
+     if(i===1&&j<0&&s<0){newSouthWales();continue}
      const x=(58+78*i)*s
      vessel(x,29*j,i?34:41,i?.08*j:0,i===0)
      rods(local(x+30*s,j*28,j>0?pi:0))

@@ -206,6 +206,24 @@ def check(browser, url):
     page.locator('#closeArchive').tap()
     page.locator('#touchHud').wait_for(state='visible')
     assert page.locator('#places').input_value() == '36'
+    # Inspect the archive links without needing a network connection to the
+    # album. Check the wrap from the last Manufactures stop into Agriculture.
+    page.select_option('#places','116')
+    for sid, plate, leaf in [('116', 'PH-128', 'n128'), ('83', 'PH-MINNESOTA', 'n164')]:
+        if sid == '83':
+            page.locator('#nextPhoto').tap()
+        original = f'https://archive.org/details/sheppsworldsfair00shep_0/page/{leaf}/mode/1up'
+        page.wait_for_function("link => document.querySelector('#sourcePhoto').href === link", arg=original)
+        assert page.locator('#sourcePhoto').is_visible()
+        assert page.locator('#places').input_value() == sid
+        assert page.locator('#photoNumber').get_attribute('href') == 'interiors.html#S' + sid
+        page.locator('#viewPhoto').tap()
+        page.locator('#archive').wait_for(state='visible')
+        assert page.locator('#picker').input_value() == plate
+        assert page.locator('#credit').get_attribute('href') == original
+        page.locator('#closeArchive').tap()
+        assert page.locator('#places').input_value() == sid
+    print('Touch photo tour, original album links and archive return passed')
     page.select_option('#places','-4')
     page.wait_for_function("document.querySelector('#readout').textContent.startsWith('Flight')")
     assert page.inner_text('#where b') == 'Columbia’s barge'
@@ -217,7 +235,8 @@ def check(browser, url):
     page.locator('#filmRoom form button').tap()
     page.locator('#touchMenu').tap()
     page.locator('#touchHistory').tap()
-    assert page.locator('#visitorList option').count() == 171
+    active_visitors = page.locator('#visitorList optgroup:not([disabled]) option')
+    assert active_visitors.count() == 171
     page.locator('#toggleVisitor').tap()
     assert page.inner_text('#population').startswith('170 /')
     page.locator('#allPeople').tap()
@@ -225,12 +244,30 @@ def check(browser, url):
     page.locator('#allPeople').tap()
     assert page.inner_text('#population').startswith('171 /')
     page.locator('#earlier').tap()
+    assert page.inner_text('#epoch') == 'May 1 1893 · Opening Day'
+    assert page.locator('#fairDays').input_value() == 'opening-day'
+    page.locator('#earlier').tap()
     assert '1892' in page.inner_text('#epoch')
     page.locator('#periodPhotos').tap()
     assert page.locator('#picker').input_value() == 'BF-038'
     page.locator('#closeArchive').tap()
     page.locator('#historyBadge').tap()
     page.locator('#resetFair').tap()
+    page.select_option('#fairDays', 'chicago-day')
+    assert page.inner_text('#epoch') == 'October 9 1893 · Chicago Day'
+    assert page.locator('#period').input_value() == '6'
+    assert page.inner_text('#where b') == 'Chicago Day · October 9'
+    assert active_visitors.count() > 171
+    assert page.inner_text('#population') == f'{active_visitors.count()} / {active_visitors.count()} visitors'
+    chicago = 'https://archive.org/details/officialviewsofw1893worl/page/n74/mode/1up'
+    assert page.locator('#periodSource').get_attribute('href') == chicago
+    page.locator('#periodPhotos').tap()
+    assert page.locator('#picker').input_value() == 'BC-018'
+    assert page.locator('#credit').get_attribute('href') == chicago
+    page.locator('#closeArchive').tap()
+    page.locator('#historyBadge').tap()
+    page.locator('#resetFair').tap()
+    assert active_visitors.count() == 171
     page.locator('#closeHistory').tap()
     assert page.locator('#historyBadge').is_hidden()
     print('Touch film selection, people, timeline and dated photograph links passed')
