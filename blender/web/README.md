@@ -1,6 +1,24 @@
 # Detailed architecture in the browser
 
-The live fair overlays two Blender buildings on its original Study 16 scene. Try the [Administration rotunda](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B2) and [Electricity gallery after dark](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B8). B1–B4 cover Administration and B5–B12 cover Electricity. These camera positions in [studyViews.js](../../studyViews.js) adapt the Blender views to perspective lenses and the surrounding fair. Every view has a comparison record. New scans come from the [Administration](../administration/Research.md) and [Electricity](../electricity/Research.md) registers.
+The live fair overlays four Blender buildings on its original Study 16 scene. Try the [Administration rotunda](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B2) and [Electricity gallery after dark](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B8). B1–B4 cover Administration and B5–B12 cover Electricity. These camera positions in [studyViews.js](../../studyViews.js) adapt the Blender views to perspective lenses and the surrounding fair. Every view has a comparison record. New scans come from the [Administration](../administration/Research.md) and [Electricity](../electricity/Research.md) registers.
+
+## Two interiors at South Pond
+
+Choose **Blender · Anthropology** (B13–B23) or **Blender · Forestry** (B24–B31). Use the camera controls to move from the threshold to the main floor or gallery. Selecting Walk at B21 or B22 lands just inside the guardrail. The previous and next buttons in the photo strip step through each hall. Nearby objects have historical comparison material. The older exterior views remain in the guide for comparison.
+
+| Hall | Balanced exterior + interior | High exterior + interior |
+| --- | --- | --- |
+| Anthropology | 108 + 528 kB | 306 + 2,370 kB |
+| Forestry | 119 + 554 kB | 554 + 1,903 kB |
+
+These are compressed transfer sizes. Linked parts use instancing. The active hall on Balanced takes 50 draw calls in Anthropology and 47 in Forestry before shadow passes. Both interiors can remain loaded when the camera is within 26 ft of both footprints, so visitors can use the narrow passage between them. On Low an interior link opens a still with a choice of switching to Balanced or returning outside. If a high resolution pack fails to load the viewer tries the reduced geometry. The browser omits nearly transparent case panes and simplifies the lighting, lettering and materials.
+
+Build the daylight and light masters using the [Anthropology](../anthropology/README.md) and [Forestry](../forestry/README.md) instructions. These commands pack the Blender meshes directly. Repeat with `--check` at the end to compare them with the installed geometry.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P blender/web/anthropology.py -- output --out browser-models
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P blender/web/forestry.py -- output --out browser-models
+```
 
 ## Detail and performance
 
@@ -19,9 +37,9 @@ Walk from S7 through the east door. The monument and souvenir Treasury cross tha
 
 ### When WebGL 2 is unavailable
 
-Building links open a gallery of 12 Blender stills with period sources. B7 and B8 have additional night renders. These are the original Blender camera compositions, so the framing differs slightly from the live views. B5 looks at the portal from the other side of the plaza. On the hosted rooftop page choose **Building views** to start at B1. No 3D geometry downloads occur in the gallery.
+Building links open a gallery of 31 Blender stills and 112 architectural views with period sources. B7 and B8 have additional night renders. These are the original Blender camera compositions, so the framing differs slightly from the live views. B5 looks at the portal from the other side of the plaza. On the hosted rooftop page choose **Building views** to start at B1. No 3D geometry downloads occur in the gallery.
 
-The images in `browser-models/views` come from the original Administration and Electricity photo guides, converted from PNG to WebP at quality 90. [studyStills.js](../../studyStills.js) maps each view to the corresponding image name. Only the displayed still is requested.
+The Administration and Electricity images in `browser-models/views` come from the original photo guides, converted from PNG to WebP at quality 90. The remaining views use Blender Cycles renders. [studyStills.js](../../studyStills.js) maps each view to the corresponding image name. Only the displayed still is requested.
 
 ## Rebuild the checked-in geometry
 
@@ -40,4 +58,4 @@ The export step converts lettering to meshes in memory. It leaves the master fil
 
 Run `node check_route.mjs` for the original routes and `node check_studies.mjs` for loading, camera selection, cancellation, failed-download recovery and historical swaps. The second test needs Node 20+ with `three@0.180.0` installed. To test the complete viewer locally, serve the checkout over HTTP. A file URL can block binary fetches. Use `?touch=1&quality=balanced#B8` to test the compact controls.
 
-Stills use the active architecture. **Export GLB** and **Game data** retain the stable base scene. Use the Blender placement tools to assemble high-detail scenes for film work. The eight web files include visual geometry only. They are not standalone collision meshes.
+Stills use the active architecture. **Export GLB** and **Game data** retain the stable base scene. Use the Blender placement tools to assemble high-detail scenes for film work. The sixteen web files include visual geometry only. They are not standalone collision meshes.

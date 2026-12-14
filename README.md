@@ -2,19 +2,27 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**[Play Study 18 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and run `python -m http.server 3000 --bind 127.0.0.1` from the extracted folder. Open http://localhost:3000/ in a WebGL 2 browser. HTTP allows local model streaming. The GitHub copy loads Three.js 0.180.0 from jsDelivr.
+**[Play Study 19 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and run `python -m http.server 3000 --bind 127.0.0.1` from the extracted folder. Open http://localhost:3000/ in a WebGL 2 browser. HTTP allows local model streaming. The GitHub copy loads Three.js 0.180.0 from jsDelivr.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
+
+## South Pond interiors · Study 19
+
+[Anthropology main aisle](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B14) · [Ward’s mammoth](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B22) · [Forestry veranda](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B24) · [Timber hall](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B26) · [Quebec gateway](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B29) · [Cliff Dwellers](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B-cliff-dwellers)
+
+On the **Fair map**, choose a destination under **South grounds**. Select **Walk** or press **F** to land, then use the same controls as in the Court. Both halls have their own groups in **Exhibits & film** and the phone menu. In the [building guide](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/buildings.html#B13), select **Next hall view** to follow the tour and open the linked period photographs, plans and accounts. The 19 new views work as stills on devices without WebGL 2. Choose **Balanced** to explore the smaller models or **High** for the lettering, relief and fine timber details.
+
+The [Forestry Building](blender/forestry/README.md) has 92 groups of three tree trunks on the veranda and a one-minute Blender camera move. The [research notes](blender/forestry/Research.md) explain the 208 × 528 ft footprint and the 12 ft adjustment toward the lake to clear the neighboring entrance steps. The [41 records](blender/forestry/sources.json) include the official plan and photographs of the center pyramid, Canada and Siam. See [the web build guide](blender/web/README.md) to repack both Blender studies and [the game notes](GAME.md) for navigation and source metadata.
 
 ## Anthropological Building · Blender study 03
 
 [Build and explore the hall](blender/anthropology/README.md) · [Compare the evidence](blender/anthropology/Research.md) · [Source register](blender/anthropology/sources.json)
 
-The full-size Blender study adds both floors, a four-sided gallery, four working staircases and selected exhibits from the classical courts to Ward’s mammoth. A 36-second camera move follows the main aisle. Use the optional context builder for a copy of the fair with the new building, and the offline preview for a reduced 3D tour. The published Study 18 map still uses its earlier frontage.
+The full-size Blender study adds both floors, a four-sided gallery, four working staircases and selected exhibits from the classical courts to Ward’s mammoth. A 36-second camera move follows the main aisle. Use the optional context builder for a copy of the fair with the new building, and the offline preview for a reduced 3D tour. The browser now streams the replacement hall when you approach it.
 
 ## Buildings across the grounds · Study 18
 
-[Browse 124 camera views](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/buildings.html) · [Building survey and historical records](blender/grounds/Survey.md) · [Rebuild the combined Blender scene](blender/grounds/README.md)
+[Browse 143 camera views](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/buildings.html) · [Building survey and historical records](blender/grounds/Survey.md) · [Rebuild the combined Blender scene](blender/grounds/README.md)
 
 Open **Buildings** in the viewer or choose a Blender group under **Exhibits & film**. On phones tap the current place name, or use **Buildings** in the menu. The Golden Door, the eagles on Manufactures, the state pavilions and the Midway shopfronts are among 112 newly detailed locations. Where only part of a structure is documented the new work focuses on that feature.
 

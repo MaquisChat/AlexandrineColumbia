@@ -1,6 +1,14 @@
 # Court of Honor · evidence and tour ledger
 
-Revision 16. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+Revision 19. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
+
+## South Pond · Forestry and Anthropology
+
+[Forestry research](blender/forestry/Research.md) · [Forestry register](blender/forestry/sources.json) · [Walk the timber hall](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B26)
+
+B24–B31 trace the Forestry displays. [The Directory plan](https://archive.org/details/officialdirector00worl/page/1108/mode/1up) and contemporary guides support a 13 by 33 bay structure of 208 × 528 ft. The shift of 12 ft toward the lake clears Anthropology’s approach stairs. It is a model adjustment to the schematic M1 placement. [White and Igleheart](https://archive.org/details/worldscolumbian00whit/page/184/mode/1up) show the interior. [Shepp’s photographs](https://archive.org/details/sheppsworldsfair00shep_0/page/315/mode/1up) help identify individual displays. The colors, specimen order and missing elevations remain interpretive. Use `python fetch_sources.py --forestry` to verify all 41 files.
+
+B13–B23 cover Anthropology. For the suspended octopus, [the Werner album](https://archive.org/details/photographsworl00worl/page/n154/mode/1up) and [The Dream City](https://archive.org/details/dreamcityportfol00worl/page/n238/mode/1up) give conflicting names for the mount. The model uses the latter attribution. The gallery laboratory represents a historical display. Measurements were used to promote unsupported racial hierarchies. The model omits human remains and personal measurements.
 
 ## Anthropological Building · Blender study 03
 

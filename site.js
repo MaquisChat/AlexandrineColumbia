@@ -91,6 +91,9 @@ function buildFairSite(kit,plan){
      const u=j*Math.cos(turn)-t*(d/2-2)*Math.sin(turn),v=j*Math.sin(turn)+t*(d/2-2)*Math.cos(turn)
      drum(x+u,y+v,-8.5,1.35,10.1,'oak',1.35,6)
     }
+   }else if(['Anthropology','Forestry'].includes(item[0])&&kit.separate){
+    // Keep the district intact for historical phases and the film export.
+    kit.separate(item[0],()=>buildPavilion(kit,item,i))
    }else buildPavilion(kit,item,i)
   }
  }

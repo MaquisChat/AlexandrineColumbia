@@ -5,7 +5,14 @@ const studyPlates={
  B5:'Electricity-Portal', B6:'Electricity-Franklin',
  B7:'Electricity-Nave', B8:'Electricity-Gallery',
  B9:'Electricity-Bell', B10:'Electricity-Western',
- B11:'Electricity-Westinghouse', B12:'Electricity-Mural'
+ B11:'Electricity-Westinghouse', B12:'Electricity-Mural',
+ B13:'Anthropology-Portal', B14:'Anthropology-Aisle', B15:'Anthropology-Skidegate',
+ B16:'Anthropology-Greek', B17:'Anthropology-Casts', B18:'Anthropology-Games',
+ B19:'Anthropology-South', B20:'Anthropology-Laboratory', B21:'Anthropology-Overlook',
+ B22:'Anthropology-Mammoth', B23:'Anthropology-Octopus',
+ B24:'Forestry-Portico', B25:'Forestry-Vestibule', B26:'Forestry-Nave',
+ B27:'Forestry-Stockade', B28:'Forestry-Pyramid', B29:'Forestry-Quebec',
+ B30:'Forestry-Siam', B31:'Forestry-Woodenware'
 }
 function studyPlateUrl(id,night){
  if(id.startsWith('B-'))return 'browser-models/grounds/'+id+'.webp'

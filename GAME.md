@@ -1,5 +1,15 @@
 # Building a game at the fair
 
+## Study 19 · Walking from Anthropology to Forestry
+
+**Game data** adds `buildingStudies` with 31 close camera compositions, supplementary records and the placement of two new walkable halls. Each camera stores an eye and target in fair feet. Resolve record IDs against the base photos, supplementary sources and the architectural citations. The placement origin gives the floor center. Rotate around the vertical axis by `angle` radians. Distances and levels here use feet. Each streamed mesh already includes this transformation and a conversion to metres.
+
+The original lots and camera IDs remain available. Suppress the individual `South_Grounds` meshes by their `lot` field and the corresponding Study 18 relief when using the full building. Keep the original hall in an archived layer when building a new film scene. See [Forestry placement](blender/forestry/place.py) and [Anthropology placement](blender/anthropology/place.py).
+
+Use [anthropologyGrade](anthropologyWalk.js) before [forestryGrade](forestryWalk.js), passing east, north, previous ground height and whether both parts of that hall are ready. A finite result is the new height, NaN rejects the step, and undefined passes it to the next test. A closed building retains safe approach paving. The two buildings can coexist in the lane between them. A visitor can walk straight from the north apron to the main aisle, ascend a return staircase and follow the four-sided gallery. The gallery is 22 ft above the fair plane, 18 ft above the interior floor. The B21 and B22 cameras are across the rail from their walking positions. Forestry uses the fair plane with sixteen openings, a covered walk, and obstructions around the redwood and displays. The browser constraints approximate the floor plan. Build engine collision volumes separately for other movement types and physics.
+
+Run `node check_anthropology_walk.mjs`, `node check_forestry_walk.mjs` and `node check_studies.mjs` from the repository root.
+
 ## Study 18 · Architectural detail streaming
 
 The 112 site layers sit outside the stable gameplay graph. Keep the original routes, stairs, interaction targets and walk boundaries. Their visual geometry adds no collision or new accessible rooms. Cinematic cameras and local bounds are in [architectureList.js](architectureList.js). **Game data** includes this manifest. **Export GLB** retains the stable base model. Use [the Blender assembly](blender/grounds/README.md) for the new details in film or engine work.

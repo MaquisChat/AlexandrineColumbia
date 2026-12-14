@@ -49,14 +49,16 @@ input{vertical-align:middle;max-width:120px}
 <link rel="stylesheet" href="exhibits/season.css">
 <link rel="stylesheet" href="exhibits/visit.css">
 <script src="touch.js?v=13.1"></script>
-<link rel="stylesheet" href="study.css?v=18">
+<link rel="stylesheet" href="study.css?v=19">
 <script src="graphics.js?v=17"></script>
 <script src="studyViews.js"></script>
-<script src="studyStills.js?v=18"></script>
+<script src="studyStills.js?v=19"></script>
 <script src="architectureList.js"></script>
 <script src="architecture.js"></script>
 <script src="studyFinishes.js"></script>
 <script src="studyBuildings.js"></script>
+<script src="anthropologyWalk.js"></script>
+<script src="forestryWalk.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
 <header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 18</small>
@@ -143,6 +145,13 @@ input{vertical-align:middle;max-width:120px}
  <a id="sourcePhoto" target="_blank" rel="noopener">Original photo ↗</a>
  <button id="nextPhoto" aria-label="Next exhibit">›</button>
 </div>
+<dialog id="hallStill" aria-labelledby="hallTitle">
+ <h2 id="hallTitle"></h2>
+ <img alt="">
+ <p></p>
+ <div><button id="hallLoad">Load 3D view</button><button id="hallOutside">Go outside</button>
+ <a>Period sources</a></div>
+</dialog>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
 </script>
@@ -265,11 +274,22 @@ function start(name,refs){
  group.userData={id:'coh.'+name,refs,placement:'approximate M1',details:'interpretive blockout'}
  model.add(group)
 }
-function finish(){
- if(group)createDressing({T,box,drum,put,rod,oval,ft},group.name)
+// Flush individual lots into their own meshes within the district. The
+// exported parent, historical visibility and neighboring pavilions stay intact.
+function separate(lot,build){
+ finish(null)
+ build()
+ finish(lot)
+}
+function finish(lot){
+ if(group&&lot===undefined)createDressing({T,box,drum,put,rod,oval,ft},group.name)
  for(const [key,list] of Object.entries(parts)){
   const mesh=new T.Mesh(mergeGeometries(list),mats[key])
   mesh.name=group.name+'_'+key
+  if(lot){
+   mesh.userData.lot=lot
+   mesh.name+='_'+lot
+  }
   projectSurface(key,mesh.geometry,group.userData.materialAngle)
   if(group.name==='Ground')finishCourtSurface(T,mesh,key,mats,ft)
   if(key==='parquet')shadeHallFloor(T,mesh.geometry,FAIR.navigation.electricity,ft)
@@ -386,7 +406,7 @@ drum(ax,0,212,14,4,'gold',11)
 drum(ax,0,216,10,4,'trim',10)
 start('Administration_Rotunda',['D1','A1'])
 makeRotunda({T,box,drum,rod,put,pillar,facade},ax)
-const hallKit={T,box,drum,rod,oval,put,pillar,dome,start,mats,figure,facade,ft,pennant,current:()=>group}
+const hallKit={T,separate,box,drum,rod,oval,put,pillar,dome,start,mats,figure,facade,ft,pennant,current:()=>group}
 start('Manufactures',['D1','D1-224','M1','P1','P2-001','P2-002','P2-003','P2-005','P2-115','ML-ASSEMBLY','D1-228','D1-229'])
 for(const sign of sides)for(const long of [false,true])buildManufacturesFacade(hallKit,sign,long)
 buildWings(hallKit,65,1138.5)
@@ -634,12 +654,44 @@ if(!presets.includes(quality)){
  if(!presets.includes(quality))quality='auto'
 }
 const effectiveQuality=()=>quality==='auto'?autoLevel:quality
+const hallStill=$('#hallStill')
+let hallRequest=null
+function offerStill(view,failed){
+ if(hallStill.open)return
+ hallRequest=view
+ controls.reset()
+ $('#hallTitle').textContent=studyHalls[view.building]+' · '+view.label
+ hallStill.querySelector('img').src=studyPlateUrl(view.id,false)
+ hallStill.querySelector('img').alt='Blender view of '+view.label
+ hallStill.querySelector('p').textContent=failed?
+  'The hall could not load. You can retry, see the original sources or continue outside.':
+  'Low graphics uses a still for this interior. Choose Balanced to walk through the hall.'
+ hallStill.querySelector('a').href='buildings.html#'+view.id
+ $('#hallLoad').textContent=failed?'Retry 3D':'Use Balanced'
+ hallStill.showModal()
+}
+$('#hallLoad').onclick=()=>{
+ hallStill.close()
+ if(effectiveQuality()==='low'){
+  setQuality('balanced')
+  if(touchMode)$('#quality').value=quality
+ }else $('#detailRetry').click()
+ goToId(hallRequest.id)
+}
+$('#hallOutside').onclick=()=>{hallStill.close();goToId(hallTours[hallRequest.building][0].id)}
+hallStill.oncancel=e=>{e.preventDefault();$('#hallOutside').click()}
 desktopQuality.options[0].textContent='Auto · '+autoLevel
 desktopQuality.value=quality
 graphics.apply(effectiveQuality())
 function setQuality(name){
  if(!presets.includes(name))return
  quality=name
+ const hall=studies.insideHall(camera.position)
+ if(effectiveQuality()==='low'&&hall){
+  const selected=flightViews[-index-1],entrance=hallTours[hall][0]
+  if(selected?.building===hall&&selected!==entrance)offerStill(selected,false)
+  else goToId(entrance.id)
+ }
  graphics.apply(effectiveQuality())
  desktopQuality.value=quality
  try{localStorage.setItem('alexandrine.'+(touchMode?'mobile':'desktop')+'Quality',name)}catch{}
@@ -842,6 +894,8 @@ const photoGroups=[...new Set(tour.map(t=>t.hall))].map(hall=>[
  hall+' · photos',tour.filter(t=>t.hall===hall).map(t=>stops.find(s=>s[0]===t.stop))
 ])
 const regions=architectureGroups(architectureList)
+const studyHalls={administration:'Administration',electricity:'Electricity',anthropology:'Anthropology',forestry:'Forestry'}
+const hallTours=Object.fromEntries(studies.halls.map(({building})=>[building,studyViews.filter(v=>v.building===building)]))
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
 exhibits.setAttribute('aria-label','Midway exhibits, interiors, Wild West and film viewpoints')
@@ -860,9 +914,9 @@ exhibits.append(showGroup)
 const films=document.createElement('optgroup')
 films.label='Film views'
 for(const view of flightViews.slice(0,firstStudy))films.append(new Option(view.label,view.id))
-for(const building of ['administration','electricity']){
+for(const building of Object.keys(studyHalls)){
  const section=document.createElement('optgroup')
- section.label='Blender · '+(building==='administration'?'Administration':'Electricity')
+ section.label='Blender · '+studyHalls[building]
  for(const v of studyViews.filter(v=>v.building===building))section.append(new Option(v.label,v.id))
  exhibits.append(section)
 }
@@ -971,11 +1025,22 @@ function overview(id,fromPeriod=false){
  camera.position.copy(point(...view.eye))
  camera.lookAt(point(...view.target))
  camera.fov=tracking?reviewFov():view.vfov
+ if(hallTours[view.building]){
+  if(camera.aspect<1)camera.fov=Math.min(88,view.vfov+24*(1-camera.aspect))
+  if(view!==hallTours[view.building][0]&&effectiveQuality()==='low')offerStill(view,false)
+ }
  camera.updateProjectionMatrix()
- $('#note').textContent=view.district?view.name+' · '+view.description:view.description
+ $('#note').textContent=view.id==='B-anthropology'&&effectiveQuality()!=='low'?
+  'Anthropology · The official plan gives a 415 by 255 foot hall with galleries on all four sides. Choose Main aisle to enter.':
+  view.district?view.name+' · '+view.description:view.description
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',(tracking&&b===reviewCam)||(id===-3&&b===midwayCam)||(id===-1&&b===panorama)))
 }
-const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(-2),onArchive:()=>openArchive('M1')})
+const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(-2),onArchive:()=>openArchive('M1'),
+ halls:studies.halls,onStudy:goToId,destinations:[
+  ['B14','Anthropology · main aisle',studies.halls.find(h=>h.building==='anthropology').origin],
+  ['B26','Forestry · timber hall',studies.halls.find(h=>h.building==='forestry').origin],
+  ['B-cliff-dwellers','Cliff Dwellers',architectureList.views.find(v=>v.id==='B-cliff-dwellers').origin]
+ ]})
 $('#map').onclick=()=>{
  if(comparing)closeStudy()
  controls.reset()
@@ -992,7 +1057,12 @@ function goToId(id){
 function inside(x,y,[l,b,r,t]){return x>=l&&x<=r&&y>=b&&y<=t}
 // Track the current level where the two gallery bridges overlap the nave.
 // maxRise allows one full frame of sprinting up a flight, never a jump.
-function walkGrade(x,y,previous=0,blocked=()=>false){
+function walkGrade(x,y,previous=0,blocked=()=>false,openHalls){
+ if(openHalls){
+  const grade=anthropologyGrade(x,y,previous,openHalls.has('anthropology'))??
+    forestryGrade(x,y,previous,openHalls.has('forestry'))
+  if(grade!==undefined)return grade
+ }
  const n=FAIR.navigation, hall=n.electricity, maxRise=1.4
  const m=n.manufactures
  if(Math.abs(previous-m.roof.level)<=maxRise){
@@ -1032,10 +1102,26 @@ $('#fly').onclick=()=>{
  releaseTracking()
  if(!flying)mode(true)
  else{
-  const p=camera.position,x=p.x/ft,y=-p.z/ft
+  const p=camera.position
   const eye=p.y/ft-5.5
-  const choices=[eye,...(eye>=roof.level?[roof.level]:[]),FAIR.navigation.electricity.level,0]
-  const grade=choices.map(h=>walkGrade(x,y,h,studies.blocked)).find(Number.isFinite)
+  // A film lens may be suspended over the gallery rail. Land on the
+  // adjoining deck, never on the exhibit floor 18 feet below the subject.
+  const view=flightViews[-index-1]
+  if(studies.openHalls.has('anthropology')&&view?.building==='anthropology'&&p.distanceTo(point(...view.eye))<.5){
+   if(view.id==='B21')p.copy(point(...anthropologyPoint(85,64,23.5)))
+   if(view.id==='B22')p.copy(point(...anthropologyPoint(2,-164,23.5)))
+  }
+  const insideHall=studies.insideHall(p)
+  if(insideHall&&!studies.openHalls.has(insideHall)){
+   $('#note').textContent='The interior needs Balanced or High graphics. Wait for the hall to load before walking.'
+   return
+  }
+  const choices=[eye,...(insideHall==='anthropology'?(eye>=15?[22,4]:[4]):[]),...(eye>=roof.level?[roof.level]:[]),FAIR.navigation.electricity.level,0]
+  const grade=choices.map(h=>walkGrade(p.x/ft,-p.z/ft,h,studies.blocked,studies.openHalls)).find(Number.isFinite)
+  if(grade===undefined&&insideHall){
+   $('#note').textContent='Move over an open aisle or a landing to walk.'
+   return
+  }
   if(grade===undefined)return visit(1)
   mode(false)
   p.y=(5.5+grade)*ft
@@ -1043,6 +1129,7 @@ $('#fly').onclick=()=>{
 }
 const keys=new Set()
 onkeydown=e=>{
+ if(hallStill.open)return
  if(e.key==='Escape'&&historyView.open){historyView.present(false);return}
  if(e.key==='Escape'&&comparing){closeStudy();return}
  if(e.target===speedSlider){
@@ -1132,7 +1219,7 @@ historyView=makeHistory({T,model,mats,ft,visitors,camera,canvas,invalidate,refra
   if(phase.special)overview(-1-flightViews.findIndex(v=>v.id===phase.camera),true)
   else if(index<0&&flightViews[-index-1]?.day)overview(-1,true)
   // Interior, gallery and tracked cameras can be left inside a missing set.
-  if(!fairOpen&&(tracking||inShow||!flying||camera.position.y<3))reframe('court')
+  if(!fairOpen&&(tracking||inShow||!flying||camera.position.y<3||studies.insideHall(camera.position)))reframe('court')
   if(inShow)setShow(false)
   $('#spray').disabled=!fairOpen
   $('#fly').disabled=!fairOpen
@@ -1182,12 +1269,15 @@ function renderFair(){
  const arena=tracking&&!comparing
  const hidden=studies.prepare(camera,effectiveQuality(),historyView.fair&&!arena,
   comparing?backup.flying:flying,lighting,frame()/fps)
- architecture.prepare(camera,effectiveQuality(),historyView.fair&&!arena,lighting)
+ architecture.prepare(camera,effectiveQuality(),historyView.fair&&!arena,lighting,studies.replacements)
+ const view=flightViews[-index-1]
+ if(historyView.fair&&!comparing&&studies.failedHalls.has(view?.building)&&
+    studies.insideHall(camera.position)===view.building&&!studies.openHalls.has(view.building))offerStill(view,true)
  graphics.render(scene,camera,arena,hidden)
 }
 function draw(){
  const elapsed=clock.getDelta(),dt=Math.min(elapsed,.08)
- if(fieldGuide.open||bill.open||filmRoom.open||$('#atlas').open){sound.update(0,null,false);requestAnimationFrame(draw);return}
+ if(hallStill.open||fieldGuide.open||bill.open||filmRoom.open||$('#atlas').open){sound.update(0,null,false);requestAnimationFrame(draw);return}
  if(running&&!document.hidden&&!explorer?.menu.open)seconds+=elapsed
  if(inShow)syncProgramme()
  controls.checkCapture()
@@ -1211,9 +1301,9 @@ function draw(){
   p.add(delta)
   p.y=Math.max(1,p.y)
  }else{
-  const gx=walkGrade((p.x+delta.x)/ft,-p.z/ft,p.y/ft-5.5,studies.blocked)
+  const gx=walkGrade((p.x+delta.x)/ft,-p.z/ft,p.y/ft-5.5,studies.blocked,studies.openHalls)
   if(Number.isFinite(gx)){p.x+=delta.x;p.y=(5.5+gx)*ft}
-  const gz=walkGrade(p.x/ft,-(p.z+delta.z)/ft,p.y/ft-5.5,studies.blocked)
+  const gz=walkGrade(p.x/ft,-(p.z+delta.z)/ft,p.y/ft-5.5,studies.blocked,studies.openHalls)
   if(Number.isFinite(gz)){p.z+=delta.z;p.y=(5.5+gz)*ft}
  }
  $('#readout').textContent=(flying?'Flight':'Walk')+'   ·   East '+p.x.toFixed(1)+' m   /   North '+(-p.z).toFixed(1)+' m   /   Height '+p.y.toFixed(2)+' m'
@@ -1264,15 +1354,19 @@ function showEvidence(stop){
  if(!plate)return
  counter.textContent=i<0?'Guide':(i+1)+' / '+tour.length
  counter.title=view?.name??(plate.title+' · Open photo guide')
- counter.href=view?.district?'buildings.html#'+view.id:'interiors.html'+(i<0?'':'#'+stop)
+ counter.setAttribute('aria-label',view?'Open building guide':'Open photo guide')
+ counter.href=view?'buildings.html#'+view.id:'interiors.html'+(i<0?'':'#'+stop)
  $('#sourcePhoto').href=directory?architectureList.citations.D1.record:plate.record
- $('#sourcePhoto').textContent=directory?'Directory':view?.district?'Original source':'Original photo'
- $('#viewPhoto').textContent=directory?'Site map':view?.district?'View plate':'View photo'
+ $('#sourcePhoto').textContent=directory?'Directory':view?'Original source':'Original photo'
+ $('#viewPhoto').textContent=directory?'Site map':view?'View plate':'View photo'
  $('#viewPhoto').title=plate.title
  $('#viewPhoto').onclick=()=>openArchive(id)
  for(const [step,key] of [[-1,'#prevPhoto'],[1,'#nextPhoto']]){
-  $(key).hidden=i<0
-  $(key).onclick=()=>goToId(tour[(i+step+tour.length)%tour.length].stop)
+  const hallTour=hallTours[view?.building]||[]
+  const hallIndex=hallTour.indexOf(view)
+  $(key).hidden=i<0&&hallIndex<0
+  $(key).onclick=()=>goToId(hallIndex<0?tour[(i+step+tour.length)%tour.length].stop:
+   hallTour[(hallIndex+step+hallTour.length)%hallTour.length].id)
  }
 }
 const cachedPlates=new URLSearchParams(location.search).get('archive')==='local'
@@ -1374,7 +1468,9 @@ picker.onchange=openPlate
 $('#reset').onclick=openPlate
 $('#fade').oninput=e=>photo.style.opacity=e.target.value/100
 $('#lens').oninput=e=>{camera.fov=+e.target.value;camera.updateProjectionMatrix()}
-$('#world').onclick=()=>download('coh.json',JSON.stringify({...FAIR,architecture:architectureList,look:shotState(),selection:sceneSelection(),lampRows:atmosphere.lamps,entities:model.children.filter(g=>g.isGroup&&g.userData.id).map(g=>({...g.userData,node:g.name}))},null,2))
+$('#world').onclick=()=>download('coh.json',JSON.stringify({...FAIR,architecture:architectureList,buildingStudies:{
+   views:studyViews.filter(v=>v.building),sources:studyPhotos.filter(p=>!architectureList.photos.includes(p)),
+   halls:studies.halls},look:shotState(),selection:sceneSelection(),lampRows:atmosphere.lamps,entities:model.children.filter(g=>g.isGroup&&g.userData.id).map(g=>({...g.userData,node:g.name}))},null,2))
 function updateStudy(){
  if(!comparing){
   const p=camera.position
@@ -1384,7 +1480,18 @@ function updateStudy(){
    const d=Math.hypot(p.x/ft-s[2],-p.z/ft-s[3],p.y/ft-s[4])
    if(d<=a.radius&&d<distance){near=a;distance=d}
   }
-  showEvidence(near?.stop??(flying&&-1-index>=firstStudy?currentStop():''))
+  const room=studies.insideHall(p)
+  const view=flightViews[-index-1]
+  const atLens=flying&&-1-index>=firstStudy&&(!hallTours[view?.building]||p.distanceTo(point(...view.eye))<7)
+  if(!atLens&&room&&studies.openHalls.has(room)){
+   // Find the closest camera on the same floor as the visitor.
+   for(const v of hallTours[room]){
+    if(room==='anthropology'&&(v.eye[2]>20)!==(p.y/ft>20))continue
+    const d=p.distanceTo(point(...v.eye))/ft
+    if(d<43&&d<distance){near={stop:v.id,target:'coh.'+v.label};distance=d}
+   }
+  }
+  showEvidence(atLens?currentStop():near?.stop??'')
   if(near)$('#readout').textContent+='   ·   '+near.target.slice(4).replaceAll('_',' ')
   return
  }
@@ -1472,8 +1579,8 @@ if(touchMode){
   ['Jackson Park',entries(11,28)],
   ['Midway Plaisance',entries(28,firstHall)],
   ['Buffalo Bill’s Wild West',entries(firstShow,firstPublic)],
-  ...['administration','electricity'].map(key=>[
-   'Blender · '+(key==='administration'?'Administration':'Electricity'),
+  ...Object.keys(studyHalls).map(key=>[
+   'Blender · '+studyHalls[key],
    studyViews.filter(v=>v.building===key).map(v=>[-1-flightViews.indexOf(v),v.label])
   ]),
   ...regions.map(([title,views])=>['Blender · '+title,

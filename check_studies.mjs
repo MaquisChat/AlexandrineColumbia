@@ -23,7 +23,7 @@ assert.equal(api.automaticQuality({deviceMemory:8,hardwareConcurrency:8},false),
 assert.equal(api.automaticQuality({hardwareConcurrency:6},true),'balanced')
 assert.equal(api.automaticQuality({deviceMemory:2},true),'low')
 assert.equal(api.automaticQuality({connection:{saveData:true}},false),'low')
-assert.equal(new Set(api.studyViews.map(v=>v.id)).size,12)
+assert.equal(new Set(api.studyViews.map(v=>v.id)).size,31)
 const world=JSON.parse(readFileSync('world.js','utf8').split(/^[^=]+=/)[1])
 for(const v of api.studyViews)for(const id of v.records)assert([...world.photos,...api.studyPhotos].some(r=>r.id===id),id)
 
@@ -35,11 +35,11 @@ for(const v of api.studyViews){
   stills.add(file)
  }
 }
-assert.equal(stills.size,14)
+assert.equal(stills.size,33)
 
 const scene=new T.Scene(),model=new T.Group(),status={},retry={},camera=new T.PerspectiveCamera(58,1,.28,6500)
 scene.add(model)
-const originals=['Administration','Administration_Rotunda','Electricity','Electricity_Interior','Electric_Tower','Bell_Telephone','Electrical_Exhibits']
+const originals=['Administration','Administration_Rotunda','Electricity','Electricity_Interior','Electric_Tower','Bell_Telephone','Electrical_Exhibits','Anthropology','Forestry']
 for(const name of originals){const g=new T.Group();g.name=name;model.add(g)}
 const ft=world.metersPerFoot,point=([e,n,h])=>new T.Vector3(e*ft,h*ft,-n*ft)
 const studies=api.makeStudyBuildings({T,scene,model,ft,invalidate(){},status,retry,atmosphere:{studyLamps(){}}})
@@ -101,8 +101,31 @@ for(level of ['balanced','high']){
   }
  }
 }
+assert(studies.openHalls.has('forestry'))
+assert(studies.replacements.has('Forestry'))
+visit('B14')
+await settle()
+assert(studies.openHalls.has('anthropology'))
+assert(studies.replacements.has('Anthropology'))
+visit('B8')
+await settle()
+assert(!studies.openHalls.has('anthropology'))
 assert(studies.blocked(-747,554,true))
 assert(!studies.blocked(-895,554,true))
+// The two studies meet at a narrow lane. Both sets of doors need to be
+// present while walking, with one high-detail interior at most.
+const walk=runInNewContext(readFileSync('anthropologyWalk.js','utf8')+';anthropologyPoint')
+level='balanced'
+camera.position.copy(point(walk(138,80,1.5)))
+await settle()
+assert(studies.openHalls.has('anthropology')&&studies.openHalls.has('forestry'))
+assert(!visible().some(o=>o.name.includes('-full-')))
+visit('B30')
+await settle()
+assert.deepEqual([...studies.openHalls],['forestry'])
+assert.equal(studies.insideHall(camera.position),'forestry')
+assert(!visible().some(o=>o.name.startsWith('anthropology')))
+level='high'
 visit('B3')
 await settle()
 const display=scene.getObjectByName('Souvenir half dollars')
@@ -125,4 +148,4 @@ assert(retry.hidden&&visible().some(g=>g.name==='electricity-full-interior'),'re
 level='low'
 assert.equal(draw(),0)
 assert.equal(scene.children.length,1)
-console.log('PASS  12 compositions, both detail tiers, mobile policy, cancellation, recovery, timeline and walking swaps')
+console.log('PASS  31 compositions, both detail tiers, mobile policy, cancellation, recovery, timeline and walking swaps')

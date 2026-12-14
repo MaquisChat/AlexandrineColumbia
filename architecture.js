@@ -125,12 +125,14 @@ function makeArchitecture({T,scene,list,invalidate,status,retry}){
   for(const [s,e] of active)if(e.failed)release(s)
   invalidate()
  }
- function prepare(camera,level,fair,lighting){
+ function prepare(camera,level,fair,lighting,replacements){
   const high=level==='high',near=[]
   if(fair){
    camera.updateMatrixWorld()
    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
    for(const site of sites){
+    // These lots have a complete replacement shell and their own cameras.
+    if(replacements?.has(site.view.name))continue
     // Sites with no underlying fair model need the primary mesh on Low as well.
     if(level==='low'&&!site.view.standalone)continue
     const distance=site.bounds.distanceToPoint(camera.position)

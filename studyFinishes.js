@@ -1,8 +1,12 @@
-// Indexed finishes for the two Blender studies. A vertex texture lookup keeps
+// Indexed finishes for the Blender studies. A vertex texture lookup keeps
 // the linked modules intact and avoids one draw per Blender material slot.
 function makeStudyFinishes(T,materials,building){
  const electric=building==='electricity'
- const origin=electric?new T.Vector3(-832,0,-645):new T.Vector3(-1050,0,0)
+ const southern=building==='anthropology'||building==='forestry'
+ const turn=southern?(building==='anthropology' ? .6260275645612475 : .6060275645612475):0
+ const origin=building==='anthropology'?new T.Vector3(846,4,2039):
+  building==='forestry'?new T.Vector3(1126.86,0,2002.16):
+  electric?new T.Vector3(-832,0,-645):new T.Vector3(-1050,0,0)
  origin.multiplyScalar(.3048)
 
  // The static GLB carries the daytime finishes. Evening colors follow the
@@ -39,6 +43,7 @@ function makeStudyFinishes(T,materials,building){
  table.needsUpdate=true
  const uniforms={
   studyPalette:{value:table},studyOrigin:{value:origin},studyNight:{value:0},
+  studyTurn:{value:new T.Vector2(Math.cos(turn),Math.sin(turn))},
   studyCircuits:{value:new T.Vector3()},studyBounce:{value:new T.Vector3()}
  }
  const material=new T.MeshStandardMaterial({name:building+' · study',side:T.DoubleSide})
@@ -55,6 +60,7 @@ function makeStudyFinishes(T,materials,building){
    attribute float finish;
    uniform highp sampler2D studyPalette;
    uniform vec3 studyOrigin,studyCircuits;
+   uniform vec2 studyTurn;
   `+shader.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
    int slot=int(finish);
@@ -65,6 +71,7 @@ function makeStudyFinishes(T,materials,building){
    studyLamp=vec4(mix(daylight.rgb,evening.rgb,studyNight),daylight.w);
    // Recover meter coordinates after instancing, also for the reflected camera.
    studyPoint=vec4(mvPosition.xyz*mat3(viewMatrix)+cameraPosition-studyOrigin,evening.w);
+   studyPoint.xz=mat2(studyTurn,vec2(-studyTurn.y,studyTurn.x))*studyPoint.xz;
   `)
   shader.fragmentShader=surface+`
    uniform vec3 studyBounce;

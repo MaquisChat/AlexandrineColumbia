@@ -82,17 +82,27 @@ function makeStudyLayer(T,{buffer,meta},name){
 function makeStudyBuildings({T,scene,model,ft,invalidate,atmosphere,status,retry}){
  const sites=[
   {name:'Administration',x:-1050,y:0,w:130,d:130,h:220,legacy:['Administration_Rotunda']},
-  {name:'Electricity',x:-832,y:645,w:173,d:350,h:169,legacy:['Electricity_Interior','Electric_Tower','Electrical_Exhibits','Bell_Telephone']}
+  {name:'Electricity',x:-832,y:645,w:173,d:350,h:169,legacy:['Electricity_Interior','Electric_Tower','Electrical_Exhibits','Bell_Telephone']},
+  {name:'Anthropology',x:846,y:-2039,w:127.5,d:207.5,h:61,angle:.6260275645612475,legacy:[],levels:[4,22]},
+  {name:'Forestry',x:1126.86,y:-2002.16,w:104,d:264,h:86,angle:.6060275645612475,legacy:[],levels:[0]}
  ]
  for(const s of sites){
   s.original=model.children.filter(g=>g.name===s.name||s.legacy.includes(g.name))
+  for(const node of model.getObjectByName('South_Grounds')?.children||[]){
+   if(node.userData.lot===s.name)s.original.push(node)
+  }
   s.id=s.name.toLowerCase()
-  s.bounds=new T.Box3(
+  s.c=Math.cos(s.angle||0)
+  s.s=Math.sin(s.angle||0)
+  s.bounds=s.angle?new T.Box3(
+   new T.Vector3(-s.w-10,0,-s.d-15).multiplyScalar(ft),
+   new T.Vector3(s.w+10,s.h,s.d+15).multiplyScalar(ft)
+  ).applyMatrix4(new T.Matrix4().makeRotationY(s.angle).setPosition(s.x*ft,0,-s.y*ft)):new T.Box3(
    new T.Vector3(s.x-s.w-10,0,-s.y-s.d-56).multiplyScalar(ft),
    new T.Vector3(s.x+s.w+10,s.h,-s.y+s.d+10).multiplyScalar(ft))
  }
  const frustum=new T.Frustum(),projection=new T.Matrix4()
- const entries=new Map(),replaced=[]
+ const entries=new Map(),replaced=[],replacements=new Set(),openHalls=new Set(),failedHalls=new Set()
  const base='browser-models/'
  let previous='',failed=false
  function request(s,tier,part){
@@ -130,14 +140,21 @@ function makeStudyBuildings({T,scene,model,ft,invalidate,atmosphere,status,retry
   frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
   const pos=camera.position
   const x=pos.x/ft,y=-pos.z/ft,z=pos.y/ft
-  for(const s of sites)s.distance=Math.hypot(
-    Math.max(0,Math.abs(x-s.x)-s.w),Math.max(0,Math.abs(y-s.y)-s.d),Math.max(0,z-s.h))
-  // Keep one nearby hall resident on handhelds. Use wider exit distances to
-  // avoid fetching and discarding data repeatedly near a threshold.
-  const priority=s=>s.distance-(s.tier==='full'||level==='balanced'&&s.tier?45:0)
-  const nearest=priority(sites[0])<priority(sites[1])?sites[0]:sites[1]
+  for(const s of sites){
+   const dx=x-s.x,dy=y-s.y
+   s.distance=Math.hypot(Math.max(0,Math.abs(dx*s.c+dy*s.s)-s.w),
+    Math.max(0,Math.abs(dy*s.c-dx*s.s)-s.d),Math.max(0,z-s.h))
+  }
+  // Keep both walkable in the shared lane. A 45 ft buffer would let the
+  // previous building outrank the one we just entered through a side door.
+  const lane=sites[2].distance<26&&sites[3].distance<26
+  const priority=s=>s.distance-(s.tier==='full'||level==='balanced'&&s.tier?(s.angle?3:45):0)
+  const nearest=sites.reduce((a,b)=>priority(a)<priority(b)?a:b)
   const high=level==='high'
   replaced.length=0
+  replacements.clear()
+  openHalls.clear()
+  failedHalls.clear()
   for(const e of entries.values()){
    e.keep=false
    if(e.layer)e.layer.group.visible=false
@@ -146,14 +163,15 @@ function makeStudyBuildings({T,scene,model,ft,invalidate,atmosphere,status,retry
   failed=false
   let loading=false
   for(const s of sites){
+   const adjacent=lane&&s.angle
    const near=s.distance<((high?770:395)+(s.tier?90:0))
-   const offscreen=s.distance>70&&!frustum.intersectsBox(s.bounds)
-   if(!fair||level==='low'||!near||(!high&&nearest!==s)||(offscreen&&!s.active)){
+   const offscreen=s.distance>(s.angle?140:70)&&!frustum.intersectsBox(s.bounds)
+   if(!fair||level==='low'||!near||(!high&&nearest!==s&&!adjacent)||(offscreen&&!s.active)){
     s.tier=s.active=null
     continue
    }
    const full=high&&nearest===s&&s.distance<(s.tier==='full'?340:265)
-   const interior=nearest===s&&s.distance<((high?250:145)+(s.inside?45:0))
+   const interior=(nearest===s||adjacent)&&s.distance<((high?250:145)+(s.inside?45:0))
    // Once off screen, retain the current set until it is out of range.
    // Avoid fetching a second resolution just because the visitor turned.
    if(offscreen&&s.active){
@@ -174,18 +192,25 @@ function makeStudyBuildings({T,scene,model,ft,invalidate,atmosphere,status,retry
      if(interior)parts[1]=request(s,'light','interior')
     }
    }
+   if(parts.some(e=>e.failed))failedHalls.add(s.id)
    if(parts.every(e=>e.layer))s.active=parts
    else{
     if(parts.some(e=>!e.layer&&!e.failed))loading=true
     if(interior&&s.active?.length===1&&s.distance<55)s.active=null
    }
-   if(!s.active)continue
+   if(!s.active){
+    // Do not also fetch the earlier relief while a replacement downloads.
+    if(parts.some(e=>!e.failed&&!e.layer))replacements.add(s.name)
+    continue
+   }
    for(const e of s.active){
     e.keep=true
     e.layer.group.visible=true
     e.layer.update(lighting,t,flight)
    }
+   if(s.active.length===2)openHalls.add(s.id)
    replaced.push(...s.original)
+   replacements.add(s.name)
    labels.push(s.name+(s.active[0].layer.group.name.includes('-full-')?' · full':' · reduced')+
     (s.active.length===1?' exterior':''))
   }
@@ -209,5 +234,18 @@ function makeStudyBuildings({T,scene,model,ft,invalidate,atmosphere,status,retry
   if(upper)return Math.abs(east-85)<4&&[-277,-232,-185,-91,91,163,209,277].some(v=>Math.abs(y-645-v)<10.5)
   return Math.hypot(east-9.5,y-321.5)<3.6||Math.hypot(east-23,y-312)<3.2
  }
- return {prepare,blocked}
+ // Test against the real rotated footprint, independent of camera selection
+ // and streaming state, including arrivals from a different flight stop.
+ function insideHall(p){
+  for(const s of sites){
+   if(!s.angle||p.y/ft>s.h)continue
+   const x=p.x/ft-s.x,y=-p.z/ft-s.y
+   if(Math.abs(x*s.c+y*s.s)<s.w&&Math.abs(y*s.c-x*s.s)<s.d)return s.id
+  }
+ }
+ const halls=sites.filter(s=>s.angle).map(s=>({
+  building:s.id,origin:[s.x,s.y,s.levels[0]],angle:s.angle,footprint:[s.w*2,s.d*2],levels:s.levels,
+  walk:s.id+'Walk.js',units:'feet',coordinateSystem:'east, north, up'
+ }))
+ return {prepare,blocked,replacements,openHalls,failedHalls,insideHall,halls}
 }

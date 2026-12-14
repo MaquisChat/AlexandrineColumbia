@@ -1,12 +1,14 @@
 // This index is also usable on devices without a 3D graphics context.
 {
  const $=id=>document.getElementById(id)
- const {districts,citations}=architectureList
- const regions={...districts,original:'Administration and Electricity'}
+ const {districts}=architectureList
+ const citations={...architectureList.citations,...Object.fromEntries(studyPhotos.map(p=>[p.id,p]))}
+ const regions={...districts,original:'Administration and Electricity',anthropology:'Anthropology Building',forestry:'Forestry Building'}
  const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f’'\-]/g,'').toLowerCase()
  const views=[...architectureList.views,...studyViews.map(v=>{
   const [name,description]=v.description.split(' · ')
-  return {...v,district:'original',name:name+' · '+v.label,description}
+  const ownGroup=Object.hasOwn(regions,v.building)
+  return {...v,district:ownGroup?v.building:'original',name:ownGroup?v.label:name+' · '+v.label,description}
  })]
  const entries=new Map()
  for(const [key,title] of Object.entries(regions)){
@@ -23,7 +25,7 @@
    a.href='#'+view.id
    a.onclick=()=>{if(location.hash===a.hash)window.scrollTo(0,0)}
    $('catalog').append(a)
-   entries.set(view.id,{a,view,terms:fold([view.name,view.label,view.description,...view.records].join(' '))})
+   entries.set(view.id,{a,view,terms:fold([view.name,view.label,view.description,view.building||'',...view.records].join(' '))})
   }
  }
  function filter(){
@@ -46,8 +48,18 @@
   $('hero').alt=view.name+' · Blender reconstruction'
   $('district').textContent=regions[view.district]+' · 1893'
   $('name').textContent=view.name
-  $('caption').textContent=view.description
+  $('caption').textContent=['B-anthropology','B-forestry'].includes(id)?
+   'Earlier exterior study. '+view.description+' The full tour uses the larger footprint from the plans.':view.description
   $('enter').href='./#'+view.id
+  const tour=$('hallTour')
+  const hall=view.building||view.id.slice(2)
+  const stops=studyViews.filter(v=>v.building===hall)
+  tour.hidden=!stops.length
+  if(stops.length){
+   const i=stops.findIndex(v=>v.id===view.id)
+   tour.href='#'+stops[(i+1)%stops.length].id
+   tour.textContent=i<0?'Tour the full building':i===stops.length-1?'Return to entrance':'Next hall view'
+  }
   $('night').href='./?light=night#'+view.id
   const title=document.createElement('small')
   title.textContent='Period sources'

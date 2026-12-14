@@ -19,12 +19,13 @@ const env={console:{warn(...args){if(!fail)console.warn(...args)}},TextDecoder,U
   return Promise.resolve(resp)
  }}
 const ctx=runInNewContext(files.map(s=>read(s+'.js')).join('\n')+
- ';({architectureList,architectureGroups,studyPlateUrl,studyViews,readArchitecture,makeArchitecture})',env)
-const {views,palette,citations,photos}=ctx.architectureList
+ ';({architectureList,architectureGroups,studyPlateUrl,studyViews,studyPhotos,readArchitecture,makeArchitecture})',env)
+const {views,palette,photos}=ctx.architectureList
+const citations={...ctx.architectureList.citations,...Object.fromEntries(ctx.studyPhotos.map(r=>[r.id,r]))}
 const grouped=ctx.architectureGroups(ctx.architectureList)
 assert.equal(new Set(views.map(v=>v.id)).size,views.length)
 assert.equal(grouped.reduce((n,[,v])=>n+v.length,0),views.length)
-assert.equal(ctx.studyViews.length,12+views.length)
+assert.equal(ctx.studyViews.length,31+views.length)
 assert(html.includes('architecture.prepare('))
 assert(html.includes('architectureGroups(architectureList)'))
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,1.5,.28,6500)

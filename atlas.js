@@ -1,6 +1,6 @@
 // The map shares the model's footprints and routes. Undo the local Court
 // alignment to put the M1 north arrow at the top of the sheet.
-function makeAtlas({fair,onVisit,onFly,onArchive}){
+function makeAtlas({fair,onVisit,onFly,onArchive,halls=[],destinations=[],onStudy}){
  const {land,water,islands,lots,routes,midway,pier}=fair.grounds
  const radians=Math.PI/180, c=Math.cos(22*radians), s=Math.sin(22*radians)
  const project=([e,n])=>[c*e-s*n,-s*e-c*n]
@@ -183,7 +183,11 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
  if(east.some(p=>p[0]<left+5))east=side(last,first).reverse()
  const shore=east.map(p=>p.join(',')).join('L')
  const sea='<path d="M'+shore+' L'+(east.at(-1)[0]+4300)+' '+(bottom+6500)+' H'+(right+10000)+' V'+(top-6500)+' H'+(east[0][0]-1900)+'Z" fill="url(#map-sea)"/>'
- const houses=[...lots.map(([,e,n,w,d,a])=>rectangle(e,n,w,d,a)),...midLots]
+ // Draw the documented footprints without overwriting the earlier game lots.
+ const houses=[...lots.map(([name,e,n,w,d,a])=>{
+  const study=halls.find(h=>h.building===name.toLowerCase())
+  return study?rectangle(...study.origin.slice(0,2),...study.footprint,study.angle):rectangle(e,n,w,d,a)
+ }),...midLots]
  const show=showFrame(fair.grounds.wildWest),{at,curve,arena}=show
  const [n,w,south,e]=show.bounds
  const bank=r=>[at(r,330),...curve(r),at(-r,330)]
@@ -220,6 +224,10 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   else if(y<my-320)zone=2
   else if(y<-400)zone=3
   places.push({i,id,title:i===1?'Court of Honor':title,x,y,zone})
+ }
+ for(const [id,title,[east,north]] of destinations){
+  const [x,y]=project([east,north])
+  places.push({id,title,x,y,zone:5,i:fair.stops.length+places.length,study:true})
  }
  places.sort((a,b)=>a.zone-b.zone||a.i-b.i)
  let focus=null,here=null,pos=[0,0],yaw=0
@@ -269,7 +277,7 @@ function makeAtlas({fair,onVisit,onFly,onArchive}){
   p.row.append(num,p.title)
   directory.append(p.row)
   for(const el of [p.pin,p.row]){
-   el.onclick=take(()=>onVisit(p.i))
+   el.onclick=take(()=>p.study?onStudy(p.id):onVisit(p.i))
    el.onpointerenter=el.onfocus=()=>highlight(p)
    el.onpointerleave=el.onblur=()=>highlight(null)
   }
