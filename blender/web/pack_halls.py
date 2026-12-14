@@ -1,5 +1,5 @@
 """Pack the original linked geometry, lettering and evidence from a daylight
-Blender master. Run via anthropology.py or forestry.py. See pack.py for the
+Blender master. Run via each hall’s entry point. See pack.py for the
 shared browser format. Revision 16 denotes the base fair coordinate system.
 """
 import argparse
@@ -99,7 +99,7 @@ def batch(name, items, basis):
     return name, [merged], *(np.concatenate(a) for a in (positions, normals, materials, indices))
 
 
-def collect(full, building, center, plan, angle, shell, is_full):
+def collect(full, building, center, plan, angle, shell, is_full, include=None):
     scene = bpy.context.scene
     anchor = scene.objects[building + ' | Site anchor']
     require(anchor['id'] == 'coh.' + building and scene.unit_settings.scale_length == 1,
@@ -114,6 +114,8 @@ def collect(full, building, center, plan, angle, shell, is_full):
         if not 1 <= int(layer.name[:2]) <= 9:
             continue  # exclude the standalone plaza, lighting rig and cameras
         for obj in layer.objects:
+            if include and not include(int(layer.name[:2]), obj):
+                continue
             require(obj.parent == anchor and obj.type in ('FONT', 'MESH'), obj.name)
             if obj.type == 'FONT':
                 obj.data.extrude = 0  # two-sided in the browser, including fine print

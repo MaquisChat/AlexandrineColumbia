@@ -50,14 +50,14 @@
   $('name').textContent=view.name
   $('caption').textContent=['B-anthropology','B-forestry'].includes(id)?
    'Earlier exterior study. '+view.description+' The full tour uses the larger footprint from the plans.':view.description
-  // Link separately hosted tours without fetching their geometry on the map.
+  // The primary link goes straight to the walking route in the fair.
   const detailed=view.id==='B-manufactures'
   $('detailTour').hidden=$('plateGuide').hidden=!detailed
   if(detailed){
-   $('detailTour').href=$('manufacturesTour').href
+   $('detailTour').href='./#manufactures-entrance'
    $('plateGuide').href=$('manufacturesGuide').href
   }
-  $('enter').textContent=detailed?'View in the fair':'Explore in 3D'
+  $('enter').textContent=detailed?'West arch':'Explore in 3D'
   $('enter').href='./#'+view.id
   const tour=$('hallTour')
   const hall=view.building||view.id.slice(2)
@@ -68,7 +68,7 @@
    tour.href='#'+stops[(i+1)%stops.length].id
    tour.textContent=i<0?'Tour the full building':i===stops.length-1?'Return to entrance':'Next hall view'
   }
-  $('night').href='./?light=night#'+view.id
+  $('night').href='./?light=night#'+(detailed?'manufactures-entrance':view.id)
   const title=document.createElement('small')
   title.textContent='Period sources'
   $('sources').replaceChildren(title)

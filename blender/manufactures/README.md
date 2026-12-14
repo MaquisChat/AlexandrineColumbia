@@ -1,6 +1,8 @@
 # Manufactures and Liberal Arts · Blender study 05
 
-The hall opens on Columbia Avenue, looking north toward the Meneely bell tower. Start with **Avenue from above** to compare the camera with [the color plate](https://chicagology.com/wp-content/themes/revolution-20/columbian/intmanufacturesbldgcolorkeys.jpg). In the combined fair, **South terrace** looks over the Grand Basin toward Administration. The standalone lighting study has a simple forecourt and water in place of the surrounding fair.
+[Walk in from the main fair](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#manufactures-entrance) · [Build the streaming geometry](../web/README.md#manufactures-in-the-main-fair)
+
+The standalone hall opens on Columbia Avenue, looking north toward the Meneely bell tower. Start with **Avenue from above** to compare the camera with [the color plate](https://chicagology.com/wp-content/themes/revolution-20/columbian/intmanufacturesbldgcolorkeys.jpg). In the combined fair, **South terrace** looks over the Grand Basin toward Administration. The standalone lighting study has a simple forecourt and water in place of the surrounding fair.
 
 [Research notes](Research.md) · [74 source files](sources.json) · [Official Directory, p. 224](https://archive.org/details/officialdirector00worl/page/224/mode/1up) · [Ground plan](https://archive.org/details/officialdirector00worl/page/228/mode/1up) · [Gallery plan](https://archive.org/details/officialdirector00worl/page/230/mode/1up)
 

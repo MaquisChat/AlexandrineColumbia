@@ -1,7 +1,7 @@
 // ML-AVENUE, P2-007, P2-010 and D1 p.224. Period feet.
 // The central aisle has overhead drops. Place the documented standing
 // lamps in the secondary aisles. Spacing, details and heights are estimates.
-function buildAvenue({T,box,drum,put,mats},m){
+function buildAvenue({T,box,drum,put,mats,separate=(_,build)=>build()},m){
  const [x,y]=m.center,pi=Math.PI,sides=[-1,1]
  // Contact shading under furniture, baked into a handful of quads so
  // moving between graphics presets preserves depth cues in the hall.
@@ -138,34 +138,36 @@ function buildAvenue({T,box,drum,put,mats},m){
  }
  // WI-304 describes each corona as a walkable lamp trimmer's gallery.
  // The iron deck, rails and ladders are a reconstruction in the 48 ft bays.
- const truss=n=>y+48*Math.round((n-y)/48)
- const chord=u=>203.9-.1*(u-16)
- for(const {e,n,h,r} of naveCoronas(m.center)){
-  const deck=h+1.65
-  const section=[[r-4.16,-.35],[r+.16,-.35],[r+.16,0],[r-4.16,0],[r-4.16,-.35]]
-  put(new T.LatheGeometry(section.map(([a,b])=>new T.Vector2(a,b)),64),e,n,deck,'iron')
-  for(const radius of [r-4,r]){
-   put(new T.TorusGeometry(radius,.095,4,64).rotateX(pi/2),e,n,deck+3,'bronze')
-   for(let j=0;j<16;j++){
-    const a=2*pi*j/16
-    box(e+radius*Math.cos(a),n+radius*Math.sin(a),deck,.13,.13,3,'iron')
+ separate('Manufactures_Coronas',()=>{
+  const truss=n=>y+48*Math.round((n-y)/48)
+  const chord=u=>203.9-.1*(u-16)
+  for(const {e,n,h,r} of naveCoronas(m.center)){
+   const deck=h+1.65
+   const section=[[r-4.16,-.35],[r+.16,-.35],[r+.16,0],[r-4.16,0],[r-4.16,-.35]]
+   put(new T.LatheGeometry(section.map(([a,b])=>new T.Vector2(a,b)),64),e,n,deck,'iron')
+   for(const radius of [r-4,r]){
+    put(new T.TorusGeometry(radius,.095,4,64).rotateX(pi/2),e,n,deck+3,'bronze')
+    for(let j=0;j<16;j++){
+     const a=2*pi*j/16
+     box(e+radius*Math.cos(a),n+radius*Math.sin(a),deck,.13,.13,3,'iron')
+    }
    }
+   // Four ties run to the lower chords clear of the elevator shafts.
+   const u=r*Math.SQRT1_2,rise=chord(u)-deck
+   for(const s of sides)for(const t of sides){
+    const b=n+t*u,run=truss(b)-b
+    const tie=new T.BoxGeometry(.19,Math.hypot(run,rise),.19).rotateX(-Math.atan2(run,rise))
+    put(tie,e+s*u,b+run/2,deck+rise/2,'iron')
+   }
+   const b=truss(n),a=Math.sqrt((r-3)**2-(b-n)**2),height=chord(a)-deck
+   for(const s of sides)box(e+a+s*.83,b,deck,.15,.15,height,'iron')
+   for(let z=1;z<height;z+=1.24)box(e+a,b,deck+z,1.65,.12,.12,'iron')
   }
-  // Four ties run to the lower chords clear of the elevator shafts.
-  const u=r*Math.SQRT1_2,rise=chord(u)-deck
-  for(const s of sides)for(const t of sides){
-   const b=n+t*u,run=truss(b)-b
-   const tie=new T.BoxGeometry(.19,Math.hypot(run,rise),.19).rotateX(-Math.atan2(run,rise))
-   put(tie,e+s*u,b+run/2,deck+rise/2,'iron')
+  for(const [e,n,h] of naveGlobes(m.center)){
+   put(new T.CylinderGeometry(.16,.42,.97,6,1,true),e,n,h+.96,'bronze')
+   put(new T.SphereGeometry(.67,6,4),e,n,h,'opal')
   }
-  const b=truss(n),a=Math.sqrt((r-3)**2-(b-n)**2),height=chord(a)-deck
-  for(const s of sides)box(e+a+s*.83,b,deck,.15,.15,height,'iron')
-  for(let z=1;z<height;z+=1.24)box(e+a,b,deck+z,1.65,.12,.12,'iron')
- }
- for(const [e,n,h] of naveGlobes(m.center)){
-  put(new T.CylinderGeometry(.16,.42,.97,6,1,true),e,n,h+.96,'bronze')
-  put(new T.SphereGeometry(.67,6,4),e,n,h,'opal')
- }
+ })
 }
 
 // WI-304–305 fix the diameters, level and lamp totals. RA-TOWER places the

@@ -7,7 +7,7 @@
 Each .bin is gzip of a little-endian uint32 header size, that many bytes of
 space-padded UTF-8 JSON, then 4-byte-aligned arrays. All offsets are absolute
 in the inflated file. A mesh has local uint16 XYZ (min + size * q / 65535),
-signed normalized int8 normals, byte palette indices and uint16/uint32
+or float32 XYZ for spans over 260 m, signed normalized int8 normals, byte palette indices and uint16/uint32
 triangle indices. Node matrices are column-major and already include the Court
 anchor, in glTF metres (+Y up, +Z south). The original anchor extras describe
 the authoring coordinates in Blender. No scene data is fetched at build time.
@@ -164,6 +164,11 @@ def encode(header, meshes):
             indices=len(idx),
             indexBytes=idx.itemsize,
         )
+        # Half a 16-bit step must stay below 2 mm even on the long roof
+        # lights at Manufactures. Short components retain the original format.
+        if size.max() > 260:
+            pos = xyz.astype('<f4')
+            record['floatPosition'] = True
         for key, array in zip(FIELDS, (pos, norm, palette, idx)):
             offsets.append((record, key, len(payload)))
             payload.extend(array.tobytes())
@@ -204,7 +209,7 @@ def verify(packed, expected, meshes):
         arrays = []
         for key, dtype, count in zip(
             FIELDS,
-            ('<u2', 'i1', 'u1', '<u' + str(rec['indexBytes'])),
+            ('<f4' if rec.get('floatPosition') else '<u2', 'i1', 'u1', '<u' + str(rec['indexBytes'])),
             (len(xyz) * 3, len(xyz) * 3, len(xyz), len(triangles)),
         ):
             require(cursor == rec[key] and cursor % 4 == 0, 'Invalid field offset')
@@ -212,7 +217,9 @@ def verify(packed, expected, meshes):
             arrays.append(view)
             cursor += view.nbytes + (-view.nbytes % 4)
         pos, norm, mat, idx = arrays
-        decoded = rec['min'] + pos.reshape(-1, 3) * size / 65535
+        decoded = pos.reshape(-1, 3).astype(float)
+        if not rec.get('floatPosition'):
+            decoded = rec['min'] + decoded * size / 65535
         delta = np.abs(decoded - xyz)
         require(np.all(delta <= size / 131070 + 1e-8) and delta.max() < 0.002, name + ' position error')
         np.testing.assert_allclose(norm.reshape(-1, 3) / 127, normals, atol=0.004)

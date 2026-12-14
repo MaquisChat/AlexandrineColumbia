@@ -225,9 +225,9 @@ function makeAtlas({fair,onVisit,onFly,onArchive,halls=[],destinations=[],onStud
   else if(y<-400)zone=3
   places.push({i,id,title:i===1?'Court of Honor':title,x,y,zone})
  }
- for(const [id,title,[east,north]] of destinations){
+ for(const [id,title,[east,north],zone=5] of destinations){
   const [x,y]=project([east,north])
-  places.push({id,title,x,y,zone:5,i:fair.stops.length+places.length,study:true})
+  places.push({id,title,x,y,zone,i:fair.stops.length+places.length,study:true})
  }
  places.sort((a,b)=>a.zone-b.zone||a.i-b.i)
  let focus=null,here=null,pos=[0,0],yaw=0

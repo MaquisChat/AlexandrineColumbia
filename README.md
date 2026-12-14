@@ -2,17 +2,19 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**[Play Study 19 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and run `python -m http.server 3000 --bind 127.0.0.1` from the extracted folder. Open http://localhost:3000/ in a WebGL 2 browser. HTTP allows local model streaming. The GitHub copy loads Three.js 0.180.0 from jsDelivr.
+**[Play the fair in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and run `python -m http.server 3000 --bind 127.0.0.1` from the extracted folder. Open http://localhost:3000/ in a WebGL 2 browser. HTTP allows local model streaming. The GitHub copy loads Three.js 0.180.0 from jsDelivr.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
 
 ## Manufactures and Liberal Arts · Blender study 05
 
-[Tour Manufactures in 3D](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/) · [Compare 24 views with the historical record](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/guide/)
+[Walk into Manufactures from the Court](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#manufactures-entrance) · [Walk in after dark](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#manufactures-entrance) · [Standalone camera tour](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/) · [Compare 24 views with the historical record](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/guide/)
 
 [Build the editable hall and offline camera viewer](blender/manufactures/README.md) · [Read the research](blender/manufactures/Research.md) · [Open the 74 source records](blender/manufactures/sources.json)
 
-Look down Columbia Avenue from the south, follow the aisle to the Meneely clock or visit the roof promenade. The Blender study adds 27 great arches, 30 stairs, five double rings of lamps, 155 editable exhibition groups and 45 removable visitors. Its 34 cameras include a one-minute tracking shot. The Buildings page opens the detailed tour and photographic guide on demand. The main walking map retains its existing Manufactures model, so visitors elsewhere in the fair need no extra download.
+Look down Columbia Avenue from the south, follow the aisle to the Meneely clock or visit the roof promenade. The Blender study adds 27 great arches, 30 stairs, five double rings of lamps, 155 editable exhibition groups and 45 removable visitors. Its 34 cameras include a one-minute tracking shot. The separate camera tour and photo guide remain available in **Buildings**.
+
+Choose **Manufactures · South entrance** on the fair map or in the viewpoint list. Walk straight ahead with **W** or push the left stick forward. You can also enter through the other three doors. The detailed shell, galleries, clock, lamps and roof load as you approach. **Balanced** uses about 1.17 MB of compressed geometry and **High** uses 4.45 MB at close range. **Low** keeps the original walkable hall. Auto may select Low on devices with limited memory or data saving enabled.
 
 ## South Pond interiors · Study 19
 
@@ -248,7 +250,7 @@ Press **M** to open the fair map. Click a numbered marker or a name in the direc
 
 **Try a continuous walk.** Start at **2**, turn left and head toward the western side of the Electricity Building. Follow the avenue north between Electricity and Mines. Cross to Wooded Island, turn west toward Horticulture, then head north to the Woman’s Building. The Midway runs west from the park. Walk past the German Village, take either path around the Ferris wheel and continue toward Old Vienna and the west gate. **WASD** moves, dragging turns the camera, and **Shift** increases speed. Press **M** to find your position.
 
-The map has 45 destinations including Manufactures and the Wild West. The paths also connect to the Palace of Fine Arts, state and foreign pavilions, Government and Fisheries, Great Pier, South Pond district, Forestry and the stock grounds. A network of marked walks covers about 19.0 km in aggregate. Use **F** to fly beyond it.
+The map includes the Manufactures south entrance, Columbia Avenue and the Wild West. The paths also connect to the Palace of Fine Arts, state and foreign pavilions, Government and Fisheries, Great Pier, South Pond district, Forestry and the stock grounds. A network of marked walks covers about 19.0 km in aggregate. Use **F** to fly beyond it.
 
 This is a full-site exterior blockout. Major halls have distinct forms. Repeated buildings indicate the scale and arrangement of smaller sites. The [historical ledger](SOURCES.md#study-08--jackson-park-and-the-midway) separates period dimensions from estimated placements, paths, materials and silhouettes. The wheel, balloon and moving sidewalk are static. Many smaller concessions and service buildings still need individual research. Sixteen buildings now have walking routes inside.
 

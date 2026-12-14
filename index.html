@@ -55,8 +55,8 @@ input{vertical-align:middle;max-width:120px}
 <script src="studyStills.js?v=19"></script>
 <script src="architectureList.js"></script>
 <script src="architecture.js"></script>
-<script src="studyFinishes.js"></script>
-<script src="studyBuildings.js"></script>
+<script src="studyFinishes.js?v=21"></script>
+<script src="studyBuildings.js?v=21"></script>
 <script src="anthropologyWalk.js"></script>
 <script src="forestryWalk.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
@@ -177,7 +177,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="franceBelgium.js"></script>
 <script src="jewelry.js"></script>
 <script src="germanFront.js"></script>
-<script src="avenue.js"></script>
+<script src="avenue.js?v=21"></script>
 <script src="horology.js"></script>
 <script src="manufactures.js"></script>
 <script src="fairHalls.js"></script>
@@ -186,7 +186,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="satellite.js"></script>
 <script src="siteTrees.js"></script>
 <script src="site.js"></script>
-<script src="atlas.js"></script>
+<script src="atlas.js?v=21"></script>
 <script src="exteriorFinishes.js"></script>
 <script src="finishes.js"></script>
 <script src="rotunda.js"></script>
@@ -879,8 +879,12 @@ onresize=resize
 resize()
 
 // Stop ID, label, east, north, eye height, target east/north/height (ft), evidence.
-const stops=FAIR.stops
-model.userData.stopsFeet=stops
+// A walk-in view belongs to this viewer. Keep the numbered game and
+// export stops intact, including the original Columbia Avenue shortcut.
+const southDoor=['manufactures-entrance','Manufactures · South entrance',54,254,5.5,54,436,32,
+ 'South entrance · Walk straight ahead to follow Columbia Avenue through the hall. The Meneely clock marks the crossing.']
+const stops=[...FAIR.stops,southDoor]
+model.userData.stopsFeet=FAIR.stops
 const stopKeys=['1','2','3','4','5','6','7','9','0','B','G']
 const hallStops=FAIR.navigation.manufactures.stops
 const firstHall=stops.findIndex(s=>s[0]===hallStops[0])
@@ -901,7 +905,7 @@ exhibits.id='exhibits'
 exhibits.setAttribute('aria-label','Midway exhibits, interiors, Wild West and film viewpoints')
 exhibits.add(new Option('Exhibits & film',''))
 exhibits.options[0].disabled=true
-for(const [title,rows] of [...photoGroups,['Midway exhibits',stops.slice(firstPavilion,firstPhoto)],['Manufactures · Roof',stops.slice(firstRoof,firstPavilion)],['Exhibition interiors',stops.slice(firstPublic,firstRoof)],['Manufactures · L',stops.slice(firstHall,firstShow)]]){
+for(const [title,rows] of [...photoGroups,['Midway exhibits',stops.slice(firstPavilion,firstPhoto)],['Manufactures · Roof',stops.slice(firstRoof,firstPavilion)],['Exhibition interiors',stops.slice(firstPublic,firstRoof)],['Manufactures · L',[southDoor,...stops.slice(firstHall,firstShow)]]]){
  const section=document.createElement('optgroup')
  section.label=title
  for(const [id,label] of rows)section.append(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
@@ -1037,6 +1041,7 @@ function overview(id,fromPeriod=false){
 }
 const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(-2),onArchive:()=>openArchive('M1'),
  halls:studies.halls,onStudy:goToId,destinations:[
+  [southDoor[0],southDoor[1],southDoor.slice(2,4),1],
   ['B14','Anthropology · main aisle',studies.halls.find(h=>h.building==='anthropology').origin],
   ['B26','Forestry · timber hall',studies.halls.find(h=>h.building==='forestry').origin],
   ['B-cliff-dwellers','Cliff Dwellers',architectureList.views.find(v=>v.id==='B-cliff-dwellers').origin]
@@ -1446,7 +1451,9 @@ function openArchive(id){
  const periodPhotos=(!id&&historyView.open)||!historyView.fair
  historyView.present(false)
  const records=periodPhotos?historyView.phase.records:inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===(evidenceStop||stops[index][0]))?.records
- const references=(records??(currentStop()==='S7'?['PW-N116','BF-131']:[])).filter(id=>catalog.has(id))
+ const defaults=currentStop()===southDoor[0]?['P2-001','D1-224','ML-GROUND','ML-AVENUE']:
+  currentStop()==='S7'?['PW-N116','BF-131']:[]
+ const references=(records??defaults).filter(id=>catalog.has(id))
  listPlates(references)
  picker.value=id??references[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
@@ -1575,7 +1582,7 @@ if(touchMode){
   ['Midway exhibits',entries(firstPavilion,firstPhoto)],
   ['Manufactures · Roof',entries(firstRoof,firstPavilion)],
   ['Exhibition interiors',entries(firstPublic,firstRoof)],
-  ['Manufactures and Liberal Arts',entries(firstHall,firstShow)],
+  ['Manufactures and Liberal Arts',[[stops.length-1,southDoor[1]],...entries(firstHall,firstShow)]],
   ['Jackson Park',entries(11,28)],
   ['Midway Plaisance',entries(28,firstHall)],
   ['Buffalo Bill’s Wild West',entries(firstShow,firstPublic)],

@@ -4,7 +4,8 @@ function makeStudyFinishes(T,materials,building){
  const electric=building==='electricity'
  const southern=building==='anthropology'||building==='forestry'
  const turn=southern?(building==='anthropology' ? .6260275645612475 : .6060275645612475):0
- const origin=building==='anthropology'?new T.Vector3(846,4,2039):
+ const origin=building==='manufactures'?new T.Vector3(65,0,-1138.5):
+  building==='anthropology'?new T.Vector3(846,4,2039):
   building==='forestry'?new T.Vector3(1126.86,0,2002.16):
   electric?new T.Vector3(-832,0,-645):new T.Vector3(-1050,0,0)
  origin.multiplyScalar(.3048)
@@ -13,7 +14,7 @@ function makeStudyFinishes(T,materials,building){
  // Blender lighting rigs, with the brightest glass toned down for sRGB.
  const night={
   Light:[0xffca7b,2.5],Skyglass:[0xffca7b,1.1],Clear:[0xffca7b,.64],Glass:[0xffca7b,.27],
-  Opal:[0xffe0ab,1.85],Crystal:[0xd5efff,.95],Amber:[0xffae43,1.9],Emerald:[0x38c7a1,1.5],
+  Lamp:[0xffbe73,5],Opal:[0xffe0ab,1.85],Crystal:[0xd5efff,.95],Amber:[0xffae43,1.9],Emerald:[0x38c7a1,1.5],
   Daylight:[0x38496c,.23],Murallight:[0xffe1aa,2],Ruby:[0xd41418,2.3],Sapphire:[0x164bff,2.3]
  }
  const styles={Parquet:1,Scagliola:2,Glass:3,Skyglass:3,Clear:3}

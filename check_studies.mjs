@@ -40,7 +40,12 @@ assert.equal(stills.size,33)
 const scene=new T.Scene(),model=new T.Group(),status={},retry={},camera=new T.PerspectiveCamera(58,1,.28,6500)
 scene.add(model)
 const originals=['Administration','Administration_Rotunda','Electricity','Electricity_Interior','Electric_Tower','Bell_Telephone','Electrical_Exhibits','Anthropology','Forestry']
+const oldHall=['Manufactures','Manufactures_Galleries','Roof_Elevators','Roof_Promenade','Meneely_Chime']
+originals.push(...oldHall,'Columbia_Avenue','Manufactures_Stands','Exhibit_norway')
 for(const name of originals){const g=new T.Group();g.name=name;model.add(g)}
+const oldLights=new T.Group(),parquet=new T.Group()
+oldLights.userData.lot='Manufactures_Coronas'
+model.getObjectByName('Columbia_Avenue').add(oldLights,parquet)
 const ft=world.metersPerFoot,point=([e,n,h])=>new T.Vector3(e*ft,h*ft,-n*ft)
 const studies=api.makeStudyBuildings({T,scene,model,ft,invalidate(){},status,retry,atmosphere:{studyLamps(){}}})
 const renderer={getPixelRatio:()=>1,setPixelRatio(){},shadowMap:{},capabilities:{maxTextureSize:2048}}
@@ -52,11 +57,19 @@ function visit(id){
  camera.position.copy(point(view.eye))
  camera.lookAt(point(view.target))
 }
+let lastHidden=[],seconds=1.25
 function draw(){
  graphics.apply(level)
- const hidden=studies.prepare(camera,level,fair,flight,'night',1.25)
+ const hidden=studies.prepare(camera,level,fair,flight,'night',seconds)
+ lastHidden=hidden.slice()
  renderer.render=()=>{
   for(const node of hidden)assert(!node.visible)
+  if(studies.replacements.has('Manufactures')&&studies.openHalls.has('manufactures')){
+   assert(parquet.visible&&parquet.parent.visible)
+   assert(model.getObjectByName('Manufactures_Stands').visible)
+   assert(model.getObjectByName('Exhibit_norway').visible)
+   assert(!oldLights.visible)
+  }
  }
  graphics.render(scene,camera,false,hidden)
  assert(model.children.every(o=>o.visible),'export hierarchy changed')
@@ -148,4 +161,59 @@ assert(retry.hidden&&visible().some(g=>g.name==='electricity-full-interior'),'re
 level='low'
 assert.equal(draw(),0)
 assert.equal(scene.children.length,1)
-console.log('PASS  31 compositions, both detail tiers, mobile policy, cancellation, recovery, timeline and walking swaps')
+// The hall is a continuous part of the fair. On approach the shell can
+// arrive alone. Preserve the old roof walk and lamps until both parts load.
+function approach(y){
+ camera.position.copy(point([54,y,5.5]))
+ camera.lookAt(point([54,1500,32]))
+}
+for(level of ['balanced','high']){
+ approach(0)
+ await settle()
+ assert.equal(visible().find(o=>o.name.startsWith('manufactures'))?.name,'manufactures-exterior')
+ assert(lastHidden.includes(model.getObjectByName('Manufactures')))
+ assert(!lastHidden.includes(oldLights)&&!lastHidden.includes(model.getObjectByName('Roof_Promenade')))
+ approach(254)
+ seconds=0
+ await settle()
+ assert(studies.openHalls.has('manufactures'))
+ const expected=level==='high'?'manufactures-full-interior':'manufactures-interior'
+ const hall=visible().find(o=>o.name===expected)
+ assert(hall)
+ assert(oldHall.every(n=>lastHidden.includes(model.getObjectByName(n)))&&lastHidden.includes(oldLights))
+ assert(oldLights.visible,'render must restore originals')
+ const minute=hall.getObjectByName('Chime · Minute')
+ assert.equal(minute.count,4)
+ const start=minute.instanceMatrix.array.slice()
+ seconds=60
+ approach(296)
+ draw()
+ const actual=new T.Matrix4(),rotation=new T.Matrix4().makeRotationY(Math.PI/30)
+ for(let i=0;i<4;i++){
+  minute.getMatrixAt(i,actual)
+  const target=new T.Matrix4().fromArray(start,i*16).multiply(rotation)
+  assert(actual.elements.every((v,j)=>Math.abs(v-target.elements[j])<1e-5))
+ }
+ seconds=0
+ approach(934.5)
+ draw()
+ assert.deepEqual(minute.instanceMatrix.array,start)
+ assert.equal(studies.insideHall(camera.position),undefined,'no alternate tour or still required')
+ assert(visible().includes(hall))
+ fair=false
+ assert.equal(draw(),0)
+ assert.equal(scene.children.length,1)
+ assert(oldLights.visible&&!studies.openHalls.size)
+ fair=true
+}
+failure=true
+await settle()
+assert(visible().some(o=>o.name==='manufactures-interior')&&!retry.hidden)
+failure=false
+retry.onclick()
+await settle()
+assert(visible().some(o=>o.name==='manufactures-full-interior')&&retry.hidden)
+level='low'
+assert.equal(draw(),0)
+assert.equal(scene.children.length,1)
+console.log('PASS  31 compositions, both tiers, mobile policy, recovery, timeline, hall approach and chime')

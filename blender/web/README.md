@@ -1,6 +1,17 @@
 # Detailed architecture in the browser
 
-The live fair overlays four Blender buildings on its original Study 16 scene. Try the [Administration rotunda](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B2) and [Electricity gallery after dark](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B8). B1–B4 cover Administration and B5–B12 cover Electricity. These camera positions in [studyViews.js](../../studyViews.js) adapt the Blender views to perspective lenses and the surrounding fair. Every view has a comparison record. New scans come from the [Administration](../administration/Research.md) and [Electricity](../electricity/Research.md) registers.
+The live fair overlays five Blender buildings on its original Study 16 scene. Try the [Administration rotunda](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B2) and [Electricity gallery after dark](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B8). B1–B4 cover Administration and B5–B12 cover Electricity. These camera positions in [studyViews.js](../../studyViews.js) adapt the Blender views to perspective lenses and the surrounding fair. Every view has a comparison record. New scans come from the [Administration](../administration/Research.md) and [Electricity](../electricity/Research.md) registers.
+
+## Manufactures in the main fair
+
+[Start at the south entrance](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#manufactures-entrance) or approach any of the four doors. The base fair handles walking at every quality setting. Balanced loads 486,203 bytes for the exterior and 687,469 for the interior. High uses the reduced exterior on approach and 2,602,369 + 1,851,603 bytes for the full set nearby. Each complete set adds 96 draws before shadows. The fair supplies the floor, thresholds, exhibits, chairs, flags along Columbia Avenue and visitors. This keeps the exhibit textures and moving displays live. The clock hands turn with the effects timeline.
+
+Build the [daylight and reduced masters](../manufactures/README.md) first. Run the following from the repository root and append `--check` to compare the installed files with the masters.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P blender/web/manufactures.py -- output --out browser-models
+node check_manufactures_walk.mjs
+```
 
 ## Two interiors at South Pond
 
@@ -54,8 +65,8 @@ python blender/web/pack.py output --check
 python blender/web/pack.py full --full --check
 ```
 
-The export step converts lettering to meshes in memory. It leaves the master files unchanged. The packer verifies each triangle index, position, normal, material, instance transform, source key and height. Each module uses its own 16-bit coordinate range. The decoder restores metre coordinates and applies the original glTF world transform once. Source metadata stays with the meshes. [studyFinishes.js](../../studyFinishes.js) adapts materials and the three keyed lighting circuits to the browser. The Blender Cycles lighting, reflections and procedural textures will differ from WebGL.
+The export step converts lettering to meshes in memory. It leaves the master files unchanged. The packer verifies each triangle index, position, normal, material, instance transform, source key and height. Each module uses its own 16-bit coordinate range. A module spanning more than 260 m uses float32 positions to keep coordinate error below 2 mm. The decoder restores metre coordinates and applies the original glTF world transform once. Source metadata stays with the meshes. [studyFinishes.js](../../studyFinishes.js) adapts materials and the three keyed lighting circuits to the browser. The Blender Cycles lighting, reflections and procedural textures will differ from WebGL.
 
 Run `node check_route.mjs` for the original routes and `node check_studies.mjs` for loading, camera selection, cancellation, failed-download recovery and historical swaps. The second test needs Node 20+ with `three@0.180.0` installed. To test the complete viewer locally, serve the checkout over HTTP. A file URL can block binary fetches. Use `?touch=1&quality=balanced#B8` to test the compact controls.
 
-Stills use the active architecture. **Export GLB** and **Game data** retain the stable base scene. Use the Blender placement tools to assemble high-detail scenes for film work. The sixteen web files include visual geometry only. They are not standalone collision meshes.
+Stills use the active architecture. **Export GLB** and **Game data** retain the stable base scene. Use the Blender placement tools to assemble high-detail scenes for film work. The twenty web files contain visual geometry. Use the navigation plans for collision.

@@ -29,7 +29,8 @@ function makeStudyLayer(T,{buffer,meta},name){
  group.name=name
  group.visible=false
  group.userData=meta.anchor
- const optional=[]
+ const optional=[],hands=[]
+ const spin=new T.Matrix4(),handPose=new T.Matrix4()
  function dispose(){
   group.removeFromParent()
   for(const m of group.children){
@@ -44,11 +45,14 @@ function makeStudyLayer(T,{buffer,meta},name){
    // The common fair already supplies the plaza furniture.
    if(['Bronze standard','Cast iron settee'].includes(m.name))continue
    const count=m.vertices*3
-   const positions=new Float32Array(count)
-   const q=new Uint16Array(buffer,m.position,count)
-   for(let a=0;a<3;a++){
-    const scale=m.size[a]/65535,offset=m.min[a]
-    for(let i=a;i<count;i+=3)positions[i]=offset+scale*q[i]
+   // Long continuous spans use floats to stay within 2 mm of the master.
+   const positions=m.floatPosition?new Float32Array(buffer,m.position,count):new Float32Array(count)
+   if(!m.floatPosition){
+    const q=new Uint16Array(buffer,m.position,count)
+    for(let a=0;a<3;a++){
+     const scale=m.size[a]/65535,offset=m.min[a]
+     for(let i=a;i<count;i+=3)positions[i]=offset+scale*q[i]
+    }
    }
    const triangles=m.indexBytes===2?Uint16Array:Uint32Array
    const g=new T.BufferGeometry()
@@ -69,11 +73,23 @@ function makeStudyLayer(T,{buffer,meta},name){
    mesh.userData=m.nodes[0].extras
    mesh.castShadow=mesh.receiveShadow=true
    if(m.name.startsWith('Columbus · east portal')||m.name==='Souvenir half dollars')optional.push(mesh)
+   if(m.name==='Chime · Minute'||m.name==='Chime · Hour'){
+    mesh.frustumCulled=false
+    hands.push({mesh,period:m.name==='Chime · Minute'?3600:43200,
+     start:m.nodes.map(n=>new T.Matrix4().fromArray(n.matrix))})
+   }
    group.add(mesh)
   }
  }catch(e){dispose();throw e}
  return {group,dispose,update(light,seconds,flight){
   palette.update(light,seconds)
+  // All four faces keep the Blender 10:10 pose at t=0. Rotate in the
+  // hands’ local frame so seeking or loading mid-shot cannot accumulate drift.
+  for(const {mesh,period,start} of hands){
+   spin.makeRotationY(seconds*2*Math.PI/period)
+   for(let i=0;i<start.length;i++)mesh.setMatrixAt(i,handPose.multiplyMatrices(start[i],spin))
+   mesh.instanceMatrix.needsUpdate=true
+  }
   // Keep the two removable displays for filming. They cross the S7 walk.
   for(const obj of optional)obj.visible=flight
  }}
@@ -84,10 +100,21 @@ function makeStudyBuildings({T,scene,model,ft,invalidate,atmosphere,status,retry
   {name:'Administration',x:-1050,y:0,w:130,d:130,h:220,legacy:['Administration_Rotunda']},
   {name:'Electricity',x:-832,y:645,w:173,d:350,h:169,legacy:['Electricity_Interior','Electric_Tower','Electrical_Exhibits','Bell_Telephone']},
   {name:'Anthropology',x:846,y:-2039,w:127.5,d:207.5,h:61,angle:.6260275645612475,legacy:[],levels:[4,22]},
-  {name:'Forestry',x:1126.86,y:-2002.16,w:104,d:264,h:86,angle:.6060275645612475,legacy:[],levels:[0]}
+  {name:'Forestry',x:1126.86,y:-2002.16,w:104,d:264,h:86,angle:.6060275645612475,legacy:[],levels:[0]},
+  {name:'Manufactures',x:65,y:1138.5,w:393.5,d:843.5,h:237.6,legacy:[],
+   interiorLegacy:['Roof_Elevators','Roof_Promenade','Meneely_Chime','Manufactures_Galleries']}
  ]
  for(const s of sites){
   s.original=model.children.filter(g=>g.name===s.name||s.legacy.includes(g.name))
+  // Keep the shared exhibits, visitors and floor in all tiers. The roof
+  // walk and lamps stay in place until the interior has loaded too.
+  s.interiorOriginal=[]
+  if(s.interiorLegacy){
+   s.interiorOriginal=model.children.filter(g=>s.interiorLegacy.includes(g.name))
+   for(const node of model.getObjectByName('Columbia_Avenue')?.children||[]){
+    if(node.userData.lot==='Manufactures_Coronas')s.interiorOriginal.push(node)
+   }
+  }
   for(const node of model.getObjectByName('South_Grounds')?.children||[]){
    if(node.userData.lot===s.name)s.original.push(node)
   }
@@ -208,7 +235,10 @@ function makeStudyBuildings({T,scene,model,ft,invalidate,atmosphere,status,retry
     e.layer.group.visible=true
     e.layer.update(lighting,t,flight)
    }
-   if(s.active.length===2)openHalls.add(s.id)
+   if(s.active.length===2){
+    openHalls.add(s.id)
+    replaced.push(...s.interiorOriginal)
+   }
    replaced.push(...s.original)
    replacements.add(s.name)
    labels.push(s.name+(s.active[0].layer.group.name.includes('-full-')?' · full':' · reduced')+
