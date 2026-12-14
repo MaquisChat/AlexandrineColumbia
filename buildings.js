@@ -50,6 +50,14 @@
   $('name').textContent=view.name
   $('caption').textContent=['B-anthropology','B-forestry'].includes(id)?
    'Earlier exterior study. '+view.description+' The full tour uses the larger footprint from the plans.':view.description
+  // Link separately hosted tours without fetching their geometry on the map.
+  const detailed=view.id==='B-manufactures'
+  $('detailTour').hidden=$('plateGuide').hidden=!detailed
+  if(detailed){
+   $('detailTour').href=$('manufacturesTour').href
+   $('plateGuide').href=$('manufacturesGuide').href
+  }
+  $('enter').textContent=detailed?'View in the fair':'Explore in 3D'
   $('enter').href='./#'+view.id
   const tour=$('hallTour')
   const hall=view.building||view.id.slice(2)

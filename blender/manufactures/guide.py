@@ -587,7 +587,7 @@ M81 72V56Q116 14 151 56V72M88 72V56H144V72M91 46H141M101 56V72M131 56V72M110 72V
 <small role="status" id="matches"></small><ul>_RECORDS_</ul></details>
 <noscript>The comparison viewer needs JavaScript. The links in the source register work without it.</noscript>
 </main>
-<footer><div class="wrap row"><span>Alexandrine Columbia · 1893</span><a href="#plate">Back to views ↑</a></div></footer>
+<footer><div class="wrap row"><a href="https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/">Tour Manufactures in 3D</a><a href="#plate">Back to views ↑</a></div></footer>
 <dialog id="glass" aria-labelledby="heading">
 <div class="row"><span id="heading"></span><div class="actions">
 <button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button><button id="close">Close</button>

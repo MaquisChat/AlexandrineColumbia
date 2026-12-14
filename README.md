@@ -8,9 +8,11 @@ The model is generated in JavaScript with Three.js and rendered in WebGL 2. Hist
 
 ## Manufactures and Liberal Arts · Blender study 05
 
+[Tour Manufactures in 3D](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/) · [Compare 24 views with the historical record](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/guide/)
+
 [Build the editable hall and offline camera viewer](blender/manufactures/README.md) · [Read the research](blender/manufactures/Research.md) · [Open the 74 source records](blender/manufactures/sources.json)
 
-Look down Columbia Avenue from the south, follow the aisle to the Meneely clock or visit the roof promenade. The Blender study adds 27 great arches, 30 stairs, five double rings of lamps, 155 editable exhibition groups and 45 removable visitors. Its 34 cameras include a one-minute tracking shot. The light model and its camera viewer are separate downloads when generated. The published Study 19 tour retains its existing Manufactures model.
+Look down Columbia Avenue from the south, follow the aisle to the Meneely clock or visit the roof promenade. The Blender study adds 27 great arches, 30 stairs, five double rings of lamps, 155 editable exhibition groups and 45 removable visitors. Its 34 cameras include a one-minute tracking shot. The Buildings page opens the detailed tour and photographic guide on demand. The main walking map retains its existing Manufactures model, so visitors elsewhere in the fair need no extra download.
 
 ## South Pond interiors · Study 19
 
