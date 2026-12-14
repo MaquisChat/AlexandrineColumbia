@@ -1,7 +1,7 @@
 // D1 21083–21101 and 99823–25 distinguish incandescent festoons from the
 // stronger arc lights. This samples the architectural rhythms of a fête
 // night. The number and spacing here are illustrative, not a wiring plan.
-function addFairLamps({T,point,ring,model,ft,mats,power,scene=model.parent}){
+function addFairLamps({T,point,ring,model,ft,mats,power,tagBuilding=()=>{},scene=model.parent}){
  const {lots,routes,bridges,land,islands,water,midway,pier}=FAIR.grounds
  const {PI,sin,cos,hypot}=Math,pair=[-1,1]
  // Inward-facing pieces of a disk. Clip each at the paving edge and
@@ -54,6 +54,7 @@ function addFairLamps({T,point,ring,model,ft,mats,power,scene=model.parent}){
     }
    }
   }else if(name==='Electricity'){
+   tagBuilding(2)
    for(const k of pair){
     along(k*175.55,58,-334,334)
     for(const t of pair){
@@ -64,6 +65,7 @@ function addFairLamps({T,point,ring,model,ft,mats,power,scene=model.parent}){
     }
    }
    across(353.1,58,-154,154)
+   tagBuilding(0)
   }else if(name==='Mines'){
    for(const k of pair)for(const t of pair){
     along(k*175.55,63,t*29,t*298)

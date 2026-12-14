@@ -63,7 +63,7 @@ blender -b --factory-startup --disable-autoexec Fair.blend --python-exit-code 1 
 blender -b Fair-with-Electricity.blend --python-exit-code 1 -P blender/electricity/check.py -- --placed
 ```
 
-The tool appends collections 00–09 and the two research texts, leaving the fair’s paving, cameras, sky and lights in place. It preserves the five original groups inside **Electricity | GLB**. To reverse the swap, disable **Electricity | Study** in the viewport and render and re-enable **Electricity | GLB**. For night work use the night study with a night import and check the fair’s existing lamp positions. The placement preserves the fair’s time range. Set it to frames 1–192 for the color sequence. For close-ups the standalone files include additional fill lights. The placement script produces a separate Blender scene. The live browser remains on Study 16.
+The tool appends collections 00–09 and the two research texts, leaving the fair’s paving, cameras, sky and lights in place. It preserves the five original groups inside **Electricity | GLB**. To reverse the swap, disable **Electricity | Study** in the viewport and render and re-enable **Electricity | GLB**. For night work use the night study with a night import and check the fair’s existing lamp positions. The placement preserves the fair’s time range. Set it to frames 1–192 for the color sequence. For close-ups the standalone files include additional fill lights. The placement script produces a separate Blender scene. The [browser viewer](../web/README.md) streams reduced and full versions on approach.
 
 ## Scale and engine handoff
 

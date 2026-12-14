@@ -44,8 +44,11 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
  sky.renderOrder=-99
  scene.add(sky)
  // Paired basin rows, loggia outlines, dome colonnade, fountain tiers and street lamps.
- const sockets=[], strengths=[]
- function point(x,y,h,weight=1){sockets.push(x*ft,h*ft,-y*ft);strengths.push(weight)}
+ const sockets=[], strengths=[], tags=[]
+ let tag=0
+ const tagBuilding=value=>{tag=value}
+ const detail={value:new T.Vector2()}
+ function point(x,y,h,weight=1){sockets.push(x*ft,h*ft,-y*ft);strengths.push(weight);tags.push(tag)}
  function ring(x,y,z,r,count,a=0,span=Math.PI*2){
   for(let i=0;i<count;i++)point(x+r*Math.cos(a+i*span/count),y+r*Math.sin(a+i*span/count),z)
  }
@@ -60,7 +63,9 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
   }
   for(let x=-355;x<530;x+=95)point(x,156*s,15,3.2)
   for(let x=-320;x<=458;x+=7)point(x,286*s,61)
+  tag=s>0?2:0
   for(let x=-1000;x<=-650;x+=7)point(x,(s>0?287:310)*s,59)
+  tag=0
   for(let y=52;y<=300;y+=6)point(766,s*y,56)
   for(let y=0;y<24;y++)point(768,20*s,y*1.05)
   for(let j=0;j<=10;j++){
@@ -69,6 +74,7 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
   }
  }
  for(const z of [-5,-1])ring(530,0,z,149,80,-Math.PI/2,Math.PI)
+ tag=1
  for(const z of [67,116])ring(-1050,0,z,88,92)
  for(let i=0;i<24;i++){
   const a=i*Math.PI/12
@@ -77,11 +83,14 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
    point(-1050+r*Math.cos(a),r*Math.sin(a),146+70*Math.sin(b),.8)
   }
  }
+ tag=0
  for(const [z,r] of [[-2,83],[2,81],[5.8,82]])ring(-680,0,z,r,90)
+ tag=1
  for(let i=-16;i<=16;i++)point(-918,i*8,65)
+ tag=0
  // Amber incandescent rows, brighter white arc standards and five
  // suspended coronas. One shared socket list for WebGL and Blender.
- addFairLamps({T,point,ring,model,ft,mats,power})
+ addFairLamps({T,point,ring,model,ft,mats,power,tagBuilding})
  const hall=FAIR.navigation.manufactures
  for(const [e,n,h] of naveGlobes(hall.center))point(e,n,h,2)
  for(const side of [-1,1])for(const v of [381,400,419])
@@ -120,13 +129,15 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
  const bulbs=new T.BufferGeometry()
  bulbs.setAttribute('position',new T.Float32BufferAttribute(sockets,3))
  bulbs.setAttribute('weight',new T.Float32BufferAttribute(strengths,1))
+ bulbs.setAttribute('lampSite',new T.Float32BufferAttribute(tags,1))
  const lights=new T.Points(bulbs,new T.ShaderMaterial({
-  uniforms:{power},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+  uniforms:{power,detail},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
   vertexShader:`
-   attribute float weight; varying float lampIntensity,arc;
+   attribute float weight,lampSite; uniform vec2 detail; varying float lampIntensity,arc;
    void main(){
     vec4 p=modelViewMatrix*vec4(position,1.);
     arc=step(1.85,weight);
+    if((lampSite==1.&&detail.x==1.)||(lampSite==2.&&detail.y==1.))p.z=10.;
     p.z+=.23*arc;
     gl_Position=projectionMatrix*p;
     gl_PointSize=clamp(930.*weight/max(-p.z,1.),3.5+arc*2.,weight>4.?98.:44.);
@@ -222,5 +233,5 @@ function createAtmosphere({T,scene,renderer,sun,skyLight,reflection,model,mats,f
   mats.staff.emissive.set(0xffdcad).multiplyScalar(.042*a.electric)
   mats.trim.emissive.set(0xffdcad).multiplyScalar(.062*a.electric)
  }
- return {apply,advance:t=>clock.value=t,lamps:{positionsMetersThree:sockets,weights:strengths}}
+ return {apply,studyLamps:(admin,hall)=>detail.value.set(Number(admin),Number(hall)),advance:t=>clock.value=t,lamps:{positionsMetersThree:sockets,weights:strengths}}
 }

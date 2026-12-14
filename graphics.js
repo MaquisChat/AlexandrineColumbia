@@ -1,13 +1,12 @@
 // Display-only quality levels. Movement, authored materials, source records
 // and the model exported for Blender are independent of the active preset.
 function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,publicHalls,touch}){
- const initial=touch?'balanced':'high'
  const levels={
   low:      {ratio:.78,pixels:1100000,shadow:0,   lamps:2,margin:180},
   balanced: {ratio:1.1,pixels:1800000,shadow:1024,lamps:4,margin:420},
-  high:     {ratio:1.6,pixels:Infinity,shadow:4096,lamps:6,margin:Infinity}
+  high:     {ratio:touch?1.25:1.6,pixels:touch?2100000:4500000,shadow:touch?2048:4096,lamps:6,margin:Infinity}
  }
- let level=levels[initial]
+ let level=levels.balanced
  // Measure from the outside of each shell, in feet. Leave a generous
  // approach visible through the doors. Never hide the building exteriors.
  const [east,north]=wildWest.center
@@ -61,10 +60,14 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,publ
   return Math.max(Math.abs(e-room.e)-room.w,Math.abs(n-room.n)-room.d,h-room.h)<=level.margin
  }
  function reviewVisible(p){return visibleAt(riders,p.x/ft,-p.z/ft,p.y/ft)}
- function render(scene,camera,inArena=false){
+ function render(scene,camera,inArena=false,replaced=[]){
   const p=camera.position,e=p.x/ft,n=-p.z/ft,h=p.y/ft
   const reflect=reflection.visible,hidden=[]
   try{
+   // Hide placeholders only while drawing, including the planar reflection.
+   // History, exports and picking always see the original group graph.
+   for(const node of replaced)if(node.visible){hidden.push(node);node.visible=false}
+   if(replaced.length&&level!==levels.high)reflection.visible=false
    // The tracking lenses are enclosed by the grandstand and scene cloth.
    // Skip the distant campus and its reflector during these shots only.
    if(inArena){
@@ -94,5 +97,5 @@ function makeGraphics({renderer,sun,reflection,model,ft,hallLights,wildWest,publ
    for(const g of hidden)g.visible=true
   }
  }
- return {initial,apply,resize,render,reviewVisible}
+ return {apply,resize,render,reviewVisible}
 }

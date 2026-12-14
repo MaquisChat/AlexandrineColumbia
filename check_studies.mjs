@@ -1,0 +1,128 @@
+// Node 20+ with three@0.180.0. No server or graphics hardware required.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+import * as T from 'three'
+
+const requests=[]
+let failure=false,waitForDownload=false
+const runtime={
+ console:{warn(...args){if(!failure)console.warn(...args)}},Response,Blob,DecompressionStream,
+ TextDecoder,setTimeout,clearTimeout,AbortController,Uint8Array,Int8Array,Uint16Array,Uint32Array,Float32Array,
+ window:{devicePixelRatio:2,innerWidth:1440,innerHeight:900},
+ async fetch(url,{signal}){
+  requests.push(url)
+  if(waitForDownload)await new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('cancelled'))))
+  if(failure&&url.includes('-full-'))return new Response(null,{status:503})
+  return new Response(readFileSync(url))
+ }
+}
+const source=['studyViews','studyStills','studyFinishes','studyBuildings','graphics'].map(f=>readFileSync(f+'.js','utf8')).join('\n')
+const api=runInNewContext(source+';({automaticQuality,makeStudyBuildings,makeGraphics,studyViews,studyPhotos,studyPlateUrl})',runtime)
+assert.equal(api.automaticQuality({deviceMemory:8,hardwareConcurrency:8},false),'high')
+assert.equal(api.automaticQuality({hardwareConcurrency:6},true),'balanced')
+assert.equal(api.automaticQuality({deviceMemory:2},true),'low')
+assert.equal(api.automaticQuality({connection:{saveData:true}},false),'low')
+assert.equal(new Set(api.studyViews.map(v=>v.id)).size,12)
+const world=JSON.parse(readFileSync('world.js','utf8').split(/^[^=]+=/)[1])
+for(const v of api.studyViews)for(const id of v.records)assert([...world.photos,...api.studyPhotos].some(r=>r.id===id),id)
+
+const stills=new Set()
+for(const v of api.studyViews){
+ for(const night of [false,true]){
+  const file=api.studyPlateUrl(v.id,night)
+  assert.equal(readFileSync(file).toString('ascii',8,12),'WEBP',file)
+  stills.add(file)
+ }
+}
+assert.equal(stills.size,14)
+
+const scene=new T.Scene(),model=new T.Group(),status={},retry={},camera=new T.PerspectiveCamera(58,1,.28,6500)
+scene.add(model)
+const originals=['Administration','Administration_Rotunda','Electricity','Electricity_Interior','Electric_Tower','Bell_Telephone','Electrical_Exhibits']
+for(const name of originals){const g=new T.Group();g.name=name;model.add(g)}
+const ft=world.metersPerFoot,point=([e,n,h])=>new T.Vector3(e*ft,h*ft,-n*ft)
+const studies=api.makeStudyBuildings({T,scene,model,ft,invalidate(){},status,retry,atmosphere:{studyLamps(){}}})
+const renderer={getPixelRatio:()=>1,setPixelRatio(){},shadowMap:{},capabilities:{maxTextureSize:2048}}
+const graphics=api.makeGraphics({renderer,ft,model,hallLights:[],sun:new T.DirectionalLight(),reflection:{},
+ wildWest:{center:[0,0]},publicHalls:{rooms:[]},touch:true})
+let level='high',fair=true,flight=true
+function visit(id){
+ const view=api.studyViews.find(v=>v.id===id)
+ camera.position.copy(point(view.eye))
+ camera.lookAt(point(view.target))
+}
+function draw(){
+ graphics.apply(level)
+ const hidden=studies.prepare(camera,level,fair,flight,'night',1.25)
+ renderer.render=()=>{
+  for(const node of hidden)assert(!node.visible)
+ }
+ graphics.render(scene,camera,false,hidden)
+ assert(model.children.every(o=>o.visible),'export hierarchy changed')
+ return hidden.length
+}
+async function settle(){
+ for(let i=0;i<150;i++){
+  const n=draw()
+  if(!status.textContent.startsWith('Loading'))return n
+  await new Promise(resolve=>setTimeout(resolve,20))
+ }
+ throw Error('Timed out loading detail')
+}
+const visible=()=>scene.children.filter(o=>o!==model&&o.visible)
+camera.position.copy(point(world.stops[0].slice(2,5)))
+assert.equal(draw(),0)
+assert.equal(requests.length,0)
+visit('B8')
+level='low'
+assert.equal(draw(),0)
+assert.equal(requests.length,0)
+level='balanced'
+waitForDownload=true
+assert.equal(draw(),0)
+fair=false
+draw()
+waitForDownload=false
+fair=true
+for(level of ['balanced','high']){
+ for(const v of api.studyViews){
+  visit(v.id)
+  assert(await settle()>0)
+  const current=visible().filter(obj=>obj.name.startsWith(v.building))
+  assert.equal(current.length,2,v.id+' '+status.textContent)
+  for(const group of current){
+   assert.equal(group.name.includes('-full-'),level==='high')
+   for(const mesh of group.children){
+    const a=mesh.geometry.attributes
+    assert(a.position.count===a.normal.count&&a.normal.count===a.finish.count)
+    assert(mesh.userData.archive_url.startsWith('https://'))
+   }
+  }
+ }
+}
+assert(studies.blocked(-747,554,true))
+assert(!studies.blocked(-895,554,true))
+visit('B3')
+await settle()
+const display=scene.getObjectByName('Souvenir half dollars')
+assert(display.visible)
+flight=false
+draw()
+assert(!display.visible)
+fair=false
+assert.equal(draw(),0)
+assert.equal(scene.children.length,1,'release geometry on timeline exit')
+fair=true
+failure=true
+visit('B8')
+await settle()
+assert(!retry.hidden&&visible().some(g=>g.name==='electricity-interior'),'full resolution fallback')
+failure=false
+retry.onclick()
+await settle()
+assert(retry.hidden&&visible().some(g=>g.name==='electricity-full-interior'),'recovery')
+level='low'
+assert.equal(draw(),0)
+assert.equal(scene.children.length,1)
+console.log('PASS  12 compositions, both detail tiers, mobile policy, cancellation, recovery, timeline and walking swaps')

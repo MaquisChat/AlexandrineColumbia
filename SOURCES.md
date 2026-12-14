@@ -2,6 +2,10 @@
 
 Revision 16. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
+## Browser views of the Blender studies
+
+[Camera and photo records](studyViews.js) connect B1–B12 with the two building registers below. Camera targets are composed for the reconstructed fair. The nine additional scans retain their source addresses and checksums. The browser uses the 82 ft Tower of Light when the Electricity study is active. The original 104 ft estimate remains in the Low preset and base GLB export.
+
 ## Electricity Building · Blender study 02
 
 The [illustrated account by John P. Barrett, pp. 322–323](https://archive.org/details/worldscolumbian00whit/page/n328/mode/1up) gives 82 ft for the Tower of Light and 32 ft for the pavilion diameter. These supersede the 104 ft and 42 ft estimates in the earlier browser model for this Blender study. The model includes the 8 ft lamp within the 82 ft height. The [Official Directory, p. 648](https://archive.org/details/officialdirector00worl/page/648/mode/1up) gives 169 ft for the building’s corner towers. These are distinct structures.

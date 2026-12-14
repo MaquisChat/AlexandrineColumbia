@@ -2,21 +2,27 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**[Play Study 16 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and open `index.html` in a WebGL 2 browser. Internet access is required for Three.js 0.180.0 from jsDelivr. If local files are restricted, run `python -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://localhost:8000/.
+**[Play Study 16 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and run `python -m http.server 3000 --bind 127.0.0.1` from the extracted folder. Open http://localhost:3000/ in a WebGL 2 browser. HTTP allows local model streaming. The GitHub copy loads Three.js 0.180.0 from jsDelivr.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
+
+## Administration and Electricity in the browser
+
+[Rotunda and coin exhibit](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B2) · [Tower of Light at night](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B8) · [Westinghouse mural](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B12)
+
+Open **Exhibits & film** on desktop or tap the place name on a phone. Look for the two **Blender** sections with 12 camera views and original photographs. The Graphics menu offers **Auto**, **Low** for the original fair, **Balanced** for the smaller models and **High** for full geometry up close. Try **Play effects** in the phone menu to animate the tower. Browsers without WebGL 2 can open the same links to browse Blender stills with period sources. [Read the streaming and rebuild guide](blender/web/README.md).
 
 ## Electricity Building · Blender study 02
 
 [Build the editable model](blender/electricity/README.md) · [Read the architectural evidence](blender/electricity/Research.md) · [Open the 57 source records](blender/electricity/sources.json)
 
-Enter beneath Franklin, pass the American Bell pavilion and climb to the gallery overlooking General Electric’s [Tower of Light](https://archive.org/details/worldscolumbian00whit/page/n328/mode/1up). Twelve cameras cover the exterior, the nave and individual exhibitions. The night version animates three lamp circuits. Both buildings can now share a Blender copy of the Study 16 fair. The live browser keeps its original models.
+Enter beneath Franklin, pass the American Bell pavilion and climb to the gallery overlooking General Electric’s [Tower of Light](https://archive.org/details/worldscolumbian00whit/page/n328/mode/1up). Twelve cameras cover the exterior, the nave and individual exhibitions. The night version animates three lamp circuits. Both buildings can now share a Blender copy of the Study 16 fair.
 
 ## Administration Building · Blender study 01
 
 [Build the editable Blender model](blender/administration/README.md) · [Read the architectural evidence](blender/administration/Research.md) · [Open the 31 source records](blender/administration/sources.json)
 
-Explore the four pavilions, east entrance, upper colonnade and gilded dome. Inside the rotunda, compare the removable Treasury model with the [period photograph of the souvenir half-dollar exhibit](https://archive.org/details/photographicworl00unse/page/n116/mode/1up). The Blender study has seven cameras, day and night builds and a reduced GLB export. It can replace the simpler building in a copy of a Study 16 Blender import. The live browser scene still uses the smaller original geometry.
+Explore the four pavilions, east entrance, upper colonnade and gilded dome. Inside the rotunda, compare the removable Treasury model with the [period photograph of the souvenir half-dollar exhibit](https://archive.org/details/photographicworl00unse/page/n116/mode/1up). The Blender study has seven cameras, day and night builds and a reduced GLB export. It can replace the simpler building in a copy of a Study 16 Blender import.
 
 ## Study 16 · Inside the exhibition halls and special days
 
@@ -182,7 +188,7 @@ Open the hosted viewer in a WebGL 2 browser. The compact interface appears autom
 - Tap the **place name** at the top for all viewpoints, including the interiors. Tap **Map** to pan, pinch to zoom and select a marked destination.
 - Open **☰** for full screen, lighting, graphics, the historical archive, saved stills and export controls. When fullscreen is unavailable, the viewer hides its controls. Tap the corner icon to restore them.
 
-Phones start on **Balanced** with animated effects paused. Choose **Low** if movement feels slow. **High** enables sharper shadows and reflections. The graphics preference is saved locally when available. The full scene still needs memory, especially when exporting a GLB. See the [portrait walking view](previews/mobile-walk.jpg) and [touch test guide](GAME.md#mobile-exploration--study-09).
+Phones start on **Auto** with animated effects paused. Auto usually selects Balanced on touch devices. Choose **Low** if movement feels slow. **High** enables sharper shadows and reflections. The graphics preference is saved locally when available. The full scene still needs memory, especially when exporting a GLB. See the [portrait walking view](previews/mobile-walk.jpg) and [touch test guide](GAME.md#mobile-exploration--study-09).
 
 ## Walk through Manufactures and Liberal Arts
 

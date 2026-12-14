@@ -157,13 +157,15 @@ The mobile viewer shares the desktop model, camera IDs, feet-to-meters conversio
 
 ### Display budget
 
+[Blender architecture](blender/web/README.md) streams independently of the exported model. The viewer uses instancing and indexed material palettes to share repeated bays and display cases. The temporary substitutions keep the Study 16 anchors stable. See [the twelve camera compositions](studyViews.js) for the B-series inspection points.
+
 | Preset | Pixel ratio cap | Drawing buffer limit | Sun shadow | Nearest hall lights | Indoor visibility margin |
 |---|---|---|---|---|---|
 | Low | 0.78 | 1.1 MP | Off | 2 | 180 ft |
 | Balanced | 1.1 | 1.8 MP | 1,024 px | 4 | 420 ft |
-| High | 1.6 | Device limits | Up to 4,096 px | 6 | Always visible |
+| High | 1.6 desktop, 1.25 touch | 4.5 MP desktop, 2.1 MP touch | Up to 4,096 px desktop or 2,048 px touch | 6 | Always visible |
 
-Touch starts on Balanced, with animation paused and multisampling off. Graphics preferences are stored locally where available. Desktop starts on High. Only High initially activates the basin reflector. Users can override reflections between preset changes. `graphics.js` hides distant interiors temporarily during a render, retaining exterior shells. It restores visibility in a finally block. The full scene is still assembled in memory. Exporting on a phone can exceed device memory. The GLB and game files retain all 51 model groups regardless of display settings. Stills use the current drawing buffer resolution.
+Auto chooses Low, Balanced or High from device hints. Touch starts with animation paused and multisampling off. Graphics preferences are stored locally where available. Only High initially activates the basin reflector. Users can override reflections between preset changes. Balanced suppresses reflections while a detailed model is active. `graphics.js` hides distant interiors temporarily during a render, retaining exterior shells. It restores visibility in a finally block. The full scene is still assembled in memory. Exporting on a phone can exceed device memory. The GLB and game files retain all 51 model groups regardless of display settings. Stills use the current drawing buffer resolution.
 
 ### Verification
 
