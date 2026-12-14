@@ -6,6 +6,12 @@
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
 
+## Anthropological Building · Blender study 03
+
+[Build and explore the hall](blender/anthropology/README.md) · [Compare the evidence](blender/anthropology/Research.md) · [Source register](blender/anthropology/sources.json)
+
+The full-size Blender study adds both floors, a four-sided gallery, four working staircases and selected exhibits from the classical courts to Ward’s mammoth. A 36-second camera move follows the main aisle. Use the optional context builder for a copy of the fair with the new building, and the offline preview for a reduced 3D tour. The published Study 18 map still uses its earlier frontage.
+
 ## Buildings across the grounds · Study 18
 
 [Browse 124 camera views](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/buildings.html) · [Building survey and historical records](blender/grounds/Survey.md) · [Rebuild the combined Blender scene](blender/grounds/README.md)

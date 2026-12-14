@@ -1,0 +1,335 @@
+[
+  {
+    "id": "AP-152",
+    "title": "Maya casts on the main floor · “Relics of a Nameless Race,” p. 153",
+    "url": "https://archive.org/download/photographsworl00worl/page/n152.jpg",
+    "record": "https://archive.org/details/photographsworl00worl/page/n152/mode/1up",
+    "credit": "Werner Co. · Photographs of the World’s Fair, 1894 · Smithsonian Libraries via Internet Archive",
+    "sha256": "1dbe3e5005ebc099614419c1e36708fe9704a8e529a0f74628d5a289878ddf9d",
+    "file": "AP-152.jpg"
+  },
+  {
+    "id": "AP-154",
+    "title": "Ward’s display · “Mastodon and Devil Fish,” p. 155",
+    "url": "https://archive.org/download/photographsworl00worl/page/n154.jpg",
+    "record": "https://archive.org/details/photographsworl00worl/page/n154/mode/1up",
+    "credit": "Werner Co. · Photographs of the World’s Fair, 1894 · Smithsonian Libraries via Internet Archive",
+    "sha256": "c0751ffacb850cc104a5b1eda7f739977b39d1cc751fc59453caadf29b893999",
+    "file": "AP-154.jpg"
+  },
+  {
+    "id": "D1",
+    "title": "Official Directory · full catalogue",
+    "credit": "1893 · Internet Archive OCR, verify against original type",
+    "url": "https://archive.org/download/officialdirector00worl/officialdirector00worl_djvu.txt",
+    "record": "https://archive.org/details/officialdirector00worl",
+    "file": "D1.txt",
+    "sha256": "03f49b6eb7378fdabba4800898a99b45718d15d45c62231fd4b0fb3c739d6141"
+  },
+  {
+    "id": "D1-1091",
+    "title": "Anthropology · p. 1091",
+    "url": "https://archive.org/download/officialdirector00worl/page/1091.jpg",
+    "sha256": "d31b7762cf411928b18749a0cf7947dd187f062f26319a432cc80ad5c499fb49",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "record": "https://archive.org/details/officialdirector00worl/page/1091/mode/1up",
+    "file": "D1-1091.jpg"
+  },
+  {
+    "id": "D1-1092",
+    "title": "Main floor circulation and gallery collections · p. 1092",
+    "file": "D1-1092.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Company via Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/1092.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/1092/mode/1up",
+    "sha256": "58925d9d443019c82a6be8db3f331e5e599d9255c4b3fb06d5f006982e690c55"
+  },
+  {
+    "id": "D1-1093",
+    "title": "State collections and Latin American Bureau · p. 1093",
+    "file": "D1-1093.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Company via Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/1093.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/1093/mode/1up",
+    "sha256": "5a8f7d9e715cc33b658d2c338b1cec318818abcd0cdaa550b012a2c5c8e8bc08"
+  },
+  {
+    "id": "D1-Floor",
+    "title": "First floor plan, northern half and key · scan n1201",
+    "file": "D1-Floor.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Company via Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/n1201.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/n1201/mode/1up",
+    "sha256": "8ec7be23c3ab765dd06c8b5d644b00c5981e8b394ba41bc059d792a6f6d4ae88"
+  },
+  {
+    "id": "D1-Floor-S",
+    "title": "First floor plan, southern half and key · scan n1202",
+    "file": "D1-Floor-S.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Company via Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/n1202.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/n1202/mode/1up",
+    "sha256": "2488c3eec05557047392ecc3a5e228f269c959fd1dd2982975f75f075a9814b2"
+  },
+  {
+    "id": "D1-Gallery",
+    "title": "Gallery plan, northern half and laboratory rooms · scan n1205",
+    "file": "D1-Gallery.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Company via Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/n1205.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/n1205/mode/1up",
+    "sha256": "55feb38736d9d2d981dfdd7b8abbeb5fb4b0b5af596489f0034f061b911e873e"
+  },
+  {
+    "id": "D1-Gallery-S",
+    "title": "Gallery plan, southern half · scan n1206",
+    "file": "D1-Gallery-S.jpg",
+    "credit": "Official Directory of the World’s Columbian Exposition, 1893 · W. B. Conkey Company via Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/n1206.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/n1206/mode/1up",
+    "sha256": "79a6dce5ec744628d6008be4f69234380d4869c7ef9882323e3ed325e82aed0e"
+  },
+  {
+    "id": "DC-238",
+    "title": "The Great Siberian Mammoth · south gallery",
+    "url": "https://archive.org/download/dreamcityportfol00worl/page/n238.jpg",
+    "record": "https://archive.org/details/dreamcityportfol00worl/page/n238/mode/1up",
+    "credit": "N. D. Thompson · The Dream City, 1893–94 · Illinois Institute of Technology via Internet Archive",
+    "sha256": "28c1f2c3d481a96306e64da890ea21399e76dbc7badc898091f4351a786d236a",
+    "file": "DC-238.jpg"
+  },
+  {
+    "id": "F-137",
+    "title": "Greek exhibit area · p. 137",
+    "file": "F-137.jpg",
+    "credit": "John J. Flinn, Official Guide to the World’s Columbian Exposition, 1893 · Columbian Guide Co. · University of Pittsburgh via Internet Archive",
+    "url": "https://archive.org/download/officialguidetow00flin/page/137.jpg",
+    "record": "https://archive.org/details/officialguidetow00flin/page/137/mode/1up",
+    "sha256": "52f9748009b073433f4454d196bd286b743d3ab36d0a325698ab1a24a87d4877"
+  },
+  {
+    "id": "F-52",
+    "title": "Building dimensions, floor areas and sign · p. 52",
+    "file": "F-52.jpg",
+    "credit": "John J. Flinn, Official Guide to the World’s Columbian Exposition, 1893 · Columbian Guide Co. · University of Pittsburgh via Internet Archive",
+    "url": "https://archive.org/download/officialguidetow00flin/page/52.jpg",
+    "record": "https://archive.org/details/officialguidetow00flin/page/52/mode/1up",
+    "sha256": "3e713c2482de1a9a93a1284534fb938767d062bb041c7f9f3f48059fd1cf6acc"
+  },
+  {
+    "id": "F-53",
+    "title": "Laboratory arrangement, library and foreign exhibits · p. 53",
+    "file": "F-53.jpg",
+    "credit": "John J. Flinn, Official Guide to the World’s Columbian Exposition, 1893 · Columbian Guide Co. · University of Pittsburgh via Internet Archive",
+    "url": "https://archive.org/download/officialguidetow00flin/page/53.jpg",
+    "record": "https://archive.org/details/officialguidetow00flin/page/53/mode/1up",
+    "sha256": "5dfe44e0b2b7a4f88a6ab8ec732bc0777ba0908e2be1aaf7881887bec41f25cc"
+  },
+  {
+    "id": "F-54",
+    "title": "Cross-aisle cases and side galleries · p. 54",
+    "file": "F-54.jpg",
+    "credit": "John J. Flinn, Official Guide to the World’s Columbian Exposition, 1893 · Columbian Guide Co. · University of Pittsburgh via Internet Archive",
+    "url": "https://archive.org/download/officialguidetow00flin/page/54.jpg",
+    "record": "https://archive.org/details/officialguidetow00flin/page/54/mode/1up",
+    "sha256": "a5f199f07aa2ec7f751b029823f062592ae6e00648268e7e446489206b7163b4"
+  },
+  {
+    "id": "F-58",
+    "title": "Cliff Dwellers and Hygiene · p. 58",
+    "file": "F-58.jpg",
+    "credit": "John J. Flinn, Official Guide to the World’s Columbian Exposition, 1893 · Columbian Guide Co. · University of Pittsburgh via Internet Archive",
+    "url": "https://archive.org/download/officialguidetow00flin/page/58.jpg",
+    "record": "https://archive.org/details/officialguidetow00flin/page/58/mode/1up",
+    "sha256": "38bfb3133d4388369e469d308bad32a3abbfc3950c2e39b99e48d62fd70c785c"
+  },
+  {
+    "id": "F-59",
+    "title": "Hygiene and Charities in the southwest · p. 59",
+    "file": "F-59.jpg",
+    "credit": "John J. Flinn, Official Guide to the World’s Columbian Exposition, 1893 · Columbian Guide Co. · University of Pittsburgh via Internet Archive",
+    "url": "https://archive.org/download/officialguidetow00flin/page/59.jpg",
+    "record": "https://archive.org/details/officialguidetow00flin/page/59/mode/1up",
+    "sha256": "a0bb6540af9501917b4ed64cf5b1d552f3ca9861c55c6abb3488adbaada72ca3"
+  },
+  {
+    "id": "M1",
+    "title": "New indexed miniature guide map, 1893",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
+    "sha256": "14c67bc9d11467557108782ef4f07fbae152ba29e4b2d559a3d551094a871791",
+    "credit": "Rand McNally & Co. · Newberry Library, NBY 1799",
+    "record": "https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
+    "file": "M1.jpg"
+  },
+  {
+    "id": "NUT",
+    "title": "The Nutshell · notable exhibits, pp. 37–38",
+    "credit": "1893 · Internet Archive OCR, verify against original type",
+    "url": "https://archive.org/download/thenutshellideal00wade/thenutshellideal00wade_djvu.txt",
+    "record": "https://archive.org/details/thenutshellideal00wade",
+    "file": "NUT.txt",
+    "sha256": "42bd2f096173502be79594259f06b45cfd1ebac4b45e1d052c4dbaf0f584b299"
+  },
+  {
+    "id": "PW-55",
+    "title": "The Yucatan Ruins · gallery windows at left, p. 52",
+    "url": "https://archive.org/download/photographicworl00unse/page/n55.jpg",
+    "record": "https://archive.org/details/photographicworl00unse/page/n55/mode/1up",
+    "credit": "W. B. Conkey Co. · The Photographic World’s Fair and Midway Plaisance, 1894 · Library of Congress via Internet Archive",
+    "sha256": "52096e4eb8cf317e9554f86458c9bbf78308cc8c779a26984e573c550588e103",
+    "file": "PW-55.jpg"
+  },
+  {
+    "id": "PW-N97",
+    "title": "Anthropological Building · architectural illustration",
+    "url": "https://archive.org/download/photographicworl00unse/page/n97.jpg",
+    "sha256": "ea5cdf4db2f85125d270bf0943241faa1e539d320300d593395d0e54fbce9534",
+    "credit": "W. B. Conkey Co. · The Photographic World’s Fair and Midway Plaisance, 1894 · Library of Congress via Internet Archive",
+    "record": "https://archive.org/details/photographicworl00unse/page/n97/mode/1up",
+    "file": "PW-N97.jpg"
+  },
+  {
+    "id": "RM-104",
+    "title": "The Ruins of Yucatan · gallery windows at right",
+    "url": "https://archive.org/download/gri_33125001080387/page/n104.jpg",
+    "record": "https://archive.org/details/gri_33125001080387/page/n104/mode/1up",
+    "credit": "Rand, McNally & Co. · The Columbian Exposition Album, 1893 · Getty Research Institute via Internet Archive",
+    "sha256": "d0150c15026922aca17bf809df5eb21d1050a18b02a3a733b9ca8925841b5472",
+    "file": "RM-104.jpg"
+  },
+  {
+    "id": "T-255",
+    "title": "Portal inscription and building dimensions · p. 255",
+    "url": "https://archive.org/download/historyofworldsf00trum/page/255.jpg",
+    "record": "https://archive.org/details/historyofworldsf00trum/page/255/mode/1up",
+    "credit": "Benjamin C. Truman · History of the World’s Fair, 1893 · University of Illinois Urbana-Champaign via Internet Archive",
+    "sha256": "2fc5113554fc7d8d2be7074aaa26923f344641c2d23a18ffc211511dcbe6075b",
+    "file": "T-255.jpg"
+  },
+  {
+    "id": "T-256",
+    "title": "Skidegate platform, horizontal cases and four Ohio relief maps · p. 256",
+    "url": "https://archive.org/download/historyofworldsf00trum/page/256.jpg",
+    "record": "https://archive.org/details/historyofworldsf00trum/page/256/mode/1up",
+    "credit": "Benjamin C. Truman · History of the World’s Fair, 1893 · University of Illinois Urbana-Champaign via Internet Archive",
+    "sha256": "9ffbff05c49156d6837aae54e93898e05a8b3d79c9d4464b187ebafa9785cdfb",
+    "file": "T-256.jpg"
+  },
+  {
+    "id": "T-257",
+    "title": "Ohio models, archaeological collections and Mexican exhibit · p. 257",
+    "url": "https://archive.org/download/historyofworldsf00trum/page/257.jpg",
+    "record": "https://archive.org/details/historyofworldsf00trum/page/257/mode/1up",
+    "credit": "Benjamin C. Truman · History of the World’s Fair, 1893 · University of Illinois Urbana-Champaign via Internet Archive",
+    "sha256": "2d0b058535a8b07bf0aa83c069366b04e4391bbc1e59c16c6b0a9defc3a47e80",
+    "file": "T-257.jpg"
+  },
+  {
+    "id": "T-258",
+    "title": "Mexican and Costa Rican exhibits, Ward’s southern gallery · p. 258",
+    "url": "https://archive.org/download/historyofworldsf00trum/page/258.jpg",
+    "record": "https://archive.org/details/historyofworldsf00trum/page/258/mode/1up",
+    "credit": "Benjamin C. Truman · History of the World’s Fair, 1893 · University of Illinois Urbana-Champaign via Internet Archive",
+    "sha256": "d584aae0e8087cf03c5d54c3f83445f73aa405ab3f169896dc7801ebdc7609ae",
+    "file": "T-258.jpg"
+  },
+  {
+    "id": "T-259",
+    "title": "Galleries and medical exhibits · p. 259",
+    "url": "https://archive.org/download/historyofworldsf00trum/page/259.jpg",
+    "record": "https://archive.org/details/historyofworldsf00trum/page/259/mode/1up",
+    "credit": "Benjamin C. Truman · History of the World’s Fair, 1893 · University of Illinois Urbana-Champaign via Internet Archive",
+    "sha256": "c84731165e6b41256a2117e9f76e8642e0a975fc1884e7cbb29c7f02271d7fc8",
+    "file": "T-259.jpg"
+  },
+  {
+    "id": "T-261",
+    "title": "Anthropological Building · W. B. Conkey construction photograph · p. 261",
+    "url": "https://archive.org/download/historyofworldsf00trum/page/261.jpg",
+    "record": "https://archive.org/details/historyofworldsf00trum/page/261/mode/1up",
+    "credit": "Benjamin C. Truman · History of the World’s Fair, 1893 · University of Illinois Urbana-Champaign via Internet Archive",
+    "sha256": "5c643714716e963874cc50717657d040124276de7dbae86dcbea5382fce76868",
+    "file": "T-261.jpg"
+  },
+  {
+    "id": "W-415",
+    "title": "Entrance inscription · p. 415",
+    "file": "W-415.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/415.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/415/mode/1up",
+    "sha256": "0af092946720a4d4d215ba7018db06365998fa894398def60898efce31241599"
+  },
+  {
+    "id": "W-416",
+    "title": "Anthropological Building exterior · p. 416",
+    "file": "W-416.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/416.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/416/mode/1up",
+    "sha256": "c1f2143e3ce3901263f0160cbfa6e30bc720e3cafb3e17673b9afa00a0b6d869"
+  },
+  {
+    "id": "W-425",
+    "title": "Games, instruments and playing card · p. 425",
+    "file": "W-425.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/425.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/425/mode/1up",
+    "sha256": "1abd4e8881d13fed4bd14339c8cf0337a40b34e3e39132fea6eb36ea03952a2f"
+  },
+  {
+    "id": "W-426",
+    "title": "Skidegate illustration · p. 426",
+    "file": "W-426.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/426.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/426/mode/1up",
+    "sha256": "d20b4bb25a4e4b8b638c29eec226d601a223f1405d36c4a401fda9ee9a29b911"
+  },
+  {
+    "id": "W-427",
+    "title": "Skidegate model description · p. 427",
+    "file": "W-427.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/427.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/427/mode/1up",
+    "sha256": "ca26f008f1ae661de730bd53a7646760a8e5f54f5389e3eecfdc237588498aa9"
+  },
+  {
+    "id": "W-429",
+    "title": "Mexico, Costa Rica and Yucatán casts · p. 429",
+    "file": "W-429.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/429.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/429/mode/1up",
+    "sha256": "0e793ed83e76a2515e6e9fe90bd7d6f50b7e02ec17e61d7728b2f6a25a983563"
+  },
+  {
+    "id": "W-431",
+    "title": "Andean ceramics and European loans · p. 431",
+    "file": "W-431.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/431.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/431/mode/1up",
+    "sha256": "8a26d2b307a66369ba84687521d4ed28b13a5dd054b30c4e5fc7c8c3aba6b26d"
+  },
+  {
+    "id": "W-432",
+    "title": "Entrance guardians and laboratory · p. 432",
+    "file": "W-432.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/432.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/432/mode/1up",
+    "sha256": "27eedbce4b8d224c228c5cc02f549cc5fd2312d982620c1d33a40fb595e7b09f"
+  },
+  {
+    "id": "W-433",
+    "title": "Anthropology, psychology and neurology · p. 433",
+    "file": "W-433.jpg",
+    "credit": "Frederic W. Putnam, chapter XVI, Trumbull White and William Igleheart, The World’s Columbian Exposition, Chicago, 1893 · P. W. Ziegler & Co. · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/433.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/433/mode/1up",
+    "sha256": "16459617eb8ccfd16ee6b486f23f3367b3e01a88f2478b1ffa7ddcd473e2c97b"
+  }
+]

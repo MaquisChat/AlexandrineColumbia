@@ -78,19 +78,27 @@ def main():
                            help="Cache the 31 records used by the Blender Administration study.")
     selection.add_argument("--electricity", action="store_true",
                            help="Cache the 57 records used by the Blender Electricity study.")
+    selection.add_argument("--anthropology", action="store_true",
+                           help="Cache the plan, image and text records for the Blender Anthropology study.")
     selection.add_argument("--films", nargs="*", type=str.upper, metavar="ID",
                         help="Cache only verified films. List IDs such as F01 F09 or omit IDs for all nine (413 MB).")
     args = parser.parse_args()
-    if args.administration or args.electricity:
-        study = "electricity" if args.electricity else "administration"
+    if args.administration or args.electricity or args.anthropology:
+        study = next(k for k in ("anthropology", "electricity", "administration") if getattr(args, k))
         register = base / "blender" / study / "sources.json"
         sources = []
         for entry in json.loads(register.read_text(encoding="utf8")):
             ref, url, digest = entry["id"], entry["url"], entry["sha256"]
-            if (not re.fullmatch(r"[A-Z0-9-]+", ref) or not url.startswith("https://")
+            pattern = r"[A-Za-z0-9-]+" if args.anthropology else r"[A-Z0-9-]+"
+            if (not re.fullmatch(pattern, ref) or not url.startswith("https://")
                     or not re.fullmatch(r"[0-9a-f]{64}", digest)):
                 parser.error(f"Invalid {study} source {ref!r}")
-            sources.append(("map.jpg" if ref == "M1" else ref + ".jpg", url, digest))
+            name = {"M1": "map.jpg", "D1": "directory.txt"}.get(ref, ref + ".jpg")
+            if args.anthropology:
+                name = ref + (".txt" if ref in {"NUT", "D1"} else ".jpg")
+                if name != entry["file"]:
+                    parser.error(f"Invalid Anthropology filename for {ref!r}")
+            sources.append((name, url, digest))
     elif args.films is None:
         world = json.loads((base / "world.js").read_text(encoding="utf8").split("=", 1)[1])
         extra = json.loads((base / 'exhibits' / 'plates.js').read_text(encoding='utf8').split('=', 1)[1])

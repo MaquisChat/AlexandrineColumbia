@@ -2,6 +2,12 @@
 
 Revision 16. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
+## Anthropological Building · Blender study 03
+
+The [study notes](blender/anthropology/Research.md) explain scale conflicts, the gallery layout and the limits of the exhibit reconstructions. The [37-record register](blender/anthropology/sources.json) includes original download and reader links with SHA-256 hashes. Run `python fetch_sources.py --anthropology` for the complete set.
+
+D1 folded plans [ground north](https://archive.org/details/officialdirector00worl/page/n1201/mode/1up), [ground south](https://archive.org/details/officialdirector00worl/page/n1202/mode/1up), [upper north](https://archive.org/details/officialdirector00worl/page/n1205/mode/1up) and [upper south](https://archive.org/details/officialdirector00worl/page/n1206/mode/1up) govern the post grid. The 415 × 255 ft dimensions follow D1 p. 1091 and Flinn p. 52. Study 18’s smaller lot remains the browser baseline. The Blender context edition uses the original anchor and preserves the earlier lot as a hidden group.
+
 ## Study 18 · Building evidence
 
 The [building survey](blender/grounds/Survey.md) gives the source records and reconstruction limits for each of the 112 additional camera stops. The new views use 193 unique records including the guide map and Directory. The seven district registers alongside the [builder](blender/grounds/README.md) add 107 checksummed images. The text in the upper panel of the Peristyle comes from P2-013. The prior references to blank inscriptions describe the underlying fair model. Small dedications remain unresolved.
