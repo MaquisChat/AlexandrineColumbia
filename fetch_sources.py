@@ -82,11 +82,14 @@ def main():
                            help="Cache the plan, image and text records for the Blender Anthropology study.")
     selection.add_argument("--forestry", action="store_true",
                            help="Cache the 41 Forestry plans, guides and photographic sources.")
+    selection.add_argument("--manufactures", action="store_true",
+                           help="Cache the 74 records for the Manufactures and Liberal Arts study.")
     selection.add_argument("--films", nargs="*", type=str.upper, metavar="ID",
                         help="Cache only verified films. List IDs such as F01 F09 or omit IDs for all nine (413 MB).")
     args = parser.parse_args()
-    if args.administration or args.electricity or args.anthropology or args.forestry:
-        study = next(k for k in ("forestry", "anthropology", "electricity", "administration") if getattr(args, k))
+    studies = ("manufactures", "forestry", "anthropology", "electricity", "administration")
+    study = next((k for k in studies if getattr(args, k)), None)
+    if study:
         register = base / "blender" / study / "sources.json"
         sources = []
         for entry in json.loads(register.read_text(encoding="utf8")):
@@ -100,10 +103,10 @@ def main():
                 name = ref + (".txt" if ref in {"NUT", "D1"} else ".jpg")
                 if name != entry["file"]:
                     parser.error(f"Invalid Anthropology filename for {ref!r}")
-            if args.forestry:
+            if args.forestry or args.manufactures:
                 name = ref + ".jpg"
                 if name != entry["file"]:
-                    parser.error(f"Invalid Forestry filename for {ref!r}")
+                    parser.error(f"Invalid {study} filename for {ref!r}")
             sources.append((name, url, digest))
     elif args.films is None:
         world = json.loads((base / "world.js").read_text(encoding="utf8").split("=", 1)[1])

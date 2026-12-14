@@ -2,6 +2,14 @@
 
 Revision 19. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
+## Manufactures and Liberal Arts · Blender study 05
+
+[Source register](blender/manufactures/sources.json) · [Research and remaining questions](blender/manufactures/Research.md) · [Build and camera guide](blender/manufactures/README.md)
+
+The [Directory dimensions](https://archive.org/details/officialdirector00worl/page/224/mode/1up) fix the footprint at 1,687 × 787 feet. The [dedication account](https://archive.org/details/officialdirector00worl/page/67/mode/1up) records 27 trusses. Their 48-foot pitch is a fit to the hall. The 26-foot gallery level follows the existing navigation model. Check [the first half of the plan](https://archive.org/details/officialdirector00worl/page/228/mode/1up), [second half](https://archive.org/details/officialdirector00worl/page/229/mode/1up) and [gallery plan](https://archive.org/details/officialdirector00worl/page/230/mode/1up) before moving displays.
+
+S35–S46 keep their existing frame of reference. Use the [Columbia Avenue plate](https://chicagology.com/wp-content/themes/revolution-20/columbian/intmanufacturesbldgcolorkeys.jpg) for the aisle, [the July illustration](https://chicagology.com/wp-content/themes/revolution-20/columbian/liberalartstribsupplement.jpg) for the clock and [the Administration photograph](https://archive.org/details/officialviewsofw1893worl/page/n106/mode/1up) for the roof view. The 74 files include larger copies of three plates. The colors, individual figures and illumination remain interpretations. Preserve the two conflicting elevator fares and do not use a construction or dedication photograph as evidence for the finished display layout.
+
 ## South Pond · Forestry and Anthropology
 
 [Forestry research](blender/forestry/Research.md) · [Forestry register](blender/forestry/sources.json) · [Walk the timber hall](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B26)

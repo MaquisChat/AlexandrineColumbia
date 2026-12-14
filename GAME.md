@@ -1,5 +1,13 @@
 # Building a game at the fair
 
+## Manufactures and Liberal Arts · Blender interchange
+
+The [standalone study](blender/manufactures/README.md) uses the existing navigation and exhibit layouts. Its GLB carries the `coh.Manufactures` site anchor in glTF world metres at (19.812, 0, −347.0148). Leave that translation intact. Convert a local camera eye or target (x, y, z) in feet to (65 + x, z, −1138.5 − y) × 0.3048 in Three.js. The sidecar records lens length on a 36 mm sensor and the original stop ID for S35–S46.
+
+Use [the existing plan](manufacturesPlan.js) and [roof route](roofWalk.js) for movement. The model is static. Keep the route graph, lift logic, clock behavior and visitor toggle in the host game. The [placement script](blender/manufactures/place.py) lists all 16 predecessor layers to suppress. Do not overlay both envelopes. Read each node’s `evidence`, `archive_url` and, for the exhibition lots, `fair_group` before batching. The [offline viewer](blender/manufactures/viewfinder.js) demonstrates material batching and GPU instancing for visual inspection. It merges geometry and does not preserve per-object picking. Keep a separate ID mapping for gameplay interactions.
+
+[Blender checks](blender/manufactures/check.py) sample the walking surfaces, the camera origins and the continuous tracking shot. They do not test a swept player capsule. [GLB checks](blender/manufactures/check_glb.py) verify all seven textures, vertex paint, lot IDs, source references and camera data. Benchmark on target hardware before streaming this standalone model to phones.
+
 ## Study 19 · Walking from Anthropology to Forestry
 
 **Game data** adds `buildingStudies` with 31 close camera compositions, supplementary records and the placement of two new walkable halls. Each camera stores an eye and target in fair feet. Resolve record IDs against the base photos, supplementary sources and the architectural citations. The placement origin gives the floor center. Rotate around the vertical axis by `angle` radians. Distances and levels here use feet. Each streamed mesh already includes this transformation and a conversion to metres.

@@ -1,0 +1,668 @@
+[
+  {
+    "id": "BC-001",
+    "title": "Manufactures and Liberal Arts Building",
+    "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive",
+    "url": "https://archive.org/download/officialviewsofw1893worl/page/n6.jpg",
+    "record": "https://archive.org/details/officialviewsofw1893worl/page/n6/mode/1up",
+    "file": "BC-001.jpg",
+    "sha256": "987b01421ef89264c28a250acb200d31e394b0f2b2e43eb29bc517ced62b294d"
+  },
+  {
+    "id": "BC-026",
+    "title": "Administration Building from Roof of Manufactures Building",
+    "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive",
+    "url": "https://archive.org/download/officialviewsofw1893worl/page/n106.jpg",
+    "record": "https://archive.org/details/officialviewsofw1893worl/page/n106/mode/1up",
+    "file": "BC-026.jpg",
+    "sha256": "1bd6bbbc041eed13d7517b5427bd0223c7b4bd8c38e856136f3857b4cb2b9059"
+  },
+  {
+    "id": "BC-032",
+    "title": "Electricity Building and South West Pavilion of Manufactures Building · Chicago Day",
+    "credit": "Arnold & Higinbotham · 1893 · Boston College Libraries via Internet Archive",
+    "url": "https://archive.org/download/officialviewsofw1893worl/page/n130.jpg",
+    "record": "https://archive.org/details/officialviewsofw1893worl/page/n130/mode/1up",
+    "file": "BC-032.jpg",
+    "sha256": "16b431763d194d6f1b0acbc2aa36a44428b60f1b21ef7b6f4f2267e7e1434d46"
+  },
+  {
+    "id": "BF-038",
+    "title": "Manufactures under construction · derrick and hoist · p. 38",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "url": "https://columbus.iit.edu/bookfair/1500/00054036.jpg",
+    "record": "https://columbus.iit.edu/bookfair/00054036.html",
+    "file": "BF-038.jpg",
+    "sha256": "41a81b186432e28728fa14cc5a62e1d3d58befa875ffc6e50161456d043fdf78"
+  },
+  {
+    "id": "BF-045",
+    "title": "Manufactures · first arches · p. 45",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "url": "https://columbus.iit.edu/bookfair/1500/00054043.jpg",
+    "record": "https://columbus.iit.edu/bookfair/00054043.html",
+    "file": "BF-045.jpg",
+    "sha256": "d6dc9720ace5983544d60fc9a9661cabd2a8392048247e68cb93bdabcc065bf2"
+  },
+  {
+    "id": "BF-046",
+    "title": "Manufactures · foot of an arch · p. 46",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "url": "https://columbus.iit.edu/bookfair/1500/00054044.jpg",
+    "record": "https://columbus.iit.edu/bookfair/00054044.html",
+    "file": "BF-046.jpg",
+    "sha256": "cb0001c64dd3442714a0eecd9bd70ee59314110cf0f2b5c9f38a67bbc5184943"
+  },
+  {
+    "id": "BF-047",
+    "title": "Upper section of an arch and the exposition site · p. 47",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "url": "https://columbus.iit.edu/bookfair/1500/00054045.jpg",
+    "record": "https://columbus.iit.edu/bookfair/00054045.html",
+    "file": "BF-047.jpg",
+    "sha256": "daf24f0e3f6e421cea619c75e6288223902ce7a9dc19f2b576fa6836a3fe13f8"
+  },
+  {
+    "id": "BF-051",
+    "title": "Autumn 1892 · account of work under the roof of Manufactures · p. 51",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "url": "https://columbus.iit.edu/bookfair/1500/00054049.jpg",
+    "record": "https://columbus.iit.edu/bookfair/00054049.html",
+    "file": "BF-051.jpg",
+    "sha256": "d32919bc8aee5363a8335c0d60bb86fba8600eca986c3e4713a4f1d561063cae"
+  },
+  {
+    "id": "BF-140",
+    "title": "On the Roof of Manufactures Building · p. 140",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "url": "https://columbus.iit.edu/bookfair/1500/00064042.jpg",
+    "record": "https://columbus.iit.edu/bookfair/00064042.html",
+    "file": "BF-140.jpg",
+    "sha256": "aab4cb00aeebc5b9d8d29e53477dfe6da4e7ed06d93f14b14567e1b85fae0480"
+  },
+  {
+    "id": "BF-143",
+    "title": "Elevator, Manufactures Building · The Clock Tower · p. 143",
+    "credit": "Hubert Howe Bancroft · The Book of the Fair, 1893 · IIT, Paul V. Galvin Library",
+    "url": "https://columbus.iit.edu/bookfair/1500/00064045.jpg",
+    "record": "https://columbus.iit.edu/bookfair/00064045.html",
+    "file": "BF-143.jpg",
+    "sha256": "3d872a371fdb9025da4f0f7d78b8a1b1dbf281bac9135e0311c91660c5561bc4"
+  },
+  {
+    "id": "D1-106",
+    "title": "Austrian section north of Germany · p. 106",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/106.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/106/mode/1up",
+    "file": "D1-106.jpg",
+    "sha256": "403b896720d4047ee3616cc3f09a7e581a2734c28c2663440e1ae3bc7533103b"
+  },
+  {
+    "id": "D1-107",
+    "title": "Belgium · display area and arcade",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/107.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/107/mode/1up",
+    "file": "D1-107.jpg",
+    "sha256": "f033987d25b533302c7bcef1dce85493d93f89b61d00a112f3c50d4f06a922ef"
+  },
+  {
+    "id": "D1-117",
+    "title": "France · entrance and Republic Room",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/117.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/117/mode/1up",
+    "file": "D1-117.jpg",
+    "sha256": "f642a5724e180b34de6f0252eabe10cc4d241aef85610d46498240461a1444a9"
+  },
+  {
+    "id": "D1-118",
+    "title": "France · display rooms",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/118.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/118/mode/1up",
+    "file": "D1-118.jpg",
+    "sha256": "36ac0dd8f46513724b0a2f5749b5bb565992c4f1da3bf3902feaaa0218d84484"
+  },
+  {
+    "id": "D1-121",
+    "title": "Germany · entrance and fountains",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/121.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/121/mode/1up",
+    "file": "D1-121.jpg",
+    "sha256": "66e839756f09c3b768ea4e9523ff9788a4540f05165df6d4250443f7c8e1b2f5"
+  },
+  {
+    "id": "D1-125",
+    "title": "Great Britain · p. 125",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/125.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/125/mode/1up",
+    "file": "D1-125.jpg",
+    "sha256": "4983cf0c562b177147a50ccfa09fc8721e93148e84ea786f8ad8060d3bf12416"
+  },
+  {
+    "id": "D1-138",
+    "title": "Russia · p. 138",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/138.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/138/mode/1up",
+    "file": "D1-138.jpg",
+    "sha256": "36d6c2c62b955e2f95e8a429a5dd580d63c7ca460544de68c5d68e6d984738ad"
+  },
+  {
+    "id": "D1-196",
+    "title": "Elevator fare · Manufactures Building · p. 196",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/196.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/196/mode/1up",
+    "file": "D1-196.jpg",
+    "sha256": "c7ddfae13fb764bb29e36c5fb15b4aad65a33c119e3dc8601d1cb86971222336"
+  },
+  {
+    "id": "D1-224",
+    "title": "Manufactures · building dimensions and lighting",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/224.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/224/mode/1up",
+    "file": "D1-224.jpg",
+    "sha256": "c44206e2e2addeb8dc8c0937aac2805e09002d972339d31d46e58116091079fc"
+  },
+  {
+    "id": "D1-225",
+    "title": "Exhibitor rules for platforms, railings and counters · p. 225",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/225.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/225/mode/1up",
+    "file": "D1-225.jpg",
+    "sha256": "8715ad2126de1c0b2ba8f54f4a5c7f36cc2f11794cf1600c390b9dd01cd900a0"
+  },
+  {
+    "id": "D1-228",
+    "title": "Manufactures and Liberal Arts · Ground floor, south half",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/228.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/228/mode/1up",
+    "file": "D1-228.jpg",
+    "sha256": "05ff9da807cd70fb711b37d113c9edbb6ae75410622e59b8bfbf10b9e6b48676"
+  },
+  {
+    "id": "D1-229",
+    "title": "Manufactures and Liberal Arts · Ground floor, north half",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/229.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/229/mode/1up",
+    "file": "D1-229.jpg",
+    "sha256": "0c458d05fab5f94a855a7064d5741174a9917a00b3b9da84e361995a7ff57d30"
+  },
+  {
+    "id": "D1-230",
+    "title": "Manufactures and Liberal Arts · Gallery plan",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/230.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/230/mode/1up",
+    "file": "D1-230.jpg",
+    "sha256": "b8cbbf9a846906924f561c39040be6ff860bd4f16d1c8814d3d0ad674edec422"
+  },
+  {
+    "id": "D1-238",
+    "title": "Otis Brothers · four electric roof elevators",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/238.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/238/mode/1up",
+    "file": "D1-238.jpg",
+    "sha256": "f978773247b97678cde0772f5a8888f6b3b29c5b05ae65493c3c979ac05d0722"
+  },
+  {
+    "id": "D1-245",
+    "title": "Manufactures · Group 99, Horology",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/245.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/245/mode/1up",
+    "file": "D1-245.jpg",
+    "sha256": "cc324cab447d0f8dd9f3c870864f704967d1f97f615d6cc9c6ae416198c05b13"
+  },
+  {
+    "id": "D1-267",
+    "title": "Belgium · Boch Frères, Group 91",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/267.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/267/mode/1up",
+    "file": "D1-267.jpg",
+    "sha256": "f091b19b7cc286931fb49e70d30094d15a7333124dacc3a9ffdac2d8747455fc"
+  },
+  {
+    "id": "D1-329",
+    "title": "Norway · woodwork and metalwork",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/329.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/329/mode/1up",
+    "file": "D1-329.jpg",
+    "sha256": "525fb64ec9348dd686a2a6ad3050f243013de8b4f63c8fa0065f676653e78310"
+  },
+  {
+    "id": "D1-330",
+    "title": "Norway · textiles and costumes",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/330.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/330/mode/1up",
+    "file": "D1-330.jpg",
+    "sha256": "e10e104799a38e69bfff4e1bc150c086ed57740d132ab6cc2f7e71c9e9246f35"
+  },
+  {
+    "id": "D1-341",
+    "title": "Waterbury Watch Co. · The Century Clock advertisement",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/341.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/341/mode/1up",
+    "file": "D1-341.jpg",
+    "sha256": "aa5d7138ff6318cad185c6f032cb2541c8b9d02abfe3b9f48c65c17d64205634"
+  },
+  {
+    "id": "D1-365",
+    "title": "The Liberal Arts and the façade inscription · p. 365",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/365.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/365/mode/1up",
+    "file": "D1-365.jpg",
+    "sha256": "ac223ba7d3560a6880e7d14863277d47cf83fd17651efb0aaccf712282b2a465"
+  },
+  {
+    "id": "D1-366",
+    "title": "North gallery medicine and south gallery education · p. 366",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/366.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/366/mode/1up",
+    "file": "D1-366.jpg",
+    "sha256": "7806e3b9e3516efb94704cb63f91a72883918d27121cb6e514b108f8085a9f02"
+  },
+  {
+    "id": "D1-367",
+    "title": "Music, drama and the central tower chime · p. 367",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/367.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/367/mode/1up",
+    "file": "D1-367.jpg",
+    "sha256": "66f219beeb4e2c962b30bf6215cfa9bb1bb6121a1a7a0acf1e3bc32dd3360656"
+  },
+  {
+    "id": "D1-386",
+    "title": "Liberal Arts · Meneely chime",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893",
+    "url": "https://archive.org/download/officialdirector00worl/page/386.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/386/mode/1up",
+    "file": "D1-386.jpg",
+    "sha256": "18c0be3a8d1737b627ccef39713419a69dd70fe886b63e4cd08bb69982ccd47b"
+  },
+  {
+    "id": "D1-67",
+    "title": "The dedication and the 27 roof trusses · p. 67",
+    "credit": "W. B. Conkey Co. · Official Directory, 1893 · Internet Archive",
+    "url": "https://archive.org/download/officialdirector00worl/page/67.jpg",
+    "record": "https://archive.org/details/officialdirector00worl/page/67/mode/1up",
+    "file": "D1-67.jpg",
+    "sha256": "7592b58776b107627e732e81dd4fbb5c541b7616d8012df992777ce6f66c542b"
+  },
+  {
+    "id": "FG-165",
+    "title": "Manufactures Building Promenade · visitor fee · p. 165",
+    "credit": "John J. Flinn · Official Guide, 1893 · University of Pittsburgh Library System via Internet Archive",
+    "url": "https://archive.org/download/officialguidetow00flin/page/n170.jpg",
+    "record": "https://archive.org/details/officialguidetow00flin/page/n170/mode/1up",
+    "file": "FG-165.jpg",
+    "sha256": "9088cc1f003ad22cdbafef0798df4d9c780aabb369919eb72eea43d19355bca2"
+  },
+  {
+    "id": "M1",
+    "title": "New indexed miniature guide map, 1893",
+    "credit": "Rand McNally & Co. · Newberry Library, NBY 1799",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
+    "record": "https://commons.wikimedia.org/wiki/File:Rand_McNally_%26_Co.%27s_New_indexed_miniature_guide_map_of_the_World%27s_Columbian_Exposition_at..._%28NBY_1799%29.jpg",
+    "file": "M1.jpg",
+    "sha256": "14c67bc9d11467557108782ef4f07fbae152ba29e4b2d559a3d551094a871791"
+  },
+  {
+    "id": "ML-ASSEMBLY",
+    "title": "Interior assembly, Manufactures Building",
+    "credit": "Photograph · Chicagology",
+    "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/interiormanufactirersbldg.jpg",
+    "record": "https://chicagology.com/columbiaexpo/fair010/",
+    "file": "ML-ASSEMBLY.jpg",
+    "sha256": "0785d99780078e749e0318ebe3bc902d0e2b7dadb4de269af1f87b30dd1aec25"
+  },
+  {
+    "id": "ML-AVENUE",
+    "title": "Columbia Avenue in the Manufactures Building",
+    "credit": "Color plate · Chicagology",
+    "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/intmanufacturesbldgcolorkeys.jpg",
+    "record": "https://chicagology.com/columbiaexpo/fair010/",
+    "file": "ML-AVENUE.jpg",
+    "sha256": "bab6351a053b67ecc19170841886d509f9d13ac44818b6ddb50d905729983334"
+  },
+  {
+    "id": "ML-GALLERY",
+    "title": "Gallery plan and education index, Manufactures and Liberal Arts",
+    "credit": "Plan reproduced by Chicagology",
+    "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/galleryplanmanufacturesliberalartsbuilding.jpg",
+    "record": "https://chicagology.com/columbiaexpo/fair010/",
+    "file": "ML-GALLERY.jpg",
+    "sha256": "98904dcbc2178132cec4f3c40a8cd03dd1dd52c143532c94ec09f27df4d50b9c"
+  },
+  {
+    "id": "ML-GERMAN",
+    "title": "German Exhibits Palace, Manufactures and Liberal Arts",
+    "credit": "Scientific American, September 1893 · Chicagology",
+    "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/scientificamericansept1893germanexhibit.jpg",
+    "record": "https://chicagology.com/columbiaexpo/fair010/",
+    "file": "ML-GERMAN.jpg",
+    "sha256": "5aef0a5fff3d3b9c55bb4d51bfc9332e37d98d52ccf6524ac3c034861cc26795"
+  },
+  {
+    "id": "ML-GROUND",
+    "title": "Ground floor plan, Manufactures and Liberal Arts",
+    "credit": "Plan reproduced by Chicagology",
+    "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/manufacturesbuildingmap1893.jpg",
+    "record": "https://chicagology.com/columbiaexpo/fair010/",
+    "file": "ML-GROUND.jpg",
+    "sha256": "8d3cd573e31eca16c0cea2348994bfed425096207da32b17d747258b201893ce"
+  },
+  {
+    "id": "ML-TOWER",
+    "title": "Clock tower, Interior of Liberal Arts Building",
+    "credit": "C. Graham · Chicago Tribune Art Supplement, July 2, 1893 · Chicagology",
+    "url": "https://chicagology.com/wp-content/themes/revolution-20/columbian/liberalartstribsupplement.jpg",
+    "record": "https://chicagology.com/columbiaexpo/fair010/",
+    "file": "ML-TOWER.jpg",
+    "sha256": "4b43db8b09e9cc9811167484e8f8782c3ded42563ff78fd98d16c5d7c438c206"
+  },
+  {
+    "id": "OV-007",
+    "title": "Russian Exhibit · Manufactures Building",
+    "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive",
+    "url": "https://archive.org/download/officialviewsofw00worl/page/n32.jpg",
+    "record": "https://archive.org/details/officialviewsofw00worl/page/n32/mode/1up",
+    "file": "OV-007.jpg",
+    "sha256": "fc7b8022971c42430c54f5b302a4d6d84a2ac668b60e0c52f01d4844505dc8ab"
+  },
+  {
+    "id": "OV-010",
+    "title": "French and Belgian Sections · Manufactures Building",
+    "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive",
+    "url": "https://archive.org/download/officialviewsofw00worl/page/n44.jpg",
+    "record": "https://archive.org/details/officialviewsofw00worl/page/n44/mode/1up",
+    "file": "OV-010.jpg",
+    "sha256": "3d021744ba1609c64063bb37139e29cafe56007505ddceea4d2364b7629803f4"
+  },
+  {
+    "id": "OV-021",
+    "title": "The Liberal Arts Building from Colonnade",
+    "credit": "Arnold & Higinbotham · 1893 · Library of Congress via Internet Archive",
+    "url": "https://archive.org/download/officialviewsofw00worl/page/n88.jpg",
+    "record": "https://archive.org/details/officialviewsofw00worl/page/n88/mode/1up",
+    "file": "OV-021.jpg",
+    "sha256": "6f3e154acd61c746fb710363ca248deeb066ad7319bd67a07710c5bb24f83a6f"
+  },
+  {
+    "id": "P2-001",
+    "title": "Manufactures and Liberal Arts Building",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/001_12.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_1",
+    "file": "P2-001.jpg",
+    "sha256": "01ad40f35701a2d18a267cf64178d3b85b2167135428d8724f0fcd020c72c6b7"
+  },
+  {
+    "id": "P2-002",
+    "title": "Northern facade of the Liberal Arts Building",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/002_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_2",
+    "file": "P2-002.jpg",
+    "sha256": "6da09f362c6fe0eaf78aa6001c0ce4f40b2e26c36628b4022a49fa04fa983e4c"
+  },
+  {
+    "id": "P2-003",
+    "title": "West entrance, Liberal Arts Building",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/003_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_3",
+    "file": "P2-003.jpg",
+    "sha256": "91d8075aebbdd67cf7312a1d1533343c62e71f57f85ed54dd199d57ca71ac374"
+  },
+  {
+    "id": "P2-003-XL",
+    "title": "West entrance · full plate",
+    "credit": "Arnold & Higinbotham · Official Views · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/003.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_3",
+    "file": "P2-003-XL.jpg",
+    "sha256": "ee4902bfc4602fbc5833a85ffe0906bb053d65b06a3a7689b3dac954869cd836"
+  },
+  {
+    "id": "P2-004",
+    "title": "Bird’s eye view looking northwest from Liberal Arts Building",
+    "credit": "Arnold & Higinbotham · Official Views · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/004_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_4",
+    "file": "P2-004.jpg",
+    "sha256": "0446610a0be97f00632200e60228ebd3eb0bcc796528c392d238217c1f85f12e"
+  },
+  {
+    "id": "P2-005",
+    "title": "Southwest pavilion, Liberal Arts Building",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/005_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_5",
+    "file": "P2-005.jpg",
+    "sha256": "640985025b05acb30669bc783f3ffe68db27adb49657499444a9cde186f1e43c"
+  },
+  {
+    "id": "P2-005-XL",
+    "title": "Southwest corner · full plate",
+    "credit": "Arnold & Higinbotham · Official Views · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/005.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_5",
+    "file": "P2-005-XL.jpg",
+    "sha256": "80c16885ad720c4d5433ea3ec7324df2ad3be4b1926ea3ac863177130967121f"
+  },
+  {
+    "id": "P2-006",
+    "title": "Tiffany and Gorham exhibits",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/006_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_6",
+    "file": "P2-006.jpg",
+    "sha256": "610c70a0369eaa8c1f6586775335d0a93db9afcdacfe04f5b61e7fc9537edf38"
+  },
+  {
+    "id": "P2-007",
+    "title": "Russian exhibit, Manufactures Building",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/007_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_7",
+    "file": "P2-007.jpg",
+    "sha256": "20eba656312805684840d260c16571fdee4c015c155dd1869548c6ca517ba223"
+  },
+  {
+    "id": "P2-008",
+    "title": "Entrance to German exhibit",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/008_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_8",
+    "file": "P2-008.jpg",
+    "sha256": "1514b69dce831fc0732b5a23511f182674aae3e35e1391bb170723c701ad79e9"
+  },
+  {
+    "id": "P2-009",
+    "title": "Austrian exhibit",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/009_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_9",
+    "file": "P2-009.jpg",
+    "sha256": "c69eb579093b1cfa537bf80b5fc39511a3df75601946ba1f2d58036b8e76018b"
+  },
+  {
+    "id": "P2-010",
+    "title": "French and Belgian sections, Manufactures Building",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/010_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_10",
+    "file": "P2-010.jpg",
+    "sha256": "ae8398248eb88408f9bfc29d3de5628b7e6e20cca7bd07bab41bccc7199cb25e"
+  },
+  {
+    "id": "P2-011",
+    "title": "Norwegian exhibit",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/011_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_11",
+    "file": "P2-011.jpg",
+    "sha256": "772ecc20facac0350b165177dba1b4b57ff1fa9596fb9b2ae06731b258f2be2c"
+  },
+  {
+    "id": "P2-011-XL",
+    "title": "Norwegian exhibit · full scan",
+    "credit": "Arnold & Higinbotham · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/011.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_11",
+    "file": "P2-011-XL.jpg",
+    "sha256": "ca881e4a83b4e0562fe0681d5ff12c8c329f90c7237b34cb388f13f4a4a64b69"
+  },
+  {
+    "id": "P2-056",
+    "title": "Liberal Arts Building from Wooded Island",
+    "credit": "Arnold & Higinbotham · Official Views · Project Gutenberg",
+    "url": "https://www.gutenberg.org/files/22847/22847-h/images/056_25.jpg",
+    "record": "https://www.gutenberg.org/files/22847/22847-h/22847-h.htm#PLATE_56",
+    "file": "P2-056.jpg",
+    "sha256": "fadd7176c445c63f431ca9ce3ab86ae09aef727f73e26d77e5c22e69e1eccc9d"
+  },
+  {
+    "id": "PH-072",
+    "title": "United States · Woolen goods",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n72.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n72/mode/1up",
+    "file": "PH-072.jpg",
+    "sha256": "4bc1b073d632cf019c999fca1e4e08f45c7bc61d0e6cd102b8651fff92b17ff4"
+  },
+  {
+    "id": "PH-090",
+    "title": "Denmark · Pavilion entrance",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n90.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n90/mode/1up",
+    "file": "PH-090.jpg",
+    "sha256": "79602b94e12641ad6e132c339c72c9d1cb0c7bbf0ab616c182b34ff900dadbdf"
+  },
+  {
+    "id": "PH-092",
+    "title": "Denmark · Interior",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n92.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n92/mode/1up",
+    "file": "PH-092.jpg",
+    "sha256": "bb2d755cbee96fb482fe65bd332b94d877353a64df770a5912875456c4b268d6"
+  },
+  {
+    "id": "PH-126",
+    "title": "Great Britain · Royal Worcester",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n126.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n126/mode/1up",
+    "file": "PH-126.jpg",
+    "sha256": "29b3b7a46c2c3680deac1d62a2f675b8b2847797ec1aa08d55ade4b81d55cc36"
+  },
+  {
+    "id": "PH-128",
+    "title": "Great Britain · Art wall papers",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n128.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n128/mode/1up",
+    "file": "PH-128.jpg",
+    "sha256": "81bc7b732bda16a6cee1c498ec6dd3147a413d7924323757e8a313e3053e5953"
+  },
+  {
+    "id": "RA-TOWER",
+    "title": "Grand View Tower and Roof Promenade · advertisement before p. 21",
+    "credit": "Rand, McNally & Co. · Advance Guide, 1893 · Library of Congress via Internet Archive",
+    "url": "https://archive.org/download/randmcnallycosad00chic/page/n24.jpg",
+    "record": "https://archive.org/details/randmcnallycosad00chic/page/n24/mode/1up",
+    "file": "RA-TOWER.jpg",
+    "sha256": "b8551ab2585c8429113fec1231320bae2f6a0bf8156c81dbc3d3908dc51e7309"
+  },
+  {
+    "id": "RM-13A",
+    "title": "Bird’s-eye view from the north end of the roof · 13a",
+    "credit": "Rand, McNally & Co. · The Columbian Exposition Album, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/gri_33125001080387/page/n200.jpg",
+    "record": "https://archive.org/details/gri_33125001080387/page/n200/mode/1up",
+    "file": "RM-13A.jpg",
+    "sha256": "a18f2f8b9241be8c1580ea4bc41cd735bc81b3853e30a7d9f4aec012e89ac94d"
+  },
+  {
+    "id": "SH-044",
+    "title": "Elevator, Manufactures and Liberal Arts Building · p. 44",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n49.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n49/mode/1up",
+    "file": "SH-044.jpg",
+    "sha256": "cd0b8ba6f6a5c849e51c49c2b44db410ad4da84b6a65bb29dc902e44fe4700ff"
+  },
+  {
+    "id": "SH-047",
+    "title": "Looking South from Roof of Manufactures and Liberal Arts Building · p. 47",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n52.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n52/mode/1up",
+    "file": "SH-047.jpg",
+    "sha256": "4d67c79c9e36f660d21da8050bf6398c094db776379793036750de7335cc5683"
+  },
+  {
+    "id": "SH-056",
+    "title": "Illumination of the Court and the Manufactures searchlight · p. 56",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n61.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n61/mode/1up",
+    "file": "SH-056.jpg",
+    "sha256": "0e003f81607880418b9a0ff030600c4cbf2e11874056f5a51e1953822585c7b8"
+  },
+  {
+    "id": "SH-057",
+    "title": "Search-Light, Roof of Manufactures and Liberal Arts Building · p. 57",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n62.jpg",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n62/mode/1up",
+    "file": "SH-057.jpg",
+    "sha256": "0d91aa770fd1bc28c0254c7f3c56afcd769670d2801c0cabcbe41abacd080fe6"
+  },
+  {
+    "id": "WI-304",
+    "title": "Electricity · Manufactures and Liberal Arts · five suspended coronas · p. 304",
+    "credit": "White & Igleheart · The World’s Columbian Exposition, 1893 · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n310.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n310/mode/1up",
+    "file": "WI-304.jpg",
+    "sha256": "505f4b6b296d03373c306d7c6f5a71858c530a8da307651f8b9c5557dd8459b4"
+  },
+  {
+    "id": "WI-305",
+    "title": "Electricity · Opal globes and reflected light in the nave · p. 305",
+    "credit": "White & Igleheart · The World’s Columbian Exposition, 1893 · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n311.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n311/mode/1up",
+    "file": "WI-305.jpg",
+    "sha256": "bd21865812b93bd3c4e5c6c78236c7a11849766e02b2e09a9b4171f24400855c"
+  },
+  {
+    "id": "WI-309",
+    "title": "Electricity · The northwest corner of the roof promenade · p. 309",
+    "credit": "White & Igleheart · The World’s Columbian Exposition, 1893 · Smithsonian Libraries via Internet Archive",
+    "url": "https://archive.org/download/worldscolumbian00whit/page/n315.jpg",
+    "record": "https://archive.org/details/worldscolumbian00whit/page/n315/mode/1up",
+    "file": "WI-309.jpg",
+    "sha256": "6827c96a5ea75cb9eb35afadedbbef4ee6403c44b63ffc437d14b671b4e51bfe"
+  }
+]

@@ -6,6 +6,12 @@
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
 
+## Manufactures and Liberal Arts · Blender study 05
+
+[Build the editable hall and offline camera viewer](blender/manufactures/README.md) · [Read the research](blender/manufactures/Research.md) · [Open the 74 source records](blender/manufactures/sources.json)
+
+Look down Columbia Avenue from the south, follow the aisle to the Meneely clock or visit the roof promenade. The Blender study adds 27 great arches, 30 stairs, five double rings of lamps, 155 editable exhibition groups and 45 removable visitors. Its 34 cameras include a one-minute tracking shot. The light model and its camera viewer are separate downloads when generated. The published Study 19 tour retains its existing Manufactures model.
+
 ## South Pond interiors · Study 19
 
 [Anthropology main aisle](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B14) · [Ward’s mammoth](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B22) · [Forestry veranda](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B24) · [Timber hall](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B26) · [Quebec gateway](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B29) · [Cliff Dwellers](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B-cliff-dwellers)
