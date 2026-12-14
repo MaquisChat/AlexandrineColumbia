@@ -8,6 +8,7 @@ const studyPlates={
  B11:'Electricity-Westinghouse', B12:'Electricity-Mural'
 }
 function studyPlateUrl(id,night){
+ if(id.startsWith('B-'))return 'browser-models/grounds/'+id+'.webp'
  const name=studyPlates[id]
  return 'browser-models/views/'+(night&&(id==='B7'||id==='B8')?name.replace('-','-night-'):name)+'.webp'
 }
@@ -16,6 +17,7 @@ function studyFallback(){
  const arrival=document.getElementById('arrival')
  if(arrival&&requested<0){
   window.arrivalUnavailable()
+  if(document.querySelector('#arrival a[href="buildings.html"]'))return
   const button=document.createElement('button')
   button.type='button'
   button.textContent='Building views'
@@ -29,6 +31,7 @@ function studyFallback(){
   main.innerHTML=`
    <div class="plateHead"><small>Chicago &nbsp; · &nbsp; 1893</small>
     <div>World’s Columbian Exposition</div>
+    <a class="plateIndex" href="buildings.html">All buildings</a>
     <select aria-label="Choose a building view"></select></div>
    <article>
     <a class="plateImage" target="_blank" rel="noopener" title="Open the full image"><img alt=""></a>
@@ -47,13 +50,24 @@ function studyFallback(){
    <div class="plateNote">Blender stills · For the interactive walk, open this link in a browser with WebGL 2 and hardware acceleration.</div>`
   const get=s=>main.querySelector(s),picker=get('select'),toggle=get('.plateLight')
   const sources=new Map([...FAIR.photos,...studyPhotos].map(record=>[record.id,record]))
-  for(const v of studyViews)picker.add(new Option(v.description.split(' · ')[0]+' · '+v.label,v.id))
+  if(typeof architectureList!=='undefined')sources.set('D1',architectureList.citations.D1)
+  const groups=new Map()
+  for(const v of studyViews){
+   const title=v.district?architectureList.districts[v.district]:v.description.split(' · ')[0]
+   if(!groups.has(title)){
+    const opt=document.createElement('optgroup')
+    opt.label=title
+    groups.set(title,opt)
+    picker.append(opt)
+   }
+   groups.get(title).append(new Option(v.name||v.label,v.id))
+  }
   let current=start,night=new URLSearchParams(location.search).get('light')==='night'
   function display(i){
    current=(i+studyViews.length)%studyViews.length
-   const v=studyViews[current], [building,caption]=v.description.split(' · ')
+   const v=studyViews[current], [building,caption]=v.district?[v.name,v.description]:v.description.split(' · ')
    picker.value=v.id
-   get('section small').textContent=building+' Building'
+   get('section small').textContent=v.district?building:building+' Building'
    get('h1').textContent=v.label
    get('p').textContent=caption
    get('.plateBar span').textContent=(current+1)+' / '+studyViews.length
@@ -66,7 +80,7 @@ function studyFallback(){
     const record=sources.get(id),link=document.createElement('a')
     link.textContent=record.title
     link.href=record.record||record.url
-    link.title=record.credit
+    link.title=record.credit||record.title
     link.target='_blank'
     link.rel='noopener'
     return link
@@ -77,7 +91,7 @@ function studyFallback(){
    try{history.replaceState(null,'',url)}catch{}
    main.scrollTop=0
   }
-  picker.onchange=()=>display(picker.selectedIndex)
+  picker.onchange=()=>display(studyViews.findIndex(v=>v.id===picker.value))
   get('.plateBack').onclick=()=>display(current-1)
   get('.plateNext').onclick=()=>display(current+1)
   toggle.onclick=()=>{night=!night;display(current)}

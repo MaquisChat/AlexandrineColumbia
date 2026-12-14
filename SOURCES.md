@@ -2,6 +2,12 @@
 
 Revision 16. The scene is a spatial hypothesis. No stop has been cleared for historical narration. Stable IDs below also appear in the viewer and GLB extras. Preserve earlier readings when new evidence changes the geometry. Record the new source, page or image region, change, date and reviewer.
 
+## Study 18 · Building evidence
+
+The [building survey](blender/grounds/Survey.md) gives the source records and reconstruction limits for each of the 112 additional camera stops. The new views use 193 unique records including the guide map and Directory. The seven district registers alongside the [builder](blender/grounds/README.md) add 107 checksummed images. The text in the upper panel of the Peristyle comes from P2-013. The prior references to blank inscriptions describe the underlying fair model. Small dedications remain unresolved.
+
+The map records more sites than have verifiable elevations. Some mapped lots are compressed, particularly on State Avenue. Distinguish measured dimensions, descriptions in the Directory and interpretive placement when narrating these locations.
+
 ## Browser views of the Blender studies
 
 [Camera and photo records](studyViews.js) connect B1–B12 with the two building registers below. Camera targets are composed for the reconstructed fair. The nine additional scans retain their source addresses and checksums. The browser uses the 82 ft Tower of Light when the Electricity study is active. The original 104 ft estimate remains in the Low preset and base GLB export.

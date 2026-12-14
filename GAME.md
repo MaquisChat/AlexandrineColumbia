@@ -1,5 +1,13 @@
 # Building a game at the fair
 
+## Study 18 · Architectural detail streaming
+
+The 112 site layers sit outside the stable gameplay graph. Keep the original routes, stairs, interaction targets and walk boundaries. Their visual geometry adds no collision or new accessible rooms. Cinematic cameras and local bounds are in [architectureList.js](architectureList.js). **Game data** includes this manifest. **Export GLB** retains the stable base model. Use [the Blender assembly](blender/grounds/README.md) for the new details in film or engine work.
+
+The browser loads up to two nearby sites on Balanced and five on High, with additional fine relief close to the camera on High. Low uses the original buildings and the main layer of the stand-alone Cliff Dwellers exhibit, which has no older model. Each site has one download containing its available levels. Only the requested meshes are instantiated. These additions are hidden outside the operating fair and during arena tracking. Missing geometry leaves the underlying building available. Verify new interaction paths with the full model, including narrow entrances.
+
+The AC18 packs store a little-endian vertex count and face count per layer, three float32 offsets and three scale factors in metres, uint16 XYZ coordinates, three indices per face and one finish index per face. Indices are uint16 for up to 65,535 vertices and uint32 above that. The Anthropology site serves as a readable [indexed JSON example](browser-models/grounds/B-anthropology.json). Its coordinates already use model metres. All new layers use local east, north and up axes. The browser maps these to X, negative Z and Y, then applies the site angle and origin once.
+
 ## First playable scenario proposed for production
 
 A visitor arrives outside Administration with a pocket guide. Find the fountain, cross the south bridge, look back toward the dome and locate the Republic. At each observation point, offer an optional notebook entry with a period source and a modern explanation. Let visitors return in any order. Finish when all four entries are collected. This is a proposed exploration loop, with no genre or engine dependency.

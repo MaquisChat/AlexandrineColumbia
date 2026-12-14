@@ -49,3 +49,15 @@
  #studyGallery h1{margin:7px 0}
  #studyGallery h2{margin-top:18px}
 }
+
+#architectureStatus:empty,#architectureRetry[hidden]{display:none}
+#detailState:has(#architectureStatus:not(:empty)):has(#detailRetry[hidden]) #detailStatus{display:none}
+#detailState:has(#architectureStatus:not(:empty)){max-width:255px}
+#architectureRetry{padding:5px 8px}
+nav select{max-width:min(320px,88vw)}
+.architectureGuide,.plateIndex{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;min-height:40px;pointer-events:auto;background:#193b47;color:#ffe0a0;border:1px solid #ffe0a066;border-radius:7px;text-decoration:none;font:600 14px system-ui}
+.architectureGuide:hover,.plateIndex:hover{color:#122932;background:#ffe0a0}
+#exploreMenu .architectureGuide{margin:0 0 12px;width:100%}
+.plateHead .plateIndex{margin-left:auto}
+.plateHead .plateIndex+select{margin-left:0}
+@media(max-width:860px){.plateHead .plateIndex{margin-left:0}.plateHead .plateIndex+select{width:auto;flex:1 1 175px;min-width:0}}

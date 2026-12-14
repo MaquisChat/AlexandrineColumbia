@@ -2,15 +2,21 @@
 
 **A navigable reconstruction of Chicago’s 1893 World’s Columbian Exposition, built to double as a film set.**
 
-**[Play Study 16 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and run `python -m http.server 3000 --bind 127.0.0.1` from the extracted folder. Open http://localhost:3000/ in a WebGL 2 browser. HTTP allows local model streaming. The GitHub copy loads Three.js 0.180.0 from jsDelivr.
+**[Play Study 18 in the browser](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/)** · [Read the sources without WebGL](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/sources.html#oak). [Download the project ZIP](https://github.com/MaquisChat/AlexandrineColumbia/archive/refs/heads/main.zip), extract it and run `python -m http.server 3000 --bind 127.0.0.1` from the extracted folder. Open http://localhost:3000/ in a WebGL 2 browser. HTTP allows local model streaming. The GitHub copy loads Three.js 0.180.0 from jsDelivr.
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
+
+## Buildings across the grounds · Study 18
+
+[Browse 124 camera views](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/buildings.html) · [Building survey and historical records](blender/grounds/Survey.md) · [Rebuild the combined Blender scene](blender/grounds/README.md)
+
+Open **Buildings** in the viewer or choose a Blender group under **Exhibits & film**. On phones tap the current place name, or use **Buildings** in the menu. The Golden Door, the eagles on Manufactures, the state pavilions and the Midway shopfronts are among 112 newly detailed locations. Where only part of a structure is documented the new work focuses on that feature.
 
 ## Administration and Electricity in the browser
 
 [Rotunda and coin exhibit](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#B2) · [Tower of Light at night](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B8) · [Westinghouse mural](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#B12)
 
-Open **Exhibits & film** on desktop or tap the place name on a phone. Look for the two **Blender** sections with 12 camera views and original photographs. The Graphics menu offers **Auto**, **Low** for the original fair, **Balanced** for the smaller models and **High** for full geometry up close. Try **Play effects** in the phone menu to animate the tower. Browsers without WebGL 2 can open the same links to browse Blender stills with period sources. [Read the streaming and rebuild guide](blender/web/README.md).
+Open **Exhibits & film** on desktop or tap the place name on a phone. Look for **Blender · Administration** and **Blender · Electricity** with 12 camera views and original photographs. The Graphics menu offers **Auto**, **Low** for the original fair, **Balanced** for the smaller models and **High** for full geometry up close. Try **Play effects** in the phone menu to animate the tower. Browsers without WebGL 2 can open the same links to browse Blender stills with period sources. [Read the streaming and rebuild guide](blender/web/README.md).
 
 ## Electricity Building · Blender study 02
 

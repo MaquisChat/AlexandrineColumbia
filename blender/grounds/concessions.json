@@ -1,0 +1,47 @@
+[
+  {
+    "id": "SH-529",
+    "title": "Princess Eulalia’s procession on the Midway",
+    "credit": "James W. & Daniel B. Shepp · Shepp’s World’s Fair Photographed, 1893 · Getty Research Institute via Internet Archive",
+    "record": "https://archive.org/details/sheppsworldsfair00shep_0/page/n532/mode/1up",
+    "url": "https://archive.org/download/sheppsworldsfair00shep_0/page/n532.jpg",
+    "sha256": "133146ed358ffe025726729d63e613815a3075809a489798fe5ffeb53fd1fd17",
+    "midway": true
+  },
+  {
+    "id": "DC-N180",
+    "title": "The Persian Palace",
+    "credit": "The Dream City · N. D. Thompson Publishing Co., 1893–94 · Paul V. Galvin Library, Illinois Institute of Technology, via Internet Archive",
+    "record": "https://archive.org/details/dreamcityportfol00worl/page/n180/mode/1up",
+    "url": "https://archive.org/download/dreamcityportfol00worl/page/n180.jpg",
+    "sha256": "3ea121e3ff3d83521ff517f3567044baf73fc58dbab5cffff6f9ba6fd5142869",
+    "midway": true
+  },
+  {
+    "id": "PW-N208",
+    "title": "Persian Theatre and Pompeii exhibit",
+    "credit": "The Photographic World’s Fair and Midway Plaisance · W. B. Conkey Co., 1894 · Library of Congress via Internet Archive",
+    "record": "https://archive.org/details/photographicworl00unse/page/n208/mode/1up",
+    "url": "https://archive.org/download/photographicworl00unse/page/n208.jpg",
+    "sha256": "195c7f6886f09115089f83dbb5a30fa47e9c8ef32667c43069e2993ba20c31da",
+    "midway": true
+  },
+  {
+    "id": "DC-N177",
+    "title": "The Lapland Village entrance",
+    "credit": "The Dream City · N. D. Thompson Publishing Co., 1893–94 · Paul V. Galvin Library, Illinois Institute of Technology, via Internet Archive",
+    "record": "https://archive.org/details/dreamcityportfol00worl/page/n177/mode/1up",
+    "url": "https://archive.org/download/dreamcityportfol00worl/page/n177.jpg",
+    "sha256": "7728be29374c5610c206a5452d6f75f82f0bb74c4787dda6091eaa6965e4ce8a",
+    "midway": true
+  },
+  {
+    "id": "DC-N178",
+    "title": "Inside Lapland Village",
+    "credit": "The Dream City · N. D. Thompson Publishing Co., 1893–94 · Paul V. Galvin Library, Illinois Institute of Technology, via Internet Archive",
+    "record": "https://archive.org/details/dreamcityportfol00worl/page/n178/mode/1up",
+    "url": "https://archive.org/download/dreamcityportfol00worl/page/n178.jpg",
+    "sha256": "095fa2ed8331c71e4acb3b617e6fbdc6177c842edd0b596cfdd33fcfd1fe25c6",
+    "midway": true
+  }
+]

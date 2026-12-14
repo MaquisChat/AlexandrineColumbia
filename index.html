@@ -49,15 +49,17 @@ input{vertical-align:middle;max-width:120px}
 <link rel="stylesheet" href="exhibits/season.css">
 <link rel="stylesheet" href="exhibits/visit.css">
 <script src="touch.js?v=13.1"></script>
-<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="study.css?v=18">
 <script src="graphics.js?v=17"></script>
 <script src="studyViews.js"></script>
-<script src="studyStills.js"></script>
+<script src="studyStills.js?v=18"></script>
+<script src="architectureList.js"></script>
+<script src="architecture.js"></script>
 <script src="studyFinishes.js"></script>
 <script src="studyBuildings.js"></script>
 <div id="touchLoad" role="status"><small>CHICAGO &nbsp; · &nbsp; 1893</small>
  World’s Columbian Exposition<p>Loading the fair… WebGL 2 is required.</p></div>
-<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 16</small>
+<header><small>CHICAGO &nbsp; / &nbsp; <span data-year>1893</span> &nbsp; · &nbsp; STUDY 18</small>
 <h1>World’s Columbian Exposition</h1><aside><button id="map">Fair map · M</button><button id="study">Archive</button><button id="showFilms" aria-haspopup="dialog">Films</button><button id="historyToggle" aria-controls="historyPanel" aria-expanded="false">Timeline &amp; people</button><button id="world">Game data</button><button id="fly">Fly · F</button><button id="save">Save camera</button><button id="still">Still</button><button id="export">Export GLB</button></aside>
 <div id="look" aria-label="Scene controls">
 <button data-light="day">Day</button><button data-light="dusk">Dusk</button><button data-light="night">Night</button>
@@ -121,12 +123,15 @@ input{vertical-align:middle;max-width:120px}
  </span>
  <a href="sources.html" target="_blank" rel="noopener" class="notesLink">Sources ↗</a>
  <a href="interiors.html" target="_blank" rel="noopener" class="notesLink guideLink">Photo guide ↗</a>
+ <a href="buildings.html" class="notesLink architectureGuide">Buildings</a>
  <span id="detailChoice">
   <label>Graphics<select id="desktopQuality" aria-describedby="detailStatus">
    <option value="auto">Auto</option><option value="low">Low</option>
    <option value="balanced">Balanced</option><option value="high">High</option>
   </select></label>
-  <span id="detailState"><span id="detailStatus" role="status"></span><button id="detailRetry" hidden>Retry</button></span>
+  <span id="detailState"><span id="detailStatus" role="status"></span><button id="detailRetry" hidden>Retry</button>
+   <span id="architectureStatus" role="status"></span>
+   <button id="architectureRetry" hidden>Retry detail</button></span>
  </span>
  <span id="readout"></span>
 </p>
@@ -651,6 +656,8 @@ function toggleReflection(){reflection.visible=!reflection.visible}
 const atmosphere=createAtmosphere({T,renderer,scene,sun,skyLight,reflection,model,mats,ft})
 const studies=makeStudyBuildings({T,scene,model,ft,atmosphere,invalidate,
  status:$('#detailStatus'),retry:$('#detailRetry')})
+const architecture=makeArchitecture({T,scene,list:architectureList,invalidate,
+ status:$('#architectureStatus'),retry:$('#architectureRetry')})
 const fountains=createFountains(T,scene,ft)
 const fps=FAIR.effects.fps
 let lighting='day',running=!touchMode&&!matchMedia('(prefers-reduced-motion: reduce)').matches,seconds=0,showSpray=true
@@ -834,6 +841,7 @@ const tour=FAIR.navigation.photoTour,firstPhoto=stops.findIndex(s=>s[0]===tour[0
 const photoGroups=[...new Set(tour.map(t=>t.hall))].map(hall=>[
  hall+' · photos',tour.filter(t=>t.hall===hall).map(t=>stops.find(s=>s[0]===t.stop))
 ])
+const regions=architectureGroups(architectureList)
 const exhibits=document.createElement('select')
 exhibits.id='exhibits'
 exhibits.setAttribute('aria-label','Midway exhibits, interiors, Wild West and film viewpoints')
@@ -856,6 +864,12 @@ for(const building of ['administration','electricity']){
  const section=document.createElement('optgroup')
  section.label='Blender · '+(building==='administration'?'Administration':'Electricity')
  for(const v of studyViews.filter(v=>v.building===building))section.append(new Option(v.label,v.id))
+ exhibits.append(section)
+}
+for(const [title,views] of regions){
+ const section=document.createElement('optgroup')
+ section.label='Blender · '+title
+ for(const v of views)section.append(new Option(v.name,v.id))
  exhibits.append(section)
 }
 exhibits.append(films)
@@ -958,7 +972,7 @@ function overview(id,fromPeriod=false){
  camera.lookAt(point(...view.target))
  camera.fov=tracking?reviewFov():view.vfov
  camera.updateProjectionMatrix()
- $('#note').textContent=view.description
+ $('#note').textContent=view.district?view.name+' · '+view.description:view.description
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',(tracking&&b===reviewCam)||(id===-3&&b===midwayCam)||(id===-1&&b===panorama)))
 }
 const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(-2),onArchive:()=>openArchive('M1')})
@@ -1168,6 +1182,7 @@ function renderFair(){
  const arena=tracking&&!comparing
  const hidden=studies.prepare(camera,effectiveQuality(),historyView.fair&&!arena,
   comparing?backup.flying:flying,lighting,frame()/fps)
+ architecture.prepare(camera,effectiveQuality(),historyView.fair&&!arena,lighting)
  graphics.render(scene,camera,arena,hidden)
 }
 function draw(){
@@ -1241,14 +1256,18 @@ function showEvidence(stop){
  if(evidenceStop===stop)return
  evidenceStop=stop
  const i=tour.findIndex(t=>t.stop===stop)
- const id=tour[i]?.photo??olderPhotos[stop]??studyViews.find(v=>v.id===stop)?.records[0]
+ const view=studyViews.find(v=>v.id===stop)
+ const directory=view?.records[0]==='D1'
+ const id=tour[i]?.photo??olderPhotos[stop]??view?.records.find(r=>catalog.has(r))
  const plate=catalog.get(id)
  rail.hidden=!plate
  if(!plate)return
  counter.textContent=i<0?'Guide':(i+1)+' / '+tour.length
- counter.title=plate.title+' · Open photo guide'
- counter.href='interiors.html'+(i<0?'':'#'+stop)
- $('#sourcePhoto').href=plate.record
+ counter.title=view?.name??(plate.title+' · Open photo guide')
+ counter.href=view?.district?'buildings.html#'+view.id:'interiors.html'+(i<0?'':'#'+stop)
+ $('#sourcePhoto').href=directory?architectureList.citations.D1.record:plate.record
+ $('#sourcePhoto').textContent=directory?'Directory':view?.district?'Original source':'Original photo'
+ $('#viewPhoto').textContent=directory?'Site map':view?.district?'View plate':'View photo'
  $('#viewPhoto').title=plate.title
  $('#viewPhoto').onclick=()=>openArchive(id)
  for(const [step,key] of [[-1,'#prevPhoto'],[1,'#nextPhoto']]){
@@ -1333,7 +1352,7 @@ function openArchive(id){
  const periodPhotos=(!id&&historyView.open)||!historyView.fair
  historyView.present(false)
  const records=periodPhotos?historyView.phase.records:inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===(evidenceStop||stops[index][0]))?.records
- const references=records??(currentStop()==='S7'?['PW-N116','BF-131']:[])
+ const references=(records??(currentStop()==='S7'?['PW-N116','BF-131']:[])).filter(id=>catalog.has(id))
  listPlates(references)
  picker.value=id??references[0]??FAIR.match.photo
  backup={pose:camera.clone(),flying,note:$('#note').textContent,running}
@@ -1355,7 +1374,7 @@ picker.onchange=openPlate
 $('#reset').onclick=openPlate
 $('#fade').oninput=e=>photo.style.opacity=e.target.value/100
 $('#lens').oninput=e=>{camera.fov=+e.target.value;camera.updateProjectionMatrix()}
-$('#world').onclick=()=>download('coh.json',JSON.stringify({...FAIR,look:shotState(),selection:sceneSelection(),lampRows:atmosphere.lamps,entities:model.children.filter(g=>g.isGroup&&g.userData.id).map(g=>({...g.userData,node:g.name}))},null,2))
+$('#world').onclick=()=>download('coh.json',JSON.stringify({...FAIR,architecture:architectureList,look:shotState(),selection:sceneSelection(),lampRows:atmosphere.lamps,entities:model.children.filter(g=>g.isGroup&&g.userData.id).map(g=>({...g.userData,node:g.name}))},null,2))
 function updateStudy(){
  if(!comparing){
   const p=camera.position
@@ -1457,6 +1476,8 @@ if(touchMode){
    'Blender · '+(key==='administration'?'Administration':'Electricity'),
    studyViews.filter(v=>v.building===key).map(v=>[-1-flightViews.indexOf(v),v.label])
   ]),
+  ...regions.map(([title,views])=>['Blender · '+title,
+   views.map(v=>[-1-flightViews.indexOf(v),v.name])]),
   ['Film views',flightViews.slice(0,firstStudy).map(({label},i)=>[-i-1,label])]
  ]
  explorer=createTouchExplorer({
@@ -1472,6 +1493,7 @@ if(touchMode){
  mobileQuality.setAttribute('aria-describedby','detailStatus')
  $('#exploreMenu .qualityRow').before($('#flightControl'))
  $('#exploreMenu .qualityRow').after($('.guideLink').cloneNode(true))
+ $('#exploreMenu .qualityRow').after($('.architectureGuide'))
  $('#exploreMenu .qualityRow').after($('#detailState'))
 }
 const query=new URLSearchParams(location.search)
