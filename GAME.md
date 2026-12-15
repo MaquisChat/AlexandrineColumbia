@@ -1,5 +1,15 @@
 # Building a game at the fair
 
+## University of Chicago campus
+
+Load `university/plates.js` and `university/plan.js` after `exhibits/days.js`, followed by `campusModel.js`. The plan uses eastward Midway station and northward offset in feet. Apply the Midway rotation and origin once. A building’s `anchor` is already in absolute east, north and up feet. Camera eyes and targets are absolute too.
+
+Game data in `grounds.university` and the GLB root’s `university` JSON property carry the building envelopes, sources, planned views and construction states. Match each child of `coh.University_of_Chicago` by `campusId` and use its `stage` field. The game record contains the full chronology, while the GLB contains only the selected forms. For a portable timeline rebuild each stage from the plan. A missing stage means the structure is absent. When a phase has a `landscape` field the surrounding park uses that existing phase. Always select the University geometry by the actual phase ID.
+
+The 1893 walking area meets the boulevard beneath the viaduct at station 2308. It uses conservative bounds around the visible building envelopes for the operating fair. For general character movement use independent collision meshes. Other dates are aerial studies. The summer campus adds about 42,300 triangles and the June 1933 study about 294,000 before culling. Geometry and the shared nighttime light circuit are independent of the Blender detail preset. Removed forms release their geometry on each date change.
+
+Run `node check_university.mjs` with Three.js 0.180.0 to validate both directions of travel through time, mesh placement, links to plates, image checksums and the walking connection.
+
 ## Manufactures and Liberal Arts · Blender interchange
 
 The [standalone study](blender/manufactures/README.md) uses the existing navigation and exhibit layouts. Its GLB carries the `coh.Manufactures` site anchor in glTF world metres at (19.812, 0, −347.0148). Leave that translation intact. Convert a local camera eye or target (x, y, z) in feet to (65 + x, z, −1138.5 − y) × 0.3048 in Three.js. The sidecar records lens length on a 36 mm sensor and the original stop ID for S35–S46.

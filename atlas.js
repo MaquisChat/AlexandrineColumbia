@@ -188,6 +188,12 @@ function makeAtlas({fair,onVisit,onFly,onArchive,halls=[],destinations=[],onStud
   const study=halls.find(h=>h.building===name.toLowerCase())
   return study?rectangle(...study.origin.slice(0,2),...study.footprint,study.angle):rectangle(e,n,w,d,a)
  }),...midLots]
+ // The fair map is always the summer 1893 plan, including construction.
+ const school=fair.grounds.university
+ const campus=(school?.buildings||[]).filter(b=>b.id!=='ground'&&b.stages.fair)
+ const quads=school?shape([mid(1290,300),mid(2185,300),mid(2185,1644),mid(1290,1644)],'#d8dfb9','#738268',7)+
+  campus.map(b=>shape(rectangle(...mid(b.x,b.y),b.w,b.d,midway.angle),
+   b.id==='field'?'#dce1bc':b.stages.fair==='built'?'#af8872':'#d7bb98','#765949',5)).join(''):''
  const show=showFrame(fair.grounds.wildWest),{at,curve,arena}=show
  const [n,w,south,e]=show.bounds
  const bank=r=>[at(r,330),...curve(r),at(-r,330)]
@@ -201,7 +207,7 @@ function makeAtlas({fair,onVisit,onFly,onArchive,halls=[],destinations=[],onStud
   water.map(poly=>shape(poly,'url(#map-sea)','#7b9f8e')).join('')+
   islands.map(poly=>shape(poly,'#bfce9d','#668974')).join('')+
   shape(rectangle(...pier),'#fff6de','#96714c')+grounds+
-  houses.map(poly=>shape(poly,'#e6bc83','#936d45',7)).join('')+
+  quads+houses.map(poly=>shape(poly,'#e6bc83','#936d45',7)).join('')+
   shape(rectangle(...midway.wheel,252,32,midway.angle),'#e2a766','#835732',6)+
   shape(rectangle(...midway.wheel,50,110,midway.angle),'#a2693b','#835732',6)+
   '<path d="'+ways+'" fill="none" stroke="#fff9df" stroke-width="47" stroke-linejoin="round"/>'+
@@ -336,10 +342,10 @@ function makeAtlas({fair,onVisit,onFly,onArchive,halls=[],destinations=[],onStud
   }
   $('.leaders').setAttribute('d',labels.join(' '))
   const [mx,my]=project(mid(midway.length/2,0))
-  const names=[['Midway Plaisance',mx,my,-Math.max(55,scale*550)],['Lake Michigan',right-870,top+(bottom-top)*.30,0]]
+  const names=[['Midway Plaisance',mx,my,Math.max(38,scale*474)],['Lake Michigan',right-870,top+(bottom-top)*.30,0]]
   const cartouche=$('.cartouche')
   const room=ox+(mx+midway.length/2)*scale
-  cartouche.hidden=zoom!==1||room<355||oy+my*scale<180
+  cartouche.hidden=zoom!==1||room<355||oy+my*scale<180||oy+(my-1644)*scale<(oy+my*scale-58)/2+65
   Object.assign(cartouche.style,{left:(room+48)/2+'px',top:(oy+my*scale-58)/2+'px'})
   const iw=Math.min(355,room-55)
   const ih=Math.min(iw*.65,h-oy-my*scale-222)

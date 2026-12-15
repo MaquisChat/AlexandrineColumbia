@@ -113,6 +113,8 @@ def main():
         extra = json.loads((base / 'exhibits' / 'plates.js').read_text(encoding='utf8').split('=', 1)[1])
         world['photos'].extend(extra)
         world['photos'].extend(json.loads((base / 'exhibits' / 'photos.js').read_text(encoding='utf8').split('=', 1)[1]))
+        campus = (base / 'university' / 'plates.js').read_text(encoding='utf8')
+        world['photos'].extend(json.loads(campus.split('const UNIVERSITY_PLATES=', 1)[1]))
         studies = (base / "studyViews.js").read_text(encoding="utf8")
         world["photos"].extend(json.loads(studies.split("const studyPhotos = ", 1)[1]))
         for register in sorted((base / 'blender' / 'grounds').glob('*.json')):

@@ -79,3 +79,14 @@
 #historyPanel #periodSource{white-space:nowrap}
 @media(max-width:400px){.touch #historyPanel{padding:10px 12px}.touch #historyPanel .perspectives{gap:4px}}
 @media(max-height:500px) and (orientation:landscape){.touch #historyPanel{max-height:calc(100dvh - var(--top) - var(--bottom) - 65px)}}
+
+#historyPanel .campusModes{display:flex;gap:4px;margin-bottom:10px;padding:3px;background:#071f28;border-radius:7px}
+#historyPanel .campusModes button{flex:auto;white-space:nowrap;background:none;border:0;padding:7px 4px}
+#historyPanel .campusModes [aria-pressed=true]{color:#153440;background:#f7d799}
+#historyPanel [hidden]{display:none!important}
+#campusView{width:100%}
+#campusContext{font:12px/1.4 system-ui;color:#d3c5a9;margin-top:6px}
+#campusContext:empty{display:none}
+#historyPanel .campusLookup{display:flex;align-items:center;gap:8px;margin:5px 0}
+#campusLot{flex:1;min-width:0;text-overflow:ellipsis}
+#campusRecord{white-space:nowrap}

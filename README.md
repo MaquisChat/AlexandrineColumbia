@@ -6,6 +6,16 @@
 
 The model is generated in JavaScript with Three.js and rendered in WebGL 2. Historical dimensions are authored in feet. **Export GLB** produces a scene in metres for Blender 4.3 or another glTF 2.0 importer. **Game data** supplies the matching navigation, source and interaction records.
 
+## The University of Chicago along the Midway
+
+[First classes in 1892](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=uc-classes#university) · [Summer of the fair](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#university) · [Harper Library in 1912](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=uc-harper#university-midway) · [Campus in 1933](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?period=museum#university)
+
+Select **Timeline → University of Chicago** or pick the University on the fair map. The camera stays in place across 34 dates, including 19 additional campus milestones. At those dates the panel identifies the wider landscape used as a backdrop. The Fairgrounds tab retains its original 15 stops. Nine views cover the quadrangles, hospitals, athletic field and buildings along the Midway.
+
+Use **Find a building** to frame a structure that stood or was under construction at that date. **Record** opens its library catalogue entry or another historical source. **Photos** includes 15 plates from Goodspeed’s 1916 history. A later view can show the form of an earlier building. See [the evidence ledger](SOURCES.md#university-of-chicago--18921933) for the dates and remaining uncertainties.
+
+These are exterior studies. In the operating fair, walk north beneath the viaduct east of the Ferris wheel, then west on 59th Street and north on Ellis. You can also switch from the main campus view to Walk. Other historical dates use flight.
+
 ## Manufactures and Liberal Arts · Blender study 05
 
 [Walk into Manufactures from the Court](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/#manufactures-entrance) · [Walk in after dark](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/?light=night#manufactures-entrance) · [Standalone camera tour](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/) · [Compare 24 views with the historical record](https://alexandrine-columbia-1893.stony-alder-2823.chatgpt.site/manufactures/guide/)

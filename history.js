@@ -23,8 +23,10 @@ addAlbumViews(FAIR)
 
 // Keep normal 1893 navigation and the swept historic comparisons separate.
 // Each history layer is built once on first use. No duplicate fair is retained.
-function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,reframe,ready}){
- const $=s=>document.querySelector(s),{phases}=FAIR.history
+function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,reframe,ready,university}){
+ const $=s=>document.querySelector(s),all=FAIR.history.phases
+ const standard=all.filter(p=>!p.landscape)
+ let phases=standard,campus=false
  const original=model.children.slice(),layers=new Map()
  const audience=model.getObjectByName('Wild_West_Grandstand_showAudience')
  const shells=['Administration','Manufactures','Roof_Promenade','Agriculture','Machinery','Mines','Music_Hall','Casino',
@@ -54,48 +56,64 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   return ice
  }
  function apply(){
+  const selected=all.find(p=>p.id===current)
+  const background=selected.landscape||current
+  university.select(selected)
   const keep=new Set(recurring)
-  if(current==='works'){
+  if(background==='works'){
    keep.clear()
    keep.add('Jackson_Park')
   }
-  if(['closed','january'].includes(current))for(const key of shells)keep.add(key)
-  if(current==='january')for(const key of ['Peristyle','Music_Hall','Casino','Midway'])keep.delete(key)
-  if(current==='july')for(const key of ['Transportation','Government','Republic','Columbian_Fountain'])keep.add(key)
-  if(current==='salvage')keep.add('Republic')
-  if(['closed','january','july','salvage'].includes(current))keep.add('Ground')
-  if(current==='museum')for(const key of ['German_Building','La_Rabida'])keep.delete(key)
+  if(['closed','january'].includes(background))for(const key of shells)keep.add(key)
+  if(background==='january')for(const key of ['Peristyle','Music_Hall','Casino','Midway'])keep.delete(key)
+  if(background==='july')for(const key of ['Transportation','Government','Republic','Columbian_Fountain'])keep.add(key)
+  if(background==='salvage')keep.add('Republic')
+  if(['closed','january','july','salvage'].includes(background))keep.add('Ground')
+  if(background==='museum')for(const key of ['German_Building','La_Rabida'])keep.delete(key)
   // Retain the proposed survivor through the park timeline.
   keep.add('Midway_Oak')
   for(const g of original){
+   if(g.name==='University_of_Chicago')continue
    const days=g.userData.fairDays
-   g.visible=days?days.includes(current):open()||keep.has(g.name)
-   if(current==='opening-day'&&['Ferris_Wheel','Wheel_Visitors'].includes(g.name))g.visible=false
+   g.visible=days?days.includes(background):open()||keep.has(g.name)
+   if(background==='opening-day'&&['Ferris_Wheel','Wheel_Visitors'].includes(g.name))g.visible=false
   }
   if(audience)audience.visible=$('#allPeople').checked
   model.getObjectByName('Wild_West_Review').visible=open()&&$('#allPeople').checked
   for(const g of layers.values())g.visible=false
-  if(current==='works')layer(buildConstruction).visible=true
-  if(current==='january')layer(winter).visible=true
-  if(['january','july','salvage'].includes(current)){
+  if(background==='works')layer(buildConstruction).visible=true
+  if(background==='january')layer(winter).visible=true
+  if(['january','july','salvage'].includes(background)){
    const ruins=layer(buildClearance)
    ruins.visible=true
-   ruins.getObjectByName('January_Losses').visible=current!=='salvage'
-   ruins.getObjectByName('July_Losses').visible=current!=='january'
+   ruins.getObjectByName('January_Losses').visible=background!=='salvage'
+   ruins.getObjectByName('July_Losses').visible=background!=='january'
   }
-  if(['park','jubilee','museum'].includes(current)){
+  if(['park','jubilee','museum'].includes(background)){
    const park=layer(buildRestoredPark)
    park.visible=true
-   park.getObjectByName('Centennial_Statue').visible=current!=='park'
+   park.getObjectByName('Centennial_Statue').visible=background!=='park'
   }
  }
  document.body.insertAdjacentHTML('beforeend',`
  <section id="historyPanel" hidden aria-label="Timeline and people">
+  <div class="campusModes" role="group" aria-label="Timeline subject">
+   <button id="fairMode" aria-pressed="true">Fairgrounds</button>
+   <button id="campusMode" aria-pressed="false">University of Chicago</button>
+  </div>
   <div class="chronTitle"><strong id="epoch"></strong><button id="closeHistory" aria-label="Close timeline">×</button></div>
   <div class="dates"><button id="earlier" aria-label="Earlier period">‹</button>
    <input type="range" id="period" aria-label="Historical period" min="0" step="1">
    <button id="later" aria-label="Later period">›</button></div>
   <div class="tickLabels" aria-hidden="true"></div>
+  <div id="campusTools" hidden>
+   <select id="campusView" aria-label="University viewpoint"></select>
+   <div class="campusLookup">
+    <select id="campusLot" aria-label="Find a building in this period"></select>
+    <a id="campusRecord" target="_blank" rel="noopener" hidden>Record ↗</a>
+   </div>
+   <div id="campusContext"></div>
+  </div>
   <div class="dayPicker"><select id="fairDays" aria-label="Special days at the fair">
    <option value="fair">Special days · 1893</option>
   </select><button id="dayFocus" hidden>Event view</button></div>
@@ -124,22 +142,66 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  for(const p of phases)if(p.special)calendar.add(new Option(p.date.slice(0,-5)+' · '+p.title,p.id))
  calendar.onchange=()=>set(phases.findIndex(p=>p.id===calendar.value))
  $('#dayFocus').onclick=()=>change(phases[+slider.value],true)
- const normal=phases.findIndex(p=>p.id===FAIR.history.default)
- slider.max=phases.length-1
- slider.value=normal
- // Align the labels to the actual snapshot stops (years are not uniformly spaced).
- const ticks=$('.tickLabels')
- ticks.replaceChildren()
- const seen=new Set()
- for(const [i,{date}] of phases.entries()){
-  const year=date.slice(-4)
-  if(seen.has(year)||['1894','1897'].includes(year))continue
-  seen.add(year)
-  const label=document.createElement('span')
-  label.style.left=i*100/(phases.length-1)+'%'
-  label.textContent=year
-  ticks.append(label)
+ const views=FAIR.grounds.university.views
+ const campusView=$('#campusView')
+ for(const v of views)campusView.add(new Option(v.label,v.id))
+ const campusLot=$('#campusLot'),campusRecord=$('#campusRecord')
+ const sites=FAIR.grounds.university.buildings.filter(b=>b.id!=='ground').sort((a,b)=>a.name.localeCompare(b.name))
+ function lookup(){
+  const b=sites.find(b=>b.id===campusLot.value)
+  campusRecord.hidden=!b
+  if(!b)return
+  campusRecord.href=b.catalog?.url||b.source
+  campusRecord.title=b.catalog?b.catalog.id+' · '+b.catalog.view:b.name
  }
+ function listBuildings(){
+  const selected=campusLot.value
+  campusLot.replaceChildren(new Option('Find a building…',''))
+  for(const b of sites){
+   const stage=b.stages[current]
+   if(!stage)continue
+   const work=stage==='base'?' · foundations':['shell','second','third','roofed'].includes(stage)?' · works':''
+   campusLot.add(new Option(b.name+work,b.id))
+  }
+  if(sites.some(b=>b.id===selected&&b.stages[current]))campusLot.value=selected
+  lookup()
+ }
+ campusLot.onchange=()=>{
+  lookup()
+  const b=sites.find(b=>b.id===campusLot.value)
+  if(b)reframe(b)
+ }
+ campusView.onchange=()=>reframe(campusView.value)
+ $('#campusMode').onclick=()=>reframe('university')
+ $('#fairMode').onclick=()=>{if(campus)reframe('court')}
+ function scale(){
+  slider.max=phases.length-1
+  slider.value=phases.findIndex(p=>p.id===current)
+  const ticks=$('.tickLabels')
+  ticks.replaceChildren()
+  const seen=new Set()
+  for(const [i,{date}] of phases.entries()){
+   const year=date.slice(-4)
+   if(seen.has(year)||!(campus?['1892','1894','1904','1918','1933']:['1892','1895','1918','1933']).includes(year))continue
+   seen.add(year)
+   const label=document.createElement('span')
+   label.style.left=i*100/(phases.length-1)+'%'
+   label.textContent=year
+   ticks.append(label)
+  }
+ }
+ function focusCampus(id){
+  const next=!!id
+  if(next){campusView.value=id;campusLot.value='';lookup()}
+  if(next===campus)return
+  const fallback=all.find(p=>p.id===current).landscape
+  if(!next&&fallback)set(phases.findIndex(p=>p.id===fallback))
+  campus=next
+  phases=campus?all:standard
+  scale()
+  describe()
+ }
+ scale()
  const groups=new Map()
  for(const p of visitors.people){
   if(!groups.has(p.area)){
@@ -177,15 +239,24 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   if(visible){ready();panel.scrollTop=0}
   panel.hidden=!visible
   buttons.setAttribute('aria-expanded',String(visible))
-  badge.hidden=current===FAIR.history.default||visible
+  badge.hidden=(!campus&&current===FAIR.history.default)||visible
  }
  function describe(){
   const i=+slider.value,phase=phases[i]
-  slider.setAttribute('aria-valuetext',phase.date+' · '+phase.title)
-  $('#epoch').textContent=phase.date+' · '+phase.title
-  $('#epochNote').textContent=phase.description
-  $('#periodSource').href=phase.url
-  $('#periodSource').title=phase.source
+  const subject=campus?phase.campus:phase
+  $('#campusMode').setAttribute('aria-pressed',String(campus))
+  $('#fairMode').setAttribute('aria-pressed',String(!campus))
+  if(campus)listBuildings()
+  $('#campusTools').hidden=!campus
+  $('.dayPicker').hidden=campus
+  $('#campusContext').textContent=phase.landscape?
+   'Surroundings · '+standard.find(p=>p.id===phase.landscape).date+' landscape':
+   phase.special?'Fairgrounds · '+phase.title:''
+  slider.setAttribute('aria-valuetext',phase.date+' · '+subject.title)
+  $('#epoch').textContent=phase.date+' · '+subject.title
+  $('#epochNote').textContent=campus?subject.note:phase.description
+  $('#periodSource').href=campus?subject.source:phase.url
+  $('#periodSource').title=campus?'University of Chicago · '+subject.title:phase.source
   $('#earlier').disabled=i===0
   $('#later').disabled=i===phases.length-1
   $('#resetFair').disabled=current===FAIR.history.default
@@ -196,10 +267,10 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
   }
   if(list.selectedOptions[0]?.parentElement.disabled)list.selectedIndex=0
   refresh()
-  $('#flyNote').hidden=open()
-  $('#peopleControls').hidden=!open()
-  badge.textContent=phase.special?phase.title+' · '+phase.date.slice(0,-5):phase.date+' · Timeline'
-  badge.hidden=current===FAIR.history.default||!panel.hidden
+  $('#flyNote').hidden=open()||campus
+  $('#peopleControls').hidden=campus||!open()
+  badge.textContent=campus?phase.date+' · University':phase.special?phase.title+' · '+phase.date.slice(0,-5):phase.date+' · Timeline'
+  badge.hidden=(!campus&&current===FAIR.history.default)||!panel.hidden
   for(const el of document.querySelectorAll('[data-year]'))el.textContent=open()?'1893':phase.date
   document.body.classList.toggle('past',!open())
  }
@@ -218,10 +289,11 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  $('#earlier').onclick=()=>set(+slider.value-1)
  $('#later').onclick=()=>set(+slider.value+1)
  slider.oninput=()=>set(+slider.value)
- $('#resetFair').onclick=()=>set(normal)
+ $('#resetFair').onclick=()=>set(phases.findIndex(p=>p.id===FAIR.history.default))
  $('#periodView').onchange=e=>{if(e.target.value)reframe(e.target.value);e.target.value=''}
  function leave(){
-  if(!open())set(normal)
+  if(!open())set(phases.findIndex(p=>p.id===FAIR.history.default))
+  focusCampus(null)
   present(false)
  }
  const ray=new T.Raycaster()
@@ -247,7 +319,11 @@ function makeHistory({T,model,mats,ft,visitors,camera,canvas,change,invalidate,r
  function state(){
   return {period:current,people:everyone.checked,hiddenVisitors:activePeople().filter(p=>!p.visible).map(p=>p.id)}
  }
- return {state,leave,present,activePeople,get phase(){return phases[+slider.value]},get open(){return !panel.hidden},get fair(){return open()},
+ return {state,leave,present,activePeople,focusCampus,get campus(){return campus},get phase(){return phases[+slider.value]},get open(){return !panel.hidden},get fair(){return open()},
   get cast(){return open()&&everyone.checked},
-  restore(id,show=true){const i=phases.findIndex(p=>p.id===id);if(i!==-1){set(i);present(show)}}}
+  restore(id,show=true){
+   if(!campus&&all.some(p=>p.id===id&&p.landscape))reframe('university')
+   const i=phases.findIndex(p=>p.id===id)
+   if(i!==-1){set(i);present(show)}
+  }}
 }

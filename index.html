@@ -44,7 +44,7 @@ input{vertical-align:middle;max-width:120px}
 @media(max-width:720px){#look button{font-size:11px;padding:5px}header,footer{padding:10px 2vw}#note{display:none}}
 </style>
 <link rel="stylesheet" href="touch.css?v=13.1">
-<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="collection.css?v=22">
 <link rel="stylesheet" href="exhibits/notes.css">
 <link rel="stylesheet" href="exhibits/season.css">
 <link rel="stylesheet" href="exhibits/visit.css">
@@ -186,7 +186,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="satellite.js"></script>
 <script src="siteTrees.js"></script>
 <script src="site.js"></script>
-<script src="atlas.js?v=21"></script>
+<script src="atlas.js?v=22"></script>
 <script src="exteriorFinishes.js"></script>
 <script src="finishes.js"></script>
 <script src="rotunda.js"></script>
@@ -200,7 +200,7 @@ input{vertical-align:middle;max-width:120px}
 <script src="construction.js"></script>
 <script src="clearance.js"></script>
 <script src="parkRestoration.js"></script>
-<script src="history.js"></script>
+<script src="history.js?v=22"></script>
 <script src="exhibits/chinese.js"></script>
 <script src="exhibits/kilauea.js"></script>
 <script src="exhibits/algeria.js"></script>
@@ -215,6 +215,9 @@ input{vertical-align:middle;max-width:120px}
 <script src="exhibits/photos.js"></script>
 <script src="exhibits/rooms.js"></script>
 <script src="exhibits/days.js"></script>
+<script src="university/plates.js"></script>
+<script src="university/plan.js"></script>
+<script src="campusModel.js"></script>
 <script src="filmArchive.js"></script>
 <script src="fairLamps.js?v=17"></script>
 <script src="atmosphere.js?v=17"></script>
@@ -553,6 +556,9 @@ addWheelVisitors(visitors,FAIR.grounds.midway)
 addRoofVisitors(visitors,FAIR.navigation.manufactures)
 buildFairDays(hallKit,visitors)
 finish()
+const campusPlan=FAIR.grounds.university
+const university=buildUniversity(T,model,ft,campusPlan)
+model.userData.university=JSON.stringify(campusPlan)
 model.userData.filmArchive=JSON.stringify(FAIR.filmArchive)
 model.userData.history=JSON.stringify(FAIR.history)
 model.userData.wildWest=JSON.stringify(wildWest)
@@ -568,12 +574,12 @@ model.userData.siteCameras=JSON.stringify([
   id,label,eye:[x,y,z],target:[e,n,h],vfov:65,note,
   records:FAIR.interactions.find(a=>a.stop===id)?.records
  })),
- ...flightViews
+ ...flightViews,...campusPlan.views
 ])
 
 // Additional compositions are flight stops. Preserve the Study 16 export camera list.
 const firstStudy=flightViews.length
-flightViews.push(...studyViews)
+flightViews.push(...studyViews,...campusPlan.views)
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 renderer.shadowMap.autoUpdate=false
@@ -723,6 +729,7 @@ const shotState=()=>({preset:lighting,frame:frame(),fps,spray:showSpray&&history
  reflections:reflection.visible,...historyView.state()})
 function setLight(name){
  lighting=name
+ university.light(name)
  const fairOpen=historyView?.fair??true
  atmosphere.apply(name,fairOpen)
  shadowX=shadowZ=NaN
@@ -911,6 +918,10 @@ for(const [title,rows] of [...photoGroups,['Midway exhibits',stops.slice(firstPa
  for(const [id,label] of rows)section.append(new Option(id===hallStops[0]?'Columbia Avenue':label,id))
  exhibits.append(section)
 }
+const campusGroup=document.createElement('optgroup')
+campusGroup.label='University of Chicago'
+for(const v of campusPlan.views)campusGroup.append(new Option(v.label,v.id))
+exhibits.append(campusGroup)
 const showGroup=document.createElement('optgroup')
 showGroup.label='Buffalo Bill’s Wild West'
 for(const [id,label] of stops.slice(firstShow,firstPublic))showGroup.append(new Option(label,id))
@@ -1015,8 +1026,14 @@ reviewCam.onclick=watchReview
 $('nav').append(midwayCam,reviewCam,exhibits)
 function overview(id,fromPeriod=false){
  const view=flightViews[-id-1]
- if(!fromPeriod){
-  if(view.day&&historyView.phase.id!==view.day)return historyView.restore(view.day,false)
+ if(view.campus){
+  historyView.focusCampus(view.id)
+  historyView.present(true)
+ }else if(!fromPeriod){
+  if(view.day&&historyView.phase.id!==view.day){
+   historyView.focusCampus(null)
+   return historyView.restore(view.day,false)
+  }
   historyView.leave()
  }
  if(tracking)shadowX=shadowZ=NaN
@@ -1029,6 +1046,7 @@ function overview(id,fromPeriod=false){
  camera.position.copy(point(...view.eye))
  camera.lookAt(point(...view.target))
  camera.fov=tracking?reviewFov():view.vfov
+ if(view.campus&&camera.aspect<1)camera.fov=Math.min(84,view.vfov+34*(1-camera.aspect))
  if(hallTours[view.building]){
   if(camera.aspect<1)camera.fov=Math.min(88,view.vfov+24*(1-camera.aspect))
   if(view!==hallTours[view.building][0]&&effectiveQuality()==='low')offerStill(view,false)
@@ -1041,6 +1059,7 @@ function overview(id,fromPeriod=false){
 }
 const atlas=makeAtlas({fair:FAIR,onVisit:visit,onFly:()=>overview(-2),onArchive:()=>openArchive('M1'),
  halls:studies.halls,onStudy:goToId,destinations:[
+  ['university','University of Chicago',campusPlan.buildings.find(b=>b.id==='kent').anchor,0],
   [southDoor[0],southDoor[1],southDoor.slice(2,4),1],
   ['B14','Anthropology · main aisle',studies.halls.find(h=>h.building==='anthropology').origin],
   ['B26','Forestry · timber hall',studies.halls.find(h=>h.building==='forestry').origin],
@@ -1094,6 +1113,7 @@ function walkGrade(x,y,previous=0,blocked=()=>false,openHalls){
     !blocked(x,y,false)&&!hall.obstacles.some(b=>inside(x,y,b))&&!hall.circles.some(([e,n,r])=>Math.hypot(x-e,y-n)<r))return 0
  }
  if(previous>maxRise)return NaN
+ if(FAIR.grounds.university&&universityWalk(x,y,FAIR.grounds.university))return 0
  if(inMidwayExhibit(x,y,FAIR.grounds.midway)||onFairPath(x,y,FAIR.grounds))return 0
  const room=n.rotunda
  if(Math.hypot(x-room.center[0],y-room.center[1])<=room.radius||inside(x,y,room.passage))return 0
@@ -1125,6 +1145,12 @@ $('#fly').onclick=()=>{
   const grade=choices.map(h=>walkGrade(p.x/ft,-p.z/ft,h,studies.blocked,studies.openHalls)).find(Number.isFinite)
   if(grade===undefined&&insideHall){
    $('#note').textContent='Move over an open aisle or a landing to walk.'
+   return
+  }
+  if(grade===undefined&&historyView.campus){
+   camera.position.copy(point(...campusPlan.walk))
+   camera.lookAt(point(...campusPlan.buildings.find(b=>b.id==='cobb').anchor.slice(0,2),19))
+   mode(false)
    return
   }
   if(grade===undefined)return visit(1)
@@ -1185,6 +1211,27 @@ function readyPanel(){
  controls.reset()
 }
 function reframe(key){
+ if(typeof key==='object'){
+  const [x,y]=key.anchor
+  const distance=Math.max(128,key.w*1.36,key.d*1.36,key.floors*25)
+  const a=campusPlan.angle+(key.d>key.w ? .96 : .36)
+  const east=key.x>2000&&key.x<2180?-1:1
+  const theta=east<0?2*campusPlan.angle-a:a
+  mode(true)
+  camera.position.copy(point(x+distance*Math.sin(theta),y-distance*Math.cos(theta),distance*.61))
+  camera.lookAt(point(x,y,Math.max(3,key.floors*6)))
+  camera.fov=camera.aspect<1?76:52
+  camera.updateProjectionMatrix()
+  $('#note').textContent=key.name+' · '+historyView.phase.date
+  invalidate()
+  return
+ }
+ if(campusPlan.views.some(v=>v.id===key))return goToId(key)
+ if(historyView?.campus){
+  historyView.focusCampus(null)
+  index=-1
+  exhibits.value=''
+ }
  const views={
   court:[[-668,-260,218],[105,85,30],53],
   midway:[FAIR.midwayView.eye,FAIR.midwayView.target,FAIR.midwayView.vfov],
@@ -1219,17 +1266,20 @@ function showFilms(number,id){
  filmRoom.show(currentStop(),number??(inShow?cueNow().number:undefined),id)
 }
 for(const key of ['showFilms','cueFilms','plateFilms'])$('#'+key).onclick=()=>showFilms()
-historyView=makeHistory({T,model,mats,ft,visitors,camera,canvas,invalidate,reframe,ready:readyPanel,
+historyView=makeHistory({T,university,model,mats,ft,visitors,camera,canvas,invalidate,reframe,ready:readyPanel,
  change(phase,fairOpen){
-  if(phase.special)overview(-1-flightViews.findIndex(v=>v.id===phase.camera),true)
+  if(historyView.campus){
+   // Keep a fixed lens through fair days and campus construction dates.
+   if(!flying&&!fairOpen)mode(true)
+  }else if(phase.special)overview(-1-flightViews.findIndex(v=>v.id===phase.camera),true)
   else if(index<0&&flightViews[-index-1]?.day)overview(-1,true)
   // Interior, gallery and tracked cameras can be left inside a missing set.
-  if(!fairOpen&&(tracking||inShow||!flying||camera.position.y<3||studies.insideHall(camera.position)))reframe('court')
+  if(!fairOpen&&!historyView.campus&&(tracking||inShow||!flying||camera.position.y<3||studies.insideHall(camera.position)))reframe('court')
   if(inShow)setShow(false)
   $('#spray').disabled=!fairOpen
   $('#fly').disabled=!fairOpen
   if(explorer){explorer.sync();$('#touchFly').disabled=!fairOpen}
-  $('#note').textContent=phase.date+' · '+phase.title+(fairOpen?'':' · Flight study')
+  $('#note').textContent=phase.date+' · '+(historyView.campus?phase.campus.title:phase.title)+(fairOpen?'':' · Flight study')
   setLight(lighting)
   invalidate()
  }
@@ -1389,7 +1439,8 @@ function listPlates(records=[]){
  section('At this stop',[...nearby])
  const studyIds=studyPhotos.map(p=>p.id)
  section('Blender · Architecture and exhibits',studyIds.filter(id=>!nearby.has(id)))
- const others=[...catalog.keys()].filter(id=>!nearby.has(id)&&!studyIds.includes(id))
+ section('University of Chicago',campusPlan.plates.map(p=>p.id).filter(id=>!nearby.has(id)))
+ const others=[...catalog.keys()].filter(id=>!nearby.has(id)&&!studyIds.includes(id)&&!id.startsWith('UC-'))
  section('Midway · exhibits',others.filter(id=>catalog.get(id).midway))
  section('Interior exhibits',others.filter(id=>catalog.get(id).exhibition))
  section('Special days · 1893',others.filter(id=>id.startsWith('DAY-')))
@@ -1408,7 +1459,7 @@ function openPlate(){
  $('#marks').replaceChildren()
  $('#score').textContent=''
  // Match the checksum-verified filenames written by fetch_sources.py.
- photo.src=cachedPlates?'references/'+(item.id==='M1'?'map':item.id)+'.jpg':item.url
+ photo.src=item.preview||(cachedPlates?'references/'+(item.id==='M1'?'map':item.id)+'.jpg':item.url)
  photo.alt=item.title
  photo.style.transform=item.rotate?'rotate('+item.rotate+'deg)':''
  $('#credit').href=item.record
@@ -1450,7 +1501,7 @@ function openArchive(id){
  if(comparing)return closeStudy()
  const periodPhotos=(!id&&historyView.open)||!historyView.fair
  historyView.present(false)
- const records=periodPhotos?historyView.phase.records:inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===(evidenceStop||stops[index][0]))?.records
+ const records=historyView.campus?historyView.phase.campus.records:periodPhotos?historyView.phase.records:inShow?[...new Set([...(id?[id]:[]),...cueNow().records])]:index<0?flightViews[-index-1].records:FAIR.interactions.find(a=>a.stop===(evidenceStop||stops[index][0]))?.records
  const defaults=currentStop()===southDoor[0]?['P2-001','D1-224','ML-GROUND','ML-AVENUE']:
   currentStop()==='S7'?['PW-N116','BF-131']:[]
  const references=(records??defaults).filter(id=>catalog.has(id))
@@ -1580,6 +1631,7 @@ if(touchMode){
   ['Court of Honor',entries(0,11)],
   ...photoGroups.map(([title,rows])=>[title,rows.map(row=>[stops.indexOf(row),row[1]])]),
   ['Midway exhibits',entries(firstPavilion,firstPhoto)],
+  ['University of Chicago',campusPlan.views.map(v=>[-1-flightViews.indexOf(v),v.label])],
   ['Manufactures · Roof',entries(firstRoof,firstPavilion)],
   ['Exhibition interiors',entries(firstPublic,firstRoof)],
   ['Manufactures and Liberal Arts',[[stops.length-1,southDoor[1]],...entries(firstHall,firstShow)]],
@@ -1615,7 +1667,7 @@ if(Object.hasOwn(FAIR.lighting,query.get('light')))setLight(query.get('light'))
 if(query.has('period')){
  historyView.restore(query.get('period'),!FAIR.history.phases.some(p=>p.special&&p.id===query.get('period')&&p.camera===requested))
  // A shared stop on a special day should reopen at that stop.
- if(historyView.phase.special&&location.hash&&
+ if(!historyView.campus&&historyView.phase.special&&location.hash&&
   (stops.some(s=>s[0]===requested)||flightViews.some(v=>!v.day&&v.id===requested)))goToId(requested)
 }
 if(query.get('people')==='off'&&historyView.fair)$('#allPeople').click()

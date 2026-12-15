@@ -7,7 +7,7 @@ const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)))
 const scripts=['world','midway','grounds','manufacturesPlan','showPlan','showProgramme','hallPlan','roofWalk','history','exhibits/sources','exhibits/plates','exhibits/plan','exhibits/photos','exhibits/rooms','exhibits/days']
 let previous=-1
 for(const script of scripts){
- const position=html.indexOf('src="'+script+'.js"')
+ const position=html.replace(/\.js\?v=[.0-9]+"/g,'.js"').indexOf('src="'+script+'.js"')
  assert(position>previous,script+'.js missing or out of order')
  previous=position
 }
